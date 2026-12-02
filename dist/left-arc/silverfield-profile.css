@@ -124,9 +124,9 @@
 .profile-keychain {
   position: absolute;
   z-index: 2;
-  top: 17%;
-  right: 3.25%;
-  width: min(30%, 18rem);
+  top: 22%;
+  right: 2.75%;
+  width: min(33%, 23rem);
 }
 .profile-keychain .profile-pass {
   position: relative;
@@ -140,82 +140,86 @@
   padding: 0;
   border: 0;
 }
-.profile-keychain-pendant { padding: 0 .3rem 1.3rem; transform-origin: 50% 0; }
+.profile-keychain-pendant { padding: 0 .35rem 1.3rem; }
 .profile-keychain-pendant[hidden] { display: none; }
-.profile-keychain-ring {
+.profile-keychain-tags { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.profile-key {
+  --badge-angle: -7deg;
+  --badge-offset: 1.1rem;
   position: relative;
-  width: 2.35rem;
-  height: 2.35rem;
-  margin: 0 auto .72rem;
-  border: .24rem solid #adb9cc;
-  border-right-color: #f0f6ff;
-  border-bottom-color: #67758f;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1px #e2ebf7, 0 2px 6px #000a;
+  align-self: start;
+  aspect-ratio: 3 / 4.25;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: .26rem;
+  margin-top: var(--badge-offset);
+  padding: .64rem .38rem .38rem;
+  border: 1px solid #d4d5d1;
+  border-radius: .38rem;
+  background: linear-gradient(145deg, #f5f5f0, #d9dad6);
+  box-shadow: inset 0 1px 1px #fff, 0 .5rem 1rem #0009;
+  color: #1b1d1d;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transform: rotate(var(--badge-angle));
+  transform-origin: 50% .2rem;
+  transition: transform .35s cubic-bezier(.2,.75,.25,1), box-shadow .25s;
 }
-.profile-keychain-ring::before {
-  content: "";
+.profile-key:nth-child(2) { --badge-angle: 3deg; --badge-offset: 0rem; }
+.profile-key:nth-child(3) { --badge-angle: 8deg; --badge-offset: 1.55rem; }
+.profile-key-strap {
   position: absolute;
+  bottom: calc(100% - .43rem);
   left: 50%;
-  bottom: 95%;
-  width: .58rem;
+  width: .46rem;
   height: 50rem;
   translate: -50% 0;
-  background: linear-gradient(90deg, #252b39, #576174, #151923);
+  z-index: -1;
+  border-radius: 0 0 .23rem .23rem;
+  background: linear-gradient(90deg, #08090a, #313336 34%, #151619 67%, #08090a);
+  box-shadow: 1px 0 2px #0009;
+  pointer-events: none;
 }
-.profile-keychain-tags { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .3rem; }
-.profile-key {
-  --key-angle: -9deg;
-  position: relative;
-  min-height: 4.2rem;
-  padding: .7rem 0 .45rem;
-  border: 1px solid #d7e2f4b5;
-  border-radius: .4rem .4rem .85rem .85rem;
-  background: linear-gradient(145deg, #c8d4e2, #8192ad);
-  box-shadow: inset 0 0 0 2px #ffffff29, 0 5px 0 #3a4860, 0 9px 10px #0008;
-  color: #121a29;
-  font: inherit;
-  font-size: .82rem;
-  font-weight: 750;
-  cursor: pointer;
-  transform: rotate(var(--key-angle));
-  transform-origin: 50% 0;
-  transition: transform .3s cubic-bezier(.2,.75,.25,1), background-color .2s;
-}
-.profile-key:nth-child(2) { --key-angle: 0deg; }
-.profile-key:nth-child(3) { --key-angle: 9deg; }
-.profile-key::before {
+.profile-key-strap::after {
   content: "";
   position: absolute;
-  top: -.9rem;
-  left: 50%;
-  width: .3rem;
-  height: 1.22rem;
-  translate: -50% 0;
-  border: 1px solid #d4e0ee;
-  border-radius: 1rem;
-  background: #475365;
+  inset: auto -.11rem .55rem;
+  height: .48rem;
+  border: 1px solid #3d4146;
+  border-radius: .15rem;
+  background: linear-gradient(#d6d9dd, #72797d 38%, #313539 56%, #b3b9bc);
+}
+.profile-key-print { font-size: clamp(.36rem, .75cqi, .65rem); font-weight: 800; letter-spacing: -.02em; }
+.profile-key img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: center 24%; border: 1px solid #92928c66; background: #bfc1bc; }
+.profile-key-label { font-size: clamp(.7rem, 1.25cqi, 1rem); font-weight: 800; line-height: 1.1; }
+.profile-key-barcode {
+  height: .42rem;
+  background: repeating-linear-gradient(90deg, #232423 0 1px, transparent 1px 2px, #232423 2px 5px, transparent 5px 7px, #232423 7px 9px, transparent 9px 11px);
 }
 .profile-key[aria-pressed="true"] {
-  background: linear-gradient(145deg, #efebff, #b9a9e4);
-  transform: rotate(0) translateY(.22rem);
+  box-shadow: inset 0 1px 1px #fff, 0 0 0 2px #9c92bf, 0 .5rem 1rem #0009;
 }
-.profile-key:hover, .profile-key:focus-visible { transform: rotate(0) translateY(-.15rem); }
-.profile-key:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.profile-key:hover, .profile-key:focus-visible { transform: rotate(0) translateY(-.38rem); z-index: 1; }
+.profile-key:focus-visible { outline: 2px solid white; outline-offset: 4px; }
 @keyframes profile-key-drop {
-  0% { transform: translateY(-36rem) rotate(-16deg); }
-  66% { transform: translateY(.8rem) rotate(8deg); }
-  84% { transform: translateY(-.22rem) rotate(-4deg); }
-  100% { transform: none; }
+  0% { translate: 0 -34rem; rotate: -15deg; }
+  68% { translate: 0 .65rem; rotate: 7deg; }
+  85% { translate: 0 -.15rem; rotate: -3deg; }
+  100% { translate: 0 0; rotate: 0deg; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .profile-stage.is-signaling .profile-keychain-pendant { animation: profile-key-drop 1.35s cubic-bezier(.23,.72,.32,1) both; }
+  .profile-stage.is-signaling .profile-key {
+    animation: profile-key-drop 1.3s cubic-bezier(.22,.7,.28,1) both;
+  }
+  .profile-stage.is-signaling .profile-key:nth-child(2) { animation-delay: .09s; }
+  .profile-stage.is-signaling .profile-key:nth-child(3) { animation-delay: .17s; }
 }
 @media (prefers-reduced-motion: reduce) {
   .profile-key { transition: none; }
 }
 @container (max-width: 38rem) {
-  .profile-keychain { position: relative; inset: auto; width: auto; margin: 1.25rem .85rem .85rem; }
-  .profile-keychain-ring::before { height: .75rem; }
-  .profile-keychain-tags { max-width: 16rem; margin-inline: auto; }
+  .profile-keychain { position: relative; inset: auto; width: auto; margin: 2.4rem .85rem .85rem; }
+  .profile-key-strap { height: 2.25rem; }
+  .profile-keychain-tags { max-width: 19rem; margin-inline: auto; }
 }
