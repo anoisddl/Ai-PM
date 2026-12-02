@@ -1,0 +1,1387 @@
+<!doctype html>
+<html lang="zh-CN" class="left-arc">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08080c">
+  <meta name="description" content="李彤彤的 AI 产品与交互设计作品集，收录 ORAE、高德地图附近与推荐、Arivo 视频团队工具和浏览器多人桌游厅。">
+  <title>李彤彤 · 产品作品集 · 左侧圆弧版</title>
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="amap-prototype.css">
+  <link rel="stylesheet" href="silverfield.css">
+  <link rel="stylesheet" href="silverfield-left.css">
+  <link rel="stylesheet" href="silverfield-profile.css">
+  <script src="silverfield-particles.js" defer></script>
+  <script src="silverfield.js" defer></script>
+  <script src="interactions.js" defer></script>
+  <script src="silverfield-left.js" defer></script>
+  <script src="silverfield-profile.js" defer></script>
+  <script src="amap-prototype.js" defer></script>
+  <script src="delivery.mjs" type="module"></script>
+</head>
+<body id="top" class="silverfield-portfolio">
+  <div class="field-backdrop" aria-hidden="true"><canvas class="field-canvas" data-field-canvas></canvas></div>
+  <a class="skip" href="#main">跳到正文</a>
+  <div class="site-layout">
+    <aside id="site-directory" class="site-directory" aria-labelledby="site-directory-title" hidden inert>
+      <div class="directory-panel">
+        <div class="directory-heading">
+          <h2 id="site-directory-title" tabindex="-1">网站目录</h2>
+          <button type="button" class="button ghost" data-directory-close>收起</button>
+        </div>
+        <label class="sr-only" for="directory-query">搜索项目或章节</label>
+        <input id="directory-query" type="search" placeholder="搜索项目或章节" autocomplete="off">
+        <p class="sr-only" role="status" data-directory-status></p>
+        <nav class="directory-results" aria-label="目录结果"><div data-directory-list></div></nav>
+      </div>
+    </aside>
+    <div class="site-content">
+  <header class="masthead">
+    <div class="shell header-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">✦</span><strong>李彤彤<small>PRODUCT PORTFOLIO</small></strong></a>
+      <div class="left-arc-header-title" data-left-arc-header-title></div>
+      <nav aria-label="作品集导航"><a href="#about">关于</a><a href="#experience">经历</a><a href="#projects">案例</a><a href="#demos">展示</a><a href="#contact">联系</a></nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="field-hero" aria-labelledby="title">
+      <div class="shell field-intro">
+        <p class="eyebrow">AI PRODUCT &amp; INTERACTION</p>
+        <h1 id="title">从产品判断<br>到<span>可用的体验</span></h1>
+      </div>
+      <div class="field-layout">
+      <section class="field-carousel" aria-label="项目卡片">
+        <div class="field-rail" tabindex="0" aria-label="沿圆弧左右滑动浏览项目">
+          <article class="field-card" data-field-card aria-label="ORAE">
+            <div class="field-card-tilt"><div class="field-card-turn">
+              <div class="field-card-front">
+                <img src="assets/card-back.jpg" alt="" draggable="false" decoding="async">
+                <div class="field-card-caption"><span>01</span><div><strong>ORAE</strong><small>AI 解读与关系管理</small></div></div>
+                <button class="field-card-trigger" type="button" aria-label="翻开ORAE项目卡片"></button>
+              </div>
+              <div class="field-card-back">
+                <p class="eyebrow field-card-category" hidden>个人项目 · 已上线</p>
+                <p class="field-project-name" hidden>ORAE</p>
+                <p class="field-card-label">项目亮点</p>
+                <template class="field-description">用同题对照评估 AI 解读，再用关系账把单次问牌接入长期记录。</template>
+                <ul class="field-card-highlights"><li>同题解读对照</li><li>关系账原型</li></ul>
+                <a class="field-case-link" href="#orae">查看案例 <span aria-hidden="true">↗</span></a>
+                <button class="field-card-close" type="button" aria-label="翻回ORAE封面"></button>
+              </div>
+            </div></div>
+          </article>
+          <article class="field-card" data-field-card aria-label="高德地图">
+            <div class="field-card-tilt"><div class="field-card-turn">
+              <div class="field-card-front">
+                <img src="assets/amap-cover.webp" alt="" draggable="false" decoding="async">
+                <div class="field-card-caption"><span>02</span><div><strong>高德地图</strong><small>附近与推荐</small></div></div>
+                <button class="field-card-trigger" type="button" aria-label="翻开高德地图项目卡片"></button>
+              </div>
+              <div class="field-card-back">
+                <p class="eyebrow field-card-category" hidden>体验设计 · 研究与原型</p>
+                <p class="field-project-name" hidden>高德地图</p>
+                <p class="field-card-label">项目亮点</p>
+                <template class="field-description">从找店过程中的断点出发，重做附近、推荐与商家详情的地图联动。</template>
+                <ul class="field-card-highlights"><li>地图与列表联动</li><li>商家详情手势</li></ul>
+                <a class="field-case-link" href="#amap">查看案例 <span aria-hidden="true">↗</span></a>
+                <button class="field-card-close" type="button" aria-label="翻回高德地图封面"></button>
+              </div>
+            </div></div>
+          </article>
+          <article class="field-card" data-field-card aria-label="Arivo">
+            <div class="field-card-tilt"><div class="field-card-turn">
+              <div class="field-card-front">
+                <img src="assets/arivo-review.webp" alt="" draggable="false" decoding="async">
+                <div class="field-card-caption"><span>03</span><div><strong>Arivo</strong><small>视频任务与审片</small></div></div>
+                <button class="field-card-trigger" type="button" aria-label="翻开Arivo项目卡片"></button>
+              </div>
+              <div class="field-card-back">
+                <p class="eyebrow field-card-category" hidden>视频团队工具 · 交互演示</p>
+                <p class="field-project-name" hidden>Arivo</p>
+                <p class="field-card-label">项目亮点</p>
+                <template class="field-description">串联生成队列、失败任务恢复和带时间点的版本审片。</template>
+                <ul class="field-card-highlights"><li>失败任务重试</li><li>按时间点审片</li></ul>
+                <a class="field-case-link" href="#arivo">查看案例 <span aria-hidden="true">↗</span></a>
+                <button class="field-card-close" type="button" aria-label="翻回Arivo封面"></button>
+              </div>
+            </div></div>
+          </article>
+          <article class="field-card" data-field-card aria-label="桌游厅">
+            <div class="field-card-tilt"><div class="field-card-turn">
+              <div class="field-card-front">
+                <img src="assets/boardgame-home.webp" alt="" draggable="false" decoding="async">
+                <div class="field-card-caption"><span>04</span><div><strong>桌游厅</strong><small>阿瓦隆与多人联机</small></div></div>
+                <button class="field-card-trigger" type="button" aria-label="翻开桌游厅项目卡片"></button>
+              </div>
+              <div class="field-card-back">
+                <p class="eyebrow field-card-category" hidden>多人联机产品 · 已上线</p>
+                <p class="field-project-name" hidden>桌游厅</p>
+                <p class="field-card-label">项目亮点</p>
+                <template class="field-description">把开房邀请、回合规则、断线回座和运营统计接进同一个浏览器桌游平台。</template>
+                <ul class="field-card-highlights"><li>阿瓦隆手机试玩</li><li>运营管理台</li></ul>
+                <a class="field-case-link" href="#boardgame">查看案例 <span aria-hidden="true">↗</span></a>
+                <button class="field-card-close" type="button" aria-label="翻回桌游厅封面"></button>
+              </div>
+            </div></div>
+          </article>
+        </div>
+      </section>
+      <aside class="field-summary" aria-labelledby="field-summary-title">
+        <div aria-live="polite">
+          <p class="eyebrow">项目介绍</p>
+          <h2 id="field-summary-title" data-field-summary-title>ORAE</h2>
+          <p class="field-summary-category" data-field-summary-category>个人项目 · 已上线</p>
+          <p class="field-summary-copy" data-field-summary-copy>用同题对照评估 AI 解读，再用关系账把单次问牌接入长期记录。</p>
+        </div>
+        <a class="left-arc-project-link field-case-link" data-left-arc-project-link href="#orae">项目内容 <span aria-hidden="true">↗</span></a>
+      </aside>
+      <div class="left-arc-reader" data-left-arc-reader hidden>
+        <div data-left-arc-content></div>
+      </div>
+      </div>
+      <div class="shell field-foot"><span>李彤彤 · 产品作品集</span><a href="#projects">浏览全部案例 <span aria-hidden="true">↓</span></a></div>
+    </section>
+
+    <section id="about" class="shell about profile" aria-labelledby="about-title">
+      <div class="profile-stage" data-profile-stage>
+        <div class="profile-stage-ambient" aria-hidden="true"></div>
+        <p class="profile-stage-wordmark" aria-hidden="true">ABOUT ME</p>
+        <figure class="profile-screen">
+          <div class="profile-screen-signal" aria-hidden="true"></div>
+          <div class="profile-stage-portrait"><img src="assets/profile-cutout.webp" width="1013" height="1552" loading="lazy" alt="李彤彤的个人照片"></div>
+          <div class="profile-screen-glass" aria-hidden="true"></div>
+        </figure>
+        <div class="profile-stage-intro">
+          <p class="eyebrow">个人介绍</p>
+          <h2 id="about-title" data-directory-label="个人介绍" data-directory-keywords="李彤彤 关于我">李彤彤</h2>
+          <p class="profile-lede">我从用户的决定出发，把 AI 的能力边界变成产品规则，再用原型和评测检验方案。</p>
+        </div>
+        <dl class="profile-pass" aria-label="个人经历与方向">
+          <div><dt>教育背景</dt><dd>中国美术学院 · 视觉传达设计本科<br>2023.09–2027.06（预计毕业）</dd></div>
+          <div><dt>项目实践</dt><dd>高德地图「附近与推荐」体验重构<br>MoonBit 独立游戏核心美术</dd></div>
+          <div><dt>求职方向</dt><dd>AI 产品经理 · AIGC 产品<br>多模态视频生成产品</dd></div>
+        </dl>
+      </div>
+      <div class="profile-skills">
+        <article><h3>AI 产品能力</h3><ul><li>Prompt 工程体系设计</li><li>Schema 结构化输出</li><li>采样参数策略</li><li>上下文 / Token 管理</li><li>幻觉校验</li><li>评测集搭建</li><li>Agent 流程编排</li><li>多模态视频 / 图像生成</li></ul></article>
+        <article><h3>通用产品能力</h3><ul><li>用户调研</li><li>需求拆解</li><li>原型设计</li><li>漏斗分析</li><li>A/B 实验</li><li>B 端 SaaS 流程设计</li></ul></article>
+      </div>
+      <section class="profile-tools" aria-labelledby="tools-title">
+        <h3 id="tools-title">设计与开发工具</h3>
+        <ul class="tool-grid">
+          <li><a href="#demos"><img src="assets/tools/figma.png" width="72" height="72" alt="" loading="lazy"><div><strong>Figma</strong><span>交互原型</span></div></a></li>
+          <li><a href="#vibe-coding"><span class="tool-mark terminal" aria-hidden="true">&gt;_</span><div><strong>Codex</strong><span>交互实现</span></div></a></li>
+          <li><div class="tool-face"><span class="tool-mark photoshop" aria-hidden="true">Ps</span><div><strong>Photoshop</strong><span>图像处理</span></div></div></li>
+          <li><div class="tool-face"><span class="tool-mark illustrator" aria-hidden="true">Ai</span><div><strong>Illustrator</strong><span>视觉表达</span></div></div></li>
+          <li><div class="tool-face"><span class="tool-mark after-effects" aria-hidden="true">Ae</span><div><strong>After Effects</strong><span>交互动效</span></div></div></li>
+          <li><div class="tool-face"><img src="assets/tools/blender.png" width="72" height="72" alt="" loading="lazy"><div><strong>Blender</strong><span>三维原型</span></div></div></li>
+        </ul>
+      </section>
+    </section>
+
+    <section id="experience" class="shell overview" aria-labelledby="experience-title">
+      <header class="overview-heading"><h2 id="experience-title">项目经历</h2></header>
+      <ol class="practice-list">
+        <li><a href="#orae"><strong>ORAE</strong><span>个人项目 · 已上线</span></a><p>实现扇面选牌、流式解读与关系管理，并以同题对照检验 AI 回答。</p></li>
+        <li><a href="#amap"><strong>高德地图附近与推荐</strong><span>体验设计 · 研究与原型</span></a><p>根据问卷、访谈和走查梳理找店断点，用地图与列表联动的四态设计回应定位和比较需求。</p></li>
+        <li><a href="#arivo"><strong>Arivo</strong><span>视频团队工具 · 交互演示</span></a><p>把生成状态、失败重试和时间点审片做进浏览器，演示团队交接流程。</p></li>
+        <li><a href="#boardgame"><strong>桌游厅</strong><span>多人联机产品 · 已上线</span></a><p>把开房邀请、回合规则、断线回座和运营统计接进同一个浏览器桌游平台。</p></li>
+      </ol>
+    </section>
+
+    <section id="projects" class="shell projects" aria-labelledby="projects-title">
+      <div class="project-stage">
+        <div class="stage-copy">
+          <h2 id="projects-title">精选作品</h2>
+          <p>AI 解读、地图探索、视频团队协作与多人桌游。</p>
+        </div>
+      </div>
+      <div class="project-grid" data-project-grid>
+        <article class="project-card is-selected">
+          <button type="button" class="project-image orae-cover project-select" data-project-select aria-label="选中ORAE项目" aria-pressed="true"><img src="assets/card-back.jpg" width="560" height="960" alt=""><img src="assets/world.jpg" width="480" height="823" alt=""></button>
+          <div class="project-content"><h3><a href="#orae">ORAE 塔罗解读体验</a></h3><p>用同题对照评估 AI 解读，并用关系账把单次问牌接入长期记录。</p><div class="project-jumps"><a class="text-link" href="#ai-pm" aria-label="阅读 ORAE 的 项目分析">项目分析</a><a class="text-link" href="#pde" aria-label="阅读 ORAE 的 交互展示">交互展示</a></div><a class="button ghost project-cta" href="#orae" aria-label="查看ORAE案例">查看案例</a></div>
+        </article>
+        <article class="project-card">
+          <button type="button" class="project-image project-select" data-project-select aria-label="选中高德地图项目" aria-pressed="false"><img src="assets/amap-cover.webp" width="1100" height="724" alt=""></button>
+          <div class="project-content"><h3><a href="#amap">高德地图附近与推荐</a></h3><p>从跨 App 找店的断点出发，重设计内容推荐、地图联动和商家详情。</p><div class="project-jumps"><a class="text-link" href="#amap-ai-pm" aria-label="阅读高德地图的 项目分析">项目分析</a><a class="text-link" href="#amap-pde" aria-label="阅读高德地图的 交互展示">交互展示</a></div><a class="button ghost project-cta" href="#amap" aria-label="查看高德地图案例">查看案例</a></div>
+        </article>
+        <article class="project-card">
+          <button type="button" class="project-image project-select" data-project-select aria-label="选中Arivo项目" aria-pressed="false"><img loading="lazy" src="assets/arivo-review.webp" width="1280" height="800" alt=""></button>
+          <div class="project-content"><h3><a href="#arivo">Arivo 视频生成团队管理</a></h3><p>串联生成队列、失败任务恢复和带时间点的版本审片。</p><div class="project-jumps"><a class="text-link" href="#arivo-ai-pm" aria-label="阅读 Arivo 的 项目分析">项目分析</a><a class="text-link" href="#arivo-pde" aria-label="阅读 Arivo 的 交互展示">交互展示</a></div><a class="button ghost project-cta" href="#arivo" aria-label="查看Arivo案例">查看案例</a></div>
+        </article>
+        <article class="project-card">
+          <button type="button" class="project-image project-select" data-project-select aria-label="选中桌游厅项目" aria-pressed="false"><img loading="lazy" src="assets/boardgame-home.webp" width="2880" height="1800" alt=""></button>
+          <div class="project-content"><h3><a href="#boardgame">桌游厅 · 多人联机</a></h3><p>浏览器开桌、好友入座、机器人补位与运营管理台。</p><div class="project-jumps"><a class="text-link" href="#boardgame-ai-pm" aria-label="阅读桌游厅的项目分析">项目分析</a><a class="text-link" href="#boardgame-pde" aria-label="阅读桌游厅的交互展示">交互展示</a></div><a class="button ghost project-cta" href="#boardgame" aria-label="查看桌游厅案例">查看案例</a></div>
+        </article>
+      </div>
+    </section>
+
+    <div class="shell">
+      <article id="orae" aria-labelledby="orae-title">
+        <header class="case-header case-lead">
+          <div class="case-lead-copy">
+            <p class="eyebrow">ORAE · 个人项目 · 已上线</p>
+            <h2 id="orae-title">从一张牌到一次解读</h2>
+            <p>为初次抽牌的用户设计网页体验。牌义可以直接查阅，AI 解读把用户的问题和抽到的牌联系起来。</p>
+            <dl class="contribution"><div><dt>我负责</dt><dd>个人项目，覆盖 AI 解读与关系管理的产品规则、网页交互。</dd></div><div><dt>交付</dt><dd>关系记忆由用户确认，按原话核验证据，按关系隔离上下文。</dd></div><div><dt>证据</dt><dd><a href="#ai-pm-solution">来源校验与关系设计稿</a> · <a href="#orae-ops">后台运营数据</a> · <a href="#ai-pm-result">流式中断回归</a></dd></div></dl>
+            <div class="case-links"><a class="button light" href="https://tarot.anois.site/" target="_blank" rel="noopener">体验线上 Demo</a><a class="button ghost" href="#ai-pm">项目分析</a><a class="button ghost" href="#pde">交互展示</a></div>
+          </div>
+          <figure class="case-preview orae-preview">
+            <div class="preview-pair"><a href="assets/pick.jpg" data-image-preview><img loading="lazy" src="assets/pick.jpg" width="390" height="844" alt="从扇形手牌选牌"></a><a href="assets/result.jpg" data-image-preview><img loading="lazy" src="assets/result.jpg" width="390" height="844" alt="结果页显示牌面与流式解读"></a></div>
+            <figcaption>上线界面 · 扇面选牌与解读结果</figcaption>
+          </figure>
+        </header>
+        <div class="case-brief">
+          <section aria-labelledby="orae-flow">
+            <h3 id="orae-flow">产品流程</h3>
+            <ol class="case-flow">
+              <li><strong>输入问题</strong><span>可跳过，系统推荐牌阵</span></li>
+              <li><strong>选牌翻面</strong><span>牌落到牌位后揭晓</span></li>
+              <li><strong>查看解读</strong><span>对照牌义和流式回答</span></li>
+              <li><strong>失败恢复</strong><span>保留牌面并提供重试</span></li>
+            </ol>
+          </section>
+          <section class="case-evidence" aria-labelledby="orae-evidence">
+            <h3 id="orae-evidence">一个问题，两种回答</h3>
+            <div class="evidence-pair"><div><strong>固定牌义</strong><p>世界逆位提示「事情尚未收尾」。</p></div><div><strong>线上 AI 摘录</strong><p>针对同一个跳槽问题，回答给出「偏‘否’的倾向」。</p></div></div>
+            <p class="evidence-source">来源为一次线上走查。读者是否认为 AI 更有帮助，仍需盲评。<a href="#comparison">查看完整对照</a>。</p>
+            <section id="orae-proof" class="data-evidence" data-demo aria-labelledby="orae-proof-title">
+          <h4 id="orae-proof-title">查看 ORAE 的验证证据</h4>
+          <div class="demo-controls" role="group" aria-label="查看 ORAE 的验证证据步骤"><button type="button" data-demo-step aria-pressed="true" aria-controls="orae-proof-0">同题观察</button><button type="button" data-demo-step aria-pressed="false" aria-controls="orae-proof-1">异常处理</button><button type="button" data-demo-step aria-pressed="false" aria-controls="orae-proof-2">操作复验</button></div>
+          <p class="sr-only" role="status" data-demo-status></p>
+          <div class="data-panel" id="orae-proof-0"><div class="data-number"><strong>1</strong><span>条线上样例</span></div><div><h4>同题观察</h4><p>同一跳槽问题下，对比世界逆位的固定牌义和生成解读。</p><a class="text-link" href="#comparison">查看同题对照</a></div></div><div class="data-panel" id="orae-proof-1" hidden><div class="data-number"><strong>502</strong><span>上游回归场景</span></div><div><h4>异常处理</h4><p>流式解读收到上游异常时，验证错误反馈与重试。</p><a class="text-link" href="#ai-pm-result">查看回归记录</a></div></div><div class="data-panel" id="orae-proof-2" hidden><div class="data-number"><strong>2</strong><span>个按钮边缘</span></div><div><h4>操作复验</h4><p>Android 模拟器复验按钮左、右两端均可一次响应。</p><a class="text-link" href="#ai-pm-result">查看操作复验</a></div></div>
+        </section>
+          </section>
+        </div>
+        <section id="ai-pm" class="case-track" aria-labelledby="orae-pm-title">
+          <p class="eyebrow">项目分析</p>
+          <h3 id="orae-pm-title">为塔罗新手设计 AI 解读体验</h3>
+          <p class="case-intro">个人项目 · 已上线。牌面解读和关系管理均有代码与产品证据，留存和模型质量待实测。</p>
+          <nav class="case-index" aria-label="案例页目录"><a href="#ai-pm-overview">项目概览</a><a href="#ai-pm-problem">背景与用户痛点</a><a href="#ai-pm-research">调研与竞品分析</a><a href="#ai-pm-goals">需求目标与约束边界</a><a href="#ai-pm-solution">方案设计</a><a href="#ai-pm-result">落地、验证与结果</a><a href="#ai-pm-reflection">复盘与迭代思考</a></nav>
+          <div class="chapters">
+            <section class="chapter case-page" id="ai-pm-overview" aria-labelledby="ai-pm-overview-title">
+              <h4 id="ai-pm-overview-title">01 · 项目概览</h4>
+              <p>让首次抽牌的用户理解牌义怎样关联当下的问题，也让反复关注同一段关系的人带着已确认的经历回看和追问。</p><dl class="success-metrics"><div><dt>周期与职责</dt><dd>仓库记录始于 2026.09。个人项目，覆盖 AI 产品设计与网页交互实现。</dd></div><div><dt>项目类型与底座</dt><dd>0→1 搭建与功能迭代。LLM、流式解读、关系账与来源校验。</dd></div><div><dt>核心产出</dt><dd>牌阵与解读链路、Prompt 上下文、记忆 Schema 与来源门禁、关系页面。</dd></div><div><dt>前置证据</dt><dd>1 条线上同题摘录、1 个流式中断回归场景。关系使用率与解读质量暂无实测值。</dd></div></dl>
+            </section>
+            <section class="chapter case-page" id="ai-pm-problem" aria-labelledby="ai-pm-problem-title">
+              <h4 id="ai-pm-problem-title">02 · 背景与用户痛点</h4>
+              <p>单次解读解决「这张牌和我的问题有什么关系」。连续使用时，用户还要回看同一段关系、补记发生的事并继续思考。重复交代经历是业务痛点，模型把早期推测混成后续事实是 AI 特有风险。</p><p><strong>机会假设</strong> · 结构化关系账和明确的记忆确认步骤，能减少重复输入，并降低对错人、把猜测当事实的风险。需要实测触发频率与用户反馈。</p>
+            </section>
+            <section class="chapter case-page" id="ai-pm-research" aria-labelledby="ai-pm-research-title">
+              <h4 id="ai-pm-research-title">03 · 调研与竞品分析</h4>
+              <p>已走查线上抽牌流程，并采集一条关于跳槽的真实回答。下表是按公开定位做的桌面参照，提示词、Schema 和独立质检等内部实现需要另行实测。</p><div class="table-scroll comparison-matrix" role="region" aria-label="ORAE 参照矩阵" tabindex="0">
+                <table><thead><tr><th scope="col">观察维度</th><th scope="col">ORAE</th><th scope="col"><a href="https://labyrinthos.co/" target="_blank" rel="noopener">Labyrinthos</a></th><th scope="col"><a href="https://dayoneapp.com/" target="_blank" rel="noopener">Day One</a></th></tr></thead><tbody>
+                  <tr><th scope="row">主要任务</th><td><span class="matrix-state verified">问题与牌义关联</span></td><td>牌义学习与读牌</td><td>长期日记与历史回看</td></tr>
+                  <tr><th scope="row">连续使用</th><td><span class="matrix-state verified">关系账与后续问牌</span></td><td>独立走查待补</td><td>以记事和历史回看为主</td></tr>
+                  <tr><th scope="row">来源与质检</th><td>用户确认、来源限制与关系隔离</td><td><span class="matrix-state pending">待实测</span></td><td><span class="matrix-state pending">待实测</span></td></tr>
+                </tbody></table>
+              </div><p><strong>产品切入点</strong> · 关系管理把单次解读、用户确认的经历和后续回看放入同一条链路。</p>
+            </section>
+            <section class="chapter case-page" id="ai-pm-goals" aria-labelledby="ai-pm-goals-title">
+              <h4 id="ai-pm-goals-title">04 · 需求目标与约束边界</h4>
+              <p>产品目标是让用户找到可核实的下一步，并能回来查看同一段关系。范围先覆盖单次解读、记事与当前关系召回。对跨关系串线、过度确定的回答和写入错误设门槛。事件档案与模型窗口分离，近期窗口最多 20 件。</p><dl class="success-metrics"><div><dt>业务指标</dt><dd>解读后进入关系回看与 7 日回访，按独立 Session 统计。</dd></div><div><dt>AI 质量</dt><dd>同题盲评贴合度、牌义一致性，单列无依据推断和错误写入。</dd></div><div><dt>体验指标</dt><dd>能指出一个可核实因素的会话比例，首次可见文本和完成时延的 P50/P95。</dd></div><div><dt>成本</dt><dd>成功解读的单次模型成本，计入重试，以日志中的 token 和费用汇总。</dd></div></dl>
+            </section>
+            <section class="chapter case-page" id="ai-pm-solution" aria-labelledby="ai-pm-solution-title">
+              <h4 id="ai-pm-solution-title">05 · 方案设计</h4>
+              <p>方案有两条使用路径。一条完成当次问牌，另一条让用户围绕同一段关系记事、回看和继续提问。</p>
+              <div class="orae-solutions">
+                <section class="orae-module">
+                  <div class="orae-module-copy">
+                    <h5>问牌 · 从问题到牌位</h5>
+                    <p>用户可以输入问题，也可以跳过。系统推荐牌阵，用户从扇面选牌，牌落到对应牌位后才揭晓。「继续」在全部牌落位后出现。</p>
+                    <ul><li>有问题时，牌位需要关联这个问题的具体角度。</li><li>牌阵推荐失败时，用户仍可用规则推荐继续抽牌。</li></ul>
+                    <a class="text-link" href="#pde-demo">在站内试一次选牌</a>
+                  </div>
+                  <figure class="orae-phone-figure"><a href="assets/pick.jpg" data-image-preview><img loading="lazy" src="assets/pick.jpg" width="390" height="844" alt="ORAE 扇面手牌与等待落位的牌位"></a><figcaption>扇面选牌与牌位</figcaption></figure>
+                </section>
+                <section class="orae-module">
+                  <div class="orae-module-copy">
+                    <h5>解读 · 牌义与生成内容分层</h5>
+                    <p>固定牌义可直接回看。AI 结合问题、牌位和正逆位，按牌位逐步输出，再给出总结。解读失败时保留牌面，允许重试。</p>
+                    <dl class="orae-rules"><div><dt>生成输入</dt><dd>问题、牌位、牌名、正逆位和对应牌义。</dd></div><div><dt>参数取舍</dt><dd>牌阵推荐优先稳定，默认 temperature 为 0.4，可配置。</dd></div><div><dt>质量检查</dt><dd>同题对照时核对牌义和问题是否对应，并记录是否把猜测说成结论。</dd></div></dl>
+                  </div>
+                  <figure class="orae-phone-figure"><a href="assets/result.jpg" data-image-preview><img loading="lazy" src="assets/result.jpg" width="390" height="844" alt="结果页将已抽牌面和流式解读放在一起"></a><figcaption>已揭晓牌面与流式解读</figcaption></figure>
+                </section>
+                <section class="orae-module orae-relationship">
+                  <div class="orae-module-copy">
+                    <h5 id="orae-relationship-title" data-directory-keywords="关系首页 关系总览 相处记事 问过的牌">关系管理 · 让问牌可以回看</h5>
+                    <p>先选一段关系，再查看它的最近经历、问过的牌与后续记事。这样新问题能接上已确认的背景，用户也可以单独记下真实经历。</p>
+                  </div>
+                  <div class="relation-switch" data-demo>
+                    <div class="demo-controls" role="group" aria-label="关系管理页面"><button type="button" data-demo-step aria-pressed="true" aria-controls="orae-relation-tab-list">关系首页</button><button type="button" data-demo-step aria-pressed="false" aria-controls="orae-relation-tab-overview">关系总览</button><button type="button" data-demo-step aria-pressed="false" aria-controls="orae-relation-tab-events">相处记事</button><button type="button" data-demo-step aria-pressed="false" aria-controls="orae-relation-tab-history">问过的牌</button></div>
+                    <p class="sr-only" role="status" data-demo-status></p>
+                    <section id="orae-relation-tab-list" class="orae-relation-panel" data-relation-guide aria-labelledby="orae-relation-title-list">
+                      <figure class="orae-relation-overview">
+                        <div class="relation-screen-art"><img loading="lazy" src="assets/orae-relation-list.webp" width="291" height="1062" alt="关系首页完整设计稿"><div data-relation-markers role="group" aria-label="总览图上的设计点"></div></div>
+                        <figcaption><span data-relation-hint hidden>点击区域或编号查看细节</span><a href="assets/orae-relation-list.webp" data-image-preview>放大关系首页全图</a></figcaption>
+                      </figure>
+                      <div class="orae-relation-content">
+                        <h6 id="orae-relation-title-list">关系首页</h6>
+                        <p>找到要记录的关系，再从最近动态接着回看。</p>
+                        <div class="orae-relation-details">
+                          <figure id="relation-detail-list-1" data-relation-detail="4.4 10.9"><a href="assets/orae-relation-list-detail-1.webp" data-image-preview><img loading="lazy" src="assets/orae-relation-list-detail-1.webp" width="278" height="116" alt="关系首页设计稿 · 关系分类"></a><figcaption><strong>关系分类</strong><p>先用亲密关系、朋友、家人等分类缩小范围，再浏览对应记录。</p></figcaption></figure>
+                          <figure id="relation-detail-list-2" data-relation-detail="15.3 19.8"><a href="assets/orae-relation-list-detail-2.webp" data-image-preview><img loading="lazy" src="assets/orae-relation-list-detail-2.webp" width="278" height="210" alt="关系首页设计稿 · 关系摘要"></a><figcaption><strong>关系摘要</strong><p>把上次的问题和最新记事放进同一张卡片，进入详情前就能想起聊到了哪里。</p></figcaption></figure>
+                          <figure id="relation-detail-list-3" data-relation-detail="73.4 12.6"><a href="assets/orae-relation-list-detail-3.webp" data-image-preview><img loading="lazy" src="assets/orae-relation-list-detail-3.webp" width="278" height="134" alt="关系首页设计稿 · 新建入口"></a><figcaption><strong>新建入口</strong><p>新建入口放在列表末尾，先让已有关系占据主要浏览空间。</p></figcaption></figure>
+                        </div>
+                      </div>
+                    </section>
+                    <section id="orae-relation-tab-overview" class="orae-relation-panel" data-relation-guide aria-labelledby="orae-relation-title-overview" hidden>
+                      <figure class="orae-relation-overview">
+                        <div class="relation-screen-art"><img loading="lazy" src="assets/orae-relation-overview.webp" width="291" height="1062" alt="关系总览完整设计稿"><div data-relation-markers role="group" aria-label="总览图上的设计点"></div></div>
+                        <figcaption><span data-relation-hint hidden>点击区域或编号查看细节</span><a href="assets/orae-relation-overview.webp" data-image-preview>放大关系总览全图</a></figcaption>
+                      </figure>
+                      <div class="orae-relation-content">
+                        <h6 id="orae-relation-title-overview">关系总览</h6>
+                        <p>在一个页面接续上次提问，并了解最近相处。</p>
+                        <div class="orae-relation-details">
+                          <figure id="relation-detail-overview-1" data-relation-detail="16.9 24.7"><a href="assets/orae-relation-overview-detail-1.webp" data-image-preview><img loading="lazy" src="assets/orae-relation-overview-detail-1.webp" width="279" height="262" alt="关系总览设计稿 · 上次问的事"></a><figcaption><strong>上次问的事</strong><p>把原问题、牌面和后续记录放在同一卡片，回看时保留当时的语境。</p></figcaption></figure>
+                          <figure id="relation-detail-overview-2" data-relation-detail="53.9 24.2"><a href="assets/orae-relation-overview-detail-2.webp" data-image-preview><img loading="lazy" src="assets/orae-relation-overview-detail-2.webp" width="279" height="257" alt="关系总览设计稿 · 相处观察"></a><figcaption><strong>相处观察</strong><p>用主动联系、约定和分歧组织记事，便于从不同角度回看同一段关系。</p></figcaption></figure>
+                          <figure id="relation-detail-overview-3" data-relation-detail="78 15.3"><a href="assets/orae-relation-overview-detail-3.webp" data-image-preview><img loading="lazy" src="assets/orae-relation-overview-detail-3.webp" width="279" height="162" alt="关系总览设计稿 · 线索提示"></a><figcaption><strong>线索提示</strong><p>提示哪些线索还没有足够记录，再用反思问题引导用户补充自己的观察。</p></figcaption></figure>
+                        </div>
+                      </div>
+                    </section>
+                    <section id="orae-relation-tab-events" class="orae-relation-panel" data-relation-guide aria-labelledby="orae-relation-title-events" hidden>
+                      <figure class="orae-relation-overview">
+                        <div class="relation-screen-art"><img loading="lazy" src="assets/orae-relation-events.webp" width="291" height="1062" alt="相处记事完整设计稿"><div data-relation-markers role="group" aria-label="总览图上的设计点"></div></div>
+                        <figcaption><span data-relation-hint hidden>点击区域或编号查看细节</span><a href="assets/orae-relation-events.webp" data-image-preview>放大相处记事全图</a></figcaption>
+                      </figure>
+                      <div class="orae-relation-content">
+                        <h6 id="orae-relation-title-events">相处记事</h6>
+                        <p>把真实经历记入时间线，按主题回看。</p>
+                        <div class="orae-relation-details">
+                          <figure id="relation-detail-events-1" data-relation-detail="11.1 9.4"><a href="assets/orae-relation-events-detail-1.webp" data-image-preview><img loading="lazy" src="assets/orae-relation-events-detail-1.webp" width="282" height="100" alt="相处记事设计稿 · 添加与筛选"></a><figcaption><strong>添加与筛选</strong><p>页面顶部同时提供记事入口和主题筛选，分别服务快速记录与回看。</p></figcaption></figure>
+                          <figure id="relation-detail-events-2" data-relation-detail="21 18.3"><a href="assets/orae-relation-events-detail-2.webp" data-image-preview><img loading="lazy" src="assets/orae-relation-events-detail-2.webp" width="282" height="194" alt="相处记事设计稿 · 关联问牌"></a><figcaption><strong>关联问牌</strong><p>在对应事件下展示相关问牌，让用户核对解读和后来真实发生的事。</p></figcaption></figure>
+                          <figure id="relation-detail-events-3" data-relation-detail="47.9 29.7"><a href="assets/orae-relation-events-detail-3.webp" data-image-preview><img loading="lazy" src="assets/orae-relation-events-detail-3.webp" width="282" height="315" alt="相处记事设计稿 · 跨月回顾"></a><figcaption><strong>跨月回顾</strong><p>用月份分组，页面往下滚就能回看更早的相处记录。</p></figcaption></figure>
+                        </div>
+                      </div>
+                    </section>
+                    <section id="orae-relation-tab-history" class="orae-relation-panel" data-relation-guide aria-labelledby="orae-relation-title-history" hidden>
+                      <figure class="orae-relation-overview">
+                        <div class="relation-screen-art"><img loading="lazy" src="assets/orae-relation-history.webp" width="291" height="1062" alt="问过的牌完整设计稿"><div data-relation-markers role="group" aria-label="总览图上的设计点"></div></div>
+                        <figcaption><span data-relation-hint hidden>点击区域或编号查看细节</span><a href="assets/orae-relation-history.webp" data-image-preview>放大问过的牌全图</a></figcaption>
+                      </figure>
+                      <div class="orae-relation-content">
+                        <h6 id="orae-relation-title-history">问过的牌</h6>
+                        <p>沿时间回看原问题、当时的牌面和后续经历。</p>
+                        <div class="orae-relation-details">
+                          <figure id="relation-detail-history-1" data-relation-detail="7 9.2"><a href="assets/orae-relation-history-detail-1.webp" data-image-preview><img loading="lazy" src="assets/orae-relation-history-detail-1.webp" width="278" height="98" alt="问过的牌设计稿 · 继续问牌"></a><figcaption><strong>继续问牌</strong><p>把问牌入口留在当前关系内，新一轮提问沿用已选关系。</p></figcaption></figure>
+                          <figure id="relation-detail-history-2" data-relation-detail="16.7 27.1"><a href="assets/orae-relation-history-detail-2.webp" data-image-preview><img loading="lazy" src="assets/orae-relation-history-detail-2.webp" width="278" height="288" alt="问过的牌设计稿 · 牌阵与后续"></a><figcaption><strong>牌阵与后续</strong><p>历史卡片同时保留原问题、牌阵和后续经历，便于回看这次提问的前因后果。</p></figcaption></figure>
+                          <figure id="relation-detail-history-3" data-relation-detail="44.4 26.2"><a href="assets/orae-relation-history-detail-3.webp" data-image-preview><img loading="lazy" src="assets/orae-relation-history-detail-3.webp" width="278" height="278" alt="问过的牌设计稿 · 补记后来"></a><figcaption><strong>补记后来</strong><p>缺少后续时提供补记入口，让用户在回看这次问牌时补上发生过的事。</p></figcaption></figure>
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                  <p class="evidence-source">人名与记录量为设计示例。细节图截自对应设计稿，点击任意画面可在站内放大。</p>
+                </section>
+                <section class="orae-module orae-relationship">
+                  <div class="orae-module-copy">
+                    <h5>记忆治理 · 谁能进入下一次上下文</h5>
+                    <p>模型从用户原话提取候选，程序校验证据和来源，用户确认后才可召回。用户可暂停这段关系的写入和召回，或回看并删除记录。</p>
+                  </div>
+                  <dl class="success-metrics">
+                    <div><dt>证据校验</dt><dd>候选需要带用户原话中的证据片段。待确认条目不参与召回。</dd></div>
+                    <div><dt>来源门禁</dt><dd>服务端写入来源，模型推断只进入可修正的假设层。</dd></div>
+                    <div><dt>关系隔离</dt><dd>按当前关系取数，近期事件最多 20 件。其余事件仍在档案里可回看。</dd></div>
+                    <div><dt>范围取舍</dt><dd>用限定窗口替代全量历史，上下文更可控。更早的细节需在记录中回看。</dd></div>
+                  </dl>
+                </section>
+              </div>
+            </section>
+            <section class="chapter case-page" id="ai-pm-result" aria-labelledby="ai-pm-result-title">
+              <h4 id="ai-pm-result-title">06 · 落地、验证与结果</h4>
+              <section class="case-validation" id="orae-android-regression" aria-labelledby="orae-android-regression-title">
+                <h5 id="orae-android-regression-title">一次用户反馈如何变成回归用例</h5>
+                <ol class="case-flow">
+                  <li><strong>用户反馈</strong><span>Android 用户在选完牌阵后反馈，「继续」要点好几次。</span></li>
+                  <li><strong>复现与定位</strong><span>牌阵加载后按钮已经变亮。点击文字能进入洗牌，点击胶囊两端无响应。原因是原生控件仍处在禁用态。</span></li>
+                  <li><strong>修复</strong><span>按钮启用状态切换时重新挂载点击控件，让视觉状态和可点击区域一起更新。</span></li>
+                  <li><strong>复验与纳入清单</strong><span>Android 模拟器上，分别点击「继续」的左、右端，单次点击即可进入洗牌。QA 清单加入边缘点按。</span></li>
+                </ol>
+                <p class="evidence-source">这次复验覆盖按钮从禁用变为可用的场景。修复后真实用户的重复点按率待采集。<a href="https://github.com/anois/tarot-v2/commit/834105e" target="_blank" rel="noopener">修复与复验记录（需仓库权限）</a></p>
+              </section>
+              <section class="orae-ops" id="orae-ops" aria-labelledby="orae-ops-title" data-demo>
+                <header class="orae-ops-header">
+                  <h5 id="orae-ops-title">ORAE 运营控制台</h5>
+                  <p>线上数据快照 · 只读展示</p>
+                </header>
+                <div class="demo-controls" role="group" aria-label="运营控制台展示">
+                  <button type="button" data-demo-step aria-pressed="true" aria-controls="orae-ops-overview">运营概览</button>
+                  <button type="button" data-demo-step aria-pressed="false" aria-controls="orae-ops-scope">后台能力</button>
+                  <button type="button" data-demo-step aria-pressed="false" aria-controls="orae-ops-definitions">统计口径</button>
+                </div>
+                <p class="sr-only" role="status" data-demo-status></p>
+                <div id="orae-ops-overview" class="orae-ops-view">
+                  <section class="orae-console" aria-labelledby="orae-console-title">
+                    <aside class="orae-console-rail" aria-label="控制台菜单预览">
+                      <div class="orae-console-brand">ORAE 控制台</div>
+                      <ul>
+                        <li aria-current="page">概览</li>
+                        <li>用户</li>
+                        <li>成本</li>
+                        <li>兑换码</li>
+                        <li>模型</li>
+                        <li>限流</li>
+                        <li>管理员</li>
+                        <li>操作记录</li>
+                      </ul>
+                    </aside>
+                    <div class="orae-console-main">
+                      <header class="orae-console-readout">
+                        <h6 id="orae-console-title">概览</h6>
+                        <p><time datetime="2026-11-20T13:57:06+08:00">2026 年 11 月 20 日 13:57:06</time> 北京时间</p>
+                      </header>
+                      <dl class="orae-ops-metrics">
+                        <div><dt>今日活跃</dt><dd><strong>13</strong><small>昨日 25 · 打开过 App 即计入</small></dd></div>
+                        <div><dt>周活</dt><dd><strong>102</strong><small>月活 218</small></dd></div>
+                        <div><dt>今日解读</dt><dd><strong>0</strong><small>0 人 · 昨日 6 次</small></dd></div>
+                        <div><dt>会员</dt><dd><strong>1</strong><small>已过期 0</small></dd></div>
+                        <div><dt>用户总数</dt><dd><strong>83</strong><small>账号 29 · 已占卜游客 54 · 未占卜游客 377 不计</small></dd></div>
+                        <div><dt>今日新增</dt><dd><strong>0</strong><small>注册 0 · 首次占卜 0</small></dd></div>
+                        <div><dt>今日撞墙</dt><dd><strong>0</strong><small>0 次 · 兑换 0 成功 / 0 失败</small></dd></div>
+                        <div><dt>待用礼品额度</dt><dd><strong>1,150</strong><small>在用兑换码 3</small></dd></div>
+                      </dl>
+                    </div>
+                  </section>
+                  <figure class="orae-ops-composition">
+                    <figcaption>83 位计入统计的用户构成</figcaption>
+                    <div class="orae-ops-bar" aria-hidden="true"><span></span><span></span></div>
+                    <ul><li>账号 <strong>29</strong></li><li>已占卜游客 <strong>54</strong></li></ul>
+                  </figure>
+                  <p class="evidence-source">页面根据控制台源码还原，指标来自线上截图。「今日」截至截图时间，「昨日」为完整自然日。</p>
+                </div>
+                <div id="orae-ops-scope" class="orae-ops-view" hidden>
+                  <dl class="orae-ops-notes">
+                    <div><dt>概览与用户</dt><dd>查看活跃、解读和会员概况，按账号与游客类型查看用户。</dd></div>
+                    <div><dt>模型与成本</dt><dd>按时间窗查看调用、失败与成本，可从模型配置页检查模型连接。</dd></div>
+                    <div><dt>兑换码与限流</dt><dd>管理兑换码批次与礼品额度，查看和调整每日配额与频率限制。</dd></div>
+                    <div><dt>管理员与操作记录</dt><dd>后台按角色区分权限，管理员管理页仅所有者可见，重要操作留有记录。</dd></div>
+                  </dl>
+                  <p class="evidence-source">后台模块与界面以 ORAE 项目仓库的实现为准。<a href="https://github.com/anois/tarot-v2/tree/9694faf53d4f7eb00c94b1dd7f1102b11e3b39da/apps/admin" target="_blank" rel="noopener">查看 GitHub 控制台源码（需仓库访问权限）</a></p>
+                </div>
+                <div id="orae-ops-definitions" class="orae-ops-view" hidden>
+                  <dl class="orae-ops-notes">
+                    <div><dt>活跃与用户总数</dt><dd>活跃由打开 App 的记录和模型调用日志汇总，按用户去重。周活与月活分别取近 7 天和 30 天。用户总数只计注册账号和已完成首次解读的游客。</dd></div>
+                    <div><dt>解读次数与人数</dt><dd>概览的「今日解读」读取当天用量汇总。「解读的人」和「昨日 6 次」来自成功解读日志，分别按用户和调用次数统计。</dd></div>
+                    <div><dt>新增与额度</dt><dd>今日新增在后台分列注册和首次占卜。「撞墙」记录额度耗尽后再次尝试解读的人与次数；待用礼品额度是剩余可用配额。</dd></div>
+                    <div><dt>数据读法</dt><dd>线上后台按北京时间汇总，约每十分钟更新，打开概览时也会补算当天数据。下午的快照适合记录当时的使用情况；判断转化与趋势需要完整日期和日级明细。</dd></div>
+                  </dl>
+                  <p class="evidence-source"><a href="https://github.com/anois/tarot-v2/blob/9694faf53d4f7eb00c94b1dd7f1102b11e3b39da/apps/admin/src/pages/Overview.tsx" target="_blank" rel="noopener">查看概览字段与统计说明</a></p>
+                </div>
+              </section>
+              <p id="evaluation">MVP 的线上解读可用，关系账与回看有实现。拟用固定牌、牌位、正逆位和问题做五组盲评，并向关系记忆评测集加入跨对象误召回、推断越权、未确认候选等反例。</p><div id="comparison"><div class="table-scroll comparison-matrix" role="region" aria-label="ORAE 证据与结果" tabindex="0">
+                <table><thead><tr><th scope="col">迭代场景</th><th scope="col">改动 / 方案</th><th scope="col">现有证据</th><th scope="col">待补</th></tr></thead><tbody>
+                  <tr><th scope="row">继续按钮边缘无响应</th><td>启用状态变化时重新挂载点击控件</td><td><span class="matrix-state verified">Android 模拟器复验，两端一次响应</span></td><td>真实使用反馈</td></tr>
+                  <tr><th scope="row">解读流中断</th><td>显示错误与重试，不保存片段或扣配额</td><td><span class="matrix-state verified">上游 502 回归用例</span></td><td>线上失败率与耗时</td></tr>
+                  <tr><th scope="row">「偏否」像求职结论</th><td>拟先提示待核实条件，再给反思问题</td><td>一次线上同题摘录</td><td><span class="matrix-state pending">改写后盲评</span></td></tr>
+                </tbody></table>
+              </div></div>
+            <p>排查链路保留了 Session、readingId、requestId 和模型错误类别。实际线上日志样本待补。</p>
+            </section>
+            <section class="chapter case-page" id="ai-pm-reflection" aria-labelledby="ai-pm-reflection-title">
+              <h4 id="ai-pm-reflection-title">07 · 复盘与迭代思考</h4>
+              <p>线上「偏否」容易压过牌义的不确定性。下轮把「是否回答得贴合」与「是否把推测写成结论」分开标注。关系样例则对比开关授权和一段历史被更正后的结果。长期可引入经审阅的检索知识库与用户自定义示例，先做可追溯评测再扩大召回。</p>
+            </section>
+          </div>
+        </section>
+
+        <section id="pde" class="case-track" aria-labelledby="orae-pde-title">
+          <p class="eyebrow">交互展示</p>
+          <h3 id="orae-pde-title">设计并实现一次网页抽牌</h3>
+          <div class="chapters">
+            <section class="chapter">
+              <h4>1. 成品预览</h4>
+              <section id="pde-demo" class="interaction-demo" data-demo aria-labelledby="pde-demo-title">
+                <h5 id="pde-demo-title" data-directory-keywords="抽牌 扇面滑动 翻牌揭晓 单牌放大 Demo">站内动效试玩</h5>
+                <div class="demo-controls" role="group" aria-label="ORAE 动效类型">
+                  <button type="button" data-demo-step aria-pressed="false" aria-controls="orae-motion-fan">扇面滑动</button>
+                  <button type="button" data-demo-step aria-pressed="true" aria-controls="orae-motion-flip">翻牌揭晓</button>
+                  <button type="button" data-demo-step aria-pressed="false" aria-controls="orae-motion-lift">单牌放大</button>
+                </div>
+                <p class="sr-only" role="status" data-demo-status></p>
+                <section id="orae-motion-fan" class="motion-pattern" hidden>
+                  <h5>扇面滑动选牌</h5>
+                  <p id="orae-fan-help">左右滑动扇面，中间的牌会抬起。松手后，牌会停在正中的候选位置。</p>
+                  <div class="fan-preview" data-fan role="slider" tabindex="0" aria-label="扇面候选牌" aria-describedby="orae-fan-help" aria-valuemin="1" aria-valuemax="15" aria-valuenow="8" aria-valuetext="第 8 张，共 15 张">
+                    <div class="fan-cards" aria-hidden="true"></div>
+                  </div>
+                  <div class="fan-controls">
+                    <button type="button" class="button ghost" data-fan-step="-1">上一张</button>
+                    <output data-fan-position role="status">第 8 张 / 共 15 张</output>
+                    <button type="button" class="button ghost" data-fan-step="1">下一张</button>
+                  </div>
+                </section>
+                <section class="tarot-play motion-pattern" id="orae-motion-flip" data-tarot-play aria-labelledby="orae-motion-flip-title">
+                  <h5 id="orae-motion-flip-title">翻牌揭晓</h5>
+                  <p>选一张牌，翻开后读一段示例解读。此试玩使用本地牌面与示例文本。</p>
+                  <div class="tarot-hand" role="group" aria-label="抽牌区">
+                    <button type="button" class="tarot-choice" data-tarot-card aria-label="选择左边的牌" aria-pressed="false" disabled><span class="tarot-flipper"><img src="assets/card-back.jpg" width="560" height="960" alt="" loading="lazy"><img class="tarot-face" src="assets/world.jpg" width="480" height="823" alt=""></span></button>
+                    <button type="button" class="tarot-choice" data-tarot-card aria-label="选择中间的牌" aria-pressed="false" disabled><span class="tarot-flipper"><img src="assets/card-back.jpg" width="560" height="960" alt="" loading="lazy"><img class="tarot-face" src="assets/world.jpg" width="480" height="823" alt=""></span></button>
+                    <button type="button" class="tarot-choice" data-tarot-card aria-label="选择右边的牌" aria-pressed="false" disabled><span class="tarot-flipper"><img src="assets/card-back.jpg" width="560" height="960" alt="" loading="lazy"><img class="tarot-face" src="assets/world.jpg" width="480" height="823" alt=""></span></button>
+                  </div>
+                  <p data-tarot-status role="status">选择一张牌开始。</p>
+                  <div class="case-links" data-tarot-actions hidden>
+                    <button type="button" class="button light" data-tarot-read aria-controls="tarot-demo-reading" aria-expanded="false">查看示例解读</button>
+                    <button type="button" class="button ghost" data-tarot-reset>再抽一次</button>
+                  </div>
+                  <div id="tarot-demo-reading" class="tarot-reading" data-tarot-reading tabindex="-1" hidden>
+                    <h5 data-tarot-title></h5>
+                    <p data-tarot-meaning></p>
+                    <p><strong>留给自己的问题</strong> <span data-tarot-question></span></p>
+                  </div>
+                </section>
+                <section id="orae-motion-lift" class="motion-pattern" data-motion-sample hidden>
+                  <h5>单牌放大</h5>
+                  <p>牌面从原位抬起放大，收起时沿原路回到牌位。</p>
+                  <div class="lift-preview"><button type="button" data-motion-toggle aria-pressed="false" aria-label="放大或放回世界牌"><img src="assets/world.jpg" width="480" height="823" alt="" loading="lazy"></button></div>
+                </section>
+              </section>
+              <p><a href="https://tarot.anois.site/" target="_blank" rel="noopener">打开 ORAE 完整版</a>，可体验洗牌、切牌、多牌位与流式解读。下面是线上版本的三个关键帧。</p>
+              <div class="pde-frames">
+              <figure><a href="assets/pick.jpg" data-image-preview><img loading="lazy" src="assets/pick.jpg" width="390" height="844" alt="ORAE 扇形手牌和待填牌位"></a><figcaption>扇面选牌</figcaption></figure>
+              <figure><a href="assets/selected.jpg" data-image-preview><img loading="lazy" src="assets/selected.jpg" width="390" height="844" alt="牌面已落位，继续按钮出现"></a><figcaption>翻面落位</figcaption></figure>
+              <figure><a href="assets/result.jpg" data-image-preview><img loading="lazy" src="assets/result.jpg" width="390" height="844" alt="牌带与流式综合解读"></a><figcaption>读牌与解读</figcaption></figure>
+            </div></section>
+            <section class="chapter">
+              <h4>2. 交互与视觉探索</h4><p>早期方案用牌轮浏览，现版用底部扇形手牌承接滑动、点按和上甩。上方保留目标牌位，让牌的去向清楚可见。底部预留操作区，避免翻牌途中发生布局位移。<a href="assets/pick-archive.jpg" data-image-preview>查看早期牌轮画面</a>。</p>
+            </section>
+            <section class="chapter">
+              <h4>3. 设计到代码</h4><p><strong>待选 → 已选 → 飞行与翻面 → 落位揭晓 → 继续。</strong>实现分别记录已抽出、飞行中和已落位的牌。选牌时测量目标牌位，飞行中拦截再次选牌，保留 350 毫秒的点击间隔。全部落位后才显示「继续」。牌详情从原位放大，关闭时回到原位。</p>
+            </section>
+            <section class="chapter">
+              <h4>4. 真实使用条件</h4><p>390px Chromium 已走通至流式解读，1440px 桌面首页保持单列居中。窄屏的三个实拍关键帧见成品预览。站内试玩可用键盘抽牌，并适配系统的减少动态效果设置。ORAE 完整版的键盘抽牌路径和减少动效适配仍待验证。</p>
+            </section>
+            <section class="chapter">
+              <h4>5. 验证与打磨</h4><p>Android 用户反馈「继续要点好几次」。复现时文字能响应，胶囊边缘仍处于禁用态。修复在启用状态变化时重新挂载原生点击控件。提交记录显示，模拟器中点两端都可一次响应，QA 清单也补上了边缘点按。</p>
+            </section>
+          </div>
+        </section>
+      </article>
+
+      <article id="amap" aria-labelledby="amap-title">
+        <header class="case-header case-lead">
+          <div class="case-lead-copy">
+            <p class="eyebrow">高德地图 · 体验设计与原型</p>
+            <h2 id="amap-title">附近与推荐体验设计</h2>
+            <p>围绕周末探店和差旅找店，把内容推荐、地图位置和商家信息接到同一条决策路径。</p>
+            <dl class="contribution"><div><dt>我负责</dt><dd>附近与推荐的体验重构和信息架构。</dd></div><div><dt>交付</dt><dd>用户行为分群，高保真原型与地图、列表四态联动。</dd></div><div><dt>证据</dt><dd><a href="assets/amap-research.webp" data-image-preview>262 人问卷分群研究样本</a> · <a href="#amap-pde-demo">四态原型</a></dd></div></dl>
+            <div class="case-links"><a class="button ghost" href="#amap-ai-pm">项目分析</a><a class="button ghost" href="#amap-pde">交互展示</a></div>
+          </div>
+          <figure class="case-preview amap-case-preview">
+            <a href="assets/amap-immersive.webp" data-image-preview><img loading="lazy" src="assets/amap-immersive.webp" width="273" height="540" alt="高德推荐页原型"></a>
+            <a href="assets/amap-detail-screen.webp" data-image-preview><img loading="lazy" src="assets/amap-detail-screen.webp" width="413" height="860" alt="高德商家详情原型"></a>
+            <figcaption>原稿界面 · 从推荐浏览到商家详情</figcaption>
+          </figure>
+        </header>
+        <div class="case-brief">
+          <section aria-labelledby="amap-flow">
+            <h3 id="amap-flow">产品流程</h3>
+            <ol class="case-flow">
+              <li><strong>发现</strong><span>按场景浏览推荐内容</span></li>
+              <li><strong>定位</strong><span>从列表找到地图点位</span></li>
+              <li><strong>聚焦</strong><span>点击点位进入单店</span></li>
+              <li><strong>比较</strong><span>查看距离、评分与详情</span></li>
+            </ol>
+          </section>
+          <section class="case-evidence data-chart" aria-labelledby="amap-evidence" data-demo>
+            <h3 id="amap-evidence">262 份问卷的行为分群</h3>
+            <div class="data-layout">
+              <div class="survey-choices" role="group" aria-label="点击查看各类用户的设计启示">
+                <button type="button" class="survey-choice" data-demo-step aria-pressed="true" aria-controls="survey-profile-0" disabled>
+                  <span>美学漫游型</span><strong>124 人 · 47.3%</strong>
+                  <span class="survey-track" aria-hidden="true"><span style="--bar-share:47.3%"></span></span>
+                </button>
+                <button type="button" class="survey-choice" data-demo-step aria-pressed="false" aria-controls="survey-profile-1" disabled>
+                  <span>效率目标型</span><strong>65 人 · 24.8%</strong>
+                  <span class="survey-track" aria-hidden="true"><span style="--bar-share:24.8%"></span></span>
+                </button>
+                <button type="button" class="survey-choice" data-demo-step aria-pressed="false" aria-controls="survey-profile-2" disabled>
+                  <span>社交验证型</span><strong>59 人 · 22.5%</strong>
+                  <span class="survey-track" aria-hidden="true"><span style="--bar-share:22.5%"></span></span>
+                </button>
+                <button type="button" class="survey-choice" data-demo-step aria-pressed="false" aria-controls="survey-profile-3" disabled>
+                  <span>掌控观察型</span><strong>14 人 · 5.3%</strong>
+                  <span class="survey-track" aria-hidden="true"><span style="--bar-share:5.3%"></span></span>
+                </button>
+              </div>
+              <div class="data-details">
+                <div id="survey-profile-0" class="data-panel"><div class="data-number"><strong>124</strong><span>人 · 47.3%</span></div><div><h4>美学漫游型</h4><p>高探索、高审美。为推荐内容增加主题与氛围，让用户从图片和场景中发现想去的地点。</p></div></div>
+                <div id="survey-profile-1" class="data-panel" hidden><div class="data-number"><strong>65</strong><span>人 · 24.8%</span></div><div><h4>效率目标型</h4><p>高效率、高掌控。在地图与列表中前置距离、位置和评分，帮助用户快速比较。</p></div></div>
+                <div id="survey-profile-2" class="data-panel" hidden><div class="data-number"><strong>59</strong><span>人 · 22.5%</span></div><div><h4>社交验证型</h4><p>偏好安静浏览。设计上可优先提供可信的评价入口，再用原型验证此类用户的实际选择。</p></div></div>
+                <div id="survey-profile-3" class="data-panel" hidden><div class="data-number"><strong>14</strong><span>人 · 5.3%</span></div><div><h4>掌控观察型</h4><p>关注口碑与决策掌控。设计上可保留商家详情和筛选入口，让用户自己核对口碑与条件。</p></div></div>
+              </div>
+            </div>
+            <p class="sr-only" role="status" data-demo-status></p>
+            <p class="evidence-source">点击分群查看设计启示。比例沿用原稿四舍五入口径，分组样本用于研究分析。<a href="assets/amap-research.webp" data-image-preview>查看调研原稿</a>。</p>
+          </section>
+        </div>
+        <section id="amap-ai-pm" class="case-track" aria-labelledby="amap-pm-title">
+          <p class="eyebrow">项目分析</p>
+          <h3 id="amap-pm-title">让找店和比较在地图里完成</h3>
+          <p class="case-intro">体验设计项目 · 研究与原型已完成。AI 辅助筛选为扩展方案，当前证据来自原稿。</p>
+          <nav class="case-index" aria-label="案例页目录"><a href="#amap-ai-pm-overview">项目概览</a><a href="#amap-ai-pm-problem">背景与用户痛点</a><a href="#amap-ai-pm-research">调研与竞品分析</a><a href="#amap-ai-pm-goals">需求目标与约束边界</a><a href="#amap-ai-pm-solution">方案设计</a><a href="#amap-ai-pm-result">落地、验证与结果</a><a href="#amap-ai-pm-reflection">复盘与迭代思考</a></nav>
+          <div class="chapters">
+            <section class="chapter case-page" id="amap-ai-pm-overview" aria-labelledby="amap-ai-pm-overview-title">
+              <h4 id="amap-ai-pm-overview-title">01 · 项目概览</h4>
+              <p>让周末探店者和差旅用户在地图中完成发现、定位和比较，减少跨 App 核对。</p><dl class="success-metrics"><div><dt>周期与职责</dt><dd>原稿记录 2026.05 起。负责体验重构和信息架构。</dd></div><div><dt>项目类型与底座</dt><dd>功能与流程重构。基于 POI、地图点位、推荐内容和商家信息。</dd></div><div><dt>核心产出</dt><dd>用户分群、竞品研究、线框与高保真原型、四级面板。</dd></div><div><dt>前置数据</dt><dd>问卷分群 262 人。美学漫游型 124 人，效率目标型 65 人。比例为样本构成。</dd></div></dl>
+            </section>
+            <section class="chapter case-page" id="amap-ai-pm-problem" aria-labelledby="amap-ai-pm-problem-title">
+              <h4 id="amap-ai-pm-problem-title">02 · 背景与用户痛点</h4>
+              <p>现有链路中，内容负责种草，地图负责定位，另一些页面负责核对营业和口碑。访谈与走查发现同类推荐堆叠、详情难扫读，以及收藏点和行程的关系不清。拟加入 AI 时，额外风险是把营业时间、距离或评价编成确定理由。核心任务收敛为在陌生地点附近选到符合条件的一餐。</p>
+            </section>
+            <section class="chapter case-page" id="amap-ai-pm-research" aria-labelledby="amap-ai-pm-research-title">
+              <h4 id="amap-ai-pm-research-title">03 · 调研与竞品分析</h4>
+              <p>研究包含问卷、访谈、体验走查与竞品整理。问卷表明偏探索与偏效率的用户对信息密度的要求不同。</p><div class="table-scroll comparison-matrix" role="region" aria-label="高德原稿竞品矩阵" tabindex="0">
+                <table><thead><tr><th scope="col">对比维度</th><th scope="col">高德方案</th><th scope="col">百度地图</th><th scope="col">美团 / 大众点评</th><th scope="col">抖音 / 小红书</th></tr></thead><tbody>
+                  <tr><th scope="row">核心任务</th><td>附近发现、定位与比较</td><td>地点搜索和导航</td><td>消费决策与交易</td><td>内容发现与种草</td></tr>
+                  <tr><th scope="row">主要呈现</th><td><span class="matrix-state verified">地图与列表四态原型</span></td><td>标准化地点列表</td><td>榜单、评价与商家卡</td><td>短视频和图文内容</td></tr>
+                  <tr><th scope="row">改造机会</th><td>把距离、位置与详情放在同一路径</td><td>地图探索体验可参考</td><td>比较与商家详情可参考</td><td>内容呈现与探索氛围可参考</td></tr>
+                </tbody></table>
+              </div><p><a href="assets/amap-research.webp" data-image-preview>查看问卷原稿</a>。原稿比较的是体验链路，AI 内部技术能力尚未实测。</p>
+            </section>
+            <section class="chapter case-page" id="amap-ai-pm-goals" aria-labelledby="amap-ai-pm-goals-title">
+              <h4 id="amap-ai-pm-goals-title">04 · 需求目标与约束边界</h4>
+              <p>目标是在同一地图体验内完成筛选和决策。明确条件用规则；输入为自然语言且含多项偏好时，才探索 AI 拆解意图。地点信息来自可追溯字段，缺失营业状态须标明待确认；限制候选数量与调用成本。</p><dl class="success-metrics"><div><dt>任务完成率</dt><dd>选中满足全部硬条件地点的参与者比例。</dd></div><div><dt>质量</dt><dd>硬条件命中、地点事实正确率、字段缺失时的处理。</dd></div><div><dt>体验</dt><dd>到候选列表的 P50/P95、确认地点的总耗时与返回次数。</dd></div><div><dt>成本</dt><dd>一次成功推荐的检索与模型费用，计入重试。</dd></div></dl>
+            </section>
+            <section class="chapter case-page" id="amap-ai-pm-solution" aria-labelledby="amap-ai-pm-solution-title">
+              <h4 id="amap-ai-pm-solution-title">05 · 方案设计</h4>
+
+              <p>方案沿着「推荐发现 → 附近定位 → 商家决策」展开。点击任一设计图可放大查看。</p>
+              <div class="amap-design-modules">
+                <section class="amap-design-module" aria-labelledby="amap-design-recommend">
+                  <h5 id="amap-design-recommend">推荐 · 从情境找到想去的地方</h5>
+                  <p>用场景卡帮助还没有明确目标的用户开始浏览，再通过带地点信息的内容卡把兴趣接到找店动作上。</p>
+                  <section class="amap-carousel amap-scene-carousel" data-amap-carousel aria-labelledby="amap-scene-carousel-title">
+                    <div class="amap-carousel-header">
+                      <div><h6 id="amap-scene-carousel-title">情境式探索卡片</h6><p>左右滑动，或点一张卡片让它居中。</p></div>
+                      <div class="amap-carousel-controls" role="group" aria-label="情境卡切换">
+                        <button type="button" class="button ghost" data-amap-step="-1" aria-label="上一张情境卡">上一张</button>
+                        <button type="button" class="button ghost" data-amap-step="1" aria-label="下一张情境卡">下一张</button>
+                      </div>
+                    </div>
+                    <div class="amap-carousel-track" data-amap-track tabindex="0" role="group" aria-label="情境卡，可用方向键切换">
+                      <button type="button" class="amap-scene-slide" data-amap-slide aria-pressed="true" aria-label="颜值天花板西式简餐">
+                        <span class="amap-scene-face"><img src="assets/amap-scene-dining.webp" loading="lazy" width="846" height="507" alt="" draggable="false"><span>颜值天花板西式简餐</span></span>
+                      </button>
+                      <button type="button" class="amap-scene-slide" data-amap-slide aria-pressed="false" aria-label="商城寻宝乐">
+                        <span class="amap-scene-face"><img src="assets/amap-scene-shopping.webp" loading="lazy" width="803" height="475" alt="" draggable="false"><span>商城寻宝乐</span></span>
+                      </button>
+                      <button type="button" class="amap-scene-slide" data-amap-slide aria-pressed="false" aria-label="密室逃脱等你破局">
+                        <span class="amap-scene-face"><img src="assets/amap-scene-escape.webp" loading="lazy" width="800" height="414" alt="" draggable="false"><span>密室逃脱等你破局</span></span>
+                      </button>
+                      <button type="button" class="amap-scene-slide" data-amap-slide aria-pressed="false" aria-label="百玩不厌的电玩">
+                        <span class="amap-scene-face"><img src="assets/amap-scene-arcade.webp" loading="lazy" width="619" height="435" alt="" draggable="false"><span>百玩不厌的电玩</span></span>
+                      </button>
+                    </div>
+                    <p class="sr-only" role="status" data-amap-carousel-status></p>
+                  </section>
+                  <section class="amap-carousel amap-story-carousel" data-amap-carousel aria-labelledby="amap-story-carousel-title">
+                    <div class="amap-carousel-header">
+                      <div><h6 id="amap-story-carousel-title">内容卡与地点信息</h6><p>左右滑动查看不同主题的推荐地点。</p></div>
+                      <div class="amap-carousel-controls" role="group" aria-label="内容卡切换">
+                        <button type="button" class="button ghost" data-amap-step="-1" aria-label="上一张内容卡">上一张</button>
+                        <button type="button" class="button ghost" data-amap-step="1" aria-label="下一张内容卡">下一张</button>
+                      </div>
+                    </div>
+                    <div class="amap-carousel-track" data-amap-track tabindex="0" role="group" aria-label="内容卡，可用方向键切换">
+                      <button type="button" class="amap-story-slide" data-amap-slide aria-pressed="true" aria-label="浪漫约会，Top Lounge 天空海岸，西餐厅，19.5km"><img loading="lazy" src="assets/amap-story-equal-date.webp" width="1016" height="454" alt="" draggable="false"></button>
+                      <button type="button" class="amap-story-slide" data-amap-slide aria-pressed="false" aria-label="沉浸桌游，酸黄瓜俱乐部，桌游店，7.4km"><img loading="lazy" src="assets/amap-story-equal-boardgame.webp" width="1016" height="454" alt="" draggable="false"></button>
+                      <button type="button" class="amap-story-slide" data-amap-slide aria-pressed="false" aria-label="小众买手，Studio Doherty，服装店，13.5km"><img loading="lazy" src="assets/amap-story-equal-boutique.webp" width="1016" height="454" alt="" draggable="false"></button>
+                    </div>
+                    <p class="sr-only" role="status" data-amap-carousel-status></p>
+                  </section>
+                </section>
+                <section class="amap-design-module" aria-labelledby="amap-design-nearby">
+                  <h5 id="amap-design-nearby">附近 · 把列表与地图点位对上</h5>
+                  <p>用分类带用户进入合适的商圈或品类，再用距离、评分与图文摘要缩小候选。全屏读列表，半屏对照位置，全图看分布，点选后聚焦单店。</p>
+                  <div class="amap-design-grid">
+                    <section class="amap-design-figure amap-nearby-entries" data-demo aria-labelledby="amap-category-title">
+                      <h6 id="amap-category-title">品类入口</h6>
+                      <div class="amap-category-buttons" role="group" aria-label="查看各品类用色与图形">
+                        <button type="button" data-demo-step aria-pressed="true" aria-controls="amap-category-food" style="--category-offset:0%"><span class="amap-category-icon" aria-hidden="true"></span>美食</button>
+                        <button type="button" data-demo-step aria-pressed="false" aria-controls="amap-category-travel" style="--category-offset:20%"><span class="amap-category-icon" aria-hidden="true"></span>旅行</button>
+                        <button type="button" data-demo-step aria-pressed="false" aria-controls="amap-category-hotel" style="--category-offset:40%"><span class="amap-category-icon" aria-hidden="true"></span>酒店</button>
+                        <button type="button" data-demo-step aria-pressed="false" aria-controls="amap-category-services" style="--category-offset:60%"><span class="amap-category-icon" aria-hidden="true"></span>生活服务</button>
+                        <button type="button" data-demo-step aria-pressed="false" aria-controls="amap-category-leisure" style="--category-offset:80%"><span class="amap-category-icon" aria-hidden="true"></span>休闲娱乐</button>
+                        <button type="button" data-demo-step aria-pressed="false" aria-controls="amap-category-transport" style="--category-offset:100%"><span class="amap-category-icon" aria-hidden="true"></span>出行</button>
+                      </div>
+                      <div class="amap-category-panel" id="amap-category-food">
+                        <p class="amap-category-name"><strong>美食</strong></p>
+                        <dl><div><dt>包含类型</dt><dd>餐厅、小吃、咖啡馆、甜品店。</dd></div><div><dt>颜色与图形</dt><dd>暖黄色呼应食物和用餐氛围，勺叉是辨识度高的餐饮符号。</dd></div></dl>
+                      </div>
+                      <div class="amap-category-panel" id="amap-category-travel" hidden>
+                        <p class="amap-category-name"><strong>旅行</strong></p>
+                        <dl><div><dt>包含类型</dt><dd>景点、公园、博物馆、城市地标。</dd></div><div><dt>颜色与图形</dt><dd>翡翠绿联想到户外和探索，传统门楼帮助用户认出景点入口。</dd></div></dl>
+                      </div>
+                      <div class="amap-category-panel" id="amap-category-hotel" hidden>
+                        <p class="amap-category-name"><strong>酒店</strong></p>
+                        <dl><div><dt>包含类型</dt><dd>酒店、民宿、青年旅舍。</dd></div><div><dt>颜色与图形</dt><dd>蓝色传达安静、整洁的住宿印象，楼体轮廓指向可入住的场所。</dd></div></dl>
+                      </div>
+                      <div class="amap-category-panel" id="amap-category-services" hidden>
+                        <p class="amap-category-name"><strong>生活服务</strong></p>
+                        <dl><div><dt>包含类型</dt><dd>商超、便利店、药店、洗衣店。</dd></div><div><dt>颜色与图形</dt><dd>粉色用于区分日常生活场景，购物车指向购买和补给。</dd></div></dl>
+                      </div>
+                      <div class="amap-category-panel" id="amap-category-leisure" hidden>
+                        <p class="amap-category-name"><strong>休闲娱乐</strong></p>
+                        <dl><div><dt>包含类型</dt><dd>桌游店、密室逃脱、影院、酒吧。</dd></div><div><dt>颜色与图形</dt><dd>紫色强调休闲和夜间体验，鸡尾酒杯提示社交与娱乐。</dd></div></dl>
+                      </div>
+                      <div class="amap-category-panel" id="amap-category-transport" hidden>
+                        <p class="amap-category-name"><strong>出行</strong></p>
+                        <dl><div><dt>包含类型</dt><dd>公交站、地铁站、停车场、打车点。</dd></div><div><dt>颜色与图形</dt><dd>青蓝色强化交通导视感，车辆正面轮廓便于快速识别。</dd></div></dl>
+                      </div>
+                      <p class="sr-only" data-demo-status role="status"></p>
+                    </section>
+                    <figure class="amap-design-figure amap-nearby-results"><a href="assets/amap-nearby-results-list.webp" data-image-preview><img loading="lazy" src="assets/amap-nearby-results-list.webp" width="850" height="1107" alt="肉本家、袁记云饺、喜茶和达美乐比萨四张附近商家卡片"></a><figcaption><strong>附近商家卡片</strong><p>前置商家名、距离和口碑，减少进入详情前的来回确认。</p></figcaption></figure>
+                  </div>
+                  <p><a class="text-link" href="#amap-pde-demo">在交互原型里试四态联动</a></p>
+                </section>
+                <section class="amap-design-module" aria-labelledby="amap-design-merchant">
+                  <h5 id="amap-design-merchant">商家详情 · 按决策顺序组织信息</h5>
+                  <p>先给出地点判断所需的基本信息，再把优惠、菜品、笔记和评价分开，便于按需查看。</p>
+                  <div class="amap-merchant-guide" id="amap-merchant-demo" data-amap-merchant-guide>
+                    <div class="amap-guide-phone">
+                      <div class="amap-guide-stage" data-guide-stage>
+                        <div class="amap-guide-preview" data-guide-preview>
+                          <img class="amap-guide-map" src="assets/amap-guide-map-preview.webp" width="1720" height="1932" alt="附近地图" draggable="false">
+                          <button type="button" class="amap-guide-place" data-guide-open aria-label="展开肉本家商家详情">
+                            <img src="assets/amap-guide-place-preview.webp" width="860" height="731" alt="" draggable="false">
+                          </button>
+                        </div>
+                        <div class="amap-guide-detail" data-guide-detail hidden inert>
+                          <div class="amap-guide-statusbar">
+                            <div class="amap-guide-search-row">
+                              <button class="amap-guide-header-back" type="button" data-guide-header-back aria-label="返回地图缩略图" disabled></button>
+                              <span class="amap-guide-search-label">搜索品类/菜品/地点</span>
+                            </div>
+                            <div class="amap-guide-header-tabs" data-guide-header-tabs role="group" aria-label="商家详情快捷入口" inert>
+                              <button type="button" data-guide-tab="offers" aria-pressed="false">优惠</button>
+                              <button type="button" data-guide-tab="menu" aria-pressed="false">推荐菜</button>
+                              <button type="button" data-guide-tab="reviews" aria-pressed="false">评价<small>(4427)</small></button>
+                            </div>
+                          </div>
+                          <img class="amap-guide-header-pin" src="assets/amap-guide-detail-pin.webp" width="156" height="156" alt="" draggable="false">
+                          <div class="amap-guide-scroll" data-guide-scroll tabindex="0" role="region" aria-label="商家详情，可上下滚动，顶部下拉或按 Esc 收起">
+                            <div class="amap-guide-long-art">
+                              <img src="assets/amap-guide-detail-art.webp" width="860" height="3677" alt="肉本家商家完整详情长图，依次展示店铺信息、优惠与套餐、推荐菜、探店笔记和评价" draggable="false">
+                              <span class="amap-guide-section-marker" id="amap-guide-identity" data-guide-part="identity" style="--guide-section-top:4.39418%"></span>
+                              <span class="amap-guide-section-marker" id="amap-guide-offers" data-guide-part="offers" style="--guide-section-top:19.52678%"></span>
+                              <span class="amap-guide-section-marker" id="amap-guide-menu" data-guide-part="menu" style="--guide-section-top:46.33385%"></span>
+                              <span class="amap-guide-section-marker" id="amap-guide-notes" data-guide-part="notes" style="--guide-section-top:62.14249%"></span>
+                              <span class="amap-guide-section-marker" id="amap-guide-reviews" data-guide-part="reviews" style="--guide-section-top:79.12116%"></span>
+                            </div>
+                          </div>
+                        </div>
+                        <img class="amap-guide-bottom-bar" src="assets/amap-guide-bottom-bar.webp" width="1624" height="252" alt="" draggable="false">
+                        <img class="amap-guide-fixed-status" src="assets/amap-guide-detail-status.webp" width="860" height="104" alt="9:41，信号与电量" draggable="false">
+                      </div>
+                    </div>
+                    <div class="amap-guide-details">
+                      <h6>商家详情 · 细节展示</h6>
+                      <p>点按商家卡片，或上拉后松手打开详情。上下滑动时，右侧会展开对应的大图。回到详情顶部后，下拉并松手即可收起。</p>
+                      <div class="amap-guide-thumbnails" data-guide-thumbnails role="group" aria-label="详情缩略图">
+                        <button type="button" data-guide-jump="identity" aria-controls="amap-guide-preview-identity" aria-pressed="false"><img loading="lazy" src="assets/amap-guide-preview-identity.webp" width="860" height="582" alt=""><span>店铺信息</span></button>
+                        <button type="button" data-guide-jump="offers" aria-controls="amap-guide-preview-offers" aria-pressed="false"><img loading="lazy" src="assets/amap-guide-preview-offers.webp" width="860" height="1031" alt=""><span>优惠与套餐</span></button>
+                        <button type="button" data-guide-jump="menu" aria-controls="amap-guide-preview-menu" aria-pressed="false"><img loading="lazy" src="assets/amap-guide-preview-menu.webp" width="860" height="608" alt=""><span>推荐菜</span></button>
+                        <button type="button" data-guide-jump="notes" aria-controls="amap-guide-preview-notes" aria-pressed="false"><img loading="lazy" src="assets/amap-guide-preview-notes.webp" width="860" height="653" alt=""><span>探店笔记</span></button>
+                        <button type="button" data-guide-jump="reviews" aria-controls="amap-guide-preview-reviews" aria-pressed="false"><img loading="lazy" src="assets/amap-guide-preview-reviews.webp" width="860" height="803" alt=""><span>评价</span></button>
+                      </div>
+                      <div class="amap-guide-previews">
+                        <figure class="amap-guide-tile" id="amap-guide-preview-identity" data-guide-card="identity" hidden>
+                          <a href="assets/amap-guide-preview-identity.webp" data-image-preview><img loading="lazy" src="assets/amap-guide-preview-identity.webp" width="860" height="582" alt="店铺信息细节图"></a>
+                          <figcaption><strong>店铺信息</strong><p>先看店铺照片、评分、营业状态和距离。</p></figcaption>
+                        </figure>
+                        <figure class="amap-guide-tile" id="amap-guide-preview-offers" data-guide-card="offers" hidden>
+                          <a href="assets/amap-guide-preview-offers.webp" data-image-preview><img loading="lazy" src="assets/amap-guide-preview-offers.webp" width="860" height="1031" alt="优惠与套餐细节图"></a>
+                          <figcaption><strong>优惠与套餐</strong><p>比较套餐价格、份量和购买入口。</p></figcaption>
+                        </figure>
+                        <figure class="amap-guide-tile" id="amap-guide-preview-menu" data-guide-card="menu" hidden>
+                          <a href="assets/amap-guide-preview-menu.webp" data-image-preview><img loading="lazy" src="assets/amap-guide-preview-menu.webp" width="860" height="608" alt="推荐菜细节图"></a>
+                          <figcaption><strong>推荐菜</strong><p>通过菜品图、价格和推荐人数辅助点单。</p></figcaption>
+                        </figure>
+                        <figure class="amap-guide-tile" id="amap-guide-preview-notes" data-guide-card="notes" hidden>
+                          <a href="assets/amap-guide-preview-notes.webp" data-image-preview><img loading="lazy" src="assets/amap-guide-preview-notes.webp" width="860" height="653" alt="探店笔记细节图"></a>
+                          <figcaption><strong>探店笔记</strong><p>查看实拍内容，了解就餐氛围。</p></figcaption>
+                        </figure>
+                        <figure class="amap-guide-tile" id="amap-guide-preview-reviews" data-guide-card="reviews" hidden>
+                          <a href="assets/amap-guide-preview-reviews.webp" data-image-preview><img loading="lazy" src="assets/amap-guide-preview-reviews.webp" width="860" height="803" alt="评价细节图"></a>
+                          <figcaption><strong>评价</strong><p>对照评分、口碑标签与评价正文。</p></figcaption>
+                        </figure>
+                      </div>
+                      <div class="amap-guide-actions" role="group" aria-label="商家演示操作">
+                        <button type="button" class="button light" data-guide-enter>进入详情页</button>
+                        <button type="button" class="button ghost" data-guide-return disabled>返回缩略图</button>
+                      </div>
+                      <p class="sr-only" data-guide-status role="status"></p>
+                    </div>
+                  </div>
+                </section>
+                <section class="amap-design-module" aria-labelledby="amap-design-ai">
+                  <h5 id="amap-design-ai">AI 辅助筛选 · 扩展构想</h5>
+                  <p>用户表达多项条件时，拟用模型提取可编辑偏好，再按真实地点字段筛选并解释推荐理由。</p>
+                  <div class="table-scroll" role="region" aria-label="高德规则与 AI 方案对比" tabindex="0"><table><thead><tr><th scope="col">路径</th><th scope="col">适用场景</th><th scope="col">取舍</th></tr></thead><tbody><tr><th scope="row">规则筛选</th><td>目标明确，按距离、类别和营业筛选</td><td>可控且便宜。作为原型主路径及异常回退。</td></tr><tr><th scope="row">AI 解释</th><td>条件较多或说法模糊</td><td>拟只将候选 ID、字段出处和理由交给输出层。字段缺失走列表，模型参数和评测待验证。</td></tr></tbody></table></div>
+                </section>
+              </div>
+            </section>
+            <section class="chapter case-page" id="amap-ai-pm-result" aria-labelledby="amap-ai-pm-result-title">
+              <h4 id="amap-ai-pm-result-title">06 · 落地、验证与结果</h4>
+              <section class="case-validation" id="amap-dining-walkthrough" aria-labelledby="amap-dining-walkthrough-title">
+                <h5 id="amap-dining-walkthrough-title">同一任务，走查两条找店路径</h5>
+                <p>用同一家店核对探索到决策的交接。任务是从示例位置附近选一家 3.5 公里内、人均不超过 ¥120，且页面标注 20:00 营业的餐厅。地点信息以演示素材为准。</p>
+                <div class="table-scroll comparison-matrix" role="region" aria-label="找店任务前后路径对照" tabindex="0">
+                  <table>
+                    <thead><tr><th scope="col">对照项</th><th scope="col">调研中的跨 App 路径</th><th scope="col">高保真方案路径</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">操作路径</th><td>在内容页发现候选 → 到地图重新输入店名 → 核对同名门店与营业信息。</td><td>在附近列表核对距离和人均 → 在商家详情核对同名门店和营业时间。</td></tr>
+                      <tr><th scope="row">重新输入店名</th><td>路径要求 1 次。</td><td>路径要求 0 次，依靠原型里可见的商家名称对应两段演示。</td></tr>
+                      <tr><th scope="row">任务结论</th><td>把重新检索与分店核对列为交接成本，供后续对照实测。</td><td>素材中的肉本家（滨江东和时代店）人均 ¥113。列表显示 3.0 公里，详情显示 2.9 公里，两处都在任务距离内。详情营业时间为 09:00–22:00，覆盖 20:00。</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="evidence-source">这是基于调研路径和现有界面的设计走查。附近列表和商家详情分别展示，站内演示通过同名门店核对两段信息。用户任务完成率、实际返回次数和总耗时待同任务实测。<a href="#amap-pde-demo">查看附近列表</a> · <a href="#amap-design-merchant">查看商家详情</a></p>
+              </section>
+              <p>现有方案以推荐、附近、详情三个原型模块交付。下一步用同一组地点和需求先测四态联动，再对照加入 AI 解释。标注地点硬条件，自动核验地点 ID 和引用字段，人工检查理由。</p><div class="table-scroll comparison-matrix" role="region" aria-label="高德实施与验证" tabindex="0">
+                <table><thead><tr><th scope="col">设计场景</th><th scope="col">方案</th><th scope="col">现有证据</th><th scope="col">待补</th></tr></thead><tbody>
+                  <tr><th scope="row">跨界面核对地点</th><td>点位与列表卡片双向关联</td><td><span class="matrix-state verified">四态高保真</span></td><td>后测返回次数和定位错误</td></tr>
+                  <tr><th scope="row">详情决策信息分散</th><td>重组距离、评分、状态及详情</td><td><span class="matrix-state verified">262 人问卷分群与原型设计</span></td><td>前后任务完成率与耗时</td></tr>
+                  <tr><th scope="row">自然语言条件较多</th><td>拟在规则筛选上补候选解释</td><td><span class="matrix-state pending">方案构想</span></td><td>事实准确率与调用成本</td></tr>
+                </tbody></table>
+              </div>
+            </section>
+            <section class="chapter case-page" id="amap-ai-pm-reflection" aria-labelledby="amap-ai-pm-reflection-title">
+              <h4 id="amap-ai-pm-reflection-title">07 · 复盘与迭代思考</h4>
+              <p>最关键的早期问题是信息密度与空间定位互相干扰。改用可切换的地图与列表面板后，先验收不同状态是否保留正确选中项。如果只能推进一项，先测规则版任务完成率，再判断 AI 解释能否减少筛选步骤。对营业信息过期与误筛须分开记为 Bad Case。</p>
+            </section>
+          </div>
+        </section>
+
+        <section id="amap-pde" class="case-track" aria-labelledby="amap-pde-title">
+          <p class="eyebrow">交互展示</p>
+          <h3 id="amap-pde-title">推荐与附近的四种浏览位态</h3>
+          <section class="interaction-demo amap-demo" id="amap-pde-demo" aria-label="推荐与附近手机演示">
+            <div class="amap-demo-layout" data-map-prototype>
+              <div class="amap-phone" data-map-tab="recommend" data-map-height="full">
+                <div class="amap-browse-map" aria-hidden="true">
+                  <img src="assets/amap-browse-recommend-map.webp" data-map-backdrop="recommend" width="614" height="687" alt="" loading="lazy" draggable="false">
+                  <img src="assets/amap-browse-nearby-map.webp" data-map-backdrop="nearby" width="860" height="966" alt="" loading="lazy" draggable="false" hidden>
+                </div>
+                <div class="amap-sheet">
+                  <button class="amap-sheet-handle" type="button" data-map-handle aria-label="切换全屏与半屏，也可以用方向键">
+                    <span></span>
+                  </button>
+                  <div class="amap-phone-tabs" role="tablist" aria-label="探索页面">
+                    <button id="amap-tab-recommend" type="button" role="tab" data-map-screen="recommend" aria-selected="true" aria-controls="amap-screen-recommend">推荐</button>
+                    <button id="amap-tab-nearby" type="button" role="tab" data-map-screen="nearby" aria-selected="false" aria-controls="amap-screen-nearby" tabindex="-1">附近</button>
+                  </div>
+                  <div class="amap-browse-panel" id="amap-screen-recommend" data-map-view="recommend" role="tabpanel" aria-labelledby="amap-tab-recommend" tabindex="0">
+                    <img class="amap-browse-feature" src="assets/amap-browse-recommend-feature.webp" width="611" height="411" alt="情境卡和推荐地点 Top Lounge 天空海岸" loading="lazy" draggable="false">
+                    <img class="amap-browse-feed" src="assets/amap-browse-recommend-feed.webp" width="611" height="489" alt="两篇探店笔记，包含实拍、标题与浏览量" loading="lazy" draggable="false">
+                    <div class="amap-browse-more">
+                      <img src="assets/amap-story-equal-boardgame.webp" width="1016" height="454" alt="推荐地点 酸黄瓜俱乐部，桌游店" loading="lazy" draggable="false">
+                      <img src="assets/amap-story-equal-boutique.webp" width="1016" height="454" alt="推荐地点 Studio Doherty，服装店" loading="lazy" draggable="false">
+                    </div>
+                  </div>
+                  <div class="amap-browse-panel" id="amap-screen-nearby" data-map-view="nearby" role="tabpanel" aria-labelledby="amap-tab-nearby" tabindex="0" hidden>
+                    <div class="amap-browse-nearby-full">
+                      <div class="amap-browse-location"><span>📍 杭州·中国美术学院（良渚校区）</span><span>周末游</span><span>夜生活</span></div>
+                      <div class="amap-browse-categories">
+                        <div><span class="amap-category-icon" style="--category-offset:0%"></span>美食</div>
+                        <div><span class="amap-category-icon" style="--category-offset:20%"></span>旅行</div>
+                        <div><span class="amap-category-icon" style="--category-offset:40%"></span>酒店</div>
+                        <div><span class="amap-category-icon" style="--category-offset:60%"></span>生活服务</div>
+                        <div><span class="amap-category-icon" style="--category-offset:80%"></span>休闲娱乐</div>
+                        <div><span class="amap-category-icon" style="--category-offset:100%"></span>出行</div>
+                      </div>
+                    </div>
+                    <div class="amap-browse-filters" aria-label="分类与筛选示意"><span>分类 ⌄</span><span>附近 ⌄</span><span>筛选 ⌄</span><span>江浙菜</span><span>饮品</span><span>火锅</span></div>
+                    <img class="amap-browse-results" src="assets/amap-nearby-results-list.webp" width="850" height="1107" alt="附近商家包括肉本家、袁记云饺、喜茶和达美乐比萨，列出评分、人均价格和距离" loading="lazy" draggable="false">
+                  </div>
+                </div>
+                <div class="amap-browse-nav" aria-hidden="true">
+                  <img src="assets/amap-browse-navigation.webp" width="568" height="70" alt="" loading="lazy" draggable="false">
+                </div>
+              </div>
+              <div class="amap-demo-note">
+                <p>点按手机里的「推荐」或「附近」切换内容。拖动面板顶端可在全屏和半屏之间切换，面板内可上下浏览。</p>
+                <div class="demo-controls amap-browse-controls" role="group" aria-label="直接切换浏览位态">
+                  <button type="button" data-map-target="recommend-full" aria-pressed="true">推荐全屏</button>
+                  <button type="button" data-map-target="recommend-half" aria-pressed="false">推荐半屏</button>
+                  <button type="button" data-map-target="nearby-full" aria-pressed="false">附近全屏</button>
+                  <button type="button" data-map-target="nearby-half" aria-pressed="false">附近半屏</button>
+                </div>
+                <p class="sr-only" role="status" data-map-status></p>
+              </div>
+            </div>
+          </section>
+        </section>
+      </article>
+
+      <article id="arivo" aria-labelledby="arivo-title">
+        <header class="case-header case-lead">
+          <div class="case-lead-copy">
+            <p class="eyebrow">Arivo · 视频团队工具 · 本地数据演示</p>
+            <h2 id="arivo-title">让生成任务能追踪，让审片意见能定位</h2>
+            <p>创作者提交生成任务，编辑接手结果，审阅人用时间点标注意见。失败任务保留参数，可从详情重新提交。</p>
+            <dl class="contribution"><div><dt>个人交付</dt><dd>基于审片场景，与 Codex 共同迭代本作品集中的意见整理流程与验收约束。</dd></div><div><dt>交付</dt><dd>版本与时间点校验、异常隔离、人工确认与 CSV 导出。</dd></div><div><dt>证据</dt><dd><a href="#review-workflow">用原始演示样例运行</a> · <a href="#prd-acceptance">验收记录</a></dd></div></dl>
+            <div class="case-links"><a class="button light" href="https://studio.arivo.tv/" target="_blank" rel="noopener">打开网站</a><a class="button ghost" href="#arivo-ai-pm">项目分析</a><a class="button ghost" href="#arivo-pde">交互展示</a></div>
+          </div>
+          <figure class="case-preview">
+            <a href="assets/arivo-task.webp" data-image-preview><img loading="lazy" src="assets/arivo-task.webp" width="1280" height="800" alt="Arivo 任务详情显示参考素材读取超时、请求参数和恢复入口"></a>
+            <figcaption>演示截图 · 素材读取超时与重试</figcaption>
+          </figure>
+        </header>
+        <div class="case-brief">
+          <section aria-labelledby="arivo-flow">
+            <h3 id="arivo-flow">产品流程</h3>
+            <ol class="case-flow">
+              <li><strong>创建</strong><span>提示词与参考素材入队</span></li>
+              <li><strong>追踪</strong><span>查看状态和运行记录</span></li>
+              <li><strong>恢复</strong><span>失败后用原参数重试</span></li>
+              <li><strong>审片</strong><span>交接版本与时间点意见</span></li>
+            </ol>
+          </section>
+          <section class="case-evidence" aria-labelledby="arivo-evidence">
+            <h3 id="arivo-evidence">一次可复现的任务失败</h3>
+            <div class="evidence-pair"><div><strong>失败样例</strong><p>参考素材读取超时，任务未生成结果。</p></div><div><strong>恢复路径</strong><p>保留提示词和参数，以原参数创建新任务。</p></div></div>
+            <p class="evidence-source">来源为演示任务 72f0c241。真实模型质量与团队使用效果待验证。<a href="https://arivo-studio-demo.anois-zhao208786.chatgpt.site/#/tasks/72f0c241" target="_blank" rel="noopener">打开失败任务</a>。</p>
+          </section>
+        </div>
+        <section id="arivo-ai-pm" class="case-track" aria-labelledby="arivo-pm-title">
+          <p class="eyebrow">项目分析</p>
+          <h3 id="arivo-pm-title">让团队看得见生成进度与失败原因</h3>
+          <p class="case-intro">React / Vite 交互演示 · 生成状态使用本地模拟数据。真实模型、独立质检和团队试点仍待接入。</p>
+          <nav class="case-index" aria-label="案例页目录"><a href="#arivo-ai-pm-overview">项目概览</a><a href="#arivo-ai-pm-problem">背景与用户痛点</a><a href="#arivo-ai-pm-research">调研与竞品分析</a><a href="#arivo-ai-pm-goals">需求目标与约束边界</a><a href="#arivo-ai-pm-solution">方案设计</a><a href="#arivo-ai-pm-result">落地、验证与结果</a><a href="#arivo-ai-pm-reflection">复盘与迭代思考</a></nav>
+          <div class="chapters">
+            <section class="chapter case-page" id="arivo-ai-pm-overview" aria-labelledby="arivo-ai-pm-overview-title">
+              <h4 id="arivo-ai-pm-overview-title">01 · 项目概览</h4>
+              <p>给视频制作团队一个可追踪的生成与审片空间，让创作者、编辑和审阅人沿同一任务和版本交接。</p><dl class="success-metrics"><div><dt>周期与职责</dt><dd>演示仓库留有 2026.11 的迭代记录，起止待补。案例覆盖生成任务与审片链路的原型和前端演示，原演示项目的个人分工待确认。本作品集新增的审片清单整理器有独立交付和验收记录。</dd></div><div><dt>项目类型与底座</dt><dd>0→1 演示。React / Vite，浏览器数据与生成状态模拟。</dd></div><div><dt>核心产出</dt><dd>生成与参考素材面板、任务时间线、失败恢复、审片和版本意见。</dd></div><div><dt>前置证据</dt><dd>1 条可复现的素材读取超时演示任务。脚本通过率、模型时延和成本待实测。</dd></div></dl>
+            </section>
+            <section class="chapter case-page" id="arivo-ai-pm-problem" aria-labelledby="arivo-ai-pm-problem-title">
+              <h4 id="arivo-ai-pm-problem-title">02 · 背景与用户痛点</h4>
+              <p>角色包括提交镜头的创作者、接收版本的编辑和留时间点意见的审阅人。手工交接容易缺提示词、参考和失败原因。接入模型后，还会出现上下文超限、镜头偏离要求、字段不齐和「生成完成但结果不可用」。MVP 聚焦一次失败恢复再交接审片。团队访谈和频率待采集。</p>
+            </section>
+            <section class="chapter case-page" id="arivo-ai-pm-research" aria-labelledby="arivo-ai-pm-research-title">
+              <h4 id="arivo-ai-pm-research-title">03 · 调研与竞品分析</h4>
+              <p>公开能力用于界定产品边界。提示词控制、严格 Schema、幻觉处置和独立质检链路需按实际入口测评。</p><div class="table-scroll comparison-matrix" role="region" aria-label="Arivo 竞品与方案矩阵" tabindex="0">
+                <table><thead><tr><th scope="col">观察维度</th><th scope="col">Arivo</th><th scope="col"><a href="https://runwayml.com/" target="_blank" rel="noopener">Runway</a></th><th scope="col"><a href="https://frame.io/" target="_blank" rel="noopener">Frame.io</a></th></tr></thead><tbody>
+                  <tr><th scope="row">核心任务</th><td><span class="matrix-state verified">生成任务与版本交接</span></td><td>多模态生成</td><td>媒体审阅与协作</td></tr>
+                  <tr><th scope="row">失败恢复</th><td>演示保留参数，可重新提交</td><td><span class="matrix-state pending">待实测</span></td><td><span class="matrix-state pending">待实测</span></td></tr>
+                  <tr><th scope="row">时间点与版本</th><td>演示绑定意见到时间点和版本</td><td><span class="matrix-state pending">待实测</span></td><td>时间点评论和版本协作</td></tr>
+                  <tr><th scope="row">模型与内容质检</th><td><span class="matrix-state pending">本地模拟，真实模型与质检待接入</span></td><td><span class="matrix-state pending">待专项评测</span></td><td><span class="matrix-state pending">待专项评测</span></td></tr>
+                </tbody></table>
+              </div><p>差异化假设是让失败原因、生成参数与审核版本在交接时保持可追溯。</p>
+            </section>
+            <section class="chapter case-page" id="arivo-ai-pm-goals" aria-labelledby="arivo-ai-pm-goals-title">
+              <h4 id="arivo-ai-pm-goals-title">04 · 需求目标与约束边界</h4>
+              <p>用户目标是不用重填即可恢复失败任务，让审阅人打开正确版本。拟接入时限制镜头时长、素材尺寸与上下文；长视频先切镜头。广告脚本只可引用已核实卖点，未知卖点交给人确认。限制重试与校验开销。</p><dl class="success-metrics"><div><dt>业务指标</dt><dd>失败恢复并把正确版本交给审阅人的组数比例。</dd></div><div><dt>AI 质量</dt><dd>字段合规率、参考一致性、无依据卖点率和人工质检通过率。</dd></div><div><dt>体验</dt><dd>排队、生成可预览、失败到重试各自的 P50/P95。</dd></div><div><dt>成本</dt><dd>每个被接受镜头的生成、质检与重试费用。</dd></div></dl>
+            </section>
+            <section class="chapter case-page" id="arivo-ai-pm-solution" aria-labelledby="arivo-ai-pm-solution-title">
+              <h4 id="arivo-ai-pm-solution-title">05 · 方案设计</h4>
+              <ol class="case-flow"><li><strong>用户决定</strong><span>填 Brief、目标、素材与镜头条件</span></li><li><strong>模型生成</strong><span>拟分镜头输出结构化脚本，再生成镜头</span></li><li><strong>程序校验</strong><span>拟校验字段、时长、引用来源及双状态</span></li><li><strong>用户确认</strong><span>查看结果、恢复失败或交给审阅人</span></li></ol><figure class="case-figure case-doc-figure"><a href="assets/arivo-task.webp" data-image-preview><img loading="lazy" src="assets/arivo-task.webp" width="1280" height="800" alt="Arivo 任务详情展示素材读取超时和重新生成"></a><figcaption>演示截图，保留原参数重试已可操作。</figcaption></figure><div class="table-scroll" role="region" aria-label="Arivo AI 方案与取舍" tabindex="0"><table><thead><tr><th scope="col">策略</th><th scope="col">方案</th><th scope="col">状态</th></tr></thead><tbody><tr><th scope="row">Brief 与 Token</th><td>保留目标、已核实卖点、素材 ID 和最近修改，使用历史摘要替代全量对话。摘要可能丢细节，支持回原记录核对。</td><td>拟验证</td></tr><tr><th scope="row">Prompt 与采样</th><td>系统指令、按镜头类型组织 Few-shot。拟比较合规低随机模式和创意模式，逐模型检查 temperature / top_p 的支持。</td><td>拟验证</td></tr><tr><th scope="row">Schema 与独立质检</th><td>程序校验必填项、时长和素材引用。任务执行与内容质检各有状态，质检拒绝时保留原因并交给用户处理。</td><td>拟验证</td></tr><tr><th scope="row">功能与信息架构</th><td>生成面板、任务中心、资产与审片。详情展示运行记录、请求参数和恢复入口。</td><td>浏览器演示</td></tr></tbody></table></div><p>以下为目标数据结构示例，当前仓库的模拟任务仍按原有字段运行。</p><pre class="case-code"><code>{
+  &quot;taskStatus&quot;: &quot;completed&quot;,
+  &quot;qualityStatus&quot;: &quot;needs_review&quot;,
+  &quot;shots&quot;: [
+    {
+      &quot;durationSec&quot;: 6,
+      &quot;visualBrief&quot;: &quot;沿桌边推进至产品特写&quot;,
+      &quot;referenceIds&quot;: [
+        &quot;asset_demo_01&quot;
+      ]
+    }
+  ],
+  &quot;warnings&quot;: [
+    &quot;卖点引用待人工确认&quot;
+  ]
+}</code></pre>
+            </section>
+            <section class="chapter case-page" id="arivo-ai-pm-result" aria-labelledby="arivo-ai-pm-result-title">
+              <h4 id="arivo-ai-pm-result-title">06 · 落地、验证与结果</h4>
+              <p>现有演示可从提交到排队、失败详情和参数重试，再切到版本审片。真实模型接入后先做可恢复任务 MVP，再加入带来源的脚本 Schema 和独立内容质检。</p><div class="table-scroll comparison-matrix" role="region" aria-label="Arivo 验证与结果" tabindex="0">
+                <table><thead><tr><th scope="col">迭代场景</th><th scope="col">方案</th><th scope="col">现有证据</th><th scope="col">待补</th></tr></thead><tbody>
+                  <tr><th scope="row">素材读取超时</th><td>展示失败原因，以原参数重新提交</td><td><span class="matrix-state verified">模拟任务 72f0c241</span></td><td>恢复成功率、重复填参和耗时</td></tr>
+                  <tr><th scope="row">版本意见难定位</th><td>意见关联版本及时间点</td><td><span class="matrix-state verified">审片演示</span></td><td>版本匹配和用户反馈</td></tr>
+                  <tr><th scope="row">生成完成但内容不可用</th><td>拟拆分执行状态和独立质检</td><td><span class="matrix-state pending">使用本地模拟</span></td><td>模型盲评与字段自动校验</td></tr>
+                </tbody></table>
+              </div><p><a href="https://arivo-studio-demo.anois-zhao208786.chatgpt.site/#/tasks/72f0c241" target="_blank" rel="noopener">体验失败任务</a>。目前没有真实生成结果或团队使用指标。</p>
+              <section class="arivo-review-decision" id="arivo-review-decision" aria-labelledby="arivo-review-decision-title">
+                <h5 id="arivo-review-decision-title">产品取舍 · 自动整理审片意见，人工确认交接</h5>
+                <p>我与 Codex 一起做了作品集里的审片清单整理器。直接把所有意见汇成清单很快，但编辑可能重复修改旧版已经处理的问题，或按不完整的时间点找错镜头。因此我把原文与定位信息保留到交接环节，由规则筛出需要核对的记录，再由人逐条决定是否导出。</p>
+                <figure aria-labelledby="arivo-review-flow-caption">
+                  <figcaption id="arivo-review-flow-caption">审片意见从原文到交接清单 · 合成示例</figcaption>
+                  <ol class="case-flow">
+                    <li><strong>收集原文</strong><span>保留原文行号、版本、时间点和处理状态。</span></li>
+                    <li><strong>校验与分流</strong><span>缺项、格式错误和重复意见标出原文行，留待核对。已处理项留作回看。</span></li>
+                    <li><strong>逐条确认</strong><span>编辑核对意见对应的版本和画面，再勾选要交接的记录。</span></li>
+                    <li><strong>导出 CSV</strong><span>只导出已勾选的待办，保留版本、时间点和原文，方便接手人定位。</span></li>
+                  </ol>
+                </figure>
+                <h6>怎么验收</h6>
+                <div class="table-scroll comparison-matrix" role="region" aria-label="审片清单整理器验收示例" tabindex="0">
+                  <table>
+                    <thead><tr><th scope="col">测试输入</th><th scope="col">通过条件</th><th scope="col">回放结果</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">两条已处理的 v3 意见，一条待确认的 v4 意见</th><td>旧版意见可回看。确认前无导出行，确认后只导出 v4 的一条待办。</td><td>通过 · 固定演示样例</td></tr>
+                      <tr><th scope="row">缺版本、时间格式错误或同版本同时间点的重复意见</th><td>提示对应的原文行。重复的两条均待核对，异常记录全部留在导出清单之外。</td><td>通过 · 异常样例</td></tr>
+                      <tr><th scope="row">两个版本在同一时间点有相同意见</th><td>两条分别保留。只确认其中一个版本时，CSV 只含该版本及对应原文。</td><td>通过 · 跨版本样例</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="evidence-source">以上结果是对站内整理器的程序回放。团队实际节省的时间仍待用同一批意见做手工整理与自动整理加复核的对照。</p>
+                <div class="case-links">
+                  <a class="button ghost" href="#review-workflow">试用审片清单整理器</a>
+                  <a class="text-link" href="#prd-acceptance">查看验收记录</a>
+                </div>
+              </section>
+            </section>
+            <section class="chapter case-page" id="arivo-ai-pm-reflection" aria-labelledby="arivo-ai-pm-reflection-title">
+              <h4 id="arivo-ai-pm-reflection-title">07 · 复盘与迭代思考</h4>
+              <p>任务失败样例说明「超时」需要定位到读取素材还是执行模型。项目接入后，先用任务 ID 对齐素材状态、Session 与运行日志。协作侧重点评估意见是否绑定正确版本。后续可实验可审查的知识库和 Few-shot 模板，失败样本先人工标注再进入新的评测集。</p>
+            </section>
+          </div>
+        </section>
+
+        <section id="arivo-pde" class="case-track" aria-labelledby="arivo-pde-title">
+          <p class="eyebrow">交互展示</p>
+          <h3 id="arivo-pde-title">把任务状态和审片时间轴做进浏览器</h3>
+          <section class="interaction-demo" id="arivo-pde-demo" data-demo aria-labelledby="arivo-pde-demo-title">
+            <h4 id="arivo-pde-demo-title">从失败任务到版本审片</h4>
+            <p>选择步骤，查看本地模拟演示中的状态与后续操作。</p>
+            <div class="demo-controls" role="group" aria-label="从失败任务到版本审片步骤"><button type="button" data-demo-step aria-pressed="true" aria-controls="arivo-pde-step-1">定位失败</button><button type="button" data-demo-step aria-pressed="false" aria-controls="arivo-pde-step-2">原参数重试</button><button type="button" data-demo-step aria-pressed="false" aria-controls="arivo-pde-step-3">版本审片</button></div>
+            <p class="sr-only" role="status" data-demo-status></p>
+            <div class="demo-panel" id="arivo-pde-step-1"><img class="demo-image" src="assets/arivo-task.webp" width="1280" height="800" alt="Arivo 失败任务详情与错误信息" loading="lazy"><div class="demo-copy"><h4>定位失败</h4><p>任务详情显示素材读取超时，执行阶段尚未开始。</p></div></div><div class="demo-panel" id="arivo-pde-step-2" hidden><div class="demo-queue"><span>已提交</span><strong>待处理</strong><p>沿用提示词与生成参数</p></div><div class="demo-copy"><h4>原参数重试</h4><p>保留原提示词和参数，提交后创建一条新任务。</p></div></div><div class="demo-panel" id="arivo-pde-step-3" hidden><img class="demo-image" src="assets/arivo-review.webp" width="1280" height="800" alt="Arivo 审片中心和审核任务" loading="lazy"><div class="demo-copy"><h4>版本审片</h4><p>切换到已有可审版本，在时间轴上定位意见。</p></div></div>
+          </section>
+          <div class="chapters">
+            <section class="chapter">
+              <h4>1. 成品预览</h4><p>React 与 Vite 演示可从生成面板提交任务，到任务中心看状态，再到审片中心查看意见和版本。数据保存在当前浏览器。</p>
+              <div class="case-links"><a class="button ghost" href="https://arivo-studio-demo.anois-zhao208786.chatgpt.site/#/tasks" target="_blank" rel="noopener">体验任务中心</a><a class="button ghost" href="https://arivo-studio-demo.anois-zhao208786.chatgpt.site/#/reviews" target="_blank" rel="noopener">体验审片中心</a></div></section>
+            <section class="chapter">
+              <h4>2. 交互与视觉探索</h4><p>视觉规范以石墨黑和银蓝为主，主操作和焦点使用银蓝，状态保留文字。任务列表负责扫读，详情展开时间线与恢复操作。审片在时间轴标出评论，并支持小组成员只读视图。<a href="https://arivo-studio-demo.anois-zhao208786.chatgpt.site/#/design-system" target="_blank" rel="noopener">查看视觉与动效规范</a>。</p>
+            </section>
+            <section class="chapter">
+              <h4>3. 设计到代码</h4><p><strong>提交 → 待处理 → 运行中 → 已完成。</strong>新任务使用独立 ID，保存提示词、参数和项目，浏览器计时推进演示状态。失败详情用原参数创建一次新任务。审片评论记录时间，点评论可定位到相应时刻。<a href="https://github.com/ddl123123123/arivo-web/blob/e90f679/src/main.jsx" target="_blank" rel="noopener">查看任务状态源码</a>。</p>
+            </section>
+            <section class="chapter">
+              <h4>4. 真实使用条件</h4><p>样式设有手机断点，窄屏收窄侧栏并让待处理区域单列。控件有键盘焦点样式，动效样式读取系统减少动态效果设置。刷新可恢复当前浏览器已保存的演示状态。完整键盘画布和真机走查记录待补。</p>
+            </section>
+            <section class="chapter">
+              <h4>5. 验证与打磨</h4><p>仓库迭代记录显示，生成进度已按任务状态调整配色，输入框与选择菜单也统一了焦点和禁用样式。原型可复现素材读取超时、确认错误及保留参数重试。正式复验可检查窄屏下的错误提示可见性、重试是否保留输入，以及键盘能否到达恢复操作。用户复验记录待补。</p>
+            </section>
+          </div>
+        </section>
+        <section id="arivo-delivery" class="case-track" aria-labelledby="arivo-delivery-title">
+          <h3 id="arivo-delivery-title">Arivo 交付与验收</h3>
+          <article id="review-prd" class="case-page">
+            <h4>简版 PRD · Arivo 审片意见整理</h4>
+            <p>审阅人给出带时间点的意见，编辑需要拿到对应版本的待改清单。首版从有版本、时间点和处理状态的评论开始，输出保留原文与行号的 CSV。</p>
+            <ol class="case-flow"><li><strong>输入</strong><span>版本、时间点、来源状态、意见原文</span></li><li><strong>程序校验</strong><span>检查缺项，隔离重复，归档已处理项</span></li><li><strong>人工复核</strong><span>逐条检查版本与时间点并确认</span></li><li><strong>交付</strong><span>导出确认项，保留原文行号</span></li></ol>
+            <div class="table-scroll comparison-matrix" role="region" aria-label="审片整理交付契约" tabindex="0">
+              <table><thead><tr><th scope="col">对齐项</th><th scope="col">交付约定</th></tr></thead>
+              <tbody><tr><th scope="row">数据契约</th><td>版本和时间缺失时进入待核对。重复行不参与导出，已处理意见只回看。保留原评论。</td></tr>
+              <tr><th scope="row">人机边界</th><td>规则解析可核实字段。自由文本可先用下方模板整理，之后进入同一校验和人工确认流程。</td></tr>
+              <tr><th scope="row">验收口径</th><td>有效待确认能整理，缺项可定位到行，未确认不导出。耗时对照用同一输入，自动侧计入人工复核。</td></tr>
+              <tr><th scope="row">发布范围</th><td>作品集内的浏览器工具。真实团队试点和 Arivo 产品内集成是后续验证项。</td></tr></tbody></table>
+            </div>
+
+            <details class="delivery-details" id="review-prompt">
+              <summary>可复用提示模板</summary>
+              <pre class="case-code"><code>你是审片助理。把下面的意见整理成可校验的候选行。
+输入：视频版本、时间点、来源状态、意见原文。
+输出：每行 v版本 | MM:SS | 待确认/待修改/已处理 | 意见原文。
+规则：只用输入里明示的字段。保留原文，不合并跨版本意见。
+缺少版本、时间或来源状态时，保留缺项，交给程序拦截和人工核对。
+发给编辑之前须经过程序校验和逐条人工确认。
+审片意见：{{粘贴本次意见}}</code></pre>
+            </details>
+          </article>
+
+          <article id="review-workflow" class="case-page">
+            <h4>试用审片清单工作流</h4>
+            <p>预置三条来自 Arivo 演示站版本对比页的原始意见，含两条已处理旧版意见和一条待确认当前版意见。输入与计时在当前浏览器页面处理。<a href="https://arivo-studio-demo.anois-zhao208786.chatgpt.site/#/reviews/review-1/compare" target="_blank" rel="noopener">查看演示来源</a></p>
+            <template id="review-fixture">v3 | 00:08 | 已处理 | 转场略快，建议多留半秒。
+v3 | 00:19 | 已处理 | 片尾字幕安全区需调整。
+v4 | 00:12 | 待确认 | 检查人物动作与字幕是否同步。</template>
+            <form data-review-form class="delivery-form">
+              <label for="review-input">输入审片意见，每行一条</label>
+              <textarea id="review-input" rows="5" maxlength="12000" required aria-describedby="review-format" placeholder="v4 | 00:12 | 待确认 | 核对字幕同步"></textarea>
+              <p id="review-format" class="evidence-source">格式为「版本 | 时间点 | 原状态 | 原文」。状态可填「待确认」「待修改」或「已处理」。</p>
+              <div class="case-links">
+                <button type="button" class="button ghost" data-load-example>载入原始示例</button>
+                <button type="button" class="button ghost" data-manual-start>开始手工计时</button>
+                <button type="submit" class="button light">自动整理</button>
+                <button type="button" class="button ghost" data-review-download disabled>导出已确认项</button>
+              </div>
+              <p data-review-status role="status"></p>
+              <div data-review-output></div>
+              <p data-review-timing role="status">先固定同一份输入，再记录两种整理方式。</p>
+              <ol data-review-runs aria-label="本页耗时对照"></ol>
+            </form>
+            <p class="evidence-source">手工侧从开始整理到复核结束，自动侧从点击整理到确认并导出。用同一输入各做至少三轮，交替先后顺序。这里的历史只记录当前页面实际采集的配对耗时。</p>
+            <details class="delivery-details">
+              <summary>查看三轮程序计时与实测范围</summary>
+              <p>固定为上方 3 条源数据。开发机 Node v24.22.1 预热后每轮重复 1,000 次，表中是已确认输入的解析与生成 CSV 文本的单次平均耗时。浏览器渲染、下载和人工确认不计入，耗时差须以端到端配对试用为准。</p>
+              <div class="table-scroll comparison-matrix" role="region" aria-label="审片流程耗时表" tabindex="0"><table><thead><tr><th scope="col">轮次</th><th scope="col">程序处理</th><th scope="col">手工整理与复核</th><th scope="col">自动整理与复核</th></tr></thead><tbody><tr><th scope="row">第 1 轮</th><td>0.0051 ms / 次</td><td>待采集</td><td>待采集</td></tr><tr><th scope="row">第 2 轮</th><td>0.0060 ms / 次</td><td>待采集</td><td>待采集</td></tr><tr><th scope="row">第 3 轮</th><td>0.0060 ms / 次</td><td>待采集</td><td>待采集</td></tr></tbody></table></div>
+            </details>
+          </article>
+
+          <article id="knowledge-demo" class="case-page">
+            <h4>知识检索与引用原型</h4>
+            <p>用两篇示例资料验证「先按角色过滤，再检索并给出来源」的交互。试搜 <strong>v4</strong>，切换访客和项目成员。角色切换与资料为前端模拟，真实权限需在服务端执行。</p>
+            <form data-knowledge-form class="delivery-form">
+              <label for="knowledge-role">模拟身份</label>
+              <select id="knowledge-role" name="role"><option>访客</option><option>项目成员</option></select>
+              <label for="knowledge-query">检索关键词</label>
+              <input id="knowledge-query" name="query" value="v4" required>
+              <button type="submit" class="button light">检索资料</button>
+              <div data-knowledge-output role="status"></div>
+            </form>
+          </article>
+
+          <article id="prd-acceptance" class="case-page">
+            <h4>验收记录</h4>
+            <section id="review-proof" class="data-evidence" data-demo aria-labelledby="review-proof-title">
+            <h5 id="review-proof-title">审片样例逐步验收</h5>
+            <div class="demo-controls" role="group" aria-label="审片样例逐步验收步骤"><button type="button" data-demo-step aria-pressed="true" aria-controls="review-proof-0">载入原始意见</button><button type="button" data-demo-step aria-pressed="false" aria-controls="review-proof-1">过滤已处理</button><button type="button" data-demo-step aria-pressed="false" aria-controls="review-proof-2">确认后导出</button></div>
+            <p class="sr-only" role="status" data-demo-status></p>
+            <div class="data-panel" id="review-proof-0"><div class="data-number"><strong>3</strong><span>条示例</span></div><div><h4>载入原始意见</h4><p>来自 Arivo 演示站的三条审片意见，保留原版本与时间点。</p><a class="text-link" href="#review-workflow">打开示例</a></div></div><div class="data-panel" id="review-proof-1" hidden><div class="data-number"><strong>2</strong><span>条旧版意见</span></div><div><h4>过滤已处理</h4><p>两条 v3 意见已经处理，留作回看。</p><a class="text-link" href="#review-workflow">查看过滤规则</a></div></div><div class="data-panel" id="review-proof-2" hidden><div class="data-number"><strong>1</strong><span>条待确认</span></div><div><h4>确认后导出</h4><p>v4 的字幕同步意见通过人工确认后进入 CSV。</p><a class="text-link" href="#review-workflow">校验并导出</a></div></div>
+          </section>
+            <div class="table-scroll comparison-matrix" role="region" aria-label="工作流验收记录" tabindex="0">
+              <table><thead><tr><th scope="col">场景</th><th scope="col">实际检查</th><th scope="col">范围</th></tr></thead>
+              <tbody><tr><th scope="row">Arivo 原始示例</th><td>识别 3 条有效记录，过滤 2 条已处理记录，仅在确认后导出剩下 1 条。</td><td>程序样例验收</td></tr>
+              <tr><th scope="row">异常与安全导出</th><td>缺版本与非法时间可定位原文行，重复双方均隔离，未确认项不导出，防止评论被表格软件当公式执行。</td><td>程序样例验收</td></tr>
+              <tr><th scope="row">引用与模拟角色</th><td>同一关键词 v4，访客无匹配，项目成员能得到一条带引用结果。</td><td>本地示例资料</td></tr>
+              <tr><th scope="row">使用结果</th><td>页面可记录手工与自动加复核耗时。本人多轮基线、真实团队采用情况待采集。</td><td>指标未出</td></tr></tbody></table>
+            </div>
+          </article>
+        </section>
+      </article>
+
+      <article id="boardgame" aria-labelledby="boardgame-title">
+        <header class="case-header case-lead">
+          <div class="case-lead-copy">
+            <p class="eyebrow">桌游厅 · 浏览器多人桌游 · 已上线</p>
+            <h2 id="boardgame-title">从发出邀请到打完一局</h2>
+            <p>朋友用昵称和房间号就能入座。房主可以用机器人补位，浏览器断线重连后能回到原座。不同桌游共用房间，牌桌按各自的回合和信息规则运行。</p>
+            <dl class="contribution">
+              <div><dt>项目范围</dt><dd>联机大厅、回合与隐藏信息、原创桌游和运营管理台。</dd></div>
+              <div><dt>展示样本</dt><dd>用阿瓦隆大厅说明开桌流程，用原创《琉璃工坊》说明回合设计。</dd></div>
+              <div><dt>反馈</dt><dd><a href="#boardgame-feedback">运营数据与试玩反馈</a>留待更新。</dd></div>
+            </dl>
+            <div class="case-links">
+              <a class="button light" href="https://games.anois.site/" target="_blank" rel="noopener">打开桌游厅</a>
+              <a class="button ghost" href="#boardgame-ai-pm">项目分析</a>
+              <a class="button ghost" href="#boardgame-pde">交互展示</a>
+            </div>
+          </div>
+          <figure class="case-preview">
+            <a href="assets/boardgame-home.webp" data-image-preview><img src="assets/boardgame-home.webp" width="2880" height="1800" alt="桌游厅首页，支持选择桌游、填写昵称开桌或凭房间号加入" loading="lazy"></a>
+            <figcaption>项目仓库公开界面记录 · 选游戏、开新桌或加入房间</figcaption>
+          </figure>
+        </header>
+        <div class="case-brief">
+          <section aria-labelledby="boardgame-flow">
+            <h3 id="boardgame-flow">玩家流程</h3>
+            <ol class="case-flow">
+              <li><strong>选桌游</strong><span>查看玩法与人数要求。</span></li>
+              <li><strong>开房邀请</strong><span>发房间号或邀请链接。</span></li>
+              <li><strong>入座开局</strong><span>房主确认设置，人少时补机器人。</span></li>
+              <li><strong>按回合行动</strong><span>按牌桌提示完成操作，断线后重连回座。</span></li>
+            </ol>
+          </section>
+          <section class="case-evidence" aria-labelledby="boardgame-decision">
+            <h3 id="boardgame-decision">把登录放在需要找回座位时</h3>
+            <p>第一次来玩，填昵称就能入房。需要换设备找回座位时，再用账号续玩。这样，好友只需约定房间，愿意登录的玩家也能跨设备找回进行中的对局。</p>
+            <p class="evidence-source"><a href="https://github.com/ddl123123123/avalon#怎么玩" target="_blank" rel="noopener">查看入房与回座说明</a></p>
+          </section>
+        </div>
+        <section id="boardgame-ai-pm" class="case-track" aria-labelledby="boardgame-pm-title">
+          <p class="eyebrow">项目分析</p>
+          <h3 id="boardgame-pm-title">让第一次入房和掉线回来都容易</h3>
+          <nav class="case-index" aria-label="桌游厅案例目录">
+            <a href="#boardgame-overview">项目概览</a><a href="#boardgame-problem">背景与用户痛点</a><a href="#boardgame-research">调研与方案对照</a><a href="#boardgame-goals">需求目标与约束边界</a><a href="#boardgame-solution">方案设计</a><a href="#boardgame-result">落地、验证与结果</a><a href="#boardgame-reflection">复盘与迭代思考</a>
+          </nav>
+          <div class="chapters">
+            <section class="chapter case-page" id="boardgame-overview" aria-labelledby="boardgame-overview-title">
+              <h4 id="boardgame-overview-title">01 · 项目概览</h4>
+              <p>桌游厅服务于线下同桌和远程开局两种场景。阿瓦隆和富饶之城是线上规则改编，《琉璃工坊》是平台上的原创游戏。玩家在手机或电脑上共用同一套开房与回座流程。</p>
+            </section>
+            <section class="chapter case-page" id="boardgame-problem" aria-labelledby="boardgame-problem-title">
+              <h4 id="boardgame-problem-title">02 · 背景与用户痛点</h4>
+              <p>开局前，房主要凑齐人数、同步规则并确认座位。开局后，玩家要知道轮到谁、哪些信息已经公开，以及切回浏览器后怎么继续。隐藏身份游戏还要求系统只发放当前玩家有权限看到的信息。</p>
+              <dl class="boardgame-modes">
+                <div><dt>线下面桌 · 手机辅助</dt><dd>朋友已经围坐在一起，可以直接当面讨论。房主按需开始、停止或重开计时，手机负责发身份、计时和记录任务结果。</dd></div>
+                <div><dt>线上人机局 · 文字轮流发言</dt><dd>远程约局人数不齐时，用机器人补位。系统按座位推进发言，真人和机器人的发言都能按玩家、任务轮次回看。</dd></div>
+              </dl>
+            </section>
+            <section class="chapter case-page" id="boardgame-research" aria-labelledby="boardgame-research-title">
+              <h4 id="boardgame-research-title">03 · 调研与方案对照</h4>
+              <p>把线下同桌的分牌、记轮次和临时离座作为设计参照。联机时保留朋友协商的空间，把发身份、推进回合和记公开结果交给系统。规则对照采用已有规则书和项目自己的实现说明。</p>
+              <p class="evidence-source"><a href="https://github.com/ddl123123123/avalon/blob/main/docs/rules.md" target="_blank" rel="noopener">查看规则实现范围</a></p>
+            </section>
+            <section class="chapter case-page" id="boardgame-goals" aria-labelledby="boardgame-goals-title">
+              <h4 id="boardgame-goals-title">04 · 需求目标与约束边界</h4>
+              <dl class="success-metrics">
+                <div><dt>降低开桌门槛</dt><dd>游客可凭昵称入房，邀请链接与房间号并行，房主可补机器人。</dd></div>
+                <div><dt>保证牌局信息边界</dt><dd>服务端裁定规则，每个座位收到对应的玩家视图。</dd></div>
+                <div><dt>恢复进行中的对局</dt><dd>浏览器断线时自动尝试回原座。当前房间保存在进程内，服务重启会中断对局。</dd></div>
+                <div><dt>辅助决策</dt><dd>阿瓦隆的 AI 助手由玩家主动使用，支持规则问答、队伍对比与对局复盘。核心牌局由规则引擎推进。</dd></div>
+              </dl>
+            </section>
+            <section class="chapter case-page" id="boardgame-solution" aria-labelledby="boardgame-solution-title">
+              <h4 id="boardgame-solution-title">05 · 方案设计</h4>
+              <p><strong>共用大厅。</strong>房间、座位、重连和机器人调度可以跨游戏复用，开局选项与牌桌由每款游戏独立定义。</p>
+              <p><strong>阿瓦隆发言方式。</strong>房主在大厅配置发言方式。线下手动计时由房主控制节奏。线上逐位发言有机器人参与时进入文字桌，记录按任务和提案归档，方便讨论后回看票型。</p>
+              <p><strong>原创玩法。</strong>《琉璃工坊》每回合只选取料、描样、烧制之一。烧制完成会降低以后同色造价，让玩家在眼前得分与长期积累之间取舍。</p>
+              <section class="boardgame-console" id="boardgame-admin" aria-labelledby="boardgame-admin-title">
+                <header class="boardgame-console-header">
+                  <h5 id="boardgame-admin-title">运营管理台</h5>
+                  <p>字段预览 · 数据待补</p>
+                </header>
+                <dl class="boardgame-console-metrics">
+                  <div><dt>注册用户</dt><dd>—</dd></div>
+                  <div><dt>近 7 天活跃账号</dt><dd>—</dd></div>
+                  <div><dt>近 7 天开局</dt><dd>—</dd></div>
+                  <div><dt>当前在线</dt><dd>—</dd></div>
+                  <div><dt>有效登录会话</dt><dd>—</dd></div>
+                </dl>
+                <p>管理台可按 7、30、90 或 180 天查看运营数据，包括每日活跃、注册累计、开局趋势、按桌游统计及用户列表。真实用户明细需要管理员权限。</p>
+              </section>
+            </section>
+            <section class="chapter case-page" id="boardgame-result" aria-labelledby="boardgame-result-title">
+              <h4 id="boardgame-result-title">06 · 落地、验证与结果</h4>
+              <p>线上版本提供开房、入座和在线对局。本次核对仓库时，107 项规则测试与 10 项服务端测试通过，覆盖机器人走完《琉璃工坊》、登录后换设备回原座，以及重连去重与开局登记等统计场景。</p>
+              <p class="evidence-source"><a href="https://github.com/ddl123123123/avalon/tree/13317d5c9e6a497bcaed13b4d925a89ef23d1748" target="_blank" rel="noopener">查看本次核对的源码版本</a></p>
+              <section class="case-validation" id="boardgame-feedback" aria-labelledby="boardgame-feedback-title">
+                <h5 id="boardgame-feedback-title">数据与反馈</h5>
+                <div class="table-scroll comparison-matrix" role="region" aria-label="桌游厅待补的数据与反馈" tabindex="0">
+                  <table>
+                    <thead><tr><th scope="col">观察项</th><th scope="col">待补内容</th><th scope="col">状态</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">用户活跃</th><td>统计日期、活跃登录账号与活跃游客，分别注明去重口径。</td><td>待补</td></tr>
+                      <tr><th scope="row">开局与打完</th><td>同一时间窗的开局、打完及按桌游的分布，区分真人与机器人座位。</td><td>待补</td></tr>
+                      <tr><th scope="row">试玩反馈</th><td>记录一处入房、回合提示或原创规则理解的卡点，补上改动与下一轮反馈。</td><td>待补</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </section>
+            <section class="chapter case-page" id="boardgame-reflection" aria-labelledby="boardgame-reflection-title">
+              <h4 id="boardgame-reflection-title">07 · 复盘与迭代思考</h4>
+              <p>后续把开桌与牌局分开观察。开桌看发邀请后能否顺利凑齐并开始。牌局看首回合能否独立完成，以及断线回来后能否识别当前行动。原创规则的理解与平衡，优先用真人试玩反馈复验。</p>
+            </section>
+          </div>
+        </section>
+        <section id="boardgame-pde" class="case-track" aria-labelledby="boardgame-pde-title">
+          <p class="eyebrow">交互展示</p>
+          <h3 id="boardgame-pde-title">从大厅到原创牌桌</h3>
+          <section class="interaction-demo" data-demo aria-labelledby="boardgame-demo-title">
+            <h4 id="boardgame-demo-title">桌游厅界面回看</h4>
+            <div class="demo-controls" role="group" aria-label="桌游厅界面">
+              <button type="button" data-demo-step aria-pressed="true" aria-controls="boardgame-demo-lobby">开局大厅</button>
+              <button type="button" data-demo-step aria-pressed="false" aria-controls="boardgame-demo-table">琉璃工坊牌桌</button>
+            </div>
+            <p class="sr-only" role="status" data-demo-status></p>
+            <div class="demo-panel" id="boardgame-demo-lobby">
+              <a href="assets/boardgame-lobby.webp" data-image-preview><img class="demo-image" src="assets/boardgame-lobby.webp" width="2880" height="1800" alt="阿瓦隆开局大厅显示座次与房主的开局设置" loading="lazy"></a>
+              <div class="demo-copy"><h5>开局大厅</h5><p>座位与开局条件在同一页显示。房主在设置区调整人数和阵容，确认后开局。</p></div>
+            </div>
+            <div class="demo-panel" id="boardgame-demo-table" hidden>
+              <a href="assets/boardgame-glassworks-board.webp" data-image-preview><img class="demo-image" src="assets/boardgame-glassworks-board.webp" width="2880" height="1800" alt="琉璃工坊牌桌显示委托、窗片、玻璃料晾架与各家炉色" loading="lazy"></a>
+              <div class="demo-copy"><h5>琉璃工坊牌桌</h5><p>公开区摆放委托、窗片与玻璃料，玩家在自己的操作区选择取料、描样或烧制。</p></div>
+            </div>
+          </section>
+          <section class="avalon-showcase interaction-demo" id="avalon-mobile-demo" data-avalon-showcase aria-labelledby="avalon-demo-title">
+            <h4 id="avalon-demo-title">阿瓦隆 · 手机端交互</h4>
+            <p>使用桌游厅原有的手机界面和动画，在演示房间里亲手操作。</p>
+            <div class="avalon-showcase-layout">
+              <div class="avalon-showcase-controls">
+                <nav aria-label="选择手机端演示">
+                  <a href="avalon-mobile/index.html?scene=room" target="avalon-phone" data-avalon-scene="room" aria-current="true">创建房间</a>
+                  <a href="avalon-mobile/index.html?scene=identity" target="avalon-phone" data-avalon-scene="identity">获得身份牌</a>
+                  <a href="avalon-mobile/index.html?scene=notebook" target="avalon-phone" data-avalon-scene="notebook">记笔记</a>
+                  <a href="avalon-mobile/index.html?scene=assassin" target="avalon-phone" data-avalon-scene="assassin">刺杀梅林</a>
+                  <a href="avalon-mobile/index.html?scene=speech" target="avalon-phone" data-avalon-scene="speech">机器人发言</a>
+                  <a href="avalon-mobile/index.html?scene=manual" target="avalon-phone" data-avalon-scene="manual">线下计时</a>
+                </nav>
+                <p data-avalon-instructions aria-live="polite">选择桌游，填好昵称后开房。进房后可以换座、选择人数和阵容，添加机器人补位。</p>
+                <div class="case-links">
+                  <a class="text-link" data-avalon-full href="avalon-mobile/index.html?scene=room" target="_blank" rel="noopener">单独打开</a>
+                  <button type="button" class="button ghost" data-avalon-restart hidden>重播当前场景</button>
+                </div>
+                <section class="avalon-design-detail" aria-labelledby="avalon-design-title">
+                  <h5 id="avalon-design-title">交互细节</h5>
+                  <p data-avalon-detail>房间人数和空位放在圆桌中央。换座和补位直接反馈到座位上，房主可一眼看出还差几人。</p>
+                  <figure class="avalon-detail-visual">
+                    <img data-avalon-detail-image src="assets/avalon-details/room.webp" alt="开局大厅的圆桌座位和待补人数" loading="lazy">
+                  </figure>
+                </section>
+                <section class="avalon-design-detail" aria-labelledby="avalon-markers-title">
+                  <h5 id="avalon-markers-title">任务进度徽章</h5>
+                  <figure class="avalon-detail-visual avalon-marker-visual">
+                    <img src="assets/avalon-details/progress.webp" width="772" height="170" alt="任务成功、任务失败、当前任务、两张失败牌和待开始的五种徽章状态" loading="lazy">
+                    <figcaption>数字表示上车人数，剑徽表示任务结果。双牌标记表示至少两张失败牌才会使任务失败。</figcaption>
+                  </figure>
+                </section>
+              </div>
+              <iframe class="avalon-showcase-phone" name="avalon-phone" title="阿瓦隆手机端互动演示" src="avalon-mobile/index.html?scene=room" loading="lazy"></iframe>
+            </div>
+          </section>
+          <div class="case-links"><a class="button ghost" href="https://games.anois.site/" target="_blank" rel="noopener">线上试玩</a><a class="text-link" href="#boardgame-admin">查看管理台字段</a></div>
+        </section>
+      </article>
+
+      <section id="delivery" class="overview resource-block" aria-labelledby="delivery-title">
+        <header class="overview-heading"><h2 id="delivery-title">作品集交付与验收</h2></header>
+
+        <article id="vibe-coding" class="case-page">
+          <h3>从静态案例到可操作作品集</h3>
+          <div class="table-scroll comparison-matrix" role="region" aria-label="Codex 协作迭代记录" tabindex="0">
+            <table><thead><tr><th scope="col">阶段</th><th scope="col">可核对的记录</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">给 Codex 的约束</th><td>保留原作品集站点、黑紫视觉和每个案例的章节。竞品和迭代用横向对照表，首页与入口用「项目分析」「交互展示」等名称。增加能操作的动画或状态切换。</td></tr>
+                <tr><th scope="row">模型初版</th><td>七章案例与原型图已完成，抽牌、地图和审片主要用静态图片呈现。<a href="https://github.com/ddl123123123/Ai-PM/commit/5f09e7fa2f5c808f28f74898c1d9ad69135f284b">初版提交</a></td></tr>
+                <tr><th scope="row">我指出的问题</th><td>我要求在截图之外提供可实际操作的演示，也要求将竞品按维度与产品并列，并把入口从岗位缩写改成读者能理解的名称。</td></tr>
+                <tr><th scope="row">Codex 修改与验收</th><td>新增翻牌、地图四态和审片状态演示，调整对照矩阵与入口。三组按钮状态逻辑、锚点和图片通过检查，随后推到 GitHub 并部署。<a href="https://github.com/ddl123123123/Ai-PM/commit/3d2682adaccebc46a1bf88934b5b333238e768fa">修订与交付提交</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section id="demos" class="overview resource-block" aria-labelledby="demos-title">
+        <header class="overview-heading"><h2 id="demos-title">项目展示</h2><a class="text-link" href="#delivery">查看作品集交付与验收</a></header>
+        <div class="resource-grid project-demos-grid">
+          <article><h3>ORAE</h3><p><a href="#pde-demo">站内抽牌试玩</a><br><a href="https://tarot.anois.site/" target="_blank" rel="noopener">在线抽牌与关系管理</a><br><a href="#ai-pm-solution">关系管理分屏设计</a><br><a href="#comparison">同题解读与失败样例</a></p></article>
+          <article><h3>高德地图</h3><p><a href="#amap-pde-demo">站内四态切换</a><br><a href="#amap-design-recommend">推荐与附近设计</a><br><a href="#amap-design-merchant">商家详情设计</a><br><a href="assets/amap-research.webp" data-image-preview>调研原稿</a></p></article>
+          <article><h3>Arivo</h3><p><a href="#arivo-pde-demo">站内任务与审片演示</a><br><a href="https://studio.arivo.tv/" target="_blank" rel="noopener">打开网站</a><br><a href="https://www.figma.com/design/oiZlD8DxTSVisTWEqwMarI/Arivo-ux-ui%E8%AE%BE%E8%AE%A1?node-id=591-604" target="_blank" rel="noopener">Figma 设计稿</a><br><a href="#arivo-ai-pm-solution">Schema 示例</a><br><a href="#arivo-delivery">交付与验收</a></p></article>
+          <article><h3>桌游厅</h3><p><a href="https://games.anois.site/" target="_blank" rel="noopener">在线开桌</a><br><a href="#boardgame-pde">大厅与原创牌桌</a><br><a href="#boardgame-admin">运营管理台</a><br><a href="#boardgame-feedback">数据与反馈</a></p></article>
+        </div>
+      </section>
+
+      <section id="notes" class="overview resource-block" aria-labelledby="notes-title">
+        <header class="overview-heading"><h2 id="notes-title">AI 产品专题笔记</h2></header>
+        <div class="resource-grid">
+          <article><h3>上下文与采样</h3><p>Token 预算要留给系统指令、当轮输入和输出。Brief 保留不能丢的约束，摘要承接历史。采样参数按模型能力和任务风险调整，以盲评核对质量。</p></article>
+          <article><h3>结构化输出与边界</h3><p>传统规则负责硬约束和确定性校验，模型负责解释语境或生成候选。Schema 能检查类型与必填字段，内容事实还要查证据。</p></article>
+          <article><h3>幻觉治理与评测</h3><p>将流式中断、输出不合规、无证据推断分开标注。用固定输入做前后对照，保留来源、错误类别和人工判断，逐轮复评。</p></article>
+        </div>
+      </section>
+
+      <section id="contact" class="case-header contact-section" aria-labelledby="contact-title">
+        <h2 id="contact-title">简历与联系方式</h2>
+        <p>简历与联系链接待补充。</p>
+      </section>
+    </div>
+  </main>
+  <footer class="shell footer"><span>李彤彤 · 产品作品集 · 左侧圆弧版</span><a href="https://ddl123123123.github.io/Ai-PM/">原版</a><a href="#projects">返回项目</a><a href="#top">回到顶部</a></footer>
+    </div>
+  </div>
+  <button type="button" class="directory-trigger" data-directory-trigger aria-expanded="false" aria-controls="site-directory" hidden><span class="directory-icon" aria-hidden="true"></span>目录</button>
+  <dialog class="image-viewer" aria-labelledby="viewer-title">
+    <header>
+      <h2 id="viewer-title">图片预览</h2>
+      <button type="button" class="button ghost" data-viewer-zoom aria-pressed="false">放大</button>
+      <form method="dialog"><button type="submit" class="button light" autofocus>关闭</button></form>
+    </header>
+    <div class="image-viewer-body" tabindex="0" aria-label="可滚动图片区域"><img alt=""></div>
+  </dialog>
+</body>
+</html>

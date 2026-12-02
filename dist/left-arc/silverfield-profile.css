@@ -1,0 +1,117 @@
+.profile-stage {
+  --profile-x: 0px;
+  --profile-y: 0px;
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  min-height: clamp(34rem, 59vw, 48rem);
+  overflow: clip;
+  border: 1px solid #aaaec84d;
+  border-radius: .35rem;
+  background: #07080d;
+}
+.profile-stage-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(ellipse at 49% 90%, #596c8c45, transparent 59%),
+    linear-gradient(164deg, #252d3a68, transparent 36%), #07080d;
+}
+.profile-stage-ambient::after {
+  content: "";
+  position: absolute;
+  inset: 9% 4% 11%;
+  border-block: 1px solid #a3b5d027;
+  background: linear-gradient(transparent 72%, #a8b3df16 72%, transparent 72.4%);
+}
+.profile-stage-wordmark {
+  position: absolute;
+  z-index: -1;
+  top: 4%;
+  width: 100%;
+  text-align: center;
+  color: #cfd9ee47;
+  font-family: "Archivo Black", Impact, "Arial Black", sans-serif;
+  font-size: clamp(3.6rem, 17cqi, 13rem);
+  font-weight: 950;
+  line-height: .93;
+  letter-spacing: -.055em;
+  white-space: nowrap;
+  transform: translate(calc(var(--profile-x) * -.45), calc(var(--profile-y) * -.4));
+  transition: transform .5s cubic-bezier(.2,.8,.2,1);
+}
+.profile-screen {
+  position: absolute;
+  isolation: isolate;
+  inset: 12% auto 8% 50%;
+  translate: -50% 0;
+  width: min(48%, 33rem);
+  overflow: hidden;
+  border: 1px solid #7e8aa377;
+  border-radius: 3% / 2%;
+  box-shadow: 0 0 0 .45rem #08090f, 0 0 0 .5rem #8590a348, 0 1rem 4rem #01010490;
+  background: #0b0914;
+}
+.profile-screen-signal {
+  position: absolute;
+  inset: -12%;
+  background:
+    radial-gradient(ellipse 14% 42% at 23% 48%, #f7bcea 0 50%, #c371fb 61%, #2b49c174 70%, transparent 81%),
+    radial-gradient(ellipse 13% 41% at 77% 47%, #b1dcff 0 50%, #829bfa 61%, #7736cc75 71%, transparent 83%),
+    radial-gradient(ellipse 32% 42% at 50% 46%, #dfb8ff 0 42%, #8e7edc 67%, transparent 78%);
+  filter: blur(15px);
+}
+.profile-stage-portrait {
+  position: absolute;
+  inset: 8% 0 0;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+  transform: translate(var(--profile-x), var(--profile-y));
+  transition: transform .5s cubic-bezier(.2,.8,.2,1);
+}
+.profile-stage-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 .25rem 1rem #08081d9e) drop-shadow(.15rem 0 0 #738bff4f);
+  mask-image: linear-gradient(#000 86%, transparent);
+}
+.profile-screen-glass {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(180deg, #0c0b1868 0 1px, transparent 1px 4px), radial-gradient(ellipse at center, transparent 42%, #030408c4 100%);
+  opacity: .77;
+}
+.profile-stage.is-signaling .profile-screen { animation: profile-signal-in .72s cubic-bezier(.2,.7,.23,1) both; }
+@keyframes profile-signal-in {
+  0% { clip-path: inset(48% 0); filter: brightness(1.85); }
+  30% { clip-path: inset(19% 0); filter: brightness(1.28); }
+  100% { clip-path: inset(0); filter: brightness(1); }
+}
+.profile-stage-intro, .profile-pass {
+  position: absolute;
+  z-index: 1;
+  padding: .85rem;
+  background: linear-gradient(125deg, #131827f5, #0a0b13e8);
+  border-top: 1px solid #aab9d07d;
+  border-bottom: 1px solid #9ca9bf33;
+}
+.profile-stage-intro { bottom: 10%; left: 3.25%; width: min(29%, 18rem); }
+.profile-stage-intro h2 { margin: .25rem 0 .48rem; font-size: clamp(1.65rem, 4cqi, 3.15rem); }
+.profile-stage-intro .profile-lede { color: #d8dbea; font-size: clamp(.79rem, 1.31cqi, .98rem); }
+.profile-pass { top: 23%; right: 3.25%; width: min(29%, 17.5rem); margin: 0; }
+.profile-pass > div + div { margin-top: .65rem; padding-top: .65rem; border-top: 1px solid #aab9d040; }
+.profile-pass dt { color: #d9ddf6; font-size: .84rem; font-weight: 700; }
+.profile-pass dd { margin: .21rem 0 0; color: #babdd0; font-size: clamp(.73rem, 1.22cqi, .89rem); }
+@container (max-width: 38rem) {
+  .profile-stage { min-height: auto; }
+  .profile-screen { position: relative; inset: auto; translate: none; width: min(77%, 25rem); height: clamp(16rem, 82cqi, 31rem); margin: clamp(3.2rem, 16cqi, 6.2rem) auto 1.25rem; }
+  .profile-stage-intro, .profile-pass { position: relative; inset: auto; width: auto; margin: .65rem .85rem .85rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .profile-stage-wordmark, .profile-stage-portrait { transform: none; transition: none; }
+  .profile-stage.is-signaling .profile-screen { animation: none; }
+}
