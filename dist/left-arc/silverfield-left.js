@@ -66,6 +66,8 @@
       requestAnimationFrame(() => {
         if (current !== node) return
         const target = anchor === node.id ? stage : document.getElementById(anchor)
+        const disclosure = target?.closest('.case-disclosure')
+        if (disclosure) disclosure.open = true
         target?.scrollIntoView({ block: 'start', behavior: reduce.matches ? 'instant' : 'smooth' })
       })
     }
