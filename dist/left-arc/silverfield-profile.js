@@ -8,32 +8,50 @@
       reveal.unobserve(entry.target)
     }
   }, { threshold: .2 })
-  let scrollFrame = 0
-  function updateDepth() {
-    scrollFrame = 0
-    for (const stage of stages) {
-      if (reduce.matches) {
-        stage.style.removeProperty('--profile-scroll')
-        continue
-      }
+  for (const stage of stages) {
+    let frame = 0
+    let previousTop
+    let angle = 0
+    let velocity = 0
+    let previousTime
+
+    function updateDepth(time) {
+      frame = 0
       const rect = stage.getBoundingClientRect()
       const viewport = window.innerHeight
-      if (!rect.height || rect.bottom < 0 || rect.top > viewport) continue
+      const travel = previousTop === undefined ? 0 : previousTop - rect.top
+      previousTop = rect.top
+      const hanging = stage.classList.contains('is-hanging')
+      stage.classList.toggle('is-hanging', hanging ? rect.top < viewport * .9 : rect.top < viewport * .75)
+      if (reduce.matches || rect.bottom < 0 || rect.top > viewport) {
+        angle = velocity = 0
+        stage.style.removeProperty('--profile-scroll')
+        stage.style.removeProperty('--key-swing')
+        return
+      }
+
       const progress = (viewport - rect.top) / (viewport + rect.height)
       stage.style.setProperty('--profile-scroll', `${(progress - .5) * 64}px`)
+      const step = Math.min(2, (time - (previousTime ?? time - 16)) / 16.67)
+      previousTime = time
+      velocity += Math.max(-2.5, Math.min(2.5, travel * .065)) - angle * .075 * step
+      velocity *= Math.pow(.88, step)
+      angle = Math.max(-12, Math.min(12, angle + velocity * step))
+      if (Math.abs(angle) + Math.abs(velocity) < .04) angle = velocity = 0
+      stage.style.setProperty('--key-swing', `${angle}deg`)
+      if (angle || velocity) scheduleDepth()
     }
-  }
 
-  function scheduleDepth() {
-    if (!scrollFrame) scrollFrame = requestAnimationFrame(updateDepth)
-  }
+    function scheduleDepth() {
+      if (!frame) frame = requestAnimationFrame(updateDepth)
+    }
 
-  window.addEventListener('scroll', scheduleDepth, { passive: true })
-  window.addEventListener('resize', scheduleDepth, { passive: true })
-  reduce.addEventListener('change', scheduleDepth)
-  scheduleDepth()
+    window.addEventListener('scroll', scheduleDepth, { passive: true })
+    window.addEventListener('resize', scheduleDepth, { passive: true })
+    reduce.addEventListener('change', scheduleDepth)
+    new ResizeObserver(scheduleDepth).observe(document.querySelector('main'))
+    scheduleDepth()
 
-  for (const stage of stages) {
     const keychain = stage.querySelector('[data-profile-keys]')
     const keys = [...keychain.querySelectorAll('button')]
     const panels = keys.map(key => document.getElementById(key.getAttribute('aria-controls')))
@@ -41,11 +59,11 @@
       keys.forEach((key, index) => {
         const active = key === selected
         key.setAttribute('aria-pressed', String(active))
-        panels[index].hidden = !active
+        panels[index].classList.toggle('is-highlighted', active)
       })
     }
     keys.forEach(key => key.addEventListener('click', () => selectKey(key)))
-    selectKey(keys[0])
+    selectKey(null)
     keychain.hidden = false
     reveal.observe(stage)
     stage.addEventListener('pointermove', event => {
