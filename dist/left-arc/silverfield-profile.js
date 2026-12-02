@@ -22,7 +22,12 @@
       const travel = previousTop === undefined ? 0 : previousTop - rect.top
       previousTop = rect.top
       const hanging = stage.classList.contains('is-hanging')
-      stage.classList.toggle('is-hanging', hanging ? rect.top < viewport * .9 : rect.top < viewport * .75)
+      // Start reeling in while the ring is still comfortably inside the viewport.
+      if (hanging && travel < 0 && rect.top > viewport * .52) {
+        stage.classList.remove('is-hanging')
+      } else if (!hanging && rect.bottom > 0 && (rect.top < viewport * .52 || (travel > 0 && rect.top < viewport * .68))) {
+        stage.classList.add('is-hanging')
+      }
       if (reduce.matches || rect.bottom < 0 || rect.top > viewport) {
         angle = velocity = 0
         stage.style.removeProperty('--profile-scroll')
