@@ -34,6 +34,19 @@
   scheduleDepth()
 
   for (const stage of stages) {
+    const keychain = stage.querySelector('[data-profile-keys]')
+    const keys = [...keychain.querySelectorAll('button')]
+    const panels = keys.map(key => document.getElementById(key.getAttribute('aria-controls')))
+    function selectKey(selected) {
+      keys.forEach((key, index) => {
+        const active = key === selected
+        key.setAttribute('aria-pressed', String(active))
+        panels[index].hidden = !active
+      })
+    }
+    keys.forEach(key => key.addEventListener('click', () => selectKey(key)))
+    selectKey(keys[0])
+    keychain.hidden = false
     reveal.observe(stage)
     stage.addEventListener('pointermove', event => {
       if (reduce.matches || event.pointerType !== 'mouse') return
