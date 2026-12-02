@@ -82,14 +82,3 @@
   .left-arc.is-reading .left-arc-header-title { position: static; grid-column: 1 / -1; grid-row: 2; justify-self: center; }
   .left-arc.is-reading .header-inner nav { grid-column: 1 / -1; grid-row: 3; width: 100%; justify-content: space-between; }
 }
-
-@media screen {
-  .left-arc .field-rail {
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
-  }
-}
-@container portfolio (max-width: 45rem) {
-  .left-arc .field-rail {
-    mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
-  }
-}
