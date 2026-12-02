@@ -159,7 +159,7 @@
   border-top-color: #f4f9fd;
   border-left-color: #dae3eb;
   border-radius: 1.2rem 1.2rem .35rem .35rem;
-  box-shadow: inset 1px 0 #536372, 1px 1px 2px #101622;
+  box-shadow: inset 1px 0 #536372, inset -1px 0 #fff9, 1px 1px 2px #101622, -1px 0 #e4edf4;
 }
 .profile-keychain-hardware::before {
   content: "";
@@ -190,8 +190,8 @@
   width: 0;
 }
 .profile-key {
-  --tag-angle: 31deg;
-  --tag-surface: linear-gradient(140deg, #ffef83, #e9b927 64%, #af790c);
+  --tag-angle: 34deg;
+  --tag-surface: transparent;
   position: absolute;
   top: 1.65rem;
   left: calc(var(--tag-width) / -2);
@@ -211,15 +211,36 @@
   transform-origin: 50% -1.65rem;
   transition: transform .4s cubic-bezier(.2,.75,.25,1), box-shadow .25s;
 }
+.profile-key:first-child {
+  border-color: transparent;
+  box-shadow: none;
+  filter: drop-shadow(2px 4px 0 #9b6e08) drop-shadow(3px 7px 8px #0008);
+}
+.profile-key:first-child::after {
+  content: "";
+  position: absolute;
+  inset: 0 -.31rem;
+  border-radius: .48rem;
+  clip-path: polygon(46% 0, 53% 0, 100% 91%, 98% 97%, 3% 100%, 0 93%);
+  background:
+    radial-gradient(ellipse at 55% 66%, transparent 33%, #9e71064d 34%, transparent 36%),
+    linear-gradient(155deg, #fff7a3, #ffdc36 37%, #f3c20a 73%, #dba006);
+}
 .profile-key:nth-child(2) {
-  --tag-angle: 1deg;
-  --tag-surface: linear-gradient(140deg, #f5fbffec, #9dbbd2be 66%, #7696b1d6);
-  border-radius: .35rem;
+  --tag-angle: -2deg;
+  --tag-surface:
+    linear-gradient(104deg, #ffffff8c, transparent 16% 72%, #ebf9ff88 78%, transparent 88%),
+    linear-gradient(145deg, #d8eef3ae, #89aec88f 65%, #6e91a3b3);
+  border: 2px solid #dceefaad;
+  border-radius: .25rem .25rem .55rem .35rem;
+  box-shadow: inset 2px 0 #f4fcff94, inset -2px -2px #58829c77, 3px 4px 0 #527084, 4px 8px 14px #0009;
 }
 .profile-key:nth-child(3) {
-  --tag-angle: -31deg;
-  --tag-surface: linear-gradient(155deg, #f9faf6, #b5b9ba 76%, #e4ebef);
-  border-radius: 1.2rem 1.2rem .45rem .45rem;
+  --tag-angle: -35deg;
+  --tag-surface:
+    linear-gradient(0deg, #acb5bd88 0 2%, transparent 2% 6%, #a1a9b255 6% 8%, transparent 8% 12%, #b0bac666 12% 14%, transparent 14%),
+    linear-gradient(155deg, #fbfcfa, #d6dde2 52%, #a6afb7);
+  border-radius: .65rem .65rem 1.5rem 1.5rem;
 }
 .profile-key::before {
   content: "";
@@ -235,12 +256,17 @@
 }
 .profile-key span {
   position: absolute;
-  inset: auto 0 18%;
+  inset: auto 0 20%;
+  z-index: 1;
   text-align: center;
 }
 .profile-key[aria-pressed="true"] {
   z-index: 1;
   box-shadow: inset 0 0 0 2px #fff9, 0 0 0 2px #d9ccfa, 4px 9px 18px #000a;
+}
+.profile-key:first-child[aria-pressed="true"] {
+  box-shadow: none;
+  filter: drop-shadow(2px 4px 0 #9b6e08) drop-shadow(0 0 5px #ffe56c8c);
 }
 .profile-key:hover, .profile-key:focus-visible {
   z-index: 2;
