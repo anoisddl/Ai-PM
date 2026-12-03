@@ -245,9 +245,7 @@
   .profile-charm {
     rotate: calc(var(--rest) + var(--key-swing, 0deg) * var(--response));
   }
-  .profile-keychain-pendant:has(.profile-key:nth-child(1):is(:hover,:focus-visible)) .profile-charm-left,
-  .profile-keychain-pendant:has(.profile-key:nth-child(2):is(:hover,:focus-visible)) .profile-charm-center,
-  .profile-keychain-pendant:has(.profile-key:nth-child(3):is(:hover,:focus-visible)) .profile-charm-right {
+  .profile-charm.is-swinging {
     animation: profile-charm-swing 1.1s cubic-bezier(.26,.7,.38,1);
   }
   .profile-charm-center { --swing: 14deg; }

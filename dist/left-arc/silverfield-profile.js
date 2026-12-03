@@ -67,7 +67,25 @@
         panels[index].classList.toggle('is-highlighted', active)
       })
     }
-    keys.forEach(key => key.addEventListener('click', () => selectKey(key)))
+    const charms = keychain.querySelectorAll('.profile-charm')
+    keys.forEach((key, index) => {
+      const charm = charms[index]
+      function swing() {
+        if (!reduce.matches) charm.classList.add('is-swinging')
+      }
+      function finishSwing() {
+        charm.classList.remove('is-swinging')
+      }
+      key.addEventListener('click', () => selectKey(key))
+      key.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse') swing()
+      })
+      key.addEventListener('focus', () => {
+        if (key.matches(':focus-visible')) swing()
+      })
+      charm.addEventListener('animationend', finishSwing)
+      charm.addEventListener('animationcancel', finishSwing)
+    })
     selectKey(null)
     keychain.hidden = false
     reveal.observe(stage)
