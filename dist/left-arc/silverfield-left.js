@@ -1,8 +1,7 @@
 (() => {
   if (!document.documentElement.classList.contains('left-arc')) return
   const ids = ['orae', 'amap', 'arivo', 'boardgame']
-  const nodes = ids.map(id => document.getElementById(id))
-  const about = document.getElementById('about')
+  const nodes = [...ids, 'about'].map(id => document.getElementById(id))
   const stage = document.querySelector('.field-hero')
   const reader = stage.querySelector('[data-left-arc-reader]')
   const content = reader.querySelector('[data-left-arc-content]')
@@ -92,10 +91,6 @@
     const target = document.getElementById(hash)
     const node = target && nodes.find(item => item === target || item.contains(target))
     if (node) show(node, hash)
-    else if (target && about.contains(target) && current) {
-      close()
-      target.scrollIntoView({ block: 'start' })
-    }
   }
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -116,7 +111,6 @@
       try { anchor = decodeURIComponent(link.hash.slice(1)) } catch { return }
       const target = document.getElementById(anchor)
       const node = target && nodes.find(item => item === target || item.contains(target))
-      if (!node && target && about.contains(target) && current) close()
       if (!node) return
       event.preventDefault()
       if (location.hash !== link.hash) history.pushState(null, '', link.hash)
