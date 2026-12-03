@@ -214,9 +214,9 @@
 .profile-key:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 @keyframes profile-key-drop {
   0% { transform: translateY(-26rem); animation-timing-function: cubic-bezier(.52,.04,.85,.5); }
-  55% { transform: translateY(.65rem); animation-timing-function: ease-out; }
-  71% { transform: translateY(-.48rem); animation-timing-function: ease-in-out; }
-  85% { transform: translateY(.16rem); animation-timing-function: ease-out; }
+  55% { transform: translateY(.55rem); animation-timing-function: ease-out; }
+  71% { transform: translateY(-.22rem); animation-timing-function: ease-in-out; }
+  85% { transform: translateY(.06rem); animation-timing-function: ease-out; }
   100% { transform: none; }
 }
 .profile-charm {

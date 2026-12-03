@@ -39,9 +39,9 @@
       stage.style.setProperty('--profile-scroll', `${(progress - .5) * 64}px`)
       const step = Math.min(2, (time - (previousTime ?? time - 16)) / 16.67)
       previousTime = time
-      velocity += Math.max(-2.5, Math.min(2.5, travel * .065)) - angle * .075 * step
-      velocity *= Math.pow(.88, step)
-      angle = Math.max(-12, Math.min(12, angle + velocity * step))
+      velocity += Math.max(-1.1, Math.min(1.1, travel * .025)) - angle * .055 * step
+      velocity *= Math.pow(.72, step)
+      angle = Math.max(-5, Math.min(5, angle + velocity * step))
       if (Math.abs(angle) + Math.abs(velocity) < .04) angle = velocity = 0
       stage.style.setProperty('--key-swing', `${angle}deg`)
       if (angle || velocity) scheduleDepth()
