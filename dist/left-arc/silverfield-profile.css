@@ -42,26 +42,25 @@
   transform: translate(calc(var(--profile-x) * -.45), calc(var(--profile-y) * -.4));
   transition: transform .5s cubic-bezier(.2,.8,.2,1);
 }
-.profile-screen {
+.profile-portrait {
   position: absolute;
   isolation: isolate;
   inset: 12% auto 8% 50%;
   translate: -50% 0;
   width: min(48%, 33rem);
-  overflow: hidden;
-  border: 1px solid #7e8aa377;
-  border-radius: 3% / 2%;
-  box-shadow: 0 0 0 .45rem #08090f, 0 0 0 .5rem #8590a348, 0 1rem 4rem #01010490;
-  background: #0b0914;
+  margin: 0;
+  pointer-events: none;
 }
-.profile-screen-signal {
+.profile-portrait-glow {
   position: absolute;
-  inset: -12%;
+  inset: -8% -14% 0;
   background:
+    radial-gradient(ellipse 4% 14% at 13% 48%, #ede1ffa8 12%, #b192fc85 52%, transparent 86%),
+    radial-gradient(ellipse 4% 13% at 87% 46%, #ebd1ffbc 12%, #91a3ff9c 52%, transparent 86%),
     radial-gradient(ellipse 14% 42% at 23% 48%, #f7bcea 0 50%, #c371fb 61%, #2b49c174 70%, transparent 81%),
     radial-gradient(ellipse 13% 41% at 77% 47%, #b1dcff 0 50%, #829bfa 61%, #7736cc75 71%, transparent 83%),
     radial-gradient(ellipse 32% 42% at 50% 46%, #dfb8ff 0 42%, #8e7edc 67%, transparent 78%);
-  filter: blur(15px);
+  filter: blur(clamp(5px, 1.15cqi, 14px));
   transform: translateY(calc(var(--profile-scroll) * -.35));
 }
 .profile-stage-portrait {
@@ -82,19 +81,12 @@
   filter: drop-shadow(0 .25rem 1rem #08081d9e) drop-shadow(.15rem 0 0 #738bff4f);
   mask-image: linear-gradient(#000 86%, transparent);
 }
-.profile-screen-glass {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: repeating-linear-gradient(180deg, #0c0b1868 0 1px, transparent 1px 4px), radial-gradient(ellipse at center, transparent 42%, #030408c4 100%);
-  opacity: .77;
-}
-.profile-stage.is-signaling .profile-screen {
+.profile-stage.is-signaling .profile-portrait {
   animation: profile-signal-in 1.1s cubic-bezier(.22,.7,.23,1) both;
 }
 @keyframes profile-signal-in {
-  from { clip-path: inset(18% 0 0); opacity: .2; transform: translateY(1.5rem) scale(.96); }
-  to { clip-path: inset(0); opacity: 1; transform: none; }
+  from { opacity: .2; transform: translateY(1.5rem) scale(.96); }
+  to { opacity: 1; transform: none; }
 }
 .profile-stage-intro, .profile-pass {
   position: absolute;
@@ -113,12 +105,12 @@
 .profile-pass dd { margin: .21rem 0 0; color: #babdd0; font-size: clamp(.73rem, 1.22cqi, .89rem); }
 @container (max-width: 38rem) {
   .profile-stage { min-height: auto; }
-  .profile-screen { position: relative; inset: auto; translate: none; width: min(77%, 25rem); height: clamp(16rem, 82cqi, 31rem); margin: clamp(3.2rem, 16cqi, 6.2rem) auto 1.25rem; }
+  .profile-portrait { position: relative; inset: auto; translate: none; width: min(77%, 25rem); height: clamp(16rem, 82cqi, 31rem); margin: clamp(3.2rem, 16cqi, 6.2rem) auto 1.25rem; }
   .profile-stage-intro, .profile-pass { position: relative; inset: auto; width: auto; margin: .65rem .85rem .85rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .profile-stage-wordmark, .profile-stage-portrait, .profile-screen-signal { translate: none; transform: none; transition: none; }
-  .profile-stage.is-signaling .profile-screen { animation: none; }
+  .profile-stage-wordmark, .profile-stage-portrait, .profile-portrait-glow { translate: none; transform: none; transition: none; }
+  .profile-stage.is-signaling .profile-portrait { animation: none; }
 }
 
 .profile-keychain {
