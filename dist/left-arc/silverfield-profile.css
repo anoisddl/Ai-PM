@@ -81,6 +81,7 @@
   place-items: center;
   pointer-events: none;
 }
+.profile-stage-portrait[hidden] { display: none; }
 .profile-stage-portrait img {
   width: min(82%, 28rem);
   height: 100%;
@@ -93,7 +94,7 @@
 }
 /* Four stages: signal line, lens, scanned lobes, soft afterglow. */
 .profile-portrait {
-  --profile-opening: 2.1s;
+  --profile-opening: 3.15s;
   --profile-opening-ease: cubic-bezier(.36,.1,.24,1);
   --profile-glow-outset: -39%;
 }
@@ -102,8 +103,10 @@
   position: absolute;
   inset: 4% var(--profile-glow-outset);
   z-index: -1;
-  background: radial-gradient(ellipse at center, #ffc9ff 0%, #c172ff 35%, #6b5fff 54%, transparent 72%);
-  clip-path: ellipse(50% 35%);
+  background:
+    repeating-linear-gradient(0deg, #2f1d9c1e 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse closest-side, #ffd0ff 4%, #d888fa 42%, #9753ff 67%, #5035ef 85%, transparent 100%);
+  mask-image: radial-gradient(ellipse closest-side, #000 64%, transparent 100%);
   opacity: 0;
 }
 .profile-portrait::after {
@@ -113,7 +116,9 @@
   height: 2px;
   translate: 0 -50%;
   background: linear-gradient(90deg, transparent, #6fd3ff 23%, #ffdbff 49%, #fff 50%, #c7a4ff 64%, transparent);
-  box-shadow: 0 0 9px #b56cf5;
+  box-shadow: 0 0 6px #8a7cff, 0 0 14px #ec76ff;
+  background-size: 100% 100%;
+  border-radius: 50%;
   opacity: 0;
 }
 .profile-stage.is-signaling .profile-portrait::before {
@@ -140,42 +145,48 @@
   animation: profile-afterglow var(--profile-opening) ease-out both;
 }
 @keyframes profile-afterglow {
-  0%, 62% { opacity: 0; }
+  0%, 77% { opacity: 0; }
   100% { opacity: .82; }
 }
 .profile-stage.is-signaling .profile-energy-scan {
   animation: profile-scan-settle var(--profile-opening) linear both;
 }
-.profile-energy-scan { opacity: .32; }
+.profile-energy-scan { opacity: .22; }
+.profile-scan-breaks { opacity: 0; }
+.profile-stage.is-signaling .profile-scan-breaks {
+  animation: profile-scan-breaks var(--profile-opening) steps(1, end) both;
+}
+@keyframes profile-scan-breaks {
+  0%, 47%, 58%, 67%, 76%, 100% { opacity: 0; }
+  43%, 55%, 64%, 72% { opacity: .85; }
+}
 @keyframes profile-lens-open {
-  0%, 22% { opacity: 0; transform: scale(1.08, .035); }
-  31% { opacity: .92; transform: scale(1.04, .14); }
-  46% { opacity: .98; transform: scale(1, .43); }
-  73%, 100% { opacity: 0; transform: scale(.99, .68); }
+  0% { opacity: 0; transform: scale(1.1, .075); }
+  5%, 20% { opacity: .85; transform: scale(1.1, .105); }
+  43%, 48% { opacity: 1; transform: scale(1, .32); }
+  67%, 100% { opacity: 0; transform: scale(.98, .52); }
 }
 @keyframes profile-halo-open {
-  0%, 33% { opacity: 0; transform: scaleY(.04); }
-  46% { opacity: .22; transform: scaleY(.32); }
-  79% { opacity: 1; transform: scaleY(.96); }
-  100% { opacity: 1; transform: none; }
+  0%, 38% { opacity: 0; transform: scaleY(.18); }
+  48% { opacity: .22; transform: scaleY(.31); }
+  70% { opacity: 1; transform: scaleY(.96); }
+  79%, 100% { opacity: 1; transform: none; }
 }
 @keyframes profile-portrait-open {
   0%, 22% { opacity: 0; clip-path: inset(49% 0); }
-  31% { opacity: .21; clip-path: inset(46% 0); }
-  46% { opacity: .59; clip-path: inset(35% 0); }
-  79% { opacity: 1; clip-path: inset(2% 0); }
-  100% { opacity: 1; clip-path: inset(0); }
+  48% { opacity: .59; clip-path: inset(35% 0); }
+  79%, 100% { opacity: 1; clip-path: inset(0); }
 }
 @keyframes profile-flare-out {
-  0% { opacity: 0; transform: scaleX(.94); }
-  5%, 22% { opacity: 1; transform: scaleX(.94); }
-  46% { opacity: .82; transform: scaleX(1); }
-  70%, 100% { opacity: 0; transform: scaleX(1); }
+  0% { opacity: 0; transform: scaleX(.96); }
+  5%, 20% { opacity: 1; transform: scaleX(.96); }
+  46%, 48% { opacity: .82; transform: scaleX(1); }
+  66%, 100% { opacity: 0; transform: scaleX(1); }
 }
 @keyframes profile-scan-settle {
-  0%, 46% { opacity: .45; }
-  74%, 81% { opacity: .82; }
-  100% { opacity: .32; }
+  0%, 48% { opacity: .45; }
+  69%, 79% { opacity: .9; }
+  100% { opacity: .22; }
 }
 .profile-stage-intro, .profile-pass {
   position: absolute;
@@ -202,7 +213,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .profile-stage-wordmark, .profile-stage-portrait, .profile-portrait-glow { translate: none; transform: none; transition: none; }
-  .profile-stage.is-signaling :is(.profile-portrait-glow, .profile-stage-portrait, .profile-energy-scan),
+  .profile-stage.is-signaling :is(.profile-portrait-glow, .profile-stage-portrait, .profile-energy-scan, .profile-scan-breaks),
   .profile-stage.is-signaling .profile-portrait-glow::before,
   .profile-stage.is-signaling .profile-portrait::before,
   .profile-stage.is-signaling .profile-portrait::after { animation: none; }
