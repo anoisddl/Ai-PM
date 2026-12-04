@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="amap-prototype.css">
   <link rel="stylesheet" href="silverfield.css">
   <link rel="stylesheet" href="silverfield-left.css">
-  <link rel="stylesheet" href="silverfield-profile.css?v=halo-study">
+  <link rel="stylesheet" href="silverfield-profile.css?v=portrait-backlight">
   <script src="silverfield-particles.js" defer></script>
   <script src="silverfield.js" defer></script>
   <script src="interactions.js" defer></script>
@@ -157,6 +157,10 @@
                   <stop offset=".74" stop-color="#b6c9ff" stop-opacity=".82" />
                   <stop offset="1" stop-color="#8b68ff" stop-opacity=".2" />
                 </radialGradient>
+                <radialGradient id="profile-cool-light" cx="72%" cy="22%" r="42%">
+                  <stop stop-color="#b7edff" stop-opacity=".85" />
+                  <stop offset="1" stop-color="#8ecbff" stop-opacity="0" />
+                </radialGradient>
                 <filter id="profile-energy-blur" x="-20%" y="-30%" width="140%" height="160%">
                   <feGaussianBlur stdDeviation="25" />
                 </filter>
@@ -168,6 +172,7 @@
               </defs>
               <use class="profile-energy-halo" href="#profile-energy-shape" />
               <use class="profile-energy-body" href="#profile-energy-shape" />
+              <use href="#profile-energy-shape" fill="url(#profile-cool-light)" />
               <use class="profile-energy-outline-crisp" href="#profile-energy-shape" />
               <use class="profile-energy-scan" href="#profile-energy-shape" fill="url(#profile-scanlines)" />
               <g class="profile-scan-breaks" fill="none" stroke-width="3">
@@ -176,7 +181,7 @@
               </g>
             </svg>
           </div>
-          <div class="profile-stage-portrait" hidden><img src="assets/profile-cutout-compact.webp" width="760" height="1164" decoding="async" alt="李彤彤的个人照片"></div>
+          <div class="profile-stage-portrait"><img src="assets/profile-cutout-compact.webp" width="760" height="1164" decoding="async" alt="李彤彤的个人照片"></div>
         </figure>
         <div class="profile-stage-intro">
           <p class="eyebrow">个人介绍</p>

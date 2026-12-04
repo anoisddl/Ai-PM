@@ -46,7 +46,7 @@
 }
 .profile-portrait-glow {
   position: absolute;
-  inset: 0 -39%;
+  inset: 2% var(--profile-glow-outset);
   z-index: -1;
   transform-origin: 50% 50%;
   pointer-events: none;
@@ -69,21 +69,22 @@
 .profile-energy-outline-crisp {
   fill: none;
   stroke: #72dfff;
-  stroke-width: 3;
-  opacity: .88;
+  stroke-width: 2;
+  opacity: .64;
   filter: none;
   vector-effect: non-scaling-stroke;
 }
 .profile-stage-portrait {
+  --portrait-width: min(82%, 28rem);
+  isolation: isolate;
   position: absolute;
   inset: 4% 0;
   display: grid;
   place-items: center;
   pointer-events: none;
 }
-.profile-stage-portrait[hidden] { display: none; }
 .profile-stage-portrait img {
-  width: min(82%, 28rem);
+  width: var(--portrait-width);
   height: 100%;
   object-fit: contain;
   object-position: center;
@@ -92,11 +93,27 @@
   box-shadow: none;
   mask-image: linear-gradient(#000 86%, transparent);
 }
+/* Match the photo alpha so the colored spill lights hair and shoulders only. */
+.profile-stage-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: var(--portrait-width);
+  margin-inline: auto;
+  background:
+    radial-gradient(ellipse at 23% 31%, #ff70ca8c, transparent 31%),
+    radial-gradient(ellipse at 86% 38%, #94d2ff92, transparent 33%),
+    radial-gradient(ellipse at 76% 72%, #6c82ff7d, transparent 39%);
+  mix-blend-mode: screen;
+  mask: url("assets/profile-cutout-compact.webp") center / contain no-repeat,
+    linear-gradient(#000 79%, transparent);
+  mask-composite: intersect;
+}
 /* Four stages: signal line, lens, scanned lobes, soft afterglow. */
 .profile-portrait {
   --profile-opening: 3.15s;
   --profile-opening-ease: cubic-bezier(.36,.1,.24,1);
-  --profile-glow-outset: -39%;
+  --profile-glow-outset: -25%;
 }
 .profile-portrait::before {
   content: "";
@@ -206,9 +223,9 @@
 @container (max-width: 38rem) {
   .profile-stage { min-height: auto; }
   .profile-portrait { position: relative; inset: auto; translate: none; width: min(77%, 25rem); height: clamp(16rem, 82cqi, 31rem); margin: clamp(3.2rem, 16cqi, 6.2rem) auto 1.25rem; }
-  .profile-portrait-glow { inset: 0 -24%; }
+  .profile-portrait-glow { inset-block: 0; }
   .profile-portrait { --profile-glow-outset: -24%; }
-  .profile-stage-portrait img { width: min(82%, 24rem); }
+  .profile-stage-portrait { --portrait-width: min(82%, 24rem); }
   .profile-stage-intro, .profile-pass { position: relative; inset: auto; width: auto; margin: .65rem .85rem .85rem; }
 }
 @media (prefers-reduced-motion: reduce) {
