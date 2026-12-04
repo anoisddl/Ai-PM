@@ -10,12 +10,12 @@
   <link rel="stylesheet" href="amap-prototype.css">
   <link rel="stylesheet" href="silverfield.css">
   <link rel="stylesheet" href="silverfield-left.css">
-  <link rel="stylesheet" href="silverfield-profile.css?v=layered-charms">
+  <link rel="stylesheet" href="silverfield-profile.css?v=scan-display">
   <script src="silverfield-particles.js" defer></script>
   <script src="silverfield.js" defer></script>
   <script src="interactions.js" defer></script>
   <script src="silverfield-left.js?v=about-reel" defer></script>
-  <script src="silverfield-profile.js?v=energy-replay" defer></script>
+  <script src="silverfield-profile.js?v=all-charms" defer></script>
   <script src="amap-prototype.js" defer></script>
   <script src="delivery.mjs" type="module"></script>
 </head>
@@ -168,20 +168,16 @@
                   <feGaussianBlur stdDeviation="25" />
                 </filter>
                 <path id="profile-energy-shape" d="M175 414 C144 449 111 387 108 294 C101 347 62 330 58 256 C55 182 94 145 115 195 C124 121 163 75 193 110 C222 30 280 28 308 106 C344 67 398 101 411 168 C434 151 466 151 489 168 C502 101 556 67 592 106 C620 28 678 30 707 110 C737 75 776 121 785 195 C806 145 845 182 842 256 C838 330 799 347 792 294 C789 387 756 449 725 414 C710 494 659 526 627 493 C613 559 552 572 530 535 C500 612 400 612 370 535 C348 572 287 559 273 493 C241 526 190 494 175 414 Z" />
-                <clipPath id="profile-energy-clip"><use href="#profile-energy-shape" /></clipPath>
+                <pattern id="profile-scanlines" patternUnits="userSpaceOnUse" width="4" height="4">
+                  <path d="M0 1h4" stroke="#4c238e" stroke-opacity=".23" />
+                  <path d="M0 2h4" stroke="#fff" stroke-opacity=".18" />
+                </pattern>
               </defs>
               <use class="profile-energy-halo" href="#profile-energy-shape" />
               <use class="profile-energy-body" href="#profile-energy-shape" />
               <use class="profile-energy-outline" href="#profile-energy-shape" />
               <use class="profile-energy-outline-crisp" href="#profile-energy-shape" />
-              <g clip-path="url(#profile-energy-clip)" class="profile-energy-scan">
-                <path d="M35 300 H865" />
-                <path d="M35 318 H865" />
-                <path d="M35 334 H865" />
-                <path d="M35 350 H865" />
-                <path d="M35 366 H865" />
-                <path d="M35 382 H865" />
-              </g>
+              <use class="profile-energy-scan" href="#profile-energy-shape" fill="url(#profile-scanlines)" />
               <path class="profile-energy-flare" d="M45 300 H855" />
               <g class="profile-energy-glitches">
                 <path d="M183 187h42m-22 9h26M655 220h39m-17 10h26M108 394h36m-19 8h26M738 390h39m-20 9h28" />
@@ -199,15 +195,28 @@
           <div class="profile-keychain-pendant" data-profile-keys role="group" aria-label="选择介绍内容" hidden>
             <div class="profile-keychain-art" aria-hidden="true">
               <span class="profile-keychain-ring"></span>
-              <span class="profile-charm profile-charm-left"></span>
-              <span class="profile-charm profile-charm-center"></span>
-              <span class="profile-charm-icons"></span>
-              <span class="profile-charm profile-charm-right"></span>
+              <span class="profile-charm profile-charm-left" data-charm="left"></span>
+              <span class="profile-charm profile-charm-center" data-charm="center"></span>
+              <div class="profile-charm-icons">
+                <span class="profile-charm profile-icon-codex" data-charm="codex"></span>
+                <span class="profile-charm profile-icon-ae" data-charm="ae"></span>
+                <span class="profile-charm profile-icon-ai" data-charm="ai"></span>
+                <span class="profile-charm profile-icon-figma" data-charm="figma"></span>
+                <span class="profile-charm profile-icon-pink" data-charm="pink"></span>
+                <span class="profile-charm profile-icon-cyan" data-charm="cyan"></span>
+              </div>
+              <span class="profile-charm profile-charm-right" data-charm="right"></span>
             </div>
             <div class="profile-keychain-tags">
-              <button type="button" class="profile-key" aria-controls="profile-education" aria-pressed="false" aria-label="教育"></button>
-              <button type="button" class="profile-key" aria-controls="profile-practice" aria-pressed="false" aria-label="实践"></button>
-              <button type="button" class="profile-key" aria-controls="profile-direction" aria-pressed="false" aria-label="方向"></button>
+              <button type="button" class="profile-key" data-key="left" aria-controls="profile-education" aria-pressed="false" aria-label="方块"></button>
+              <button type="button" class="profile-key" data-key="center" aria-controls="profile-practice" aria-pressed="false" aria-label="钥匙"></button>
+              <button type="button" class="profile-key" data-key="right" aria-controls="profile-direction" aria-pressed="false" aria-label="云朵"></button>
+              <button type="button" class="profile-key" data-key="figma" aria-controls="profile-practice" aria-pressed="false" aria-label="Figma"></button>
+              <button type="button" class="profile-key" data-key="codex" aria-controls="profile-direction" aria-pressed="false" aria-label="Codex"></button>
+              <button type="button" class="profile-key" data-key="ae" aria-controls="profile-practice" aria-pressed="false" aria-label="After Effects"></button>
+              <button type="button" class="profile-key" data-key="ai" aria-controls="profile-practice" aria-pressed="false" aria-label="Illustrator"></button>
+              <button type="button" class="profile-key" data-key="pink" aria-controls="profile-education" aria-pressed="false" aria-label="粉色星星"></button>
+              <button type="button" class="profile-key" data-key="cyan" aria-controls="profile-direction" aria-pressed="false" aria-label="蓝色星星"></button>
             </div>
           </div>
           <dl class="profile-pass" aria-label="个人经历与方向">

@@ -45,7 +45,7 @@
 .profile-portrait {
   position: absolute;
   isolation: isolate;
-  inset: 12% auto 8% 50%;
+  inset: 8% auto 8% 50%;
   translate: -50% 0;
   width: min(48%, 33rem);
   margin: 0;
@@ -53,9 +53,8 @@
 }
 .profile-portrait-glow {
   position: absolute;
-  inset: 2% -60% -1%;
+  inset: 0 -39%;
   z-index: -1;
-  translate: 0 calc(var(--profile-scroll) * -.35);
   transform-origin: 50% 50%;
   filter: drop-shadow(0 0 1.4rem #814bff85);
   pointer-events: none;
@@ -91,18 +90,14 @@
   filter: none;
   vector-effect: non-scaling-stroke;
 }
-.profile-energy-scan path {
-  fill: none;
-  stroke: #f7d7ff;
-  stroke-width: 2;
-  opacity: .18;
-}
+.profile-energy-scan { opacity: .76; }
 .profile-energy-flare {
   fill: none;
   stroke: url(#profile-energy-streak);
-  stroke-width: 8;
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
   opacity: 0;
-  filter: drop-shadow(0 0 12px #f07bff) drop-shadow(0 0 25px #58cfff);
+  filter: drop-shadow(0 0 5px #f07bff) drop-shadow(0 0 14px #58cfff);
 }
 .profile-energy-glitches {
   fill: none;
@@ -113,19 +108,19 @@
 }
 .profile-stage-portrait {
   position: absolute;
-  inset: 8% 0 0;
+  inset: 4% 0;
   display: grid;
-  justify-items: center;
+  place-items: center;
   pointer-events: none;
-  translate: 0 calc(var(--profile-scroll) * .56);
-  transform: translate(var(--profile-x), var(--profile-y));
-  transition: transform .5s cubic-bezier(.2,.8,.2,1);
 }
 .profile-stage-portrait img {
   width: min(82%, 28rem);
   height: 100%;
   object-fit: contain;
-  object-position: center bottom;
+  object-position: center;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
   filter: drop-shadow(0 .25rem 1rem #08081d9e) drop-shadow(.15rem 0 0 #738bff4f);
   mask-image: linear-gradient(#000 86%, transparent);
 }
@@ -143,8 +138,8 @@
 }
 @keyframes profile-energy-form {
   0% { opacity: 1; transform: scaleY(.012); filter: drop-shadow(0 0 .4rem #c76aff); }
-  13% { transform: scaleY(.045); }
-  34% { transform: scaleY(.31); }
+  13% { transform: scaleY(.065); }
+  34% { transform: scaleY(.29); }
   65% { transform: scaleY(1.08); filter: drop-shadow(0 0 2rem #a256ffb0) drop-shadow(0 0 1rem #53d9ff70); }
   78% { transform: scaleY(.96); }
   89%, 100% { transform: scaleY(1); filter: drop-shadow(0 0 1.4rem #814bff85); }
@@ -155,15 +150,16 @@
   52%, 100% { opacity: 0; }
 }
 @keyframes profile-energy-glitch {
-  0%, 31%, 42%, 58% { opacity: .8; }
-  33%, 44%, 60%, 100% { opacity: .08; }
+  0%, 31%, 42%, 58% { opacity: .8; transform: translateX(-9px); }
+  33%, 44%, 60% { opacity: .16; transform: translateX(11px); }
+  100% { opacity: 0; }
 }
 @keyframes profile-photo-resolve {
   0%, 57% { opacity: 0; clip-path: inset(48% 0 48%); filter: brightness(2.1) saturate(.35) drop-shadow(0 0 1rem #85dfff); }
-  69% { opacity: .24; clip-path: inset(36% 0 36%); }
+  69% { opacity: .32; clip-path: inset(32% 0 32%); transform: translateX(-4px); }
   78% { opacity: .84; clip-path: inset(0); filter: brightness(1.3) saturate(.8) drop-shadow(0 0 1rem #85dfff); }
-  82% { opacity: .52; }
-  88% { opacity: 1; filter: brightness(1.04) saturate(1) drop-shadow(0 .25rem 1rem #08081d9e) drop-shadow(.15rem 0 0 #738bff4f); }
+  82% { opacity: .56; transform: translateX(3px); }
+  88% { opacity: 1; transform: none; filter: brightness(1.04) saturate(1) drop-shadow(0 .25rem 1rem #08081d9e) drop-shadow(.15rem 0 0 #738bff4f); }
   100% { opacity: 1; clip-path: inset(0); filter: drop-shadow(0 .25rem 1rem #08081d9e) drop-shadow(.15rem 0 0 #738bff4f); }
 }
 .profile-stage-intro, .profile-pass {
@@ -267,14 +263,26 @@
 .profile-charm-left { clip-path: polygon(0 35%, 34% 35%, 32% 100%, 0 100%); transform-origin: 28% 35%; --rest: -19deg; --response: -.55; }
 .profile-charm-center { clip-path: polygon(34% 35%, 61% 35%, 61% 58%, 55% 68%, 53% 100%, 32% 100%); transform-origin: 47% 35%; --rest: 5deg; --response: -.8; }
 .profile-charm-right { clip-path: polygon(61% 35%, 100% 35%, 100% 100%, 53% 100%, 55% 68%, 61% 58%); transform-origin: 66% 35%; --rest: 20deg; --response: -.62; }
-.profile-keychain-art .profile-charm-icons {
+.profile-charm-icons {
+  position: absolute;
   inset: 12% 18% 16% 10%;
-  /* Only show the short chains and charms. The existing ring carries both sets. */
-  clip-path: inset(31% 0 0);
-  background-image: url("assets/profile-keychain-icons.webp");
   transform-origin: 54% 32%;
   rotate: calc(var(--key-swing, 0deg) * -.85);
 }
+.profile-charm-icons .profile-charm {
+  background-image: url("assets/profile-keychain-icons.webp");
+  transform-origin: var(--hinge) 34%;
+  --rest: 0deg;
+  --response: 0;
+  --swing: 8deg;
+}
+.profile-icon-figma { --hinge: 35%; clip-path: polygon(28% 31%, 38% 31%, 37% 41%, 38% 48%, 36% 58%, 27% 64%, 12% 64%, 12% 44%); }
+.profile-icon-codex { --hinge: 50%; clip-path: polygon(47% 34%, 55% 35%, 56% 58%, 58% 67%, 70% 70%, 72% 89%, 67% 96%, 40% 98%, 32% 86%, 38% 77%, 43% 73%, 45% 66%); }
+.profile-icon-ae { --hinge: 43%; clip-path: polygon(39% 35%, 47% 35%, 45% 56%, 43% 64%, 43% 73%, 39% 77%, 12% 77%, 13% 69%, 28% 61%, 36% 57%); }
+.profile-icon-ai { --hinge: 61%; clip-path: polygon(57% 31%, 62% 28%, 70% 36%, 73% 52%, 82% 53%, 86% 70%, 70% 71%, 58% 69%, 65% 58%, 64% 52%); }
+.profile-icon-pink { --hinge: 42%; clip-path: polygon(40% 32%, 44% 32%, 43% 45%, 42% 54%, 44% 59%, 42% 63%, 36% 63%, 35% 58%, 39% 53%, 36% 50%, 37% 38%); }
+.profile-icon-cyan { --hinge: 55%; clip-path: polygon(53% 31%, 57% 31%, 60% 41%, 63% 48%, 65% 54%, 65% 60%, 57% 60%, 57% 51%, 54% 45%); }
+.profile-charm.is-selected { filter: brightness(1.25) saturate(1.2); }
 
 .profile-key {
   position: absolute;
@@ -287,10 +295,23 @@
   font: inherit;
   cursor: pointer;
 }
-.profile-key:nth-child(1) { inset: 48% 63% 15% 11%; }
-.profile-key:nth-child(2) { inset: 53% 43% 3% 37%; }
-.profile-key:nth-child(3) { inset: 51% 12% 23% 57%; }
-.profile-key:focus-visible span { translate: 0 -.3rem; }
+.profile-key {
+  left: clamp(22px, var(--target-x), calc(100% - 22px));
+  top: var(--target-y);
+  translate: -50% -50%;
+  width: 16%;
+  height: 16%;
+}
+.profile-key[data-key="left"] { --target-x: 23%; --target-y: 67%; }
+.profile-key[data-key="center"] { --target-x: 41%; --target-y: 91%; }
+.profile-key[data-key="right"] { --target-x: 71%; --target-y: 66%; }
+.profile-key[data-key="figma"] { --target-x: 27%; --target-y: 47%; }
+.profile-key[data-key="codex"] { --target-x: 48%; --target-y: 72%; }
+.profile-key[data-key="ae"] { --target-x: 30%; --target-y: 63%; }
+.profile-key[data-key="ai"] { --target-x: 64%; --target-y: 58%; }
+.profile-key[data-key="pink"] { --target-x: 38%; --target-y: 55%; }
+.profile-key[data-key="cyan"] { --target-x: 55%; --target-y: 51%; }
+
 .profile-key:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 @keyframes profile-key-drop {
   0% { transform: translateY(-26rem); animation-timing-function: cubic-bezier(.52,.04,.85,.5); }

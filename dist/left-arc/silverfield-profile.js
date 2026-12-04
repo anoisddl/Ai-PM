@@ -63,22 +63,26 @@
     const keys = [...keychain.querySelectorAll('button')]
     const panels = keys.map(key => document.getElementById(key.getAttribute('aria-controls')))
     function selectKey(selected) {
+      const selectedPanel = selected && document.getElementById(selected.getAttribute('aria-controls'))
       keys.forEach((key, index) => {
         const active = key === selected
         key.setAttribute('aria-pressed', String(active))
-        panels[index].classList.toggle('is-highlighted', active)
+        panels[index].classList.toggle('is-highlighted', panels[index] === selectedPanel)
+        keychain.querySelector(`[data-charm="${key.dataset.key}"]`).classList.toggle('is-selected', active)
       })
     }
-    const charms = keychain.querySelectorAll('.profile-charm')
-    keys.forEach((key, index) => {
-      const charm = charms[index]
+    keys.forEach(key => {
+      const charm = keychain.querySelector(`[data-charm="${key.dataset.key}"]`)
       function swing() {
         if (!reduce.matches) charm.classList.add('is-swinging')
       }
       function finishSwing() {
         charm.classList.remove('is-swinging')
       }
-      key.addEventListener('click', () => selectKey(key))
+      key.addEventListener('click', () => {
+        selectKey(key.getAttribute('aria-pressed') === 'true' ? null : key)
+        swing()
+      })
       key.addEventListener('pointerenter', event => {
         if (event.pointerType === 'mouse') swing()
       })
