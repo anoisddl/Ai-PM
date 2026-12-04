@@ -98,10 +98,13 @@
     stage.addEventListener('pointermove', event => {
       if (reduce.matches || event.pointerType !== 'mouse') return
       const rect = stage.getBoundingClientRect()
+      const horizontal = (event.clientX - rect.left) / rect.width - .5
+      stage.style.setProperty('--mirror-pointer', `${horizontal * 5}deg`)
       stage.style.setProperty('--profile-x', `${(event.clientX - rect.left - rect.width / 2) / rect.width * 20}px`)
       stage.style.setProperty('--profile-y', `${(event.clientY - rect.top - rect.height / 2) / rect.height * 13}px`)
     }, { passive: true })
     stage.addEventListener('pointerleave', () => {
+      stage.style.removeProperty('--mirror-pointer')
       stage.style.removeProperty('--profile-x')
       stage.style.removeProperty('--profile-y')
     })

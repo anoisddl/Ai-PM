@@ -10,12 +10,12 @@
   <link rel="stylesheet" href="amap-prototype.css">
   <link rel="stylesheet" href="silverfield.css">
   <link rel="stylesheet" href="silverfield-left.css">
-  <link rel="stylesheet" href="silverfield-profile.css?v=silver-icons-soft-halo">
+  <link rel="stylesheet" href="silverfield-profile.css?v=heart-mirror">
   <script src="silverfield-particles.js" defer></script>
   <script src="silverfield.js" defer></script>
   <script src="interactions.js" defer></script>
   <script src="silverfield-left.js?v=about-reel" defer></script>
-  <script src="silverfield-profile.js?v=all-charms" defer></script>
+  <script src="silverfield-profile.js?v=mirror-swing" defer></script>
   <script src="amap-prototype.js" defer></script>
   <script src="delivery.mjs" type="module"></script>
 </head>
@@ -191,7 +191,75 @@
               </g>
             </svg>
           </div>
-          <div class="profile-stage-portrait"><img src="assets/profile-cutout-compact.webp" width="760" height="1164" decoding="async" alt="李彤彤的个人照片"></div>
+          <div class="profile-stage-portrait">
+            <svg class="profile-heart-mirror" viewBox="0 0 640 700" overflow="visible" role="img" aria-label="心形镜面中的李彤彤">
+              <defs>
+                <path id="profile-mirror-heart" d="M304 664 C260 624 68 484 55 301 C44 152 163 100 249 173 C271 192 290 217 304 243 C322 216 342 190 370 172 C465 109 563 171 551 300 C537 465 390 602 304 664 Z" />
+                <clipPath id="profile-mirror-clip"><use href="#profile-mirror-heart" /></clipPath>
+                <linearGradient id="profile-mirror-metal" x1="0%" y1="0%" x2="95%" y2="95%">
+                  <stop stop-color="#727b9c" />
+                  <stop offset=".19" stop-color="#eef1ff" />
+                  <stop offset=".32" stop-color="#8e83b4" />
+                  <stop offset=".51" stop-color="#515577" />
+                  <stop offset=".67" stop-color="#c6c4ec" />
+                  <stop offset=".82" stop-color="#6c739d" />
+                  <stop offset="1" stop-color="#dde8ff" />
+                </linearGradient>
+                <linearGradient id="profile-mirror-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop stop-color="#cdd8ee" />
+                  <stop offset=".52" stop-color="#626582" />
+                  <stop offset="1" stop-color="#242a41" />
+                </linearGradient>
+                <linearGradient id="profile-mirror-glint" x1="0%" y1="10%" x2="100%" y2="100%">
+                  <stop offset=".18" stop-color="#ebf4ff" stop-opacity=".36" />
+                  <stop offset=".37" stop-color="#ebf4ff" stop-opacity="0" />
+                  <stop offset=".71" stop-color="#b9b0fb" stop-opacity="0" />
+                  <stop offset="1" stop-color="#dddcff" stop-opacity=".3" />
+                </linearGradient>
+              </defs>
+              <g fill="none" stroke="url(#profile-mirror-metal)" stroke-width="6">
+                <ellipse cx="304" cy="-140" rx="13" ry="17" transform="rotate(13 304 -140)" />
+                <ellipse cx="304" cy="-115" rx="9" ry="17" transform="rotate(-13 304 -115)" />
+                <ellipse cx="304" cy="-90" rx="13" ry="17" transform="rotate(13 304 -90)" />
+                <ellipse cx="304" cy="-65" rx="9" ry="17" transform="rotate(-13 304 -65)" />
+                <ellipse cx="304" cy="-40" rx="13" ry="17" transform="rotate(13 304 -40)" />
+                <ellipse cx="304" cy="-15" rx="9" ry="17" transform="rotate(-13 304 -15)" />
+                <ellipse cx="304" cy="10" rx="13" ry="17" transform="rotate(13 304 10)" />
+                <ellipse cx="304" cy="35" rx="9" ry="17" transform="rotate(-13 304 35)" />
+                <ellipse cx="304" cy="60" rx="13" ry="17" transform="rotate(13 304 60)" />
+                <ellipse cx="304" cy="85" rx="9" ry="17" transform="rotate(-13 304 85)" />
+                <ellipse cx="304" cy="110" rx="13" ry="17" transform="rotate(13 304 110)" />
+                <ellipse cx="304" cy="135" rx="9" ry="17" transform="rotate(-13 304 135)" />
+                <ellipse cx="304" cy="160" rx="13" ry="17" transform="rotate(13 304 160)" />
+                <ellipse cx="304" cy="185" rx="9" ry="17" transform="rotate(-13 304 185)" />
+                <ellipse cx="304" cy="210" rx="13" ry="17" transform="rotate(13 304 210)" />
+                <ellipse cx="304" cy="235" rx="9" ry="17" transform="rotate(-13 304 235)" />
+              </g>
+              <g clip-path="url(#profile-mirror-clip)">
+                <use href="#profile-mirror-heart" fill="url(#profile-mirror-glass)" />
+                <image href="assets/profile-cutout-compact.webp" x="82" y="173" width="437" height="670" />
+                <use href="#profile-mirror-heart" fill="url(#profile-mirror-glint)" />
+              </g>
+              <use href="#profile-mirror-heart" fill="none" stroke="#1d223b" stroke-width="24" />
+              <use href="#profile-mirror-heart" fill="none" stroke="url(#profile-mirror-metal)" stroke-width="15" />
+              <use href="#profile-mirror-heart" fill="none" stroke="#e2e1fa" stroke-opacity=".57" stroke-width="2" />
+              <g class="profile-mirror-charms">
+                <g fill="none" stroke="url(#profile-mirror-metal)" stroke-width="6">
+                  <ellipse cx="374" cy="184" rx="14" ry="21" transform="rotate(-32 374 184)" />
+                  <ellipse cx="401" cy="208" rx="14" ry="21" transform="rotate(-48 401 208)" />
+                  <ellipse cx="432" cy="231" rx="14" ry="21" transform="rotate(-54 432 231)" />
+                  <ellipse cx="464" cy="252" rx="14" ry="21" transform="rotate(-54 464 252)" />
+                  <ellipse cx="493" cy="277" rx="13" ry="20" transform="rotate(-29 493 277)" />
+                </g>
+                <path d="M495 313 C507 269 563 278 565 318 C569 365 525 405 498 428 C464 407 413 368 418 327 C422 286 474 278 495 313 Z"
+                  fill="#746ca6" fill-opacity=".93" stroke="url(#profile-mirror-metal)" stroke-width="9" />
+                <path d="M492 318 C503 287 545 290 553 315" fill="none" stroke="#e9e4ff" stroke-opacity=".64" stroke-width="3" />
+                <g transform="translate(534 266) rotate(-38)" fill="url(#profile-mirror-metal)" fill-rule="evenodd">
+                  <path d="M0 0a17 17 0 0 1 9 32v58H-1V78h-8V68h8V32A17 17 0 0 1 0 0Zm0 8a8 8 0 1 0 0 16a8 8 0 0 0 0-16Z" stroke="#3b405e" stroke-width="2" />
+                </g>
+              </g>
+            </svg>
+          </div>
         </figure>
         <div class="profile-stage-intro">
           <p class="eyebrow">个人介绍</p>
@@ -203,7 +271,16 @@
             <div class="profile-keychain-art" aria-hidden="true">
               <span class="profile-keychain-ring"></span>
               <div class="profile-charm-icons">
-                <span class="profile-charm profile-icon-codex" data-charm="codex"></span>
+                <span class="profile-charm profile-icon-codex" data-charm="codex">
+                  <svg viewBox="0 0 112 84" focusable="false">
+                    <defs><linearGradient id="profile-codex-metal" x2="85%" y2="95%">
+                      <stop stop-color="#f1f2f7" /><stop offset=".45" stop-color="#a6a8ae" /><stop offset=".82" stop-color="#777b84" /><stop offset="1" stop-color="#c7c8ce" />
+                    </linearGradient></defs>
+                    <path d="M48 23V10a8 8 0 0 1 16 0v13" fill="none" stroke="#afb1bb" stroke-width="5" />
+                    <path d="M26 70C12 71 6 61 9 50c1-8 8-14 16-15 0-12 9-21 20-21 8 0 13 3 17 9 10-4 21 1 24 11 15 0 23 10 20 22-2 10-11 14-21 14Z" fill="url(#profile-codex-metal)" stroke="#515661" stroke-width="3" />
+                    <path d="m34 36 12 11-12 11m23 0h19" fill="none" stroke="#494d59" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+                  </svg>
+                </span>
                 <span class="profile-charm profile-icon-ae" data-charm="ae"></span>
                 <span class="profile-charm profile-icon-ai" data-charm="ai"></span>
                 <span class="profile-charm profile-icon-figma" data-charm="figma"></span>
