@@ -3,9 +3,11 @@
   const stages = document.querySelectorAll('[data-profile-stage]')
   const reveal = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (!entry.isIntersecting) continue
-      if (!reduce.matches) entry.target.classList.add('is-signaling')
-      reveal.unobserve(entry.target)
+      if (entry.isIntersecting) {
+        if (!reduce.matches) entry.target.classList.add('is-signaling')
+      } else {
+        entry.target.classList.remove('is-signaling')
+      }
     }
   }, { threshold: .2 })
   for (const stage of stages) {
