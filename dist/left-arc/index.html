@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="amap-prototype.css">
   <link rel="stylesheet" href="silverfield.css">
   <link rel="stylesheet" href="silverfield-left.css">
-  <link rel="stylesheet" href="silverfield-profile.css?v=centered-portrait">
+  <link rel="stylesheet" href="silverfield-profile.css?v=unified-reveal">
   <script src="silverfield-particles.js" defer></script>
   <script src="silverfield.js" defer></script>
   <script src="interactions.js" defer></script>
@@ -157,13 +157,6 @@
                   <stop offset=".74" stop-color="#b6c9ff" stop-opacity=".82" />
                   <stop offset="1" stop-color="#8b68ff" stop-opacity=".2" />
                 </radialGradient>
-                <linearGradient id="profile-energy-streak" x1="0" x2="1">
-                  <stop stop-color="#397dff" stop-opacity="0" />
-                  <stop offset=".28" stop-color="#ed6bff" />
-                  <stop offset=".5" stop-color="#fff" />
-                  <stop offset=".72" stop-color="#57e8ff" />
-                  <stop offset="1" stop-color="#397dff" stop-opacity="0" />
-                </linearGradient>
                 <filter id="profile-energy-blur" x="-20%" y="-30%" width="140%" height="160%">
                   <feGaussianBlur stdDeviation="25" />
                 </filter>
@@ -175,16 +168,11 @@
               </defs>
               <use class="profile-energy-halo" href="#profile-energy-shape" />
               <use class="profile-energy-body" href="#profile-energy-shape" />
-              <use class="profile-energy-outline" href="#profile-energy-shape" />
               <use class="profile-energy-outline-crisp" href="#profile-energy-shape" />
               <use class="profile-energy-scan" href="#profile-energy-shape" fill="url(#profile-scanlines)" />
-              <path class="profile-energy-flare" d="M45 300 H855" />
-              <g class="profile-energy-glitches">
-                <path d="M183 187h42m-22 9h26M655 220h39m-17 10h26M108 394h36m-19 8h26M738 390h39m-20 9h28" />
-              </g>
             </svg>
           </div>
-          <div class="profile-stage-portrait"><img src="assets/profile-cutout.webp" width="1013" height="1552" loading="lazy" alt="李彤彤的个人照片"></div>
+          <div class="profile-stage-portrait"><img src="assets/profile-cutout-compact.webp" width="760" height="1164" decoding="async" alt="李彤彤的个人照片"></div>
         </figure>
         <div class="profile-stage-intro">
           <p class="eyebrow">个人介绍</p>
