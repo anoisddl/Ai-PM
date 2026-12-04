@@ -93,7 +93,7 @@
 }
 /* Four stages: signal line, lens, scanned lobes, soft afterglow. */
 .profile-portrait {
-  --profile-opening: 1.55s;
+  --profile-opening: 2.1s;
   --profile-opening-ease: cubic-bezier(.36,.1,.24,1);
   --profile-glow-outset: -39%;
 }
@@ -148,33 +148,33 @@
 }
 .profile-energy-scan { opacity: .32; }
 @keyframes profile-lens-open {
-  0% { opacity: .92; transform: scale(1.08, .035); }
-  17% { opacity: .98; transform: scale(1.04, .14); }
-  39% { opacity: .98; transform: scale(1, .43); }
-  68% { opacity: 0; transform: scale(.99, .68); }
-  100% { opacity: 0; }
+  0%, 22% { opacity: 0; transform: scale(1.08, .035); }
+  31% { opacity: .92; transform: scale(1.04, .14); }
+  46% { opacity: .98; transform: scale(1, .43); }
+  73%, 100% { opacity: 0; transform: scale(.99, .68); }
 }
 @keyframes profile-halo-open {
-  0%, 17% { opacity: 0; transform: scaleY(.04); }
-  39% { opacity: .22; transform: scaleY(.32); }
-  73% { opacity: 1; transform: scaleY(.96); }
+  0%, 33% { opacity: 0; transform: scaleY(.04); }
+  46% { opacity: .22; transform: scaleY(.32); }
+  79% { opacity: 1; transform: scaleY(.96); }
   100% { opacity: 1; transform: none; }
 }
 @keyframes profile-portrait-open {
-  0% { clip-path: inset(49% 0); }
-  17% { clip-path: inset(46% 0); }
-  39% { clip-path: inset(35% 0); }
-  73% { clip-path: inset(2% 0); }
-  100% { clip-path: inset(0); }
+  0%, 22% { opacity: 0; clip-path: inset(49% 0); }
+  31% { opacity: .21; clip-path: inset(46% 0); }
+  46% { opacity: .59; clip-path: inset(35% 0); }
+  79% { opacity: 1; clip-path: inset(2% 0); }
+  100% { opacity: 1; clip-path: inset(0); }
 }
 @keyframes profile-flare-out {
-  0%, 17% { opacity: 1; transform: scaleX(.94); }
-  39% { opacity: .82; transform: scaleX(1); }
-  65%, 100% { opacity: 0; transform: scaleX(1); }
+  0% { opacity: 0; transform: scaleX(.94); }
+  5%, 22% { opacity: 1; transform: scaleX(.94); }
+  46% { opacity: .82; transform: scaleX(1); }
+  70%, 100% { opacity: 0; transform: scaleX(1); }
 }
 @keyframes profile-scan-settle {
-  0%, 35% { opacity: .45; }
-  68%, 76% { opacity: .82; }
+  0%, 46% { opacity: .45; }
+  74%, 81% { opacity: .82; }
   100% { opacity: .32; }
 }
 .profile-stage-intro, .profile-pass {
