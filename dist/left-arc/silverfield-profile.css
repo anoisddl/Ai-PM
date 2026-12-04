@@ -92,12 +92,48 @@
   box-shadow: none;
   mask-image: linear-gradient(#000 86%, transparent);
 }
-.profile-stage.is-signaling .profile-portrait {
-  animation: profile-display-in .68s cubic-bezier(.22,.75,.26,1) both;
+/* The halo and the portrait opening share the same timing and center line. */
+.profile-portrait {
+  --profile-opening: 1.25s;
+  --profile-opening-ease: cubic-bezier(.35,.08,.22,1);
 }
-@keyframes profile-display-in {
-  from { opacity: 0; transform: scale(.98, .91); }
-  to { opacity: 1; transform: none; }
+.profile-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 50% -39% auto;
+  height: 2px;
+  translate: 0 -50%;
+  background: linear-gradient(90deg, transparent, #6fd3ff 23%, #ffdbff 49%, #fff 50%, #c7a4ff 64%, transparent);
+  box-shadow: 0 0 9px #b56cf5;
+  opacity: 0;
+}
+.profile-stage.is-signaling .profile-portrait-glow {
+  animation: profile-halo-open var(--profile-opening) var(--profile-opening-ease) both;
+}
+.profile-stage.is-signaling .profile-stage-portrait {
+  animation: profile-portrait-open var(--profile-opening) var(--profile-opening-ease) both;
+}
+.profile-stage.is-signaling .profile-portrait::after {
+  animation: profile-flare-out var(--profile-opening) linear both;
+}
+@keyframes profile-halo-open {
+  0% { transform: scaleY(.018); }
+  18% { transform: scaleY(.075); }
+  40% { transform: scaleY(.28); }
+  78% { transform: scaleY(.99); }
+  100% { transform: none; }
+}
+@keyframes profile-portrait-open {
+  0% { clip-path: inset(49.2% 0); }
+  18% { clip-path: inset(46.6% 0); }
+  40% { clip-path: inset(37.4% 0); }
+  78% { clip-path: inset(1% 0); }
+  100% { clip-path: inset(0); }
+}
+@keyframes profile-flare-out {
+  0%, 14% { opacity: 1; transform: scaleX(.92); }
+  40% { opacity: .65; transform: scaleX(1); }
+  73%, 100% { opacity: 0; transform: scaleX(1); }
 }
 .profile-stage-intro, .profile-pass {
   position: absolute;
@@ -117,13 +153,15 @@
 @container (max-width: 38rem) {
   .profile-stage { min-height: auto; }
   .profile-portrait { position: relative; inset: auto; translate: none; width: min(77%, 25rem); height: clamp(16rem, 82cqi, 31rem); margin: clamp(3.2rem, 16cqi, 6.2rem) auto 1.25rem; }
-  .profile-portrait-glow { inset: 0 -24% -1%; }
+  .profile-portrait-glow { inset: 0 -24%; }
+  .profile-portrait::after { inset-inline: -24%; }
   .profile-stage-portrait img { width: min(82%, 24rem); }
   .profile-stage-intro, .profile-pass { position: relative; inset: auto; width: auto; margin: .65rem .85rem .85rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .profile-stage-wordmark, .profile-stage-portrait, .profile-portrait-glow { translate: none; transform: none; transition: none; }
-  .profile-stage.is-signaling .profile-portrait { animation: none; }
+  .profile-stage.is-signaling :is(.profile-portrait-glow, .profile-stage-portrait),
+  .profile-stage.is-signaling .profile-portrait::after { animation: none; }
 }
 
 .profile-keychain {
