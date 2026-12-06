@@ -215,10 +215,31 @@
                       <pattern id="profile-charm-silver-grain" width="38" height="30" patternUnits="userSpaceOnUse" viewBox="242 598 56 46">
                         <image href="assets/profile-keychain-icons.webp" width="1122" height="1402" />
                       </pattern>
+                      <linearGradient id="profile-gpt-cast-silver" x1="18%" y1="4%" x2="82%" y2="96%">
+                        <stop stop-color="#e9e2da" /><stop offset=".28" stop-color="#c4bcb3" />
+                        <stop offset=".54" stop-color="#aaa39a" /><stop offset=".77" stop-color="#d2cbc1" />
+                        <stop offset="1" stop-color="#8a837b" />
+                      </linearGradient>
+                      <filter id="profile-gpt-rounded-bevel" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+                        <feGaussianBlur in="SourceAlpha" stdDeviation="1.12" result="height-map" />
+                        <feDiffuseLighting in="height-map" surfaceScale="3.8" diffuseConstant=".93" lighting-color="#dfd8ce" result="relief">
+                          <feDistantLight azimuth="242" elevation="53" />
+                        </feDiffuseLighting>
+                        <feComposite in="relief" in2="SourceAlpha" operator="in" result="relief-cut" />
+                        <feBlend in="SourceGraphic" in2="relief-cut" mode="soft-light" result="lit-face" />
+                        <feSpecularLighting in="height-map" surfaceScale="2.3" specularConstant=".56" specularExponent="19" lighting-color="#f6f4ef" result="shine">
+                          <feDistantLight azimuth="222" elevation="51" />
+                        </feSpecularLighting>
+                        <feComposite in="shine" in2="SourceAlpha" operator="in" result="shine-cut" />
+                        <feBlend in="lit-face" in2="shine-cut" mode="screen" />
+                        <feComposite in2="SourceAlpha" operator="in" />
+                      </filter>
                     </defs>
-                    <use href="#profile-codex-knot" transform="translate(1 3)" fill="#625e58" stroke="#514b47" stroke-width="1.05" stroke-linejoin="round" />
-                    <use href="#profile-codex-knot" fill="url(#profile-charm-silver)" stroke="url(#profile-charm-bevel)" stroke-width=".85" stroke-linejoin="round" />
-                    <use href="#profile-codex-knot" fill="url(#profile-charm-silver-grain)" opacity=".42" />
+                    <use href="#profile-codex-knot" transform="translate(.9 3.2)" fill="#69635c" stroke="#514b47" stroke-width="1.05" stroke-linejoin="round" />
+                    <g filter="url(#profile-gpt-rounded-bevel)">
+                      <use href="#profile-codex-knot" fill="url(#profile-gpt-cast-silver)" stroke="url(#profile-charm-bevel)" stroke-width=".83" stroke-linejoin="round" />
+                      <use href="#profile-codex-knot" fill="url(#profile-charm-silver-grain)" opacity=".66" style="mix-blend-mode: soft-light" />
+                    </g>
                   </svg>
                 </span>
                 <span class="profile-charm profile-icon-ae" data-charm="ae"></span>
