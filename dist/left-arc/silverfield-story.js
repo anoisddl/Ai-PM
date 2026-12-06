@@ -16,7 +16,7 @@
     const modules = section.querySelector(':scope > :is(.orae-solutions, .amap-design-modules)')
     if (modules) {
       const at = nodes.indexOf(modules)
-      const groups = [...modules.children].map(node => [node])
+      const groups = [...modules.children].flatMap(splitModule)
       groups[0].unshift(...nodes.slice(0, at))
       groups.at(-1).push(...nodes.slice(at + 1))
       modules.remove()
@@ -26,6 +26,33 @@
       return [nodes.slice(0, 2), nodes.slice(2, 3), nodes.slice(3)].filter(group => group.length)
     }
     return nodes.map(node => [node])
+  }
+
+  function splitModule(module) {
+    const relationship = module.querySelector(':scope > .relation-switch')
+    if (relationship) {
+      const views = [...relationship.querySelectorAll(':scope > .orae-relation-panel')]
+      const intro = module.querySelector(':scope > .orae-module-copy')
+      const note = module.querySelector(':scope > .evidence-source')
+      if (!views.length || !intro) return [[module]]
+      for (const view of views) view.hidden = false
+      if (note) views.at(-1).append(note)
+      relationship.remove()
+      return [[intro, views[0]], ...views.slice(1).map(view => [view])]
+    }
+    const extraCarousel = module.querySelector(':scope > .amap-story-carousel')
+    if (extraCarousel) {
+      extraCarousel.remove()
+      return [[module], [extraCarousel]]
+    }
+    const result = module.querySelector('.amap-design-grid > .amap-nearby-results')
+    if (result) {
+      result.remove()
+      const demo = module.querySelector(':scope > p:last-child > a[href="#amap-pde-demo"]')?.parentElement
+      if (demo) demo.remove()
+      return [[module], demo ? [result, demo] : [result]]
+    }
+    return [[module]]
   }
 
   const resize = new ResizeObserver(entries => {
@@ -52,6 +79,7 @@
     header.append(title, count)
     stage.append(header, viewport)
     track.append(stage)
+    section.classList.add('solution-chapter')
     section.append(track)
 
     const story = { section, track, stage, count, viewport, panels: [], index: -1, length: 0 }
@@ -78,7 +106,7 @@
   function measure(story) {
     const room = story.viewport.clientHeight
     if (!room) return
-    const rest = Math.max(156, Math.min(420, innerHeight * .39))
+    const rest = Math.max(270, Math.min(650, innerHeight * .74))
     let length = 0
     for (const step of story.panels) {
       step.start = length
@@ -125,7 +153,14 @@
     const positions = stories.filter(story => story.track.offsetHeight).map(story => {
       const traveled = distance(story)
       const next = story.panels.findIndex(step => traveled < step.start + step.span)
-      return { story, traveled, index: next < 0 ? story.panels.length - 1 : next }
+      let index = next < 0 ? story.panels.length - 1 : next
+      const current = story.panels[story.index]
+      const buffer = 22
+      if (current && index !== story.index &&
+          traveled >= current.start - buffer && traveled < current.start + current.span + buffer) {
+        index = story.index
+      }
+      return { story, traveled, index }
     })
     for (const { story, traveled, index } of positions) show(story, index, traveled)
   }

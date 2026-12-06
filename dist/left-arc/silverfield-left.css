@@ -179,3 +179,24 @@
   .solution-step { transition: opacity .26s ease, visibility 0s linear .26s; }
   .solution-step.is-active { transition: opacity .34s ease, visibility 0s; }
 }
+
+/* Leave the design narrative open to the page rather than nesting it in cards. */
+.chapter.case-page.solution-chapter,
+.solution-chapter .solution-stage,
+.solution-chapter :is(.orae-module, .orae-relation-details > figure, .amap-design-module) {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.solution-chapter .solution-stage { background: var(--base, #101016); padding-inline: clamp(0px, 1vw, .8rem); }
+.solution-chapter .solution-stage-head { border: 0; padding-block-end: .5rem; }
+.solution-chapter :is(.orae-module, .amap-design-module) { padding: 0; }
+.solution-chapter .amap-carousel-controls { display: none; }
+.solution-chapter .amap-carousel-track { cursor: grab; }
+.solution-chapter .amap-carousel-track:active { cursor: grabbing; }
+.solution-chapter .amap-carousel-track img { max-height: min(44svh, 23rem); object-fit: contain; }
+.solution-chapter .amap-nearby-results img { max-height: min(57svh, 30rem); object-fit: contain; }
+.solution-chapter .orae-relation-overview img { max-height: min(57svh, 27rem); object-fit: contain; }
+.solution-chapter .orae-relation-details figure > a { height: auto; min-height: 3rem; }
+.solution-chapter .orae-relation-details img { max-height: min(15svh, 7rem); object-fit: contain; }
+.solution-chapter .orae-relation-details figure { padding-inline: .2rem; }
