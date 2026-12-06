@@ -120,74 +120,62 @@
 .solution-story {
   --story-top: calc(var(--fixed-header-height, 5.4rem) + .65rem);
   --story-frame: max(14rem, calc(100svh - var(--story-top) - 1.25rem));
-  --story-step: clamp(10rem, 49svh, 29rem);
   position: relative;
-  min-height: calc(var(--story-frame) + var(--story-step) * var(--story-count));
+  min-height: var(--story-frame);
 }
 .solution-stage {
   position: sticky;
   top: var(--story-top);
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  gap: clamp(.45rem, 1.4vw, .9rem);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: .55rem;
   height: var(--story-frame);
   padding: clamp(.65rem, 1.7vw, 1.25rem);
   border: 1px solid var(--line);
   border-radius: .66rem;
   background: var(--surface, #16141e);
 }
-.solution-stage-head { display: flex; justify-content: space-between; align-items: baseline; gap: .65rem; }
-.solution-stage-count { flex: none; color: var(--muted, #bcb6d0); font-variant-numeric: tabular-nums; font-size: .83rem; }
-.solution-steps { position: relative; min-height: 0; }
-.solution-step {
-  height: 100%;
-  display: grid;
-  grid-template-columns: minmax(9rem, .65fr) minmax(0, 1.35fr);
-  align-items: center;
-  gap: clamp(.55rem, 2vw, 1.5rem);
+.solution-stage-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .65rem;
+  padding-block-end: .65rem;
+  border-bottom: 1px solid var(--line);
 }
-.solution-step[hidden] { display: none; }
-.solution-step h5 { font-size: clamp(1.02rem, 1.7vw, 1.38rem); }
-.solution-step p { margin-block-start: .45rem; font-size: clamp(.82rem, 1.2vw, .98rem); }
-.solution-step-visual {
-  align-self: stretch;
-  display: grid;
-  place-items: center;
-  height: 100%;
-  min-height: 0;
-  min-width: 0;
-  overflow: hidden;
-  border-radius: .48rem;
-  background: #0a0a12;
-}
-.solution-step-visual img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
-.solution-step-controls { display: flex; flex-wrap: wrap; gap: .4rem; }
-.solution-step-controls button {
-  padding: .36rem .62rem;
-  border: 1px solid var(--line);
-  border-radius: .34rem;
-  color: inherit;
-  background: transparent;
-  font: inherit;
-  font-size: .8rem;
-  cursor: pointer;
-}
-.solution-step-controls button[aria-current="step"] { background: #332a42; border-color: #b5a5de; }
-.solution-step-controls button:focus-visible { outline: 2px solid #d5c2ff; outline-offset: 2px; }
-.solution-details { margin-block-start: .85rem; }
-.solution-details > summary { cursor: pointer; font-weight: 650; }
-.solution-details > :not(summary) { margin-block-start: .65rem; }
-@media (max-width: 62rem) {
-  .solution-step { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-  .solution-step-visual { width: 100%; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .solution-step:not([hidden]) { animation: solution-step-in .22s ease-out both; }
-}
-@keyframes solution-step-in {
-  from { opacity: .55; transform: translateY(.25rem); }
-  to { opacity: 1; transform: none; }
-}
-
-/* The story title stays at its baseline while steps change. */
 .solution-stage-head > .parallax-heading { translate: none; }
+.solution-stage-count {
+  flex: none;
+  color: var(--muted, #bcb6d0);
+  font-size: .83rem;
+  font-variant-numeric: tabular-nums;
+}
+.solution-steps {
+  position: relative;
+  min-height: 0;
+  overflow: clip;
+}
+.solution-step {
+  position: absolute;
+  inset: 0 0 auto;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.solution-step.is-active {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.solution-step-content {
+  display: flow-root;
+  padding: .55rem .15rem .75rem;
+  transform: translate3d(0, var(--solution-offset, 0px), 0);
+}
+.solution-step-content > * + * { margin-block-start: .95rem; }
+.solution-step-content .orae-phone-figure img { max-height: min(54svh, 30rem); object-fit: contain; }
+@media (prefers-reduced-motion: no-preference) {
+  .solution-step { transition: opacity .26s ease, visibility 0s linear .26s; }
+  .solution-step.is-active { transition: opacity .34s ease, visibility 0s; }
+}

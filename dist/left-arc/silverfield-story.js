@@ -1,207 +1,166 @@
 (() => {
-  const chapters = {
-  "ai-pm-solution": [
-    [
-      "扇面选牌",
-      "先选牌，再按牌位揭晓",
-      "问题可以跳过。抽到的牌先落到对应牌位，全部落位后再进入解读。",
-      "pick.jpg"
-    ],
-    [
-      "分层解读",
-      "固定牌义与 AI 解读分开",
-      "固定牌义可以直接回看。AI 按牌位逐段输出，失败时保留牌面供用户重试。",
-      "result.jpg"
-    ],
-    [
-      "关系记录",
-      "按关系回看记事与问牌",
-      "先选一段关系，再查看该关系的经历与历史问题。已确认的背景可用于后续追问。",
-      "orae-relation-list.webp"
-    ]
-  ],
-  "amap-ai-pm-solution": [
-    [
-      "情境推荐",
-      "用情境卡启动找店",
-      "没有明确目标时，从聚餐、约会等情境开始浏览，再通过内容卡里的地点信息进入找店。",
-      "amap-scene-dining.webp"
-    ],
-    [
-      "附近定位",
-      "让地图和候选列表互相定位",
-      "列表保留距离与评分，选中结果时用地图标记确认它的位置。",
-      "amap-nearby-results-list.webp"
-    ],
-    [
-      "半屏详情",
-      "查看商家时保留地图位置",
-      "用半屏承接商家详情，用户看完后仍可回到原来的地图位置和候选列表。",
-      "amap-detail-screen.webp"
-    ]
-  ],
-  "arivo-ai-pm-solution": [
-    [
-      "任务生成",
-      "将生成组织成可回看的任务",
-      "把目标、素材和镜头条件收进 Brief。生成输出按镜头组织，便于逐条确认。",
-      "arivo-task.webp"
-    ],
-    [
-      "失败恢复",
-      "重试时沿用原请求参数",
-      "任务详情展示失败原因和运行记录，用户可以保留原参数重试。",
-      "arivo-task.webp"
-    ],
-    [
-      "版本审片",
-      "意见关联版本与时间点",
-      "在人工审片阶段用版本和时间点定位反馈，减少跨版本交接时的歧义。",
-      "arivo-review.webp"
-    ]
-  ],
-  "boardgame-solution": [
-    [
-      "共用大厅",
-      "房间与座位跨游戏复用",
-      "房间、座位、重连与机器人调度由大厅共享，各游戏独立定义开局选项和牌桌。",
-      "boardgame-lobby.webp"
-    ],
-    [
-      "阿瓦隆发言",
-      "由房主选择发言方式",
-      "线下手动计时由房主控场。线上逐位发言可按任务和提案归档，方便回看。",
-      "avalon-details/progress.webp"
-    ],
-    [
-      "琉璃工坊",
-      "每回合只执行一种动作",
-      "取料、描样与烧制三选一。烧制降低以后同色造价，形成即时得分与长期积累的取舍。",
-      "boardgame-glassworks-board.webp"
-    ]
-  ]
-}
+  const ids = ['ai-pm-solution', 'amap-ai-pm-solution', 'arivo-ai-pm-solution', 'boardgame-solution']
   const reduce = matchMedia('(prefers-reduced-motion: reduce)')
   const stories = []
   let frame = 0
 
   function make(tag, name, text) {
-    const node = document.createElement(tag)
-    if (name) node.className = name
-    if (text) node.textContent = text
-    return node
+    const item = document.createElement(tag)
+    if (name) item.className = name
+    if (text) item.textContent = text
+    return item
   }
 
-  for (const [id, steps] of Object.entries(chapters)) {
+  function groupsFor(section, title) {
+    const nodes = [...section.children].filter(node => node !== title)
+    const modules = section.querySelector(':scope > :is(.orae-solutions, .amap-design-modules)')
+    if (modules) {
+      const at = nodes.indexOf(modules)
+      const groups = [...modules.children].map(node => [node])
+      groups[0].unshift(...nodes.slice(0, at))
+      groups.at(-1).push(...nodes.slice(at + 1))
+      modules.remove()
+      return groups
+    }
+    if (section.id === 'arivo-ai-pm-solution') {
+      return [nodes.slice(0, 2), nodes.slice(2, 3), nodes.slice(3)].filter(group => group.length)
+    }
+    return nodes.map(node => [node])
+  }
+
+  const resize = new ResizeObserver(entries => {
+    const changed = new Set(entries.map(({ target }) => target.closest('.solution-story')))
+    for (const story of stories) {
+      if (changed.has(story.track)) measure(story)
+    }
+    schedule()
+  })
+
+  for (const id of ids) {
     const section = document.getElementById(id)
     const title = section?.querySelector(':scope > h4')
     if (!title) continue
-    const original = [...section.childNodes].filter(node => node !== title)
+    const groups = groupsFor(section, title)
+    if (!groups.length) continue
     const track = make('div', 'solution-story')
     const stage = make('div', 'solution-stage')
+    stage.tabIndex = -1
+    stage.setAttribute('aria-labelledby', title.id)
     const header = make('div', 'solution-stage-head')
     const count = make('span', 'solution-stage-count')
-    const panels = make('div', 'solution-steps')
-    const controls = make('div', 'solution-step-controls')
-    controls.setAttribute('role', 'group')
-    controls.setAttribute('aria-label', '方案设计板块')
-    const details = make('details', 'solution-details')
-    details.append(make('summary', null, '查看完整设计说明'), ...original)
-    track.style.setProperty('--story-count', steps.length)
+    const viewport = make('div', 'solution-steps')
     header.append(title, count)
-    stage.append(header, panels, controls)
+    stage.append(header, viewport)
     track.append(stage)
-    section.append(track, details)
+    section.append(track)
 
-    const story = { track, stage, count, panels: [], buttons: [], index: -1 }
-    for (const [index, [label, decision, copy, image]] of steps.entries()) {
+    const story = { section, track, stage, count, viewport, panels: [], index: -1, length: 0 }
+    for (const group of groups) {
       const panel = make('div', 'solution-step')
-      panel.id = id + '-step-' + (index + 1)
-      panel.hidden = true
-      const words = make('div')
-      words.append(make('h5', null, decision), make('p', null, copy))
-      const preview = make('a', 'solution-step-visual')
-      preview.href = 'assets/' + image
-      preview.dataset.imagePreview = ''
-      const art = make('img')
-      art.alt = label + ' · 方案原型'
-      art.loading = 'lazy'
-      art.decoding = 'async'
-      art.src = preview.href
-      preview.append(art)
-      panel.append(words, preview)
-      panels.append(panel)
-
-      const button = make('button', null, label)
-      button.type = 'button'
-      button.setAttribute('aria-controls', panel.id)
-      controls.append(button)
-      button.addEventListener('click', () => {
-        const { distance, walk } = position(story)
-        window.scrollTo({
-          top: window.scrollY - walk + distance * (index + .15) / steps.length,
-          behavior: reduce.matches ? 'instant' : 'smooth'
-        })
-      })
-      story.panels.push(panel)
-      story.buttons.push(button)
+      const content = make('div', 'solution-step-content')
+      content.append(...group)
+      panel.append(content)
+      panel.inert = true
+      panel.setAttribute('aria-hidden', 'true')
+      viewport.append(panel)
+      story.panels.push({ panel, content, start: 0, span: 1, overflow: 0, offset: 0 })
+      resize.observe(content)
     }
     stories.push(story)
-    show(story, 0)
-  }
-
-  function position({ track, stage }) {
-    const rect = track.getBoundingClientRect()
-    const top = parseFloat(getComputedStyle(stage).top) || 0
-    return { distance: Math.max(1, rect.height - stage.offsetHeight), walk: top - rect.top }
-  }
-
-  function show(story, index) {
-    if (story.index === index) return
-    if (story.panels[story.index]?.contains(document.activeElement)) {
-      story.buttons[index].focus({ preventScroll: true })
-    }
-    story.index = index
-    story.panels.forEach((panel, i) => { panel.hidden = i !== index })
-    story.buttons.forEach((button, i) => {
-      if (i === index) button.setAttribute('aria-current', 'step')
-      else button.removeAttribute('aria-current')
+    resize.observe(viewport)
+    measure(story)
+    show(story, 0, 0)
+    viewport.addEventListener('focusin', event => {
+      if (event.target instanceof HTMLElement) revealTarget(event.target, false)
     })
-    story.count.textContent = (index + 1) + ' / ' + story.panels.length
+  }
+
+  function measure(story) {
+    const room = story.viewport.clientHeight
+    if (!room) return
+    const rest = Math.max(156, Math.min(420, innerHeight * .39))
+    let length = 0
+    for (const step of story.panels) {
+      step.start = length
+      step.overflow = Math.max(0, step.content.scrollHeight - room)
+      step.span = step.overflow + rest
+      length += step.span
+    }
+    story.length = length
+    const height = (story.stage.offsetHeight + length) + 'px'
+    if (story.track.style.minHeight !== height) story.track.style.minHeight = height
+  }
+
+  function distance(story) {
+    const top = parseFloat(getComputedStyle(story.stage).top) || 0
+    return top - story.track.getBoundingClientRect().top
+  }
+
+  function show(story, index, traveled) {
+    if (story.index !== index) {
+      const previous = story.panels[story.index]?.panel
+      if (previous?.contains(document.activeElement)) story.stage.focus({ preventScroll: true })
+      if (previous) {
+        previous.classList.remove('is-active')
+        previous.inert = true
+        previous.setAttribute('aria-hidden', 'true')
+      }
+      const { panel } = story.panels[index]
+      panel.classList.add('is-active')
+      panel.inert = false
+      panel.removeAttribute('aria-hidden')
+      story.index = index
+      story.count.textContent = (index + 1) + ' / ' + story.panels.length
+    }
+    const step = story.panels[index]
+    const rest = step.span - step.overflow
+    const offset = Math.round(Math.max(0, Math.min(step.overflow, traveled - step.start - rest * .35)))
+    if (step.offset === offset) return
+    step.offset = offset
+    step.content.style.setProperty('--solution-offset', -offset + 'px')
   }
 
   function update() {
     frame = 0
-    const next = stories.filter(story => story.track.offsetHeight > 0).map(story => {
-      const { distance, walk } = position(story)
-      const index = Math.floor(walk * story.panels.length / distance)
-      return [story, Math.min(story.panels.length - 1, Math.max(0, index))]
+    const positions = stories.filter(story => story.track.offsetHeight).map(story => {
+      const traveled = distance(story)
+      const next = story.panels.findIndex(step => traveled < step.start + step.span)
+      return { story, traveled, index: next < 0 ? story.panels.length - 1 : next }
     })
-    for (const [story, index] of next) show(story, index)
+    for (const { story, traveled, index } of positions) show(story, index, traveled)
   }
 
   function schedule() {
     if (!frame) frame = requestAnimationFrame(update)
   }
 
-  function openDetails(hash) {
-    try {
-      const target = document.getElementById(decodeURIComponent(hash.slice(1)))
-      const details = target?.closest('.solution-details')
-      if (details) details.open = true
-    } catch {
-      // A malformed hash cannot identify a design detail.
+  function revealTarget(target, alwaysScroll) {
+    for (const story of stories) {
+      const index = story.panels.findIndex(step => step.panel.contains(target))
+      if (index < 0 || !story.track.offsetHeight) continue
+      measure(story)
+      const step = story.panels[index]
+      const bounds = target.getBoundingClientRect()
+      const viewport = story.viewport.getBoundingClientRect()
+      if (!alwaysScroll && story.index === index && bounds.top >= viewport.top && bounds.bottom <= viewport.bottom) return true
+      const position = bounds.top - step.content.getBoundingClientRect().top
+      const offset = Math.max(0, Math.min(step.overflow, position - 10))
+      const next = step.start + (step.span - step.overflow) * .35 + offset
+      window.scrollTo({
+        top: window.scrollY - distance(story) + next,
+        behavior: !alwaysScroll || reduce.matches ? 'instant' : 'smooth'
+      })
+      schedule()
+      return true
     }
+    return false
   }
 
+  document.addEventListener('silverfield:story-anchor', event => {
+    if (revealTarget(event.target, true)) event.preventDefault()
+  })
   window.addEventListener('scroll', schedule, { passive: true })
   window.addEventListener('resize', schedule, { passive: true })
-  window.addEventListener('hashchange', () => { openDetails(location.hash); schedule() })
-  document.addEventListener('click', event => {
-    const href = event.target.closest('a[href^="#"]')?.hash
-    if (href) openDetails(href)
-    schedule()
-  }, { capture: true })
-  openDetails(location.hash)
+  document.addEventListener('click', schedule)
   schedule()
 })()

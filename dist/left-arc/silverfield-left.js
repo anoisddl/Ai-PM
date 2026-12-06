@@ -67,7 +67,11 @@
       requestAnimationFrame(() => {
         if (current !== node) return
         const target = anchor === node.id ? stage : document.getElementById(anchor)
-        target?.scrollIntoView({ block: 'start', behavior: reduce.matches ? 'instant' : 'smooth' })
+        if (!target) return
+        const event = new CustomEvent('silverfield:story-anchor', { bubbles: true, cancelable: true })
+        if (target.dispatchEvent(event)) {
+          target.scrollIntoView({ block: 'start', behavior: reduce.matches ? 'instant' : 'smooth' })
+        }
       })
     }
   }
