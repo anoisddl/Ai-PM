@@ -188,7 +188,13 @@
   border-radius: 0;
   background: transparent;
 }
-.solution-chapter .solution-stage { background: var(--base, #101016); padding-inline: clamp(0px, 1vw, .8rem); }
+.solution-chapter .solution-stage {
+  background: rgb(12 10 20 / 24%);
+  padding-inline: clamp(0px, 1vw, .8rem);
+}
+.solution-chapter :is(.solution-stage-head, .solution-step-content > p, .orae-module-copy, .amap-design-module > p) {
+  text-shadow: 0 1px 3px #080610;
+}
 .solution-chapter .solution-stage-head { border: 0; padding-block-end: .5rem; }
 .solution-chapter :is(.orae-module, .amap-design-module) { padding: 0; }
 .solution-chapter .amap-carousel-controls { display: none; }
