@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="amap-prototype.css">
   <link rel="stylesheet" href="silverfield.css">
   <link rel="stylesheet" href="silverfield-left.css?v=translucent-story">
-  <link rel="stylesheet" href="silverfield-profile.css?v=about-revo">
+  <link rel="stylesheet" href="silverfield-profile.css?v=about-integrated">
   <script src="silverfield-motion.js?v=one-screen" defer></script>
   <script src="silverfield-particles.js" defer></script>
   <script src="silverfield.js" defer></script>
@@ -150,155 +150,157 @@
         <div class="profile-stage" data-profile-stage>
           <div class="profile-stage-ambient" aria-hidden="true"></div>
           <p class="profile-stage-wordmark" aria-hidden="true">ABOUT ME</p>
-          <figure class="profile-portrait">
-            <div class="profile-portrait-glow" aria-hidden="true">
-              <svg class="profile-energy-field" viewBox="0 0 900 600" preserveAspectRatio="none" focusable="false">
-                <defs>
-                  <radialGradient id="profile-energy-core" cx="50%" cy="49%" r="66%">
-                    <stop offset="0" stop-color="#ffe2ff" stop-opacity=".98" />
-                    <stop offset=".43" stop-color="#f0baff" stop-opacity=".94" />
-                    <stop offset=".74" stop-color="#b6c9ff" stop-opacity=".82" />
-                    <stop offset="1" stop-color="#8b68ff" stop-opacity=".2" />
-                  </radialGradient>
-                  <radialGradient id="profile-cool-light" cx="72%" cy="22%" r="42%">
-                    <stop stop-color="#b7edff" stop-opacity=".85" />
-                    <stop offset="1" stop-color="#8ecbff" stop-opacity="0" />
-                  </radialGradient>
-                  <linearGradient id="profile-halo-edge-color" x1="5%" y1="25%" x2="95%" y2="75%">
-                    <stop stop-color="#f68fda" />
-                    <stop offset=".4" stop-color="#a180ff" />
-                    <stop offset=".76" stop-color="#8edfff" />
-                    <stop offset="1" stop-color="#b8a3ff" />
-                  </linearGradient>
-                  <filter id="profile-halo-edge-blur" x="-15%" y="-15%" width="130%" height="130%">
-                    <feGaussianBlur stdDeviation="7" />
-                  </filter>
-                  <filter id="profile-energy-blur" x="-20%" y="-30%" width="140%" height="160%">
-                    <feGaussianBlur stdDeviation="34" />
-                  </filter>
-                  <path id="profile-energy-shape" d="M175 414 C144 449 111 387 108 294 C101 347 62 330 58 256 C55 182 94 145 115 195 C124 121 163 75 193 110 C222 30 280 28 308 106 C344 67 398 101 411 168 C434 151 466 151 489 168 C502 101 556 67 592 106 C620 28 678 30 707 110 C737 75 776 121 785 195 C806 145 845 182 842 256 C838 330 799 347 792 294 C789 387 756 449 725 414 C710 494 659 526 627 493 C613 559 552 572 530 535 C500 612 400 612 370 535 C348 572 287 559 273 493 C241 526 190 494 175 414 Z" />
-                  <pattern id="profile-scanlines" patternUnits="userSpaceOnUse" width="4" height="4">
-                    <path d="M0 1h4" stroke="#4c238e" stroke-opacity=".23" />
-                    <path d="M0 2h4" stroke="#fff" stroke-opacity=".18" />
-                  </pattern>
-                </defs>
-                <use class="profile-energy-halo" href="#profile-energy-shape" />
-                <use class="profile-energy-body" href="#profile-energy-shape" />
-                <use href="#profile-energy-shape" fill="url(#profile-cool-light)" />
-                <use class="profile-energy-outline-soft" href="#profile-energy-shape" />
-                <use class="profile-energy-outline-crisp" href="#profile-energy-shape" />
-                <use class="profile-energy-scan" href="#profile-energy-shape" fill="url(#profile-scanlines)" />
-                </svg>
+          <div class="profile-visual">
+            <figure class="profile-portrait">
+              <div class="profile-portrait-glow" aria-hidden="true">
+                <svg class="profile-energy-field" viewBox="0 0 900 600" preserveAspectRatio="none" focusable="false">
+                  <defs>
+                    <radialGradient id="profile-energy-core" cx="50%" cy="49%" r="66%">
+                      <stop offset="0" stop-color="#ffe2ff" stop-opacity=".98" />
+                      <stop offset=".43" stop-color="#f0baff" stop-opacity=".94" />
+                      <stop offset=".74" stop-color="#b6c9ff" stop-opacity=".82" />
+                      <stop offset="1" stop-color="#8b68ff" stop-opacity=".2" />
+                    </radialGradient>
+                    <radialGradient id="profile-cool-light" cx="72%" cy="22%" r="42%">
+                      <stop stop-color="#b7edff" stop-opacity=".85" />
+                      <stop offset="1" stop-color="#8ecbff" stop-opacity="0" />
+                    </radialGradient>
+                    <linearGradient id="profile-halo-edge-color" x1="5%" y1="25%" x2="95%" y2="75%">
+                      <stop stop-color="#f68fda" />
+                      <stop offset=".4" stop-color="#a180ff" />
+                      <stop offset=".76" stop-color="#8edfff" />
+                      <stop offset="1" stop-color="#b8a3ff" />
+                    </linearGradient>
+                    <filter id="profile-halo-edge-blur" x="-15%" y="-15%" width="130%" height="130%">
+                      <feGaussianBlur stdDeviation="7" />
+                    </filter>
+                    <filter id="profile-energy-blur" x="-20%" y="-30%" width="140%" height="160%">
+                      <feGaussianBlur stdDeviation="34" />
+                    </filter>
+                    <path id="profile-energy-shape" d="M175 414 C144 449 111 387 108 294 C101 347 62 330 58 256 C55 182 94 145 115 195 C124 121 163 75 193 110 C222 30 280 28 308 106 C344 67 398 101 411 168 C434 151 466 151 489 168 C502 101 556 67 592 106 C620 28 678 30 707 110 C737 75 776 121 785 195 C806 145 845 182 842 256 C838 330 799 347 792 294 C789 387 756 449 725 414 C710 494 659 526 627 493 C613 559 552 572 530 535 C500 612 400 612 370 535 C348 572 287 559 273 493 C241 526 190 494 175 414 Z" />
+                    <pattern id="profile-scanlines" patternUnits="userSpaceOnUse" width="4" height="4">
+                      <path d="M0 1h4" stroke="#4c238e" stroke-opacity=".23" />
+                      <path d="M0 2h4" stroke="#fff" stroke-opacity=".18" />
+                    </pattern>
+                  </defs>
+                  <use class="profile-energy-halo" href="#profile-energy-shape" />
+                  <use class="profile-energy-body" href="#profile-energy-shape" />
+                  <use href="#profile-energy-shape" fill="url(#profile-cool-light)" />
+                  <use class="profile-energy-outline-soft" href="#profile-energy-shape" />
+                  <use class="profile-energy-outline-crisp" href="#profile-energy-shape" />
+                  <use class="profile-energy-scan" href="#profile-energy-shape" fill="url(#profile-scanlines)" />
+                  </svg>
+              </div>
+              <div class="profile-stage-portrait"><img src="assets/profile-cutout-compact.webp" width="760" height="1164" decoding="async" alt="李彤彤的个人照片"></div>
+            </figure>
+            <div class="profile-stage-intro">
+              <p class="eyebrow">个人介绍</p>
+              <h2 id="about-title" data-directory-label="个人介绍" data-directory-keywords="李彤彤 关于我">李彤彤</h2>
+              <p class="profile-lede">我从用户的决定出发，把 AI 的能力边界变成产品规则，再用原型和评测检验方案。</p>
             </div>
-            <div class="profile-stage-portrait"><img src="assets/profile-cutout-compact.webp" width="760" height="1164" decoding="async" alt="李彤彤的个人照片"></div>
-          </figure>
-          <div class="profile-stage-intro">
-            <p class="eyebrow">个人介绍</p>
-            <h2 id="about-title" data-directory-label="个人介绍" data-directory-keywords="李彤彤 关于我">李彤彤</h2>
-            <p class="profile-lede">我从用户的决定出发，把 AI 的能力边界变成产品规则，再用原型和评测检验方案。</p>
-          </div>
-          <div class="profile-keychain">
-            <div class="profile-keychain-pendant" data-profile-keys role="group" aria-label="选择介绍内容" hidden>
-              <div class="profile-keychain-art" aria-hidden="true">
-                <span class="profile-keychain-ring"></span>
-                <div class="profile-charm-icons">
-                  <span class="profile-charm profile-icon-codex" data-charm="codex">
-                    <svg viewBox="-1 -1 67 68" focusable="false">
-                      <defs>
-                        <path id="profile-codex-knot" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" transform="translate(2 1) scale(2.5)" />
-                        <linearGradient id="profile-charm-silver" x1="14%" y1="0%" x2="87%" y2="93%">
-                          <stop stop-color="#e1deda" /><stop offset=".22" stop-color="#b6b2ae" />
-                          <stop offset=".49" stop-color="#d4d1ce" /><stop offset=".79" stop-color="#8e8984" />
-                          <stop offset="1" stop-color="#bcb9b4" />
-                        </linearGradient>
-                        <linearGradient id="profile-charm-bevel" x1="16%" y1="5%" x2="87%" y2="93%">
-                          <stop stop-color="#faf8f4" /><stop offset=".32" stop-color="#c9c6c4" />
-                          <stop offset=".69" stop-color="#84807c" /><stop offset="1" stop-color="#514d49" />
-                        </linearGradient>
-                        <pattern id="profile-charm-silver-grain" width="38" height="30" patternUnits="userSpaceOnUse" viewBox="242 598 56 46">
-                          <image href="assets/profile-keychain-icons.webp" width="1122" height="1402" />
-                        </pattern>
-                        <linearGradient id="profile-gpt-cast-silver" x1="18%" y1="4%" x2="82%" y2="96%">
-                          <stop stop-color="#e9e2da" /><stop offset=".28" stop-color="#c4bcb3" />
-                          <stop offset=".54" stop-color="#aaa39a" /><stop offset=".77" stop-color="#d2cbc1" />
-                          <stop offset="1" stop-color="#8a837b" />
-                        </linearGradient>
-                        <filter id="profile-gpt-rounded-bevel" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
-                          <feGaussianBlur in="SourceAlpha" stdDeviation="1.12" result="height-map" />
-                          <feDiffuseLighting in="height-map" surfaceScale="3.8" diffuseConstant=".93" lighting-color="#dfd8ce" result="relief">
-                            <feDistantLight azimuth="242" elevation="53" />
-                          </feDiffuseLighting>
-                          <feComposite in="relief" in2="SourceAlpha" operator="in" result="relief-cut" />
-                          <feBlend in="SourceGraphic" in2="relief-cut" mode="soft-light" result="lit-face" />
-                          <feSpecularLighting in="height-map" surfaceScale="2.3" specularConstant=".56" specularExponent="19" lighting-color="#f6f4ef" result="shine">
-                            <feDistantLight azimuth="222" elevation="51" />
-                          </feSpecularLighting>
-                          <feComposite in="shine" in2="SourceAlpha" operator="in" result="shine-cut" />
-                          <feBlend in="lit-face" in2="shine-cut" mode="screen" />
-                          <feComposite in2="SourceAlpha" operator="in" />
-                        </filter>
-                      </defs>
-                      <use href="#profile-codex-knot" transform="translate(.9 3.2)" fill="#69635c" stroke="#514b47" stroke-width="1.05" stroke-linejoin="round" />
-                      <g filter="url(#profile-gpt-rounded-bevel)">
-                        <use href="#profile-codex-knot" fill="url(#profile-gpt-cast-silver)" stroke="url(#profile-charm-bevel)" stroke-width=".83" stroke-linejoin="round" />
-                        <use href="#profile-codex-knot" fill="url(#profile-charm-silver-grain)" opacity=".66" style="mix-blend-mode: soft-light" />
-                      </g>
-                    </svg>
-                  </span>
-                  <span class="profile-charm profile-icon-ae" data-charm="ae"></span>
-                  <span class="profile-charm profile-icon-ai" data-charm="ai"></span>
-                  <span class="profile-charm profile-icon-figma" data-charm="figma">
-                    <svg viewBox="-3 -3 73 104" focusable="false">
-                      <defs>
-                        <g id="profile-figma-mark">
-                          <path d="M16 0h16v32H16a16 16 0 1 1 0-32Z" />
-                          <path d="M32 0h16a16 16 0 0 1 0 32H32Z" />
-                          <path d="M16 32h16v32H16a16 16 0 1 1 0-32Z" />
-                          <circle cx="48" cy="48" r="16" />
-                          <path d="M16 64h16v16a16 16 0 1 1-16-16Z" />
+            <div class="profile-keychain">
+              <div class="profile-keychain-pendant" data-profile-keys role="group" aria-label="选择介绍内容" hidden>
+                <div class="profile-keychain-art" aria-hidden="true">
+                  <span class="profile-keychain-ring"></span>
+                  <div class="profile-charm-icons">
+                    <span class="profile-charm profile-icon-codex" data-charm="codex">
+                      <svg viewBox="-1 -1 67 68" focusable="false">
+                        <defs>
+                          <path id="profile-codex-knot" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" transform="translate(2 1) scale(2.5)" />
+                          <linearGradient id="profile-charm-silver" x1="14%" y1="0%" x2="87%" y2="93%">
+                            <stop stop-color="#e1deda" /><stop offset=".22" stop-color="#b6b2ae" />
+                            <stop offset=".49" stop-color="#d4d1ce" /><stop offset=".79" stop-color="#8e8984" />
+                            <stop offset="1" stop-color="#bcb9b4" />
+                          </linearGradient>
+                          <linearGradient id="profile-charm-bevel" x1="16%" y1="5%" x2="87%" y2="93%">
+                            <stop stop-color="#faf8f4" /><stop offset=".32" stop-color="#c9c6c4" />
+                            <stop offset=".69" stop-color="#84807c" /><stop offset="1" stop-color="#514d49" />
+                          </linearGradient>
+                          <pattern id="profile-charm-silver-grain" width="38" height="30" patternUnits="userSpaceOnUse" viewBox="242 598 56 46">
+                            <image href="assets/profile-keychain-icons.webp" width="1122" height="1402" />
+                          </pattern>
+                          <linearGradient id="profile-gpt-cast-silver" x1="18%" y1="4%" x2="82%" y2="96%">
+                            <stop stop-color="#e9e2da" /><stop offset=".28" stop-color="#c4bcb3" />
+                            <stop offset=".54" stop-color="#aaa39a" /><stop offset=".77" stop-color="#d2cbc1" />
+                            <stop offset="1" stop-color="#8a837b" />
+                          </linearGradient>
+                          <filter id="profile-gpt-rounded-bevel" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+                            <feGaussianBlur in="SourceAlpha" stdDeviation="1.12" result="height-map" />
+                            <feDiffuseLighting in="height-map" surfaceScale="3.8" diffuseConstant=".93" lighting-color="#dfd8ce" result="relief">
+                              <feDistantLight azimuth="242" elevation="53" />
+                            </feDiffuseLighting>
+                            <feComposite in="relief" in2="SourceAlpha" operator="in" result="relief-cut" />
+                            <feBlend in="SourceGraphic" in2="relief-cut" mode="soft-light" result="lit-face" />
+                            <feSpecularLighting in="height-map" surfaceScale="2.3" specularConstant=".56" specularExponent="19" lighting-color="#f6f4ef" result="shine">
+                              <feDistantLight azimuth="222" elevation="51" />
+                            </feSpecularLighting>
+                            <feComposite in="shine" in2="SourceAlpha" operator="in" result="shine-cut" />
+                            <feBlend in="lit-face" in2="shine-cut" mode="screen" />
+                            <feComposite in2="SourceAlpha" operator="in" />
+                          </filter>
+                        </defs>
+                        <use href="#profile-codex-knot" transform="translate(.9 3.2)" fill="#69635c" stroke="#514b47" stroke-width="1.05" stroke-linejoin="round" />
+                        <g filter="url(#profile-gpt-rounded-bevel)">
+                          <use href="#profile-codex-knot" fill="url(#profile-gpt-cast-silver)" stroke="url(#profile-charm-bevel)" stroke-width=".83" stroke-linejoin="round" />
+                          <use href="#profile-codex-knot" fill="url(#profile-charm-silver-grain)" opacity=".66" style="mix-blend-mode: soft-light" />
                         </g>
-                      </defs>
-                      <use href="#profile-figma-mark" transform="translate(2 4)" fill="#625e58" stroke="#514b47" stroke-width="2.6" stroke-linejoin="round" />
-                      <use href="#profile-figma-mark" fill="url(#profile-charm-silver)" stroke="url(#profile-charm-bevel)" stroke-width="2.4" stroke-linejoin="round" />
-                      <use href="#profile-figma-mark" fill="url(#profile-charm-silver-grain)" opacity=".56" />
-                    </svg>
-                  </span>
-                  <span class="profile-charm profile-icon-pink" data-charm="pink"></span>
-                  <span class="profile-charm profile-icon-cyan" data-charm="cyan"></span>
+                      </svg>
+                    </span>
+                    <span class="profile-charm profile-icon-ae" data-charm="ae"></span>
+                    <span class="profile-charm profile-icon-ai" data-charm="ai"></span>
+                    <span class="profile-charm profile-icon-figma" data-charm="figma">
+                      <svg viewBox="-3 -3 73 104" focusable="false">
+                        <defs>
+                          <g id="profile-figma-mark">
+                            <path d="M16 0h16v32H16a16 16 0 1 1 0-32Z" />
+                            <path d="M32 0h16a16 16 0 0 1 0 32H32Z" />
+                            <path d="M16 32h16v32H16a16 16 0 1 1 0-32Z" />
+                            <circle cx="48" cy="48" r="16" />
+                            <path d="M16 64h16v16a16 16 0 1 1-16-16Z" />
+                          </g>
+                        </defs>
+                        <use href="#profile-figma-mark" transform="translate(2 4)" fill="#625e58" stroke="#514b47" stroke-width="2.6" stroke-linejoin="round" />
+                        <use href="#profile-figma-mark" fill="url(#profile-charm-silver)" stroke="url(#profile-charm-bevel)" stroke-width="2.4" stroke-linejoin="round" />
+                        <use href="#profile-figma-mark" fill="url(#profile-charm-silver-grain)" opacity=".56" />
+                      </svg>
+                    </span>
+                    <span class="profile-charm profile-icon-pink" data-charm="pink"></span>
+                    <span class="profile-charm profile-icon-cyan" data-charm="cyan"></span>
+                  </div>
+                </div>
+                <div class="profile-keychain-tags">
+                  <button type="button" class="profile-key" data-key="figma" aria-controls="profile-practice" aria-pressed="false" aria-label="Figma"></button>
+                  <button type="button" class="profile-key" data-key="codex" aria-controls="profile-direction" aria-pressed="false" aria-label="Codex"></button>
+                  <button type="button" class="profile-key" data-key="ae" aria-controls="profile-practice" aria-pressed="false" aria-label="After Effects"></button>
+                  <button type="button" class="profile-key" data-key="ai" aria-controls="profile-practice" aria-pressed="false" aria-label="Illustrator"></button>
+                  <button type="button" class="profile-key" data-key="pink" aria-controls="profile-education" aria-pressed="false" aria-label="粉色星星"></button>
+                  <button type="button" class="profile-key" data-key="cyan" aria-controls="profile-direction" aria-pressed="false" aria-label="蓝色星星"></button>
                 </div>
               </div>
-              <div class="profile-keychain-tags">
-                <button type="button" class="profile-key" data-key="figma" aria-controls="profile-practice" aria-pressed="false" aria-label="Figma"></button>
-                <button type="button" class="profile-key" data-key="codex" aria-controls="profile-direction" aria-pressed="false" aria-label="Codex"></button>
-                <button type="button" class="profile-key" data-key="ae" aria-controls="profile-practice" aria-pressed="false" aria-label="After Effects"></button>
-                <button type="button" class="profile-key" data-key="ai" aria-controls="profile-practice" aria-pressed="false" aria-label="Illustrator"></button>
-                <button type="button" class="profile-key" data-key="pink" aria-controls="profile-education" aria-pressed="false" aria-label="粉色星星"></button>
-                <button type="button" class="profile-key" data-key="cyan" aria-controls="profile-direction" aria-pressed="false" aria-label="蓝色星星"></button>
-              </div>
+              <dl class="profile-pass" aria-label="个人经历与方向">
+                <div id="profile-education"><dt>教育背景</dt><dd>中国美术学院 · 视觉传达设计本科<br>2023.09–2027.06（预计毕业）</dd></div>
+                <div id="profile-practice"><dt>项目与实习经历</dt><dd>Revo · AI 视频团队管理实习<br>高德地图「附近与推荐」体验重构</dd></div>
+                <div id="profile-direction"><dt>求职方向</dt><dd>AI 产品经理 · AIGC 产品<br>多模态视频生成产品</dd></div>
+              </dl>
             </div>
-            <dl class="profile-pass" aria-label="个人经历与方向">
-              <div id="profile-education"><dt>教育背景</dt><dd>中国美术学院 · 视觉传达设计本科<br>2023.09–2027.06（预计毕业）</dd></div>
-              <div id="profile-practice"><dt>项目与实习经历</dt><dd>Revo · AI 视频团队管理实习<br>高德地图「附近与推荐」体验重构</dd></div>
-              <div id="profile-direction"><dt>求职方向</dt><dd>AI 产品经理 · AIGC 产品<br>多模态视频生成产品</dd></div>
-            </dl>
           </div>
-        </div>
-        <div class="profile-about-details">
-          <div class="profile-skills">
-            <article><h3>AI 产品能力</h3><ul><li>Prompt 工程体系设计</li><li>Schema 结构化输出</li><li>采样参数策略</li><li>上下文 / Token 管理</li><li>幻觉校验</li><li>评测集搭建</li><li>Agent 流程编排</li><li>多模态视频 / 图像生成</li></ul></article>
-            <article><h3>通用设计能力</h3><ul><li>用户调研</li><li>需求拆解</li><li>原型设计</li><li>漏斗分析</li><li>A/B 实验</li><li>B 端 SaaS 流程设计</li></ul></article>
+          <div class="profile-about-details">
+            <div class="profile-skills">
+              <article><h3>AI 产品能力</h3><ul><li>Prompt 工程体系设计</li><li>Schema 结构化输出</li><li>采样参数策略</li><li>上下文 / Token 管理</li><li>幻觉校验</li><li>评测集搭建</li><li>Agent 流程编排</li><li>多模态视频 / 图像生成</li></ul></article>
+              <article><h3>通用设计能力</h3><ul><li>用户调研</li><li>需求拆解</li><li>原型设计</li><li>漏斗分析</li><li>A/B 实验</li><li>B 端 SaaS 流程设计</li></ul></article>
+            </div>
+            <section class="profile-tools" aria-labelledby="tools-title">
+              <h3 id="tools-title">设计与开发工具</h3>
+              <ul class="tool-grid">
+                <li><a href="#demos"><img src="assets/tools/figma.png" width="72" height="72" alt="" loading="lazy"><div><strong>Figma</strong><span>交互原型</span></div></a></li>
+                <li><a href="#vibe-coding"><span class="tool-mark terminal" aria-hidden="true">&gt;_</span><div><strong>Codex</strong><span>交互实现</span></div></a></li>
+                <li><div class="tool-face"><span class="tool-mark photoshop" aria-hidden="true">Ps</span><div><strong>Photoshop</strong><span>图像处理</span></div></div></li>
+                <li><div class="tool-face"><span class="tool-mark illustrator" aria-hidden="true">Ai</span><div><strong>Illustrator</strong><span>视觉表达</span></div></div></li>
+                <li><div class="tool-face"><span class="tool-mark after-effects" aria-hidden="true">Ae</span><div><strong>After Effects</strong><span>交互动效</span></div></div></li>
+                <li><div class="tool-face"><img src="assets/tools/blender.png" width="72" height="72" alt="" loading="lazy"><div><strong>Blender</strong><span>三维原型</span></div></div></li>
+              </ul>
+            </section>
           </div>
-          <section class="profile-tools" aria-labelledby="tools-title">
-            <h3 id="tools-title">设计与开发工具</h3>
-            <ul class="tool-grid">
-              <li><a href="#demos"><img src="assets/tools/figma.png" width="72" height="72" alt="" loading="lazy"><div><strong>Figma</strong><span>交互原型</span></div></a></li>
-              <li><a href="#vibe-coding"><span class="tool-mark terminal" aria-hidden="true">&gt;_</span><div><strong>Codex</strong><span>交互实现</span></div></a></li>
-              <li><div class="tool-face"><span class="tool-mark photoshop" aria-hidden="true">Ps</span><div><strong>Photoshop</strong><span>图像处理</span></div></div></li>
-              <li><div class="tool-face"><span class="tool-mark illustrator" aria-hidden="true">Ai</span><div><strong>Illustrator</strong><span>视觉表达</span></div></div></li>
-              <li><div class="tool-face"><span class="tool-mark after-effects" aria-hidden="true">Ae</span><div><strong>After Effects</strong><span>交互动效</span></div></div></li>
-              <li><div class="tool-face"><img src="assets/tools/blender.png" width="72" height="72" alt="" loading="lazy"><div><strong>Blender</strong><span>三维原型</span></div></div></li>
-            </ul>
-          </section>
         </div>
       </div>
     </section>

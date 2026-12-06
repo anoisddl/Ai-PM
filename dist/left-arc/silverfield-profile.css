@@ -392,3 +392,80 @@
   background: #11121b70;
 }
 .profile-about-details .profile-tools { margin-top: .75rem; }
+
+/* Use a heading row, a portrait row, and an information row inside one profile. */
+.profile-about-card .profile-stage { min-height: 0; }
+.profile-about-card .profile-stage-wordmark {
+  position: relative;
+  inset: auto;
+  z-index: 0;
+  width: auto;
+  margin: 0;
+  padding: clamp(1rem, 3cqi, 1.8rem) 1rem .6rem;
+  font-size: clamp(1.55rem, 4.4cqi, 2.8rem);
+  line-height: 1.12;
+  letter-spacing: .03em;
+  white-space: normal;
+  transform: none;
+}
+.profile-visual {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.28fr) minmax(0, .98fr);
+  align-items: center;
+  gap: clamp(.45rem, 1.3cqi, 1.1rem);
+  padding: .4rem clamp(.8rem, 2.5cqi, 1.55rem) .75rem;
+}
+.profile-visual .profile-stage-intro {
+  position: relative;
+  inset: auto;
+  grid-column: 1;
+  grid-row: 1;
+  width: auto;
+  margin: 0;
+}
+.profile-visual .profile-portrait {
+  position: relative;
+  inset: auto;
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  height: clamp(17rem, 34cqi, 25rem);
+  margin: 0;
+  translate: none;
+}
+.profile-visual .profile-portrait-glow { inset-inline: -20%; }
+.profile-visual .profile-keychain {
+  position: relative;
+  inset: auto;
+  grid-column: 3;
+  grid-row: 1;
+  width: auto;
+  margin: 0;
+}
+.profile-visual .profile-keychain-pendant { width: min(100%, 10.25rem); margin: 0 auto .65rem; }
+.profile-visual .profile-keychain-pendant::before { height: min(6rem, 13cqi); }
+.profile-visual .profile-key { min-width: 24px; min-height: 24px; }
+.profile-visual .profile-pass { font-size: .82rem; }
+.profile-about-details { padding: clamp(.75rem, 2.1cqi, 1.4rem); }
+.profile-about-details :is(.profile-skills article, .profile-tools) { padding: .8rem; }
+.profile-about-details .profile-skills li { font-size: .77rem; }
+@container (min-width: 52rem) {
+  .profile-about-details {
+    display: grid;
+    grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: .75rem;
+  }
+  .profile-about-details .profile-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .profile-about-details .profile-tools { margin-top: 0; }
+  .profile-about-details .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
+}
+@container (max-width: 42rem) {
+  .profile-visual { grid-template-columns: minmax(0, 1fr); }
+  .profile-visual .profile-portrait { grid-area: 1 / 1; }
+  .profile-visual .profile-stage-intro { grid-area: 2 / 1; }
+  .profile-visual .profile-keychain { grid-area: 3 / 1; margin-top: .85rem; }
+}
