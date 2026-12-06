@@ -123,7 +123,8 @@ for (const guide of document.querySelectorAll('[data-amap-merchant-guide]')) {
   function highlight(key) {
     if (active === key) return
     active = key
-    for (const tile of tiles) tile.hidden = tile.dataset.guideCard !== key
+    const previewKey = key || (guide.closest('.amap-merchant-compare') ? parts[0]?.dataset.guidePart : '')
+    for (const tile of tiles) tile.hidden = tile.dataset.guideCard !== previewKey
     const selectedTab = { identity: 'offers', notes: 'menu' }[key] ?? key
     for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.dataset.guideTab === selectedTab))
     for (const button of jumps) {

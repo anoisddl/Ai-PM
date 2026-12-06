@@ -200,3 +200,70 @@
 .solution-chapter .orae-relation-details figure > a { height: auto; min-height: 3rem; }
 .solution-chapter .orae-relation-details img { max-height: min(15svh, 7rem); object-fit: contain; }
 .solution-chapter .orae-relation-details figure { padding-inline: .2rem; }
+
+/* Size the comparison from the space left below the pinned chapter title. */
+.solution-step:has(.amap-merchant-compare) { inset-block-end: 0; }
+.solution-step:has(.amap-merchant-compare) > .solution-step-content { height: 100%; }
+.solution-chapter .amap-merchant-compare {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: .36rem;
+  height: 100%;
+  min-height: 0;
+}
+.solution-chapter .amap-merchant-compare > :is(h5, p) { margin: 0; }
+.solution-chapter .amap-merchant-compare .amap-merchant-guide {
+  container-type: size;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  align-items: stretch;
+  gap: clamp(.35rem, 1.6vw, 1.1rem);
+  margin: 0;
+  height: 100%;
+  min-height: 0;
+}
+.amap-merchant-compare .amap-guide-phone {
+  justify-self: center;
+  align-self: start;
+  width: auto;
+  max-width: 100%;
+  height: min(100cqh, 94cqw);
+  min-height: 0;
+}
+.amap-merchant-compare .amap-guide-details {
+  display: grid;
+  grid-template-areas: "heading" "copy" "thumbs" "preview" "actions";
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+  gap: clamp(.25rem, 1cqh, .5rem);
+  min-height: 0;
+}
+.amap-merchant-compare .amap-guide-details h6 { grid-area: heading; }
+.amap-merchant-compare .amap-guide-details > p:not(.sr-only) { grid-area: copy; margin: 0; font-size: clamp(.72rem, 2.3cqh, .88rem); }
+.amap-merchant-compare .amap-guide-thumbnails {
+  grid-area: thumbs;
+  grid-template-columns: repeat(5, minmax(3.5rem, 1fr));
+  grid-auto-flow: column;
+  align-items: start;
+  padding: .09rem;
+  gap: .22rem;
+}
+.amap-merchant-compare .amap-guide-thumbnails img { height: min(7cqh, 2.8rem); }
+.amap-merchant-compare .amap-guide-thumbnails button { padding: .18rem; white-space: nowrap; font-size: .67rem; }
+.amap-merchant-compare .amap-guide-previews { grid-area: preview; min-height: 0; }
+.amap-merchant-compare .amap-guide-tile:not([hidden]) {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100%;
+  margin: 0;
+  padding: .22rem;
+  border: 0;
+  background: transparent;
+}
+.amap-merchant-compare .amap-guide-tile > a { height: 100%; min-height: 0; }
+.amap-merchant-compare .amap-guide-tile figcaption { margin-top: .22rem; font-size: .76rem; }
+.amap-merchant-compare .amap-guide-tile figcaption p { font-size: .72rem; }
+.amap-merchant-compare .amap-guide-actions { grid-area: actions; margin: 0; gap: .25rem; }
+.amap-merchant-compare .amap-guide-actions .button { font-size: .72rem; padding: .32rem .48rem; min-height: 0; }
+@container (max-width: 38rem) {
+  .amap-merchant-compare .amap-guide-thumbnails img { display: none; }
+  .amap-merchant-compare .amap-guide-details h6 { font-size: .85rem; }
+}

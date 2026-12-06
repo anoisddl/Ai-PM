@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="portfolio.css">
   <link rel="stylesheet" href="amap-prototype.css">
   <link rel="stylesheet" href="silverfield.css">
-  <link rel="stylesheet" href="silverfield-left.css?v=roomy-reading">
+  <link rel="stylesheet" href="silverfield-left.css?v=merchant-one-screen">
   <link rel="stylesheet" href="silverfield-profile.css?v=profile-card">
   <script src="silverfield-motion.js" defer></script>
   <script src="silverfield-particles.js" defer></script>
@@ -18,7 +18,7 @@
   <script src="silverfield-left.js?v=story-anchor" defer></script>
   <script src="silverfield-profile.js?v=portrait-once" defer></script>
   <script src="silverfield-story.js?v=roomy-reading" defer></script>
-  <script src="amap-prototype.js" defer></script>
+  <script src="amap-prototype.js?v=merchant-one-screen" defer></script>
   <script src="delivery.mjs" type="module"></script>
 </head>
 <body id="top" class="silverfield-portfolio">
@@ -880,7 +880,7 @@
                   </div>
                   <p><a class="text-link" href="#amap-pde-demo">在交互原型里试四态联动</a></p>
                 </section>
-                <section class="amap-design-module" aria-labelledby="amap-design-merchant">
+                <section class="amap-design-module amap-merchant-compare" aria-labelledby="amap-design-merchant">
                   <h5 id="amap-design-merchant">商家详情 · 按决策顺序组织信息</h5>
                   <p>先给出地点判断所需的基本信息，再把优惠、菜品、笔记和评价分开，便于按需查看。</p>
                   <div class="amap-merchant-guide" id="amap-merchant-demo" data-amap-merchant-guide>
@@ -922,7 +922,7 @@
                     </div>
                     <div class="amap-guide-details">
                       <h6>商家详情 · 细节展示</h6>
-                      <p>点按商家卡片，或上拉后松手打开详情。上下滑动时，右侧会展开对应的大图。回到详情顶部后，下拉并松手即可收起。</p>
+                      <p>点按或上拉商家卡片打开详情。滑动手机演示时，旁边会同步显示对应细节。</p>
                       <div class="amap-guide-thumbnails" data-guide-thumbnails role="group" aria-label="详情缩略图">
                         <button type="button" data-guide-jump="identity" aria-controls="amap-guide-preview-identity" aria-pressed="false"><img loading="lazy" src="assets/amap-guide-preview-identity.webp" width="860" height="582" alt=""><span>店铺信息</span></button>
                         <button type="button" data-guide-jump="offers" aria-controls="amap-guide-preview-offers" aria-pressed="false"><img loading="lazy" src="assets/amap-guide-preview-offers.webp" width="860" height="1031" alt=""><span>优惠与套餐</span></button>
@@ -931,7 +931,7 @@
                         <button type="button" data-guide-jump="reviews" aria-controls="amap-guide-preview-reviews" aria-pressed="false"><img loading="lazy" src="assets/amap-guide-preview-reviews.webp" width="860" height="803" alt=""><span>评价</span></button>
                       </div>
                       <div class="amap-guide-previews">
-                        <figure class="amap-guide-tile" id="amap-guide-preview-identity" data-guide-card="identity" hidden>
+                        <figure class="amap-guide-tile" id="amap-guide-preview-identity" data-guide-card="identity">
                           <a href="assets/amap-guide-preview-identity.webp" data-image-preview><img loading="lazy" src="assets/amap-guide-preview-identity.webp" width="860" height="582" alt="店铺信息细节图"></a>
                           <figcaption><strong>店铺信息</strong><p>先看店铺照片、评分、营业状态和距离。</p></figcaption>
                         </figure>
