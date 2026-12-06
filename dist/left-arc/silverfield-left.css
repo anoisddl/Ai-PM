@@ -105,3 +105,14 @@
     mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  html.left-arc { scroll-behavior: smooth; }
+  .left-arc .project-card { animation: none; }
+  .left-arc .project-card[data-section-arrive] {
+    animation: section-arrive .55s cubic-bezier(.22,.72,.28,1);
+  }
+  .left-arc .parallax-media {
+    translate: 0 var(--media-parallax, 0px);
+  }
+}

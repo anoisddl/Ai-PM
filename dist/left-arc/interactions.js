@@ -191,15 +191,31 @@ if (hero || sections.length) {
   let lastOffset = 0
   const content = document.querySelector('.site-content')
   const resize = typeof ResizeObserver === 'function' ? new ResizeObserver(scheduleParallax) : null
-  const arrivals = document.querySelectorAll('.practice-list > li, .case-lead, .case-brief > section, .chapter, .resource-grid > article')
+  const leftArc = document.documentElement.classList.contains('left-arc')
+  const arrivals = document.querySelectorAll('.practice-list > li, .case-lead, .case-brief > section, .chapter, .resource-grid > article' + (leftArc ? ', .project-card, .profile-skills > article, .profile-tools' : ''))
+  const pendingArrivals = new Set()
+  const visibleMedia = new Map()
+  const mediaLayers = leftArc ? [...document.querySelectorAll('.case-preview, .case-lead figure, .chapter > figure, .resource-grid > article figure')] : []
+  const mediaObserver = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) visibleMedia.set(target, 0)
+      else {
+        visibleMedia.delete(target)
+        target.style.removeProperty('--media-parallax')
+      }
+    }
+    scheduleParallax()
+  }) : null
   const visited = new WeakSet()
+  let previousScroll = window.scrollY
+  let forward = true
   const reveal = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting || !motion.matches || visited.has(target)) continue
-      visited.add(target)
-      reveal.unobserve(target)
-      target.dataset.sectionArrive = ''
+      if (!motion.matches || visited.has(target)) continue
+      if (isIntersecting) pendingArrivals.add(target)
+      else pendingArrivals.delete(target)
     }
+    scheduleParallax()
   }, { rootMargin: '0px 0px -8% 0px', threshold: .05 }) : null
 
   for (const { title, copy } of sections) {
@@ -210,6 +226,15 @@ if (hero || sections.length) {
   function paintParallax() {
     frame = 0
     const viewport = window.innerHeight
+    const currentScroll = window.scrollY
+    if (currentScroll !== previousScroll) forward = currentScroll > previousScroll
+    previousScroll = currentScroll
+    const mediaOffsets = [...visibleMedia].map(([layer, previous]) => {
+      const rect = layer.parentElement.getBoundingClientRect()
+      const position = (rect.top + rect.height / 2) / viewport
+      const offset = Math.round(Math.max(-8, Math.min(8, (position - .5) * 16)) * 10) / 10
+      return { layer, offset, previous }
+    })
     const heroRect = hero?.getBoundingClientRect()
     const heroOffset = heroRect ? Math.max(0, Math.min(-heroRect.top, heroRect.height, 420)) : 0
     // Read positions together, then update the layers without changing document flow.
@@ -220,6 +245,19 @@ if (hero || sections.length) {
       return Math.round(progress * 120) / 10
     })
 
+    if (forward || !leftArc) {
+      for (const target of pendingArrivals) {
+        visited.add(target)
+        reveal.unobserve(target)
+        target.dataset.sectionArrive = ''
+      }
+      pendingArrivals.clear()
+    }
+    for (const { layer, offset, previous } of mediaOffsets) {
+      if (offset === previous) continue
+      visibleMedia.set(layer, offset)
+      layer.style.setProperty('--media-parallax', `${offset}px`)
+    }
     if (heroOffset !== lastOffset) {
       lastOffset = heroOffset
       hero.style.setProperty('--hero-scroll', `${heroOffset}px`)
@@ -244,6 +282,10 @@ if (hero || sections.length) {
       window.addEventListener('scroll', scheduleParallax, { passive: true })
       window.addEventListener('resize', scheduleParallax)
       if (content) resize?.observe(content)
+      for (const layer of mediaLayers) {
+        layer.classList.add('parallax-media')
+        mediaObserver?.observe(layer)
+      }
       if (reveal) {
         for (const section of arrivals) {
           if (!visited.has(section)) reveal.observe(section)
@@ -257,6 +299,10 @@ if (hero || sections.length) {
     window.removeEventListener('resize', scheduleParallax)
     resize?.disconnect()
     reveal?.disconnect()
+    mediaObserver?.disconnect()
+    pendingArrivals.clear()
+    visibleMedia.clear()
+    for (const layer of mediaLayers) layer.style.removeProperty('--media-parallax')
     for (const section of arrivals) section.removeAttribute('data-section-arrive')
     if (frame) window.cancelAnimationFrame(frame)
     frame = 0

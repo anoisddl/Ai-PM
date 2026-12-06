@@ -287,10 +287,10 @@
 }
 .profile-icon-codex svg {
   position: absolute;
-  left: 31%;
-  top: 64%;
-  width: 41%;
-  height: 34%;
+  left: 34.5%;
+  top: 65%;
+  width: 34%;
+  height: 28%;
   filter: drop-shadow(0 2px 1px #191b29);
 }
 .profile-icon-ae { --chain-length: 1.10; --hinge: 43%; clip-path: polygon(39% 35%, 47% 35%, 45% 56%, 43% 64%, 43% 73%, 39% 77%, 12% 77%, 13% 69%, 28% 61%, 36% 57%); }
