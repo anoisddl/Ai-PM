@@ -47,7 +47,7 @@
 .profile-portrait-glow {
   position: absolute;
   inset: 2% var(--profile-glow-outset);
-  z-index: -1;
+  z-index: 0;
   transform-origin: 50% 50%;
   pointer-events: none;
 }
@@ -83,6 +83,7 @@
 }
 .profile-stage-portrait {
   --portrait-width: min(82%, 28rem);
+  z-index: 1;
   position: absolute;
   inset: 4% 0;
   display: grid;
@@ -118,13 +119,13 @@
   .profile-stage.is-signaling .profile-portrait-glow {
     animation: profile-halo-open var(--profile-opening) var(--profile-opening-ease) both;
   }
-  .profile-stage.is-signaling .profile-stage-portrait {
+  .profile-stage.is-signaling .profile-portrait {
     animation: profile-portrait-open var(--profile-opening) var(--profile-opening-ease) both;
   }
 }
 @keyframes profile-halo-open {
-  from { opacity: 0; transform: scale(.82, .79); }
-  to { opacity: 1; transform: none; }
+  from { transform: scale(.82, .79); }
+  to { transform: none; }
 }
 @keyframes profile-portrait-open {
   from { opacity: 0; transform: translateY(.35rem); }
@@ -272,26 +273,7 @@
   height: 24%;
   filter: drop-shadow(0 2px 1px #191b29);
 }
-.profile-charm-icons .profile-icon-codex {
-  --chain-length: 1.16;
-  --hinge: 50%;
-  background: none;
-}
-.profile-icon-codex::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url("assets/profile-keychain-icons.webp") center / 100% 100% no-repeat;
-  clip-path: polygon(47% 34%, 55% 35%, 56% 57%, 56% 65%, 45% 65%, 45% 57%);
-}
-.profile-icon-codex svg {
-  position: absolute;
-  width: 31%;
-  height: 27%;
-  left: 36%;
-  top: 61%;
-  filter: drop-shadow(0 2px 1px #191b29);
-}
+.profile-icon-codex { --chain-length: 1.16; --hinge: 50%; clip-path: polygon(47% 34%, 55% 35%, 56% 58%, 58% 67%, 70% 70%, 72% 89%, 67% 96%, 40% 98%, 32% 86%, 38% 77%, 43% 73%, 45% 66%); }
 .profile-icon-ae { --chain-length: 1.10; --hinge: 43%; clip-path: polygon(39% 35%, 47% 35%, 45% 56%, 43% 64%, 43% 73%, 39% 77%, 12% 77%, 13% 69%, 28% 61%, 36% 57%); }
 .profile-icon-ai { --chain-length: 1.24; --hinge: 61%; clip-path: polygon(57% 31%, 62% 28%, 70% 36%, 73% 52%, 82% 53%, 86% 70%, 70% 71%, 58% 69%, 65% 58%, 64% 52%); }
 .profile-icon-pink { --chain-length: .88; --hinge: 42%; clip-path: polygon(40% 32%, 44% 32%, 43% 45%, 42% 54%, 44% 59%, 42% 63%, 36% 63%, 35% 58%, 39% 53%, 36% 50%, 37% 38%); }
@@ -317,7 +299,7 @@
   height: 16%;
 }
 .profile-key[data-key="figma"] { --target-x: 28%; --target-y: 40%; }
-.profile-key[data-key="codex"] { --target-x: 51%; --target-y: 66%; }
+.profile-key[data-key="codex"] { --target-x: 53%; --target-y: 78%; }
 .profile-key[data-key="ae"] { --target-x: 32%; --target-y: 64%; }
 .profile-key[data-key="ai"] { --target-x: 72%; --target-y: 63%; }
 .profile-key[data-key="pink"] { --target-x: 41%; --target-y: 49%; }
