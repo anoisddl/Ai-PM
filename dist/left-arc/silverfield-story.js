@@ -3,6 +3,8 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)')
   const stories = []
   let frame = 0
+  const switchBuffer = 22
+  const landingSpace = switchBuffer + 32
 
   function make(tag, name, text) {
     const item = document.createElement(tag)
@@ -155,9 +157,8 @@
       const next = story.panels.findIndex(step => traveled < step.start + step.span)
       let index = next < 0 ? story.panels.length - 1 : next
       const current = story.panels[story.index]
-      const buffer = 22
       if (current && index !== story.index &&
-          traveled >= current.start - buffer && traveled < current.start + current.span + buffer) {
+          traveled >= current.start - switchBuffer && traveled < current.start + current.span + switchBuffer) {
         index = story.index
       }
       return { story, traveled, index }
@@ -191,6 +192,34 @@
     return false
   }
 
+  function extendLimits(limits) {
+    const origin = limits.origin
+    for (const story of stories) {
+      if (!story.length || !story.track.offsetHeight) continue
+      const start = window.scrollY - distance(story)
+      const end = start + story.length
+      if (origin < start - switchBuffer) {
+        limits.max = Math.min(limits.max, start + landingSpace)
+        continue
+      }
+      if (origin > end + switchBuffer) {
+        limits.min = Math.max(limits.min, end - landingSpace)
+        continue
+      }
+      const walked = origin - start
+      const index = story.panels.findIndex(step => walked < step.start + step.span)
+      const computed = index < 0 ? story.panels.length - 1 : index
+      const shown = story.panels[story.index]
+      const current = shown && walked >= shown.start - switchBuffer &&
+        walked < shown.start + shown.span + switchBuffer ? story.index : computed
+      const previous = story.panels[current - 1]
+      const next = story.panels[current + 1]
+      if (previous) limits.min = Math.max(limits.min, start + previous.start + previous.span - landingSpace)
+      if (next) limits.max = Math.min(limits.max, start + next.start + landingSpace)
+    }
+  }
+
+  document.addEventListener('silverfield:story-scroll-limit', event => extendLimits(event.detail))
   document.addEventListener('silverfield:story-anchor', event => {
     if (revealTarget(event.target, true)) event.preventDefault()
   })
