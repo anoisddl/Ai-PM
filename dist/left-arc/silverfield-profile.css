@@ -370,3 +370,83 @@
   .profile-keychain-pendant { margin-inline: auto; }
   .profile-keychain-pendant::before { height: 4rem; }
 }
+
+/* The workbench uses the same profile panels and project links as the card. */
+.profile-stage { overflow-anchor: none; }
+.profile-workbench-toggle {
+  position: absolute;
+  z-index: 5;
+  inset: .9rem .9rem auto auto;
+  padding: .62rem .9rem;
+  border: 1px solid #c0adf672;
+  border-radius: 999px;
+  background: #171626;
+  color: #eee7ff;
+  font: inherit;
+  font-size: .82rem;
+  cursor: pointer;
+}
+.profile-workbench-toggle:hover { background: #2d2642; }
+.profile-workbench-toggle:focus-visible { outline: 2px solid #d4c3ff; outline-offset: 3px; }
+.profile-stage.is-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+  grid-template-areas: "portrait intro" "portrait facts" "experience experience";
+  grid-template-rows: auto 1fr auto;
+  gap: clamp(.85rem, 2cqi, 1.45rem);
+  min-height: 0;
+  padding: 4rem clamp(1rem, 3.5cqi, 2.75rem) clamp(1rem, 3.5cqi, 2.75rem);
+}
+.profile-stage.is-workbench .profile-stage-wordmark { opacity: .35; }
+.profile-stage.is-workbench .profile-portrait {
+  grid-area: portrait;
+  position: relative;
+  inset: auto;
+  margin: 0;
+  width: 100%;
+  height: auto;
+  min-height: clamp(19rem, 37cqi, 31rem);
+  overflow: clip;
+  border-radius: .65rem;
+  background: #13101b90;
+}
+.profile-stage.is-workbench .profile-portrait-glow { inset: 3% -6%; }
+.profile-stage.is-workbench .profile-stage-portrait { inset: 5% 0 0; }
+.profile-stage.is-workbench > :is(.profile-stage-intro, .profile-pass, #experience) {
+  position: relative;
+  inset: auto;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(.85rem, 2.2cqi, 1.45rem);
+  border: 1px solid #aab9d048;
+  border-radius: .65rem;
+  background: #11121de8;
+}
+.profile-stage.is-workbench .profile-stage-intro { grid-area: intro; padding-inline-end: clamp(4.9rem, 13cqi, 9rem); }
+.profile-stage.is-workbench .profile-pass { grid-area: facts; }
+.profile-stage.is-workbench #experience {
+  grid-area: experience;
+  max-width: none;
+  justify-self: stretch;
+  text-align: left;
+}
+.profile-stage.is-workbench #experience .practice-list { margin-block-end: 0; }
+.profile-stage.is-workbench .profile-keychain {
+  position: absolute;
+  inset: 3.35rem 5% auto auto;
+  width: clamp(4rem, 11cqi, 8rem);
+  margin: 0;
+}
+.profile-stage.is-workbench .profile-keychain-pendant { margin: 0; }
+.profile-stage.is-workbench .profile-key { min-width: 14px; min-height: 14px; }
+@media (max-width: 46rem) {
+  .profile-workbench-toggle { inset: .65rem .65rem auto auto; }
+  .profile-stage.is-workbench {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "portrait" "intro" "facts" "experience";
+    grid-template-rows: auto;
+  }
+  .profile-stage.is-workbench .profile-portrait { min-height: clamp(16rem, 78cqi, 25rem); }
+  .profile-stage.is-workbench .profile-stage-intro { padding-inline-end: clamp(.85rem, 2.2cqi, 1.45rem); }
+}
