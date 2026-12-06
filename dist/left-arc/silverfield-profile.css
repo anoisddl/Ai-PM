@@ -273,7 +273,26 @@
   height: 24%;
   filter: drop-shadow(0 2px 1px #191b29);
 }
-.profile-icon-codex { --chain-length: 1.16; --hinge: 50%; clip-path: polygon(47% 34%, 55% 35%, 56% 58%, 58% 67%, 70% 70%, 72% 89%, 67% 96%, 40% 98%, 32% 86%, 38% 77%, 43% 73%, 45% 66%); }
+.profile-charm-icons .profile-icon-codex {
+  --chain-length: 1.16;
+  --hinge: 50%;
+  background: none;
+}
+.profile-icon-codex::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("assets/profile-keychain-icons.webp") center / 100% 100% no-repeat;
+  clip-path: polygon(47% 34%, 55% 35%, 56% 57%, 56% 66%, 45% 66%, 45% 57%);
+}
+.profile-icon-codex svg {
+  position: absolute;
+  left: 31%;
+  top: 64%;
+  width: 41%;
+  height: 34%;
+  filter: drop-shadow(0 2px 1px #191b29);
+}
 .profile-icon-ae { --chain-length: 1.10; --hinge: 43%; clip-path: polygon(39% 35%, 47% 35%, 45% 56%, 43% 64%, 43% 73%, 39% 77%, 12% 77%, 13% 69%, 28% 61%, 36% 57%); }
 .profile-icon-ai { --chain-length: 1.24; --hinge: 61%; clip-path: polygon(57% 31%, 62% 28%, 70% 36%, 73% 52%, 82% 53%, 86% 70%, 70% 71%, 58% 69%, 65% 58%, 64% 52%); }
 .profile-icon-pink { --chain-length: .88; --hinge: 42%; clip-path: polygon(40% 32%, 44% 32%, 43% 45%, 42% 54%, 44% 59%, 42% 63%, 36% 63%, 35% 58%, 39% 53%, 36% 50%, 37% 38%); }
