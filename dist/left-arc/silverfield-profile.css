@@ -26,10 +26,11 @@
   text-align: center;
   color: #cfd9ee47;
   font-family: "Archivo Black", Impact, "Arial Black", sans-serif;
-  font-size: clamp(1.8rem, 5cqi, 3.3rem);
+  font-size: clamp(1.5rem, 4.2cqi, 3rem);
   font-weight: 950;
   line-height: .93;
-  letter-spacing: -.055em;
+  letter-spacing: .04em;
+  word-spacing: .16em;
   white-space: nowrap;
   transform: translate(calc(var(--profile-x) * -.45), calc(var(--profile-y) * -.4));
   transition: transform .5s cubic-bezier(.2,.8,.2,1);
