@@ -99,46 +99,11 @@
   box-shadow: none;
   mask-image: linear-gradient(#000 86%, transparent);
 }
-/* Four stages: signal line, lens, scanned lobes, soft afterglow. */
+/* The halo expands from its full silhouette as the portrait fades into view. */
 .profile-portrait {
-  --profile-opening: 3.15s;
-  --profile-opening-ease: cubic-bezier(.36,.1,.24,1);
+  --profile-opening: 1.05s;
+  --profile-opening-ease: cubic-bezier(.22,.65,.3,1);
   --profile-glow-outset: -25%;
-}
-.profile-portrait::before {
-  content: "";
-  position: absolute;
-  inset: 4% var(--profile-glow-outset);
-  z-index: -1;
-  background:
-    repeating-linear-gradient(0deg, #2f1d9c1e 0 1px, transparent 1px 4px),
-    radial-gradient(ellipse closest-side, #ffd0ff 4%, #d888fa 42%, #9753ff 67%, #5035ef 85%, transparent 100%);
-  mask-image: radial-gradient(ellipse closest-side, #000 64%, transparent 100%);
-  opacity: 0;
-}
-.profile-portrait::after {
-  content: "";
-  position: absolute;
-  inset: 50% var(--profile-glow-outset) auto;
-  height: 2px;
-  translate: 0 -50%;
-  background: linear-gradient(90deg, transparent, #6fd3ff 23%, #ffdbff 49%, #fff 50%, #c7a4ff 64%, transparent);
-  box-shadow: 0 0 6px #8a7cff, 0 0 14px #ec76ff;
-  background-size: 100% 100%;
-  border-radius: 50%;
-  opacity: 0;
-}
-.profile-stage.is-signaling .profile-portrait::before {
-  animation: profile-lens-open var(--profile-opening) var(--profile-opening-ease) both;
-}
-.profile-stage.is-signaling .profile-portrait-glow {
-  animation: profile-halo-open var(--profile-opening) var(--profile-opening-ease) both;
-}
-.profile-stage.is-signaling .profile-stage-portrait {
-  animation: profile-portrait-open var(--profile-opening) var(--profile-opening-ease) both;
-}
-.profile-stage.is-signaling .profile-portrait::after {
-  animation: profile-flare-out var(--profile-opening) linear both;
 }
 .profile-portrait-glow::before {
   content: "";
@@ -148,52 +113,22 @@
   background: radial-gradient(ellipse at center, #d8d9ff50 28%, #babeff25 53%, transparent 73%);
   opacity: .82;
 }
-.profile-stage.is-signaling .profile-portrait-glow::before {
-  animation: profile-afterglow var(--profile-opening) ease-out both;
-}
-@keyframes profile-afterglow {
-  0%, 77% { opacity: 0; }
-  100% { opacity: .82; }
-}
-.profile-stage.is-signaling .profile-energy-scan {
-  animation: profile-scan-settle var(--profile-opening) linear both;
-}
 .profile-energy-scan { opacity: .22; }
-.profile-scan-breaks { opacity: 0; }
-.profile-stage.is-signaling .profile-scan-breaks {
-  animation: profile-scan-breaks var(--profile-opening) steps(1, end) both;
-}
-@keyframes profile-scan-breaks {
-  0%, 47%, 58%, 67%, 76%, 100% { opacity: 0; }
-  43%, 55%, 64%, 72% { opacity: .85; }
-}
-@keyframes profile-lens-open {
-  0% { opacity: 0; transform: scale(1.1, .075); }
-  5%, 20% { opacity: .85; transform: scale(1.1, .105); }
-  43%, 48% { opacity: 1; transform: scale(1, .32); }
-  67%, 100% { opacity: 0; transform: scale(.98, .52); }
+@media (prefers-reduced-motion: no-preference) {
+  .profile-stage.is-signaling .profile-portrait-glow {
+    animation: profile-halo-open var(--profile-opening) var(--profile-opening-ease) both;
+  }
+  .profile-stage.is-signaling .profile-stage-portrait {
+    animation: profile-portrait-open var(--profile-opening) var(--profile-opening-ease) both;
+  }
 }
 @keyframes profile-halo-open {
-  0%, 38% { opacity: 0; transform: scaleY(.18); }
-  48% { opacity: .22; transform: scaleY(.31); }
-  70% { opacity: 1; transform: scaleY(.96); }
-  79%, 100% { opacity: 1; transform: none; }
+  from { opacity: 0; transform: scale(.82, .79); }
+  to { opacity: 1; transform: none; }
 }
 @keyframes profile-portrait-open {
-  0%, 22% { opacity: 0; clip-path: inset(49% 0); }
-  48% { opacity: .59; clip-path: inset(35% 0); }
-  79%, 100% { opacity: 1; clip-path: inset(0); }
-}
-@keyframes profile-flare-out {
-  0% { opacity: 0; transform: scaleX(.96); }
-  5%, 20% { opacity: 1; transform: scaleX(.96); }
-  46%, 48% { opacity: .82; transform: scaleX(1); }
-  66%, 100% { opacity: 0; transform: scaleX(1); }
-}
-@keyframes profile-scan-settle {
-  0%, 48% { opacity: .45; }
-  69%, 79% { opacity: .9; }
-  100% { opacity: .22; }
+  from { opacity: 0; transform: translateY(.35rem); }
+  to { opacity: 1; transform: none; }
 }
 .profile-stage-intro, .profile-pass {
   position: absolute;
@@ -220,10 +155,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .profile-stage-wordmark, .profile-stage-portrait, .profile-portrait-glow { translate: none; transform: none; transition: none; }
-  .profile-stage.is-signaling :is(.profile-portrait-glow, .profile-stage-portrait, .profile-energy-scan, .profile-scan-breaks),
-  .profile-stage.is-signaling .profile-portrait-glow::before,
-  .profile-stage.is-signaling .profile-portrait::before,
-  .profile-stage.is-signaling .profile-portrait::after { animation: none; }
 }
 
 .profile-keychain {
@@ -321,7 +252,26 @@
   --response: 0;
   --swing: 8deg;
 }
-.profile-icon-figma { --chain-length: .94; --hinge: 35%; clip-path: polygon(28% 31%, 38% 31%, 37% 41%, 38% 48%, 36% 58%, 27% 64%, 12% 64%, 12% 44%); }
+.profile-charm-icons .profile-icon-figma {
+  --chain-length: .94;
+  --hinge: 35%;
+  background: none;
+}
+.profile-icon-figma::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("assets/profile-keychain-icons.webp") center / 100% 100% no-repeat;
+  clip-path: polygon(28% 31%, 38% 31%, 37% 41%, 25% 41%);
+}
+.profile-icon-figma svg {
+  position: absolute;
+  left: 17%;
+  top: 39%;
+  width: 25%;
+  height: 24%;
+  filter: drop-shadow(0 2px 1px #191b29);
+}
 .profile-charm-icons .profile-icon-codex {
   --chain-length: 1.16;
   --hinge: 50%;
@@ -336,10 +286,10 @@
 }
 .profile-icon-codex svg {
   position: absolute;
-  width: 34%;
-  height: 25%;
-  left: 34%;
-  top: 60%;
+  width: 31%;
+  height: 27%;
+  left: 36%;
+  top: 61%;
   filter: drop-shadow(0 2px 1px #191b29);
 }
 .profile-icon-ae { --chain-length: 1.10; --hinge: 43%; clip-path: polygon(39% 35%, 47% 35%, 45% 56%, 43% 64%, 43% 73%, 39% 77%, 12% 77%, 13% 69%, 28% 61%, 36% 57%); }
