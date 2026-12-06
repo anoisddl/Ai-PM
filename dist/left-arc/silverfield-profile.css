@@ -82,38 +82,22 @@
   vector-effect: non-scaling-stroke;
 }
 .profile-stage-portrait {
+  --portrait-width: min(82%, 28rem);
   position: absolute;
-  inset: -8% -4% 1%;
+  inset: 4% 0;
   display: grid;
   place-items: center;
-  transform-origin: 47.5% 0;
   pointer-events: none;
 }
-.profile-heart-mirror {
-  display: block;
-  width: 100%;
+.profile-stage-portrait img {
+  width: var(--portrait-width);
   height: 100%;
-  overflow: visible;
-  filter: drop-shadow(0 1rem 1.2rem #08071391);
-}
-.profile-mirror-charms { transform-origin: 375px 184px; }
-@media (prefers-reduced-motion: no-preference) {
-  .profile-stage-portrait {
-    transform: translateY(-33rem);
-    rotate: calc(var(--key-swing, 0deg) * -.58 + var(--mirror-pointer, 0deg));
-    visibility: hidden;
-    transition: transform .78s cubic-bezier(.56,.02,.86,.44), rotate .28s ease-out, visibility 0s .78s;
-  }
-  .profile-stage.is-hanging .profile-stage-portrait {
-    transform: none;
-    visibility: visible;
-    transition: rotate .28s ease-out;
-    animation: profile-key-drop 1.35s ease-out both;
-  }
-  .profile-mirror-charms {
-    rotate: calc(var(--key-swing, 0deg) * .9 - var(--mirror-pointer, 0deg) * .9);
-    transition: rotate .34s cubic-bezier(.2,.7,.2,1);
-  }
+  object-fit: contain;
+  object-position: center;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  mask-image: linear-gradient(#000 86%, transparent);
 }
 /* Four stages: signal line, lens, scanned lobes, soft afterglow. */
 .profile-portrait {
@@ -149,6 +133,9 @@
 }
 .profile-stage.is-signaling .profile-portrait-glow {
   animation: profile-halo-open var(--profile-opening) var(--profile-opening-ease) both;
+}
+.profile-stage.is-signaling .profile-stage-portrait {
+  animation: profile-portrait-open var(--profile-opening) var(--profile-opening-ease) both;
 }
 .profile-stage.is-signaling .profile-portrait::after {
   animation: profile-flare-out var(--profile-opening) linear both;
@@ -192,6 +179,11 @@
   70% { opacity: 1; transform: scaleY(.96); }
   79%, 100% { opacity: 1; transform: none; }
 }
+@keyframes profile-portrait-open {
+  0%, 22% { opacity: 0; clip-path: inset(49% 0); }
+  48% { opacity: .59; clip-path: inset(35% 0); }
+  79%, 100% { opacity: 1; clip-path: inset(0); }
+}
 @keyframes profile-flare-out {
   0% { opacity: 0; transform: scaleX(.96); }
   5%, 20% { opacity: 1; transform: scaleX(.96); }
@@ -223,7 +215,7 @@
   .profile-portrait { position: relative; inset: auto; translate: none; width: min(77%, 25rem); height: clamp(16rem, 82cqi, 31rem); margin: clamp(3.2rem, 16cqi, 6.2rem) auto 1.25rem; }
   .profile-portrait-glow { inset-block: 0; }
   .profile-portrait { --profile-glow-outset: -24%; }
-  .profile-stage-portrait { inset: -9% -9% 0; }
+  .profile-stage-portrait { --portrait-width: min(82%, 24rem); }
   .profile-stage-intro, .profile-pass { position: relative; inset: auto; width: auto; margin: .65rem .85rem .85rem; }
 }
 @media (prefers-reduced-motion: reduce) {
