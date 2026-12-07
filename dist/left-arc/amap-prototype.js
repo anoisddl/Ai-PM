@@ -95,7 +95,6 @@ if (prototype) {
     phone.style.setProperty('--amap-peek-progress', progress.toFixed(3))
     if (progress > .001) phone.dataset.mapPeekPreview = ''
     else delete phone.dataset.mapPeekPreview
-    peekLabel.setAttribute('aria-hidden', String(progress < .55))
   }
 
   function clearPeekPreview() {

@@ -116,8 +116,7 @@
 .amap-phone[data-map-peek-preview] .amap-browse-panel {
   opacity: calc(1 - var(--amap-peek-progress, 0));
 }
-.amap-phone[data-map-height="peek"] .amap-sheet-peek-label,
-.amap-phone[data-map-peek-preview] .amap-sheet-peek-label { display: grid; }
+.amap-phone[data-map-height="peek"]:not([data-dragging]) .amap-sheet-peek-label { display: grid; }
 .amap-scene-slide[aria-pressed="true"]::after { opacity: 1; transform: translate(-50%, 0) scale(1); }
 @media screen and (prefers-reduced-motion: no-preference) {
   .amap-sheet-peek-label, .amap-phone-tabs, .amap-browse-panel { transition: opacity .22s ease; }
@@ -231,16 +230,15 @@
 .amap-scene-frame--before { opacity: 1; }
 .amap-scene-frame--after { opacity: 0; clip-path: inset(0 0 10% 0); }
 .amap-scene-frame--tail {
-  clip-path: polygon(39% 89.5%, 65% 89.5%, 51.5% 100%);
+  /* Reveal the tail from the card edge using the supplied frame's own silhouette. */
+  clip-path: inset(89.5% 0 10.5% 0);
   opacity: 0;
-  transform: translateY(-.3rem) scale(.58);
-  transform-origin: 50% 0;
 }
 .amap-scene-slide[aria-pressed="true"] .amap-scene-frame--before { opacity: 0; }
 .amap-scene-slide[aria-pressed="true"] .amap-scene-frame--after { opacity: 1; }
 .amap-scene-slide[aria-pressed="true"] .amap-scene-frame--tail {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  clip-path: inset(89.5% 0 0 0);
 }
 .amap-story-carousel .amap-carousel-track { --amap-card-width: min(86cqi, 39rem); padding-bottom: .65rem; }
 .amap-story-slide { display: block; padding: 0; border: 0; background: transparent; cursor: pointer; }
@@ -251,7 +249,7 @@
   .amap-scene-slide { transition: translate .34s cubic-bezier(.22, .8, .2, 1); }
   .amap-scene-frame--before, .amap-scene-frame--after { transition: opacity .24s ease; }
   .amap-scene-frame--tail {
-    transition: opacity .18s ease, transform .42s cubic-bezier(.34, 1.56, .64, 1);
+    transition: opacity .12s ease, clip-path .38s cubic-bezier(.2, .75, .25, 1);
   }
   .amap-carousel-track:not([data-dragging]) .amap-scene-slide[aria-pressed="true"] { translate: 0 -.16rem; }
 }
