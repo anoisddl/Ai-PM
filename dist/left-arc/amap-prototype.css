@@ -61,7 +61,25 @@
 .amap-map-marker[aria-pressed="true"] { z-index: 2; scale: 1.28; box-shadow: 0 0 0 .22rem #ff873b40, 0 .15rem .5rem #38251a66; }
 .amap-map-marker[aria-pressed="true"]::after { opacity: 1; }
 .amap-map-marker:focus-visible { outline: 2px solid #2169cf; outline-offset: .2rem; }
-.amap-browse-map img { display: block; width: 100%; height: 100%; object-fit: fill; }
+.amap-browse-map { container-type: size; }
+.amap-map-canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, calc(100cqh * 860 / 966));
+  height: max(100cqh, calc(100cqw * 966 / 860));
+  transform: translate(-50%, -50%);
+}
+.amap-map-canvas > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+}
 .amap-browse-nav { position: absolute; z-index: 2; inset: auto 0 0; height: 18cqi; padding: 1.2cqi 4cqi 0; background: #fff; }
 .amap-browse-nav img { display: block; width: 100%; height: auto; }
 .amap-sheet {
@@ -77,10 +95,37 @@
 }
 .amap-sheet-handle { display: grid; flex: 0 0 4.7cqi; width: 100%; place-items: center; padding: 0; border: 0; background: #fff; touch-action: none; user-select: none; cursor: ns-resize; }
 .amap-sheet-handle span { width: 5.4cqi; height: max(2px, .55cqi); border-radius: 1rem; background: #d8dadd; }
-.amap-sheet-peek-label { display: none; flex: 1 1 auto; align-items: center; justify-content: center; margin: 0; padding: 0 0 3cqi; color: #17171a; font-size: 3.25cqi; font-weight: 700; }
-.amap-phone[data-map-height="peek"] .amap-phone-tabs,
-.amap-phone[data-map-height="peek"] .amap-browse-panel { display: none; }
-.amap-phone[data-map-height="peek"] .amap-sheet-peek-label { display: flex; }
+.amap-phone[data-map-height="peek"] { --amap-peek-progress: 1; }
+.amap-sheet-peek-label {
+  position: absolute;
+  z-index: 2;
+  inset-inline: 0;
+  inset-block-end: 0;
+  display: none;
+  height: 13.2cqi;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  color: #17171a;
+  font-size: 3.25cqi;
+  font-weight: 700;
+  opacity: var(--amap-peek-progress, 0);
+  pointer-events: none;
+}
+.amap-phone[data-map-height="peek"]:not([data-dragging]) .amap-phone-tabs,
+.amap-phone[data-map-height="peek"]:not([data-dragging]) .amap-browse-panel { display: none; }
+.amap-phone[data-map-peek-preview] .amap-phone-tabs,
+.amap-phone[data-map-peek-preview] .amap-browse-panel {
+  opacity: calc(1 - var(--amap-peek-progress, 0));
+}
+.amap-phone[data-map-height="peek"] .amap-sheet-peek-label,
+.amap-phone[data-map-peek-preview] .amap-sheet-peek-label { display: grid; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .amap-sheet-peek-label, .amap-phone-tabs, .amap-browse-panel { transition: opacity .22s ease; }
+  .amap-phone[data-dragging] .amap-sheet-peek-label,
+  .amap-phone[data-dragging] .amap-phone-tabs,
+  .amap-phone[data-dragging] .amap-browse-panel { transition: none; }
+}
 .amap-map-detail { position: absolute; z-index: 3; right: 2.7cqi; bottom: calc(18cqi + 2.1cqi); left: 2.7cqi; display: grid; gap: 2.2cqi; max-height: 47%; padding: 3cqi; overflow: auto; border-radius: 3.5cqi; background: #fff; box-shadow: 0 .5rem 1.5rem #18202b40; opacity: 0; pointer-events: none; transform: translateY(calc(100% + 1rem)); transition: transform .38s cubic-bezier(.22,.72,.26,1), opacity .28s ease; }
 .amap-map-detail[data-open="true"] { opacity: 1; pointer-events: auto; transform: translateY(0); }
 .amap-map-detail-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
@@ -175,7 +220,7 @@
 }
 .amap-scene-slide:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .amap-scene-slide[aria-pressed="true"] {
-  padding: .38rem .38rem 0;
+  padding: .5rem .5rem 0;
   border-radius: 1.25rem;
   background: var(--amap-scene-selected);
   color: #a94f00;
@@ -206,7 +251,7 @@
   overflow: hidden;
   border-radius: 1.1rem 1.1rem 0 0;
 }
-.amap-scene-slide[aria-pressed="true"] .amap-scene-image { border-radius: .78rem; }
+.amap-scene-slide[aria-pressed="true"] .amap-scene-image { border-radius: 1rem; }
 .amap-scene-image img {
   display: block;
   width: 100%;

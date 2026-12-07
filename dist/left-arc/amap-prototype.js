@@ -76,7 +76,9 @@ if (prototype) {
       button.tabIndex = selected ? 0 : -1
     }
     mapMarkers.hidden = height === 'full'
-    peekLabel.hidden = height !== 'peek'
+    phone.style.removeProperty('--amap-peek-progress')
+    delete phone.dataset.mapPeekPreview
+    peekLabel.setAttribute('aria-hidden', String(height !== 'peek'))
     updateControls()
     updateStatus()
   }
@@ -86,6 +88,22 @@ if (prototype) {
       const distance = Math.abs(top - phone.clientHeight * stop.fraction)
       return distance < best.distance ? { name: stop.name, distance } : best
     }, { name: 'full', distance: Infinity }).name
+  }
+
+  function updatePeekProgress(top) {
+    const halfTop = phone.clientHeight * snapStops[1].fraction
+    const peekTop = phone.clientHeight * snapStops[2].fraction
+    const progress = Math.max(0, Math.min(1, (top - halfTop) / (peekTop - halfTop)))
+    phone.style.setProperty('--amap-peek-progress', progress.toFixed(3))
+    if (progress > .001) phone.dataset.mapPeekPreview = ''
+    else delete phone.dataset.mapPeekPreview
+    peekLabel.setAttribute('aria-hidden', String(progress < .55))
+  }
+
+  function clearPeekPreview() {
+    phone.style.removeProperty('--amap-peek-progress')
+    delete phone.dataset.mapPeekPreview
+    peekLabel.setAttribute('aria-hidden', String(height !== 'peek'))
   }
 
   function openDetail(marker, moveFocus = false) {
@@ -173,6 +191,7 @@ if (prototype) {
     phone.dataset.dragging = ''
     sheet.classList.add('is-dragging')
     sheet.style.setProperty('--amap-sheet-position', top + 'px')
+    updatePeekProgress(top)
   })
 
   handle.addEventListener('pointermove', event => {
@@ -184,6 +203,7 @@ if (prototype) {
     sheet.style.setProperty('--amap-sheet-position', top + 'px')
     phone.style.setProperty('--amap-live-map-height', 'calc(' + top + 'px + 3.5cqi)')
     mapMarkers.hidden = top < phone.clientHeight * .28
+    updatePeekProgress(top)
   })
 
   function release(event) {
@@ -199,6 +219,7 @@ if (prototype) {
     sheet.classList.remove('is-dragging')
     sheet.style.removeProperty('--amap-sheet-position')
     phone.style.removeProperty('--amap-live-map-height')
+    clearPeekPreview()
     suppressClick = event.type !== 'pointerup' || Math.abs(delta) >= 14
     if (event.type === 'pointerup' && Math.abs(delta) >= 14) show(tab, nextHeight)
     else mapMarkers.hidden = height === 'full'
