@@ -541,7 +541,8 @@ for (const carousel of document.querySelectorAll('[data-amap-carousel]')) {
   const status = carousel.querySelector('[data-amap-carousel-status]')
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
   let active = 0
-  let frame = 0
+  let scrollTimer = 0
+  let suppressClickUntil = 0
   let drag
 
   function displacement(slide) {
@@ -581,13 +582,18 @@ for (const carousel of document.querySelectorAll('[data-amap-carousel]')) {
   }
 
   function refresh() {
-    frame = 0
+    window.clearTimeout(scrollTimer)
+    scrollTimer = 0
+    if (track.dataset.dragging) return
     select(nearest())
   }
 
-  track.addEventListener('scroll', () => {
-    if (!frame) frame = window.requestAnimationFrame(refresh)
-  }, { passive: true })
+  function scheduleRefresh() {
+    window.clearTimeout(scrollTimer)
+    scrollTimer = window.setTimeout(refresh, 140)
+  }
+  track.addEventListener('scroll', scheduleRefresh, { passive: true })
+  track.addEventListener('scrollend', refresh, { passive: true })
   track.addEventListener('keydown', event => {
     const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key]
     if (!step && event.key !== 'Home' && event.key !== 'End') return
@@ -598,7 +604,10 @@ for (const carousel of document.querySelectorAll('[data-amap-carousel]')) {
     button.addEventListener('click', () => go(active + Number(button.dataset.amapStep)))
   }
   slides.forEach((slide, index) => {
-    slide.addEventListener('click', () => go(index))
+    slide.addEventListener('click', event => {
+      if (event.detail > 0 && performance.now() < suppressClickUntil) return
+      go(index)
+    })
   })
 
   track.addEventListener('pointerdown', event => {
@@ -621,6 +630,7 @@ for (const carousel of document.querySelectorAll('[data-amap-carousel]')) {
     const moved = drag.moved
     drag = undefined
     if (!moved) return
+    suppressClickUntil = performance.now() + 180
     const next = nearest()
     delete track.dataset.dragging
     go(next)

@@ -40,7 +40,8 @@
 .amap-browse-map { position: absolute; z-index: 0; inset: 0; overflow: hidden; }
 .amap-browse-map .amap-map-reference { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: fill; }
 .amap-browse-map::after { position: absolute; z-index: 1; inset: 0 0 15.45%; background: rgb(19 23 31 / 48%); content: ""; opacity: 1; pointer-events: none; }
-.amap-phone[data-map-height="peek"][data-map-settled-height="peek"]:not([data-dragging]) .amap-browse-map::after { opacity: 0; }
+.amap-phone[data-map-height="half"] .amap-browse-map::after,
+.amap-phone[data-map-height="peek"] .amap-browse-map::after { opacity: 0; }
 .amap-sheet {
   position: absolute;
   z-index: 1;
@@ -66,7 +67,6 @@
 .amap-phone-tabs [aria-selected="true"]::after { content: ""; position: absolute; inset: auto 12% .65cqi; height: 1cqi; border-radius: 1rem; background: #168cfa; }
 .amap-browse-panel { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; background: #f7f7f7; }
 .amap-browse-panel img { display: block; width: 100%; height: auto; }
-.amap-browse-more { display: grid; gap: 2.5cqi; padding: 0 3cqi 3cqi; }
 .amap-phone[data-map-height="half"] .amap-browse-feature,
 .amap-phone[data-map-height="half"] .amap-browse-nearby-full,
 .amap-phone[data-map-height="full"] .amap-browse-filters { display: none; }
@@ -169,10 +169,10 @@
 .amap-scene-slide[aria-pressed="true"]::after { opacity: 1; transform: translate(-50%, 0) scale(1); }
 @media screen and (prefers-reduced-motion: no-preference) {
   .amap-carousel-track { scroll-behavior: smooth; }
-  .amap-scene-slide { transition: translate .34s cubic-bezier(.22, .8, .2, 1); }
-  .amap-scene-frame--before, .amap-scene-frame--after { transition: opacity .24s ease; }
+  .amap-scene-slide { transition: translate .52s cubic-bezier(.22, .65, .18, 1); }
+  .amap-scene-frame--before, .amap-scene-frame--after { transition: opacity .52s cubic-bezier(.22, .61, .36, 1); }
   .amap-scene-frame--tail {
-    transition: opacity .12s ease, clip-path .38s cubic-bezier(.2, .75, .25, 1);
+    transition: opacity .42s cubic-bezier(.22, .61, .36, 1), clip-path .58s cubic-bezier(.22, .61, .36, 1);
   }
   .amap-carousel-track:not([data-dragging]) .amap-scene-slide[aria-pressed="true"] { translate: 0 -.16rem; }
 }
@@ -182,10 +182,10 @@
 .amap-nearby-entries h6 { margin: 0 0 .6rem; font-size: 1rem; }
 .amap-category-buttons { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .22rem; padding: .3rem .25rem; background: var(--base); border-radius: .45rem; }
 .amap-category-buttons button { display: grid; justify-items: center; align-content: start; gap: .25rem; min-width: 0; padding: .3rem .05rem; border: 1px solid transparent; border-radius: .4rem; background: transparent; color: white; font: inherit; font-size: clamp(.7rem, 1.5cqw, .9rem); line-height: 1.3; text-align: center; cursor: pointer; overflow-wrap: anywhere; }
-.amap-category-buttons button:is(:hover, [aria-pressed="true"]) { border-color: var(--line); background: var(--panel-tint); }
+.amap-category-buttons button:is(:hover, [aria-pressed="true"]) { border-color: transparent; background: var(--panel-tint); }
 .amap-category-buttons button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
-.amap-category-icon { display: block; width: min(100%, 3.5rem); aspect-ratio: 110 / 104; background: url('assets/amap-nearby-entry-row.webp') var(--category-offset) center / 600% 100% no-repeat; }
-.amap-category-buttons button[aria-pressed="true"] .amap-category-icon { scale: 1.13; }
+.amap-category-icon { display: block; width: min(100%, 3.5rem); aspect-ratio: 110 / 104; background: url('assets/amap-nearby-entry-row.webp') var(--category-offset) center / 600% 100% no-repeat; clip-path: inset(15% round 34%); transform: scale(1.36); }
+.amap-category-buttons button[aria-pressed="true"] .amap-category-icon { scale: 1.04; }
 .amap-category-panel { padding: .7rem .8rem; margin-top: .65rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--base); }
 .amap-category-panel[hidden] { display: none; }
 .amap-category-name { margin: 0 0 .45rem; }
