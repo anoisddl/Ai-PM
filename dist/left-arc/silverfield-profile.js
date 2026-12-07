@@ -59,15 +59,17 @@
 
     const keychain = stage.querySelector('[data-profile-keys]')
     const keys = [...keychain.querySelectorAll('button')]
-    const panels = keys.map(key => document.getElementById(key.getAttribute('aria-controls')))
+    const panelsFor = key => key.getAttribute('aria-controls').split(/\\s+/)
+      .map(id => document.getElementById(id)).filter(Boolean)
+    const panels = [...new Set(keys.flatMap(panelsFor))]
     function selectKey(selected) {
-      const selectedPanel = selected && document.getElementById(selected.getAttribute('aria-controls'))
-      keys.forEach((key, index) => {
+      const selectedPanels = new Set(selected ? panelsFor(selected) : [])
+      keys.forEach(key => {
         const active = key === selected
         key.setAttribute('aria-pressed', String(active))
-        panels[index].classList.toggle('is-highlighted', panels[index] === selectedPanel)
         keychain.querySelector(`[data-charm="${key.dataset.key}"]`).classList.toggle('is-selected', active)
       })
+      panels.forEach(panel => panel.classList.toggle('is-highlighted', selectedPanels.has(panel)))
     }
     keys.forEach(key => {
       const charm = keychain.querySelector(`[data-charm="${key.dataset.key}"]`)
