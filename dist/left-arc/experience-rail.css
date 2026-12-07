@@ -1,6 +1,6 @@
 #experience.experience-section {
   --experience-card-width: min(37cqw, 27rem);
-  --experience-deck-offset: min(26cqw, 20rem);
+  --experience-deck-offset: min(39cqw, 28rem);
   position: relative;
   isolation: isolate;
   display: grid;
@@ -144,10 +144,12 @@
   transform: translate(-50%, -50%) translateX(calc(var(--experience-deck-offset) + 9rem)) translateY(1.5rem) rotateY(-16deg) rotateZ(13deg) scale(.69);
 }
 .experience-card.is-out-left {
-  transform: translate(-50%, -50%) translateX(-150%) rotateY(19deg) rotateZ(-18deg) scale(.7);
+  z-index: 6;
+  transform: translate(-50%, -50%) translateX(calc(-50cqw - 100%)) rotateY(19deg) rotateZ(-18deg) scale(.7);
 }
 .experience-card.is-out-right {
-  transform: translate(-50%, -50%) translateX(150%) rotateY(-19deg) rotateZ(18deg) scale(.7);
+  z-index: 6;
+  transform: translate(-50%, -50%) translateX(calc(50cqw + 100%)) rotateY(-19deg) rotateZ(18deg) scale(.7);
 }
 .experience-card-media {
   position: relative;
@@ -247,7 +249,7 @@
 @media (max-width: 760px) {
   #experience.experience-section {
     --experience-card-width: min(78cqw, 23rem);
-    --experience-deck-offset: min(34cqw, 9rem);
+    --experience-deck-offset: clamp(16rem, 75cqw, 24rem);
     padding-block: 4rem 1rem;
   }
   .experience-heading {
