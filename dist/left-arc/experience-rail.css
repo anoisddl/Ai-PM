@@ -151,6 +151,16 @@
   z-index: 6;
   transform: translate(-50%, -50%) translateX(calc(50cqw + 100%)) rotateY(-19deg) rotateZ(18deg) scale(.7);
 }
+.experience-card.is-out-left,
+.experience-card.is-out-right {
+  opacity: 0;
+  transition:
+    opacity .2s ease .62s,
+    transform .82s cubic-bezier(.18,.76,.22,1),
+    border-color .55s ease,
+    box-shadow .55s ease,
+    filter .55s ease;
+}
 .experience-card-media {
   position: relative;
   min-height: 0;
