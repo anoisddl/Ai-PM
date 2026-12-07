@@ -12,24 +12,18 @@
   let wheelTimer = 0
   let pointerStart = null
 
-  function setActive(index, direction = 0) {
+  function setActive(index) {
     activeIndex = Math.max(0, Math.min(cards.length - 1, index))
     cards.forEach((card, cardIndex) => {
       const offset = cardIndex - activeIndex
       const isActive = offset === 0
-      const isPrev = offset === -1 && direction <= 0
-      const isNext = offset === 1 && direction >= 0
-      const isFarPrev = offset === -2 && direction <= 0
-      const isFarNext = offset === 2 && direction >= 0
-      const isOutLeft = direction > 0 ? offset < 0 : offset < -2
-      const isOutRight = direction < 0 ? offset > 0 : offset > 2
       card.classList.toggle('is-active', isActive)
-      card.classList.toggle('is-prev', isPrev)
-      card.classList.toggle('is-next', isNext)
-      card.classList.toggle('is-far-prev', isFarPrev)
-      card.classList.toggle('is-far-next', isFarNext)
-      card.classList.toggle('is-out-left', isOutLeft)
-      card.classList.toggle('is-out-right', isOutRight)
+      card.classList.toggle('is-prev', offset === -1)
+      card.classList.toggle('is-next', offset === 1)
+      card.classList.toggle('is-far-prev', offset === -2)
+      card.classList.toggle('is-far-next', offset === 2)
+      card.classList.toggle('is-out-left', offset < -2)
+      card.classList.toggle('is-out-right', offset > 2)
       card.inert = !isActive
       if (isActive) {
         card.setAttribute('aria-hidden', 'false')
@@ -44,7 +38,7 @@
 
   function move(step) {
     const next = Math.max(0, Math.min(cards.length - 1, activeIndex + step))
-    if (next !== activeIndex) setActive(next, Math.sign(step))
+    if (next !== activeIndex) setActive(next)
   }
 
   rail.addEventListener('wheel', event => {
