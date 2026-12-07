@@ -73,6 +73,13 @@
   object-fit: fill;
 }
 .amap-map-dimmer { position: absolute; z-index: 2; inset: 15.45% 0; background: rgb(19 23 31 / 48%); opacity: 1; pointer-events: none; }
+.amap-map-scene-strip { position: absolute; z-index: 3; top: 11.65%; right: 0; left: 0; display: flex; align-items: center; gap: 1.3cqi; height: 7.8cqi; padding-inline: 2.8cqi; overflow: hidden; white-space: nowrap; pointer-events: none; }
+.amap-map-scene-strip span { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; box-sizing: border-box; height: 6.5cqi; padding-inline: 2.2cqi; overflow: hidden; border: 1px solid transparent; border-radius: 999px; background: #fff; color: #171717; font-size: 2.85cqi; font-weight: 600; line-height: 1; text-overflow: ellipsis; }
+.amap-map-scene-strip span:nth-child(1) { flex-basis: 34cqi; }
+.amap-map-scene-strip span:nth-child(2) { flex-basis: 19cqi; }
+.amap-map-scene-strip span:nth-child(3) { flex-basis: 26.5cqi; }
+.amap-map-scene-strip span:nth-child(4) { flex-basis: 26.5cqi; }
+.amap-map-scene-strip .is-active { background: linear-gradient(#fff, #fff) padding-box, linear-gradient(110deg, #49a2ff, #58d2a5) border-box; }
 .amap-phone[data-map-height="half"] .amap-map-dimmer,
 .amap-phone[data-map-height="peek"] .amap-map-dimmer { opacity: 0; }
 .amap-sheet {
@@ -132,6 +139,11 @@
 .amap-phone-tabs [aria-selected="true"]::after { content: ""; position: absolute; inset: auto 12% .65cqi; height: 1cqi; border-radius: 1rem; background: #168cfa; }
 .amap-browse-panel { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; background: #f7f7f7; }
 .amap-browse-panel img { display: block; width: 100%; height: auto; }
+.amap-browse-notes-more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5cqi; padding: 2.5cqi 2.8cqi 4cqi; background: #f7f7f7; }
+.amap-browse-note { min-width: 0; overflow: hidden; border-radius: 2cqi; background: #fff; }
+.amap-browse-panel .amap-browse-note img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+.amap-browse-note p { margin: 0; padding: 1.4cqi 1.6cqi .8cqi; color: #171717; font-size: 2.7cqi; font-weight: 650; line-height: 1.35; }
+.amap-browse-note-meta { display: flex; align-items: center; justify-content: space-between; gap: 1cqi; padding: 0 1.6cqi 1.6cqi; color: #8a8a8a; font-size: 2.3cqi; white-space: nowrap; }
 .amap-phone[data-map-height="peek"] .amap-browse-feature,
 .amap-phone[data-map-height="half"] .amap-browse-feature,
 .amap-phone[data-map-height="half"] .amap-browse-nearby-full,
@@ -201,7 +213,7 @@
   width: 100%;
   aspect-ratio: 294 / 266;
   overflow: visible;
-  background: #000;
+  background: transparent;
 }
 .amap-scene-frame {
   position: absolute;
