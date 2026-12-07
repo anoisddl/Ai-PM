@@ -17,7 +17,6 @@ if (prototype) {
   const status = prototype.querySelector('[data-map-status]')
   const tabs = [...prototype.querySelectorAll('[data-map-screen]')]
   const panels = [...prototype.querySelectorAll('[data-map-view]')]
-  const backdrops = [...prototype.querySelectorAll('[data-map-backdrop]')]
   const targets = [...prototype.querySelectorAll('[data-map-target]')]
   const snapStops = [{ name: 'full', fraction: .115 }, { name: 'half', fraction: .517 }, { name: 'peek', fraction: .82 }]
   let tab = phone.dataset.mapTab
@@ -69,7 +68,6 @@ if (prototype) {
       panel.hidden = panel.dataset.mapView !== tab
       if (changed) panel.scrollTop = 0
     }
-    for (const backdrop of backdrops) backdrop.hidden = backdrop.dataset.mapBackdrop !== tab
     for (const button of tabs) {
       const selected = button.dataset.mapScreen === tab
       button.setAttribute('aria-selected', String(selected))
@@ -519,14 +517,17 @@ for (const carousel of document.querySelectorAll('[data-amap-carousel]')) {
   }
 
   function select(index) {
-    active = index
-    slides.forEach((slide, i) => {
-      slide.toggleAttribute('data-active', i === index)
-      slide.setAttribute('aria-pressed', String(i === index))
-    })
-    for (const button of steps) {
-      const next = index + Number(button.dataset.amapStep)
-      button.setAttribute('aria-disabled', String(next < 0 || next >= slides.length))
+    if (index !== active) {
+      active = index
+      slides.forEach((slide, i) => {
+        const pressed = String(i === index)
+        if (slide.getAttribute('aria-pressed') !== pressed) slide.setAttribute('aria-pressed', pressed)
+      })
+      for (const button of steps) {
+        const next = index + Number(button.dataset.amapStep)
+        const disabled = String(next < 0 || next >= slides.length)
+        if (button.getAttribute('aria-disabled') !== disabled) button.setAttribute('aria-disabled', disabled)
+      }
     }
     const label = slides[index].getAttribute('aria-label')
     const message = `${label}，第 ${index + 1} 张，共 ${slides.length} 张`
