@@ -710,3 +710,11 @@
   outline: 2px solid #cdb4ff;
   outline-offset: 2px;
 }
+
+
+/* Capability sections can also be selected directly. */
+.profile-about-details .profile-skills article[role="button"] { cursor: pointer; }
+.profile-about-details .profile-skills article[role="button"]:focus-visible {
+  outline: 1px solid #cdb4ff99;
+  outline-offset: .3rem;
+}

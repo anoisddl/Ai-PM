@@ -62,6 +62,7 @@
     const panelsFor = key => key.getAttribute('aria-controls').split(/\s+/)
       .map(id => document.getElementById(id)).filter(Boolean)
     const panels = [...new Set(keys.flatMap(panelsFor))]
+    const capabilityPanels = [...stage.querySelectorAll('.profile-skills article')]
     function selectKey(selected) {
       const selectedPanels = new Set(selected ? panelsFor(selected) : [])
       keys.forEach(key => {
@@ -70,6 +71,11 @@
         keychain.querySelector(`[data-charm="${key.dataset.key}"]`).classList.toggle('is-selected', active)
       })
       panels.forEach(panel => panel.classList.toggle('is-highlighted', selectedPanels.has(panel)))
+      capabilityPanels.forEach(panel => panel.setAttribute('aria-pressed', String(selectedPanels.has(panel))))
+    }
+    function activateCapability(panel) {
+      const key = keys.find(candidate => panelsFor(candidate).includes(panel))
+      if (key) selectKey(key.getAttribute('aria-pressed') === 'true' ? null : key)
     }
     keys.forEach(key => {
       const charm = keychain.querySelector(`[data-charm="${key.dataset.key}"]`)
@@ -91,6 +97,14 @@
       })
       charm.addEventListener('animationend', finishSwing)
       charm.addEventListener('animationcancel', finishSwing)
+    })
+    capabilityPanels.forEach(panel => {
+      panel.addEventListener('click', () => activateCapability(panel))
+      panel.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return
+        event.preventDefault()
+        activateCapability(panel)
+      })
     })
     selectKey(null)
     keychain.hidden = false
