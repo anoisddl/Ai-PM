@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="silverfield.css">
   <link rel="stylesheet" href="silverfield-left.css?v=translucent-story">
   <link rel="stylesheet" href="silverfield-profile.css?v=about-capability-clickable">
+  <link rel="stylesheet" href="experience-rail.css?v=horizontal-deck">
   <script src="silverfield-motion.js?v=one-screen" defer></script>
   <script src="silverfield-particles.js" defer></script>
   <script src="silverfield.js" defer></script>
@@ -19,6 +20,7 @@
   <script src="silverfield-profile.js?v=capability-clickable" defer></script>
   <script src="silverfield-story.js?v=one-screen" defer></script>
   <script src="amap-prototype.js?v=merchant-one-screen" defer></script>
+  <script src="experience-rail.js?v=horizontal-deck" defer></script>
   <script src="delivery.mjs" type="module"></script>
 </head>
 <body id="top" class="silverfield-portfolio">
@@ -304,14 +306,74 @@
       </div>
     </section>
 
-    <section id="experience" class="shell overview" aria-labelledby="experience-title">
-      <header class="overview-heading"><h2 id="experience-title">项目经历</h2></header>
-      <ol class="practice-list">
-        <li><a href="#orae"><strong>ORAE</strong><span>个人项目 · 已上线</span></a><p>实现扇面选牌、流式解读与关系管理，并以同题对照检验 AI 回答。</p></li>
-        <li><a href="#amap"><strong>高德地图附近与推荐</strong><span>体验设计 · 研究与原型</span></a><p>根据问卷、访谈和走查梳理找店断点，用地图与列表联动的四态设计回应定位和比较需求。</p></li>
-        <li><a href="#arivo"><strong>Arivo</strong><span>视频团队工具 · 交互演示</span></a><p>把生成状态、失败重试和时间点审片做进浏览器，演示团队交接流程。</p></li>
-        <li><a href="#boardgame"><strong>桌游厅</strong><span>多人联机产品 · 已上线</span></a><p>把开房邀请、回合规则、断线回座和运营统计接进同一个浏览器桌游平台。</p></li>
-      </ol>
+    <section id="experience" class="shell overview experience-section" aria-labelledby="experience-title">
+      <header class="overview-heading experience-heading">
+        <div>
+          <p class="eyebrow">SELECTED EXPERIENCE</p>
+          <h2 id="experience-title">项目经历</h2>
+        </div>
+        <p class="experience-heading-note">从 AI 产品到团队协作，把想法落到可验证的体验。</p>
+      </header>
+      <div class="experience-carousel" data-experience-carousel role="region" aria-label="项目经历横向卡片，滚动鼠标切换" tabindex="0">
+        <div class="experience-track">
+          <article class="experience-card is-active" data-experience-card aria-labelledby="experience-orae-title">
+            <div class="experience-card-media">
+              <img src="assets/world.jpg" width="480" height="823" alt="" decoding="async">
+              <span class="experience-card-index">01 / 04</span>
+              <span class="experience-card-type">AI · PERSONAL PROJECT</span>
+            </div>
+            <div class="experience-card-body">
+              <p class="experience-card-kicker">个人项目 · 已上线</p>
+              <h3 id="experience-orae-title"><a href="#orae">ORAE 塔罗解读体验</a></h3>
+              <p>实现扇面选牌、流式解读与关系管理，并以同题对照检验 AI 回答。</p>
+              <a class="experience-card-link" href="#orae">查看项目 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="experience-card" data-experience-card aria-labelledby="experience-amap-title">
+            <div class="experience-card-media">
+              <img src="assets/amap-cover.webp" width="1100" height="724" alt="" loading="lazy" decoding="async">
+              <span class="experience-card-index">02 / 04</span>
+              <span class="experience-card-type">MAP · PRODUCT DESIGN</span>
+            </div>
+            <div class="experience-card-body">
+              <p class="experience-card-kicker">体验设计 · 研究与原型</p>
+              <h3 id="experience-amap-title"><a href="#amap">高德地图附近与推荐</a></h3>
+              <p>根据问卷、访谈与走查梳理找店断点，用地图和列表联动回应定位与比较需求。</p>
+              <a class="experience-card-link" href="#amap">查看项目 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="experience-card" data-experience-card aria-labelledby="experience-arivo-title">
+            <div class="experience-card-media">
+              <img src="assets/arivo-review.webp" width="1280" height="800" alt="" loading="lazy" decoding="async">
+              <span class="experience-card-index">03 / 04</span>
+              <span class="experience-card-type">AIGC · TEAM WORKFLOW</span>
+            </div>
+            <div class="experience-card-body">
+              <p class="experience-card-kicker">Revo · AI 视频团队管理实习</p>
+              <h3 id="experience-arivo-title"><a href="#arivo">Arivo 视频生成团队管理</a></h3>
+              <p>串联生成队列、失败任务恢复和带时间点的版本审片，理顺团队交接流程。</p>
+              <a class="experience-card-link" href="#arivo">查看项目 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="experience-card" data-experience-card aria-labelledby="experience-boardgame-title">
+            <div class="experience-card-media">
+              <img src="assets/boardgame-home.webp" width="2880" height="1800" alt="" loading="lazy" decoding="async">
+              <span class="experience-card-index">04 / 04</span>
+              <span class="experience-card-type">MULTIPLAYER · LIVE</span>
+            </div>
+            <div class="experience-card-body">
+              <p class="experience-card-kicker">多人联机产品 · 已上线</p>
+              <h3 id="experience-boardgame-title"><a href="#boardgame">桌游厅</a></h3>
+              <p>把开房邀请、回合规则、断线回座和运营统计接进同一个浏览器桌游平台。</p>
+              <a class="experience-card-link" href="#boardgame">查看项目 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+      <footer class="experience-rail-footer">
+        <p class="experience-progress" data-experience-progress role="status" aria-live="polite">01 <span>/ 04</span></p>
+        <p>卡片区域滚动切换 · 下方继续滚动查看精选作品 <span aria-hidden="true">↓</span></p>
+      </footer>
     </section>
 
     <section id="projects" class="shell projects" aria-labelledby="projects-title">
