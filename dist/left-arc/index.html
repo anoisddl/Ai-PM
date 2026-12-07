@@ -7,7 +7,7 @@
   <meta name="description" content="李彤彤的 AI 产品与交互设计作品集，收录 ORAE、高德地图附近与推荐、Arivo 视频团队工具和浏览器多人桌游厅。">
   <title>李彤彤 · 产品作品集 · 左侧圆弧版</title>
   <link rel="stylesheet" href="portfolio.css">
-  <link rel="stylesheet" href="amap-prototype.css?v=scene-image-spacing">
+  <link rel="stylesheet" href="amap-prototype.css?v=four-state-map">
   <link rel="stylesheet" href="silverfield.css">
   <link rel="stylesheet" href="silverfield-left.css?v=translucent-story">
   <link rel="stylesheet" href="silverfield-profile.css?v=about-capability-clickable">
@@ -18,7 +18,7 @@
   <script src="silverfield-left.js?v=story-anchor" defer></script>
   <script src="silverfield-profile.js?v=capability-clickable" defer></script>
   <script src="silverfield-story.js?v=one-screen" defer></script>
-  <script src="amap-prototype.js?v=merchant-one-screen" defer></script>
+  <script src="amap-prototype.js?v=four-state-map" defer></script>
   <script src="delivery.mjs" type="module"></script>
 </head>
 <body id="top" class="silverfield-portfolio">
@@ -1010,14 +1010,22 @@
           <section class="interaction-demo amap-demo" id="amap-pde-demo" aria-label="推荐与附近手机演示">
             <div class="amap-demo-layout" data-map-prototype>
               <div class="amap-phone" data-map-tab="recommend" data-map-height="full">
-                <div class="amap-browse-map" aria-hidden="true">
+                <div class="amap-browse-map" role="group" aria-label="地图与商家位置">
                   <img src="assets/amap-browse-recommend-map.webp" data-map-backdrop="recommend" width="614" height="687" alt="" loading="lazy" draggable="false">
                   <img src="assets/amap-browse-nearby-map.webp" data-map-backdrop="nearby" width="860" height="966" alt="" loading="lazy" draggable="false" hidden>
+                  <div class="amap-map-markers" data-map-markers hidden role="group" aria-label="附近商家位置">
+                    <button type="button" class="amap-map-marker" data-map-marker data-place-name="LANJOLL 潮粤" data-place-type="潮汕菜" data-place-distance="3.4 km" style="--marker-x:35%;--marker-y:19%" aria-label="LANJOLL 潮粤，打开商家详情" aria-pressed="false"><span class="sr-only">LANJOLL 潮粤</span></button>
+                    <button type="button" class="amap-map-marker" data-map-marker data-place-name="404error" data-place-type="创意料理" data-place-distance="2.1 km" style="--marker-x:15%;--marker-y:34%" aria-label="404error，打开商家详情" aria-pressed="false"><span class="sr-only">404error</span></button>
+                    <button type="button" class="amap-map-marker" data-map-marker data-place-name="赛郡司" data-place-type="西餐厅" data-place-distance="2.9 km" style="--marker-x:31%;--marker-y:58%" aria-label="赛郡司，打开商家详情" aria-pressed="false"><span class="sr-only">赛郡司</span></button>
+                    <button type="button" class="amap-map-marker" data-map-marker data-place-name="乔春勤" data-place-type="烧烤" data-place-distance="4.2 km" style="--marker-x:22%;--marker-y:72%" aria-label="乔春勤，打开商家详情" aria-pressed="false"><span class="sr-only">乔春勤</span></button>
+                    <button type="button" class="amap-map-marker" data-map-marker data-place-name="Gege bule" data-place-type="米其林餐厅" data-place-distance="3.8 km" style="--marker-x:75%;--marker-y:49%" aria-label="Gege bule，打开商家详情" aria-pressed="false"><span class="sr-only">Gege bule</span></button>
+                  </div>
                 </div>
                 <div class="amap-sheet">
-                  <button class="amap-sheet-handle" type="button" data-map-handle aria-label="切换全屏与半屏，也可以用方向键">
+                  <button class="amap-sheet-handle" type="button" data-map-handle aria-label="拖动切换推荐列表、地图与列表、全屏地图；方向键也可切换">
                     <span></span>
                   </button>
+                  <p class="amap-sheet-peek-label" data-map-peek-label hidden>✦ 探索列表</p>
                   <div class="amap-phone-tabs" role="tablist" aria-label="探索页面">
                     <button id="amap-tab-recommend" type="button" role="tab" data-map-screen="recommend" aria-selected="true" aria-controls="amap-screen-recommend">推荐</button>
                     <button id="amap-tab-nearby" type="button" role="tab" data-map-screen="nearby" aria-selected="false" aria-controls="amap-screen-nearby" tabindex="-1">附近</button>
@@ -1049,14 +1057,30 @@
                 <div class="amap-browse-nav" aria-hidden="true">
                   <img src="assets/amap-browse-navigation.webp" width="568" height="70" alt="" loading="lazy" draggable="false">
                 </div>
+                <section class="amap-map-detail" data-map-detail data-open="false" aria-labelledby="amap-map-detail-title" aria-hidden="true" inert>
+                  <header class="amap-map-detail-header">
+                    <div><h6 id="amap-map-detail-title" data-map-place-name>赛郡司</h6><p><span data-map-place-type>西餐厅</span><span>·</span><span>22 篇笔记</span></p></div>
+                    <button type="button" data-map-detail-close aria-label="关闭商家详情">×</button>
+                  </header>
+                  <div class="amap-map-detail-gallery" aria-label="商家实拍">
+                    <img src="assets/amap-merchant-original-30.jpg" width="900" height="700" alt="赛郡司餐品实拍" loading="lazy">
+                    <img src="assets/amap-merchant-original-31.jpg" width="900" height="700" alt="餐厅招牌菜实拍" loading="lazy">
+                    <img src="assets/amap-merchant-original-32.jpg" width="900" height="700" alt="餐厅用餐环境实拍" loading="lazy">
+                  </div>
+                  <div class="amap-map-detail-meta"><strong>4.6</strong><span>营业中</span><span>距你 <b data-map-place-distance>2.9 km</b></span><span>驾车约 10 分钟</span></div>
+                  <div class="amap-map-detail-actions">
+                    <button type="button" data-map-favorite aria-pressed="false">☆ 收藏</button>
+                    <button type="button" data-map-route>↗ 路线</button>
+                  </div>
+                </section>
               </div>
               <div class="amap-demo-note">
-                <p>点按手机里的「推荐」或「附近」切换内容。拖动面板顶端可在全屏和半屏之间切换，面板内可上下浏览。</p>
+                <p>从推荐列表向下拖动面板，依次展开地图与列表、全屏地图；点击橙色商家点，从底部查看详情。</p>
                 <div class="demo-controls amap-browse-controls" role="group" aria-label="直接切换浏览位态">
-                  <button type="button" data-map-target="recommend-full" aria-pressed="true">推荐全屏</button>
-                  <button type="button" data-map-target="recommend-half" aria-pressed="false">推荐半屏</button>
-                  <button type="button" data-map-target="nearby-full" aria-pressed="false">附近全屏</button>
-                  <button type="button" data-map-target="nearby-half" aria-pressed="false">附近半屏</button>
+                  <button type="button" data-map-target="recommend-full" aria-pressed="true">推荐列表</button>
+                  <button type="button" data-map-target="recommend-half" aria-pressed="false">地图与列表</button>
+                  <button type="button" data-map-target="nearby-peek" aria-pressed="false">全屏地图</button>
+                  <button type="button" data-map-target="detail" aria-pressed="false">商家详情</button>
                 </div>
                 <p class="sr-only" role="status" data-map-status></p>
               </div>
