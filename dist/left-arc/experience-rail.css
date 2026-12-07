@@ -1,6 +1,6 @@
 #experience.experience-section {
   --experience-card-width: min(37cqw, 27rem);
-  --experience-deck-offset: min(39cqw, 28rem);
+  --experience-deck-offset: min(26cqw, 20rem);
   position: relative;
   isolation: isolate;
   display: grid;
@@ -104,7 +104,7 @@
   transform-style: preserve-3d;
   backface-visibility: hidden;
   transition:
-    opacity .82s cubic-bezier(.18,.76,.22,1),
+    opacity .5s ease,
     transform .82s cubic-bezier(.18,.76,.22,1),
     border-color .55s ease,
     box-shadow .55s ease,
@@ -121,37 +121,34 @@
 }
 .experience-card.is-prev {
   z-index: 4;
-  opacity: .58;
+  opacity: .76;
   filter: brightness(.8);
   transform: translate(-50%, -50%) translateX(calc(0px - var(--experience-deck-offset))) translateY(1rem) rotateY(12deg) rotateZ(-9deg) scale(.83);
 }
 .experience-card.is-next {
   z-index: 4;
-  opacity: .58;
+  opacity: .76;
   filter: brightness(.8);
   transform: translate(-50%, -50%) translateX(var(--experience-deck-offset)) translateY(.55rem) rotateY(-12deg) rotateZ(8deg) scale(.83);
 }
 .experience-card.is-far-prev {
   z-index: 2;
-  opacity: .22;
+  opacity: .32;
   filter: brightness(.62) saturate(.75);
   transform: translate(-50%, -50%) translateX(calc(0px - var(--experience-deck-offset) - 9rem)) translateY(1.8rem) rotateY(16deg) rotateZ(-14deg) scale(.69);
 }
 .experience-card.is-far-next {
   z-index: 2;
-  opacity: .22;
+  opacity: .32;
   filter: brightness(.62) saturate(.75);
   transform: translate(-50%, -50%) translateX(calc(var(--experience-deck-offset) + 9rem)) translateY(1.5rem) rotateY(-16deg) rotateZ(13deg) scale(.69);
 }
 .experience-card.is-out-left {
-  z-index: 6;
-  transform: translate(-50%, -50%) translateX(calc(-50cqw - 100%)) rotateY(19deg) rotateZ(-18deg) scale(.7);
+  transform: translate(-50%, -50%) translateX(-150%) rotateY(19deg) rotateZ(-18deg) scale(.7);
 }
 .experience-card.is-out-right {
-  z-index: 6;
-  transform: translate(-50%, -50%) translateX(calc(50cqw + 100%)) rotateY(-19deg) rotateZ(18deg) scale(.7);
+  transform: translate(-50%, -50%) translateX(150%) rotateY(-19deg) rotateZ(18deg) scale(.7);
 }
-
 .experience-card-media {
   position: relative;
   min-height: 0;
@@ -250,7 +247,7 @@
 @media (max-width: 760px) {
   #experience.experience-section {
     --experience-card-width: min(78cqw, 23rem);
-    --experience-deck-offset: clamp(16rem, 75cqw, 24rem);
+    --experience-deck-offset: min(34cqw, 9rem);
     padding-block: 4rem 1rem;
   }
   .experience-heading {
@@ -269,8 +266,8 @@
   .experience-card.is-next {
     transform: translate(-50%, -50%) translateX(var(--experience-deck-offset)) translateY(.4rem) rotateY(-10deg) rotateZ(8deg) scale(.78);
   }
-  .experience-card.is-far-prev { opacity: .22; }
-  .experience-card.is-far-next { opacity: .22; }
+  .experience-card.is-far-prev { opacity: .18; }
+  .experience-card.is-far-next { opacity: .18; }
   .experience-rail-footer {
     align-items: flex-start;
     flex-direction: column;
