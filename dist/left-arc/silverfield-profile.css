@@ -548,3 +548,104 @@
   }
   .profile-about-details .tool-grid > li > :is(a, .tool-face) > div { font-size: .78rem; }
 }
+
+
+/* Simplify the profile capability groups and keep the tools within the left column. */
+.profile-about-details .profile-skills {
+  width: min(32%, 30rem);
+  align-items: start;
+}
+.profile-about-details .profile-skills article {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.profile-about-details .profile-skills h3 {
+  margin: 0 0 .35rem;
+  color: #eee8fa;
+  font-size: .9rem;
+  text-shadow: 0 1px 8px #08080de6;
+}
+.profile-about-details .profile-skills ul {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: .14rem;
+  margin: .35rem 0 0;
+}
+.profile-about-details .profile-skills li {
+  position: relative;
+  padding: .03rem 0 .03rem .72rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #d8d7e3;
+  font-size: .72rem;
+  line-height: 1.4;
+  text-shadow: 0 1px 8px #08080de6;
+}
+.profile-about-details .profile-skills li::before {
+  content: "";
+  position: absolute;
+  top: .55em;
+  left: .08rem;
+  width: .25rem;
+  height: .25rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e5b6f5, #9bbefc);
+}
+.profile-about-details .profile-tools {
+  width: min(26%, 23rem);
+  padding: .2rem 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.profile-about-details .profile-tools h3 {
+  margin: 0 0 .45rem;
+  color: #e0d9ef;
+  font-size: .9rem;
+  text-shadow: 0 1px 8px #08080de6;
+}
+.profile-about-details .tool-grid {
+  gap: .34rem;
+  margin-top: .4rem;
+}
+.profile-about-details .tool-grid > li > :is(a, .tool-face) {
+  min-height: 2.8rem;
+  padding: .34rem .42rem;
+  border-color: #c5c0d226;
+  border-radius: .42rem;
+  background: #0b0d16dc;
+}
+.profile-about-details .tool-grid > li > :is(a, .tool-face) > img,
+.profile-about-details .tool-mark {
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: .78rem;
+}
+.profile-about-details .tool-grid > li > :is(a, .tool-face) > div {
+  font-size: .71rem;
+}
+.profile-about-details .tool-grid > li > :is(a, .tool-face) > div > strong {
+  line-height: 1.2;
+}
+.profile-about-details .tool-grid > li > :is(a, .tool-face) > div > span {
+  font-size: .62rem;
+  line-height: 1.2;
+}
+@container (min-width: 38rem) and (max-width: 58rem) {
+  .profile-about-details .profile-skills { width: min(39%, 25rem); }
+  .profile-about-details .profile-tools { width: min(39%, 22rem); }
+}
+@container (max-width: 38rem) {
+  .profile-about-details .profile-skills { width: auto; }
+  .profile-about-details .profile-skills article { padding: .2rem 0; }
+  .profile-about-details .profile-skills ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .24rem .65rem;
+  }
+  .profile-about-details .profile-skills li { font-size: .78rem; }
+  .profile-about-details .profile-tools { width: auto; padding: .2rem 0; }
+  .profile-about-details .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
