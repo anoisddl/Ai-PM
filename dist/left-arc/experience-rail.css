@@ -104,7 +104,7 @@
   transform-style: preserve-3d;
   backface-visibility: hidden;
   transition:
-    opacity .5s ease,
+    opacity .82s cubic-bezier(.18,.76,.22,1),
     transform .82s cubic-bezier(.18,.76,.22,1),
     border-color .55s ease,
     box-shadow .55s ease,
@@ -121,25 +121,25 @@
 }
 .experience-card.is-prev {
   z-index: 4;
-  opacity: .76;
+  opacity: .58;
   filter: brightness(.8);
   transform: translate(-50%, -50%) translateX(calc(0px - var(--experience-deck-offset))) translateY(1rem) rotateY(12deg) rotateZ(-9deg) scale(.83);
 }
 .experience-card.is-next {
   z-index: 4;
-  opacity: .76;
+  opacity: .58;
   filter: brightness(.8);
   transform: translate(-50%, -50%) translateX(var(--experience-deck-offset)) translateY(.55rem) rotateY(-12deg) rotateZ(8deg) scale(.83);
 }
 .experience-card.is-far-prev {
   z-index: 2;
-  opacity: .32;
+  opacity: .22;
   filter: brightness(.62) saturate(.75);
   transform: translate(-50%, -50%) translateX(calc(0px - var(--experience-deck-offset) - 9rem)) translateY(1.8rem) rotateY(16deg) rotateZ(-14deg) scale(.69);
 }
 .experience-card.is-far-next {
   z-index: 2;
-  opacity: .32;
+  opacity: .22;
   filter: brightness(.62) saturate(.75);
   transform: translate(-50%, -50%) translateX(calc(var(--experience-deck-offset) + 9rem)) translateY(1.5rem) rotateY(-16deg) rotateZ(13deg) scale(.69);
 }
@@ -151,16 +151,7 @@
   z-index: 6;
   transform: translate(-50%, -50%) translateX(calc(50cqw + 100%)) rotateY(-19deg) rotateZ(18deg) scale(.7);
 }
-.experience-card.is-out-left,
-.experience-card.is-out-right {
-  opacity: 0;
-  transition:
-    opacity .2s ease .62s,
-    transform .82s cubic-bezier(.18,.76,.22,1),
-    border-color .55s ease,
-    box-shadow .55s ease,
-    filter .55s ease;
-}
+
 .experience-card-media {
   position: relative;
   min-height: 0;
@@ -278,8 +269,8 @@
   .experience-card.is-next {
     transform: translate(-50%, -50%) translateX(var(--experience-deck-offset)) translateY(.4rem) rotateY(-10deg) rotateZ(8deg) scale(.78);
   }
-  .experience-card.is-far-prev { opacity: .18; }
-  .experience-card.is-far-next { opacity: .18; }
+  .experience-card.is-far-prev { opacity: .22; }
+  .experience-card.is-far-next { opacity: .22; }
   .experience-rail-footer {
     align-items: flex-start;
     flex-direction: column;
