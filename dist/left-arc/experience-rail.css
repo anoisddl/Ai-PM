@@ -1,11 +1,37 @@
 #experience.experience-section {
-  --experience-card-width: min(36cqw, 26rem);
+  --experience-card-width: min(37cqw, 27rem);
+  --experience-deck-offset: min(26cqw, 20rem);
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   min-height: 100svh;
   box-sizing: border-box;
   padding-block: clamp(2.6rem, 5svh, 4rem) 1rem;
   border-top: 1px solid var(--line);
+}
+#experience.experience-section::before {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 7%;
+  left: 0;
+  color: #d8caff0d;
+  content: "PROJECTS";
+  font-family: "Archivo Black", Impact, "Arial Black", sans-serif;
+  font-size: clamp(6rem, 18vw, 18rem);
+  font-weight: 900;
+  letter-spacing: -.08em;
+  line-height: .8;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.experience-heading,
+.experience-carousel,
+.experience-rail-footer {
+  position: relative;
+  z-index: 1;
 }
 .experience-heading {
   display: flex;
@@ -40,61 +66,88 @@
   width: 100%;
   height: clamp(26rem, 60svh, 36rem);
   min-height: 0;
-  overflow-x: auto;
-  overflow-y: hidden;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: calc((100% - var(--experience-card-width)) / 2);
-  perspective: 1500px;
+  overflow: hidden;
+  perspective: 1400px;
+  perspective-origin: 50% 48%;
+  touch-action: pan-y;
   outline: none;
 }
-.experience-carousel::-webkit-scrollbar { display: none; }
 .experience-carousel:focus-visible {
   outline: 1px solid #cdb4ff66;
   outline-offset: .25rem;
 }
 .experience-track {
-  display: flex;
-  align-items: center;
-  gap: clamp(1.6rem, 5vw, 4.4rem);
-  width: max-content;
-  min-width: 100%;
+  position: relative;
+  width: 100%;
   height: 100%;
-  padding-inline: calc((100% - var(--experience-card-width)) / 2);
+  transform-style: preserve-3d;
 }
 .experience-card {
-  position: relative;
+  position: absolute;
+  top: 50%;
+  left: 50%;
   display: grid;
   grid-template-rows: 48% minmax(0, 1fr);
-  flex: 0 0 var(--experience-card-width);
+  width: var(--experience-card-width);
   height: clamp(25rem, 55svh, 33rem);
   box-sizing: border-box;
+  margin: 0;
   overflow: hidden;
   border: 1px solid #aaaec84d;
   border-radius: .55rem;
   background: linear-gradient(145deg, #171923, #090a10 78%);
   box-shadow: 0 1.4rem 3.5rem #0008;
-  opacity: .48;
-  scroll-snap-align: center;
-  scroll-snap-stop: always;
-  transform: rotate(var(--experience-tilt, 0deg)) translateY(.9rem) scale(.86);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) translateX(150%) rotateY(-16deg) rotateZ(15deg) scale(.72);
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
   transition:
     opacity .5s ease,
-    transform .7s cubic-bezier(.2,.75,.25,1),
-    border-color .45s ease,
-    box-shadow .45s ease;
+    transform .82s cubic-bezier(.18,.76,.22,1),
+    border-color .55s ease,
+    box-shadow .55s ease,
+    filter .55s ease;
+  will-change: transform, opacity;
 }
-.experience-card:nth-child(odd) { --experience-tilt: -4deg; }
-.experience-card:nth-child(even) { --experience-tilt: 4deg; }
-.experience-card.is-before { --experience-tilt: -5deg; }
-.experience-card.is-after { --experience-tilt: 5deg; }
 .experience-card.is-active {
-  z-index: 1;
-  border-color: #b9a2ef9c;
+  z-index: 5;
+  border-color: #c5afe7b5;
   box-shadow: 0 1.8rem 4rem #000b, 0 0 2rem #9c7be326;
   opacity: 1;
-  transform: rotate(0) translateY(0) scale(1);
+  pointer-events: auto;
+  transform: translate(-50%, -50%) rotateY(0) rotateZ(-1deg) scale(1);
+}
+.experience-card.is-prev {
+  z-index: 4;
+  opacity: .76;
+  filter: brightness(.8);
+  transform: translate(-50%, -50%) translateX(calc(0px - var(--experience-deck-offset))) translateY(1rem) rotateY(12deg) rotateZ(-9deg) scale(.83);
+}
+.experience-card.is-next {
+  z-index: 4;
+  opacity: .76;
+  filter: brightness(.8);
+  transform: translate(-50%, -50%) translateX(var(--experience-deck-offset)) translateY(.55rem) rotateY(-12deg) rotateZ(8deg) scale(.83);
+}
+.experience-card.is-far-prev {
+  z-index: 2;
+  opacity: .32;
+  filter: brightness(.62) saturate(.75);
+  transform: translate(-50%, -50%) translateX(calc(0px - var(--experience-deck-offset) - 9rem)) translateY(1.8rem) rotateY(16deg) rotateZ(-14deg) scale(.69);
+}
+.experience-card.is-far-next {
+  z-index: 2;
+  opacity: .32;
+  filter: brightness(.62) saturate(.75);
+  transform: translate(-50%, -50%) translateX(calc(var(--experience-deck-offset) + 9rem)) translateY(1.5rem) rotateY(-16deg) rotateZ(13deg) scale(.69);
+}
+.experience-card.is-out-left {
+  transform: translate(-50%, -50%) translateX(-150%) rotateY(19deg) rotateZ(-18deg) scale(.7);
+}
+.experience-card.is-out-right {
+  transform: translate(-50%, -50%) translateX(150%) rotateY(-19deg) rotateZ(18deg) scale(.7);
 }
 .experience-card-media {
   position: relative;
@@ -115,7 +168,7 @@
   height: 100%;
   object-fit: cover;
   filter: saturate(.78) brightness(.82);
-  transition: filter .6s ease, transform .8s cubic-bezier(.2,.75,.25,1);
+  transition: filter .65s ease, transform .85s cubic-bezier(.2,.75,.25,1);
 }
 .experience-card.is-active .experience-card-media img {
   filter: saturate(.95) brightness(.96);
@@ -194,6 +247,7 @@
 @media (max-width: 760px) {
   #experience.experience-section {
     --experience-card-width: min(78cqw, 23rem);
+    --experience-deck-offset: min(34cqw, 9rem);
     padding-block: 4rem 1rem;
   }
   .experience-heading {
@@ -204,9 +258,16 @@
   }
   .experience-heading-note { text-align: left; }
   .experience-carousel { height: clamp(24rem, 55svh, 32rem); }
-  .experience-track { gap: 1.15rem; }
   .experience-card { height: clamp(22rem, 51svh, 28rem); }
   .experience-card-body { padding: .9rem; }
+  .experience-card.is-prev {
+    transform: translate(-50%, -50%) translateX(calc(0px - var(--experience-deck-offset))) translateY(.6rem) rotateY(10deg) rotateZ(-9deg) scale(.78);
+  }
+  .experience-card.is-next {
+    transform: translate(-50%, -50%) translateX(var(--experience-deck-offset)) translateY(.4rem) rotateY(-10deg) rotateZ(8deg) scale(.78);
+  }
+  .experience-card.is-far-prev { opacity: .18; }
+  .experience-card.is-far-next { opacity: .18; }
   .experience-rail-footer {
     align-items: flex-start;
     flex-direction: column;
@@ -219,5 +280,4 @@
   .experience-card,
   .experience-card-media img,
   .experience-card-link span { transition: none; }
-  .experience-carousel { scroll-behavior: auto; }
 }

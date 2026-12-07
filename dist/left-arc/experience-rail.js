@@ -5,59 +5,52 @@
   const progress = document.querySelector('[data-experience-progress]')
   if (!cards.length) return
 
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
   let activeIndex = 0
-  let scrollFrame = 0
   let wheelLocked = false
   let wheelAccumulator = 0
   let wheelDirection = 0
   let wheelTimer = 0
+  let pointerStart = null
 
   function setActive(index) {
     activeIndex = Math.max(0, Math.min(cards.length - 1, index))
     cards.forEach((card, cardIndex) => {
-      card.classList.toggle('is-active', cardIndex === activeIndex)
-      card.classList.toggle('is-before', cardIndex === activeIndex - 1)
-      card.classList.toggle('is-after', cardIndex === activeIndex + 1)
-      if (cardIndex === activeIndex) card.setAttribute('aria-current', 'true')
-      else card.removeAttribute('aria-current')
+      const offset = cardIndex - activeIndex
+      card.classList.toggle('is-active', offset === 0)
+      card.classList.toggle('is-prev', offset === -1)
+      card.classList.toggle('is-next', offset === 1)
+      card.classList.toggle('is-far-prev', offset === -2)
+      card.classList.toggle('is-far-next', offset === 2)
+      card.classList.toggle('is-out-left', offset < -2)
+      card.classList.toggle('is-out-right', offset > 2)
+      const active = offset === 0
+      card.inert = !active
+      if (active) {
+        card.setAttribute('aria-hidden', 'false')
+        card.setAttribute('aria-current', 'true')
+      } else {
+        card.setAttribute('aria-hidden', 'true')
+        card.removeAttribute('aria-current')
+      }
     })
     if (progress) progress.innerHTML = `${String(activeIndex + 1).padStart(2, '0')} <span>/ ${String(cards.length).padStart(2, '0')}</span>`
   }
 
-  function centerCard(index) {
-    const nextIndex = Math.max(0, Math.min(cards.length - 1, index))
-    setActive(nextIndex)
-    const railRect = rail.getBoundingClientRect()
-    const cardRect = cards[nextIndex].getBoundingClientRect()
-    const left = rail.scrollLeft + cardRect.left - railRect.left - (rail.clientWidth - cardRect.width) / 2
-    rail.scrollTo({ left, behavior: reduceMotion.matches ? 'auto' : 'smooth' })
-  }
-
-  function nearestCard() {
-    const center = rail.getBoundingClientRect().left + rail.clientWidth / 2
-    let nearest = 0
-    let shortest = Infinity
-    cards.forEach((card, index) => {
-      const rect = card.getBoundingClientRect()
-      const distance = Math.abs(rect.left + rect.width / 2 - center)
-      if (distance < shortest) {
-        shortest = distance
-        nearest = index
-      }
-    })
-    return nearest
+  function move(step) {
+    const next = Math.max(0, Math.min(cards.length - 1, activeIndex + step))
+    if (next !== activeIndex) setActive(next)
   }
 
   rail.addEventListener('wheel', event => {
-    if (!event.cancelable || event.ctrlKey || !event.deltaY) return
+    if (!event.cancelable || event.ctrlKey) return
     const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? rail.clientHeight : 1
     const vertical = event.deltaY * unit
     const horizontal = event.deltaX * unit
-    if (Math.abs(vertical) <= Math.abs(horizontal)) return
+    const dominant = Math.abs(vertical) >= Math.abs(horizontal) ? vertical : horizontal
+    if (Math.abs(dominant) < 1) return
 
     event.preventDefault()
-    const direction = Math.sign(vertical)
+    const direction = Math.sign(dominant)
     if (wheelLocked) {
       clearTimeout(wheelTimer)
       wheelTimer = setTimeout(() => {
@@ -69,8 +62,8 @@
     }
     if (direction !== wheelDirection) wheelAccumulator = 0
     wheelDirection = direction
-    wheelAccumulator += vertical
-    if (Math.abs(wheelAccumulator) < 48) {
+    wheelAccumulator += dominant
+    if (Math.abs(wheelAccumulator) < 44) {
       clearTimeout(wheelTimer)
       wheelTimer = setTimeout(() => {
         wheelAccumulator = 0
@@ -78,10 +71,9 @@
       }, 360)
       return
     }
-    const step = Math.sign(wheelAccumulator)
+    move(Math.sign(wheelAccumulator))
     wheelAccumulator = 0
     wheelLocked = true
-    centerCard(activeIndex + step)
     clearTimeout(wheelTimer)
     wheelTimer = setTimeout(() => {
       wheelLocked = false
@@ -89,22 +81,29 @@
     }, 360)
   }, { passive: false })
 
-  rail.addEventListener('scroll', () => {
-    if (scrollFrame) return
-    scrollFrame = requestAnimationFrame(() => {
-      scrollFrame = 0
-      setActive(nearestCard())
-    })
-  }, { passive: true })
+  rail.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return
+    if (event.target.closest('a, button')) return
+    pointerStart = { id: event.pointerId, x: event.clientX, y: event.clientY }
+    rail.setPointerCapture(event.pointerId)
+  })
+  rail.addEventListener('pointerup', event => {
+    if (!pointerStart || pointerStart.id !== event.pointerId) return
+    const dx = event.clientX - pointerStart.x
+    const dy = event.clientY - pointerStart.y
+    pointerStart = null
+    if (Math.abs(dx) < 52 || Math.abs(dx) < Math.abs(dy) * 1.18) return
+    move(dx < 0 ? 1 : -1)
+  })
+  rail.addEventListener('pointercancel', () => { pointerStart = null })
 
   rail.addEventListener('keydown', event => {
     const step = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1 :
       event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 0
     if (!step) return
     event.preventDefault()
-    centerCard(activeIndex + step)
+    move(step)
   })
 
   setActive(0)
-  requestAnimationFrame(() => centerCard(0))
 })()
