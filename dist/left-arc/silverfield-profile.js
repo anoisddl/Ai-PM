@@ -59,7 +59,7 @@
 
     const keychain = stage.querySelector('[data-profile-keys]')
     const keys = [...keychain.querySelectorAll('button')]
-    const panelsFor = key => key.getAttribute('aria-controls').split(/\\s+/)
+    const panelsFor = key => key.getAttribute('aria-controls').split(/\s+/)
       .map(id => document.getElementById(id)).filter(Boolean)
     const panels = [...new Set(keys.flatMap(panelsFor))]
     function selectKey(selected) {
