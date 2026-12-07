@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="amap-prototype.css">
   <link rel="stylesheet" href="silverfield.css">
   <link rel="stylesheet" href="silverfield-left.css?v=translucent-story">
-  <link rel="stylesheet" href="silverfield-profile.css?v=about-heading-spacing">
+  <link rel="stylesheet" href="silverfield-profile.css?v=about-profile-layout">
   <script src="silverfield-motion.js?v=one-screen" defer></script>
   <script src="silverfield-particles.js" defer></script>
   <script src="silverfield.js" defer></script>
@@ -268,10 +268,10 @@
                 </div>
               </div>
               <div class="profile-keychain-tags">
-                <button type="button" class="profile-key" data-key="figma" aria-controls="profile-practice" aria-pressed="false" aria-label="Figma"></button>
-                <button type="button" class="profile-key" data-key="codex" aria-controls="profile-direction" aria-pressed="false" aria-label="Codex"></button>
-                <button type="button" class="profile-key" data-key="ae" aria-controls="profile-practice" aria-pressed="false" aria-label="After Effects"></button>
-                <button type="button" class="profile-key" data-key="ai" aria-controls="profile-practice" aria-pressed="false" aria-label="Illustrator"></button>
+                <button type="button" class="profile-key" data-key="figma" aria-controls="profile-tools" aria-pressed="false" aria-label="Figma"></button>
+                <button type="button" class="profile-key" data-key="codex" aria-controls="profile-ai-capability" aria-pressed="false" aria-label="Codex"></button>
+                <button type="button" class="profile-key" data-key="ae" aria-controls="profile-tools" aria-pressed="false" aria-label="After Effects"></button>
+                <button type="button" class="profile-key" data-key="ai" aria-controls="profile-tools" aria-pressed="false" aria-label="Illustrator"></button>
                 <button type="button" class="profile-key" data-key="pink" aria-controls="profile-education" aria-pressed="false" aria-label="粉色星星"></button>
                 <button type="button" class="profile-key" data-key="cyan" aria-controls="profile-direction" aria-pressed="false" aria-label="蓝色星星"></button>
               </div>
@@ -282,13 +282,12 @@
               <div id="profile-direction"><dt>求职方向</dt><dd>AI 产品经理 · AIGC 产品<br>多模态视频生成产品</dd></div>
             </dl>
           </div>
-        </div>
-        <div class="profile-about-details">
+          <div class="profile-about-details">
           <div class="profile-skills">
-            <article><h3>AI 产品能力</h3><ul><li>Prompt 工程体系设计</li><li>Schema 结构化输出</li><li>采样参数策略</li><li>上下文 / Token 管理</li><li>幻觉校验</li><li>评测集搭建</li><li>Agent 流程编排</li><li>多模态视频 / 图像生成</li></ul></article>
-            <article><h3>通用设计能力</h3><ul><li>用户调研</li><li>需求拆解</li><li>原型设计</li><li>漏斗分析</li><li>A/B 实验</li><li>B 端 SaaS 流程设计</li></ul></article>
+            <article id="profile-ai-capability"><h3>AI 产品能力</h3><ul><li>Prompt 工程体系设计</li><li>Schema 结构化输出</li><li>采样参数策略</li><li>上下文 / Token 管理</li><li>幻觉校验</li><li>评测集搭建</li><li>Agent 流程编排</li><li>多模态视频 / 图像生成</li></ul></article>
+            <article id="profile-design-capability"><h3>通用设计能力</h3><ul><li>用户调研</li><li>需求拆解</li><li>原型设计</li><li>漏斗分析</li><li>A/B 实验</li><li>B 端 SaaS 流程设计</li></ul></article>
           </div>
-          <section class="profile-tools" aria-labelledby="tools-title">
+          <section class="profile-tools" id="profile-tools" aria-labelledby="tools-title">
             <h3 id="tools-title">设计与开发工具</h3>
             <ul class="tool-grid">
               <li><a href="#demos"><img src="assets/tools/figma.png" width="72" height="72" alt="" loading="lazy"><div><strong>Figma</strong><span>交互原型</span></div></a></li>
@@ -299,7 +298,9 @@
               <li><div class="tool-face"><img src="assets/tools/blender.png" width="72" height="72" alt="" loading="lazy"><div><strong>Blender</strong><span>三维原型</span></div></div></li>
             </ul>
           </section>
+          </div>
         </div>
+
       </div>
     </section>
 
