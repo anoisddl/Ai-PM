@@ -72,7 +72,7 @@
   max-width: none;
   object-fit: fill;
 }
-.amap-map-dimmer { position: absolute; z-index: 2; inset: 0 0 15.45%; background: rgb(19 23 31 / 48%); opacity: 1; pointer-events: none; }
+.amap-map-dimmer { position: absolute; z-index: 2; inset: 15.45% 0; background: rgb(19 23 31 / 48%); opacity: 1; pointer-events: none; }
 .amap-phone[data-map-height="half"] .amap-map-dimmer,
 .amap-phone[data-map-height="peek"] .amap-map-dimmer { opacity: 0; }
 .amap-sheet {
@@ -214,28 +214,16 @@
 }
 .amap-scene-frame--before { opacity: 1; }
 .amap-scene-frame--after { opacity: 0; clip-path: inset(0 0 10% 0); }
-.amap-scene-frame--tail {
-  /* Reveal the tail from the card edge using the supplied frame's own silhouette. */
-  clip-path: inset(89.5% 0 10.5% 0);
-  opacity: 0;
-}
 .amap-scene-slide[aria-pressed="true"] .amap-scene-frame--before { opacity: 0; }
-.amap-scene-slide[aria-pressed="true"] .amap-scene-frame--after { opacity: 1; }
-.amap-scene-slide[aria-pressed="true"] .amap-scene-frame--tail {
-  opacity: 1;
-  clip-path: inset(89.5% 0 0 0);
-}
+.amap-scene-slide[aria-pressed="true"] .amap-scene-frame--after { opacity: 1; clip-path: inset(0); }
 .amap-story-carousel .amap-carousel-track { --amap-card-width: min(86cqi, 39rem); padding-bottom: .65rem; }
 .amap-story-slide { display: block; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .amap-story-slide img { width: 100%; height: auto; }
 .amap-story-slide:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 @media screen and (prefers-reduced-motion: no-preference) {
   .amap-carousel-track { scroll-behavior: smooth; }
-  .amap-scene-slide { transition: translate .52s cubic-bezier(.22, .65, .18, 1); }
-  .amap-scene-frame--before, .amap-scene-frame--after { transition: opacity .52s cubic-bezier(.22, .61, .36, 1); }
-  .amap-scene-frame--tail {
-    transition: opacity .42s cubic-bezier(.22, .61, .36, 1), clip-path .58s cubic-bezier(.22, .61, .36, 1);
-  }
+  .amap-scene-slide { transition: translate .68s cubic-bezier(.4, 0, .2, 1); }
+  .amap-scene-frame--before, .amap-scene-frame--after { transition: opacity .76s cubic-bezier(.4, 0, .2, 1), clip-path .76s cubic-bezier(.4, 0, .2, 1); }
   .amap-carousel-track:not([data-dragging]) .amap-scene-slide[aria-pressed="true"] { translate: 0 -.16rem; }
 }
 
