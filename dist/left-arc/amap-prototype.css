@@ -110,9 +110,12 @@
 .amap-carousel-track > [data-amap-slide] { flex: 0 0 var(--amap-card-width); min-width: 0; scroll-snap-align: center; }
 .amap-scene-slide {
   position: relative;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
   isolation: isolate;
   align-self: start;
-  padding: .28rem .28rem 0;
+  padding: .42rem .42rem 0;
   border: 0;
   border-radius: .95rem;
   background: #eeeacb;
@@ -136,9 +139,25 @@
   background: var(--amap-scene-selected);
   transform: rotate(45deg) skew(-10deg, -10deg);
 }
-.amap-scene-face { display: block; }
-.amap-scene-face img { width: 100%; aspect-ratio: 1.7; object-fit: cover; border-radius: .68rem; }
-.amap-scene-face > span { display: block; padding: .42rem .25rem; font-size: clamp(.86rem, 3.7cqi, 1rem); }
+.amap-scene-face { display: block; width: 100%; }
+.amap-scene-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.7;
+  overflow: hidden;
+  border-radius: .58rem;
+}
+.amap-scene-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.amap-scene-face > span:not(.amap-scene-image) {
+  display: block;
+  padding: .42rem .25rem;
+  font-size: clamp(.86rem, 3.7cqi, 1rem);
+}
 .amap-story-carousel .amap-carousel-track { --amap-card-width: min(86cqi, 39rem); padding-bottom: .65rem; }
 .amap-story-slide { display: block; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .amap-story-slide img { width: 100%; height: auto; }
