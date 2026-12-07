@@ -762,17 +762,18 @@
 
         <section id="amap-pde" class="case-track" aria-labelledby="amap-pde-title">
           <p class="eyebrow">交互展示</p>
-          <h3 id="amap-pde-title">推荐与附近的四种浏览位态</h3>
+          <h3 id="amap-pde-title">推荐与附近的浏览位态</h3>
           <section class="interaction-demo amap-demo" id="amap-pde-demo" aria-label="推荐与附近手机演示">
             <div class="amap-demo-layout" data-map-prototype>
               <div class="amap-phone" data-map-tab="recommend" data-map-height="full">
                 <div class="amap-browse-map" aria-hidden="true">
-                  <img src="assets/amap-browse-recommend-map.webp" width="614" height="687" alt="" loading="lazy" draggable="false">
+                  <img class="amap-map-reference" src="assets/amap-map-reference.jpg" width="430" height="932" alt="" loading="lazy" draggable="false">
                 </div>
                 <div class="amap-sheet">
-                  <button class="amap-sheet-handle" type="button" data-map-handle aria-label="切换全屏与半屏，也可以用方向键">
+                  <button class="amap-sheet-handle" type="button" data-map-handle aria-label="拖动切换全屏、半屏与底部地图；方向键也可切换">
                     <span></span>
                   </button>
+                  <p class="sr-only" data-map-peek-label aria-hidden="true">✦ 探索列表</p>
                   <div class="amap-phone-tabs" role="tablist" aria-label="探索页面">
                     <button id="amap-tab-recommend" type="button" role="tab" data-map-screen="recommend" aria-selected="true" aria-controls="amap-screen-recommend">推荐</button>
                     <button id="amap-tab-nearby" type="button" role="tab" data-map-screen="nearby" aria-selected="false" aria-controls="amap-screen-nearby" tabindex="-1">附近</button>
@@ -801,17 +802,16 @@
                     <img class="amap-browse-results" src="assets/amap-nearby-results-list.webp" width="850" height="1107" alt="附近商家包括肉本家、袁记云饺、喜茶和达美乐比萨，列出评分、人均价格和距离" loading="lazy" draggable="false">
                   </div>
                 </div>
-                <div class="amap-browse-nav" aria-hidden="true">
-                  <img src="assets/amap-browse-navigation.webp" width="568" height="70" alt="" loading="lazy" draggable="false">
-                </div>
               </div>
               <div class="amap-demo-note">
-                <p>点按手机里的「推荐」或「附近」切换内容。拖动面板顶端可在全屏和半屏之间切换，面板内可上下浏览。</p>
+                <p>点按手机里的「推荐」或「附近」切换内容。拖动面板顶端可切换全屏、半屏与底部地图；面板停到底部后，底图亮起并显示「探索列表」。</p>
                 <div class="demo-controls amap-browse-controls" role="group" aria-label="直接切换浏览位态">
                   <button type="button" data-map-target="recommend-full" aria-pressed="true">推荐全屏</button>
                   <button type="button" data-map-target="recommend-half" aria-pressed="false">推荐半屏</button>
+                  <button type="button" data-map-target="recommend-peek" aria-pressed="false">推荐底图</button>
                   <button type="button" data-map-target="nearby-full" aria-pressed="false">附近全屏</button>
                   <button type="button" data-map-target="nearby-half" aria-pressed="false">附近半屏</button>
+                  <button type="button" data-map-target="nearby-peek" aria-pressed="false">附近底图</button>
                 </div>
                 <p class="sr-only" role="status" data-map-status></p>
               </div>

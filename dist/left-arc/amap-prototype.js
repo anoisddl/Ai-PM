@@ -18,13 +18,37 @@ if (prototype) {
   const tabs = [...prototype.querySelectorAll('[data-map-screen]')]
   const panels = [...prototype.querySelectorAll('[data-map-view]')]
   const targets = [...prototype.querySelectorAll('[data-map-target]')]
-  const snapStops = [{ name: 'full', fraction: .115 }, { name: 'half', fraction: .517 }, { name: 'peek', fraction: .82 }]
+  const snapStops = [{ name: 'full', fraction: .115 }, { name: 'half', fraction: .517 }, { name: 'peek', fraction: .8466 }]
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
   let tab = phone.dataset.mapTab
   let height = phone.dataset.mapHeight
   let drag
   let suppressClick = false
   let detailOpen = false
   let selectedMarker = null
+  let settleTimer
+
+  function commitSettledHeight(nextHeight) {
+    window.clearTimeout(settleTimer)
+    settleTimer = undefined
+    phone.dataset.mapSettledHeight = nextHeight
+    peekLabel.setAttribute('aria-hidden', String(nextHeight !== 'peek' || detailOpen))
+  }
+
+  function settleHeight(nextHeight, changed) {
+    const wasPending = Boolean(settleTimer) || phone.dataset.mapSettledHeight !== nextHeight
+    window.clearTimeout(settleTimer)
+    settleTimer = undefined
+    if ((!changed && !wasPending) || reducedMotion.matches) {
+      if (!drag) commitSettledHeight(nextHeight)
+      return
+    }
+    delete phone.dataset.mapSettledHeight
+    peekLabel.setAttribute('aria-hidden', 'true')
+    settleTimer = window.setTimeout(() => {
+      if (!drag && height === nextHeight) commitSettledHeight(nextHeight)
+    }, 420)
+  }
 
   function currentLabel() {
     if (detailOpen && selectedMarker) return selectedMarker.dataset.placeName + '商家详情'
@@ -56,9 +80,11 @@ if (prototype) {
     if (favorite) favorite.setAttribute('aria-pressed', 'false')
   }
 
-  function show(nextTab, nextHeight) {
+  function show(nextTab, nextHeight, positionChanged = false) {
     if (detailOpen) clearDetail()
-    const changed = nextTab !== tab || nextHeight !== height
+    const heightChanged = nextHeight !== height
+    const sheetPositionChanged = heightChanged || positionChanged
+    const changed = nextTab !== tab || heightChanged
     tab = nextTab
     height = nextHeight
     phone.dataset.mapTab = tab
@@ -76,10 +102,18 @@ if (prototype) {
     mapMarkers.hidden = height === 'full'
     phone.style.removeProperty('--amap-peek-progress')
     delete phone.dataset.mapPeekPreview
-    peekLabel.setAttribute('aria-hidden', String(height !== 'peek'))
+    peekLabel.setAttribute('aria-hidden', 'true')
     updateControls()
     updateStatus()
+    settleHeight(height, sheetPositionChanged)
   }
+
+  sheet.addEventListener('transitionend', event => {
+    if (event.propertyName === 'inset-block-start' && !drag) {
+      window.clearTimeout(settleTimer)
+      commitSettledHeight(height)
+    }
+  })
 
   function nearestHeight(top) {
     return snapStops.reduce((best, stop) => {
@@ -100,7 +134,7 @@ if (prototype) {
   function clearPeekPreview() {
     phone.style.removeProperty('--amap-peek-progress')
     delete phone.dataset.mapPeekPreview
-    peekLabel.setAttribute('aria-hidden', String(height !== 'peek'))
+    peekLabel.setAttribute('aria-hidden', 'true')
   }
 
   function openDetail(marker, moveFocus = false) {
@@ -109,6 +143,7 @@ if (prototype) {
     selectedMarker = marker
     detailOpen = true
     phone.dataset.mapDetail = 'open'
+    peekLabel.setAttribute('aria-hidden', 'true')
     detail.dataset.open = 'true'
     detail.inert = false
     detail.setAttribute('aria-hidden', 'false')
@@ -128,6 +163,7 @@ if (prototype) {
     selectedMarker = null
     updateControls()
     updateStatus()
+    if (!drag) commitSettledHeight(height)
     if (restoreFocus && restore) restore.focus({ preventScroll: true })
   }
 
@@ -186,6 +222,7 @@ if (prototype) {
     drag = { id: event.pointerId, y: event.clientY, top }
     suppressClick = false
     phone.dataset.dragging = ''
+    peekLabel.setAttribute('aria-hidden', 'true')
     sheet.classList.add('is-dragging')
     sheet.style.setProperty('--amap-sheet-position', top + 'px')
     updatePeekProgress(top)
@@ -215,9 +252,12 @@ if (prototype) {
     sheet.classList.remove('is-dragging')
     sheet.style.removeProperty('--amap-sheet-position')
     clearPeekPreview()
-    suppressClick = event.type !== 'pointerup' || Math.abs(delta) >= 14
-    if (event.type === 'pointerup' && Math.abs(delta) >= 14) show(tab, nextHeight)
-    else mapMarkers.hidden = height === 'full'
+    suppressClick = event.type !== 'pointerup' || Math.abs(delta) >= 6
+    if (event.type === 'pointerup' && Math.abs(delta) >= 14) show(tab, nextHeight, true)
+    else {
+      mapMarkers.hidden = height === 'full'
+      settleHeight(height, Math.abs(delta) > 1)
+    }
   }
 
   for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) handle.addEventListener(event, release)
@@ -232,6 +272,7 @@ if (prototype) {
     suppressClick = false
   })
 
+  phone.dataset.mapSettledHeight = height
   show(tab, height)
 }
 
