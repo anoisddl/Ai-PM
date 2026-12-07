@@ -55,8 +55,15 @@
     const dominant = Math.abs(vertical) >= Math.abs(horizontal) ? vertical : horizontal
     if (Math.abs(dominant) < 1) return
 
-    event.preventDefault()
     const direction = Math.sign(dominant)
+    const targetIndex = activeIndex + direction
+    if (targetIndex < 0 || targetIndex >= cards.length) {
+      wheelAccumulator = 0
+      wheelDirection = 0
+      return
+    }
+
+    event.preventDefault()
     if (wheelLocked) {
       clearTimeout(wheelTimer)
       wheelTimer = setTimeout(() => {
