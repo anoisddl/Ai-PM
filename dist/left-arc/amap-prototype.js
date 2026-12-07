@@ -201,7 +201,6 @@ if (prototype) {
     const maxTop = phone.clientHeight * snapStops[2].fraction
     const top = Math.max(minTop, Math.min(maxTop, drag.top + delta))
     sheet.style.setProperty('--amap-sheet-position', top + 'px')
-    phone.style.setProperty('--amap-live-map-height', 'calc(' + top + 'px + 3.5cqi)')
     mapMarkers.hidden = top < phone.clientHeight * .28
     updatePeekProgress(top)
   })
@@ -218,7 +217,6 @@ if (prototype) {
     delete phone.dataset.dragging
     sheet.classList.remove('is-dragging')
     sheet.style.removeProperty('--amap-sheet-position')
-    phone.style.removeProperty('--amap-live-map-height')
     clearPeekPreview()
     suppressClick = event.type !== 'pointerup' || Math.abs(delta) >= 14
     if (event.type === 'pointerup' && Math.abs(delta) >= 14) show(tab, nextHeight)
