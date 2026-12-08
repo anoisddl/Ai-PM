@@ -1,18 +1,28 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="left-arc">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08070b">
+  <meta name="theme-color" content="#08080c">
   <meta name="description" content="李彤彤的 AI 产品与交互设计作品集，收录 ORAE、高德地图附近与推荐、Arivo 视频团队工具和浏览器多人桌游厅。">
   <title>李彤彤 · 产品作品集</title>
   <link rel="stylesheet" href="portfolio.css">
-  <link rel="stylesheet" href="amap-prototype.css">
-  <script src="interactions.js" defer></script>
-  <script src="amap-prototype.js" defer></script>
+  <link rel="stylesheet" href="amap-prototype.css?v=static-map-under-sheet">
+  <link rel="stylesheet" href="silverfield.css">
+  <link rel="stylesheet" href="silverfield-left.css?v=translucent-story">
+  <link rel="stylesheet" href="silverfield-profile.css?v=about-capability-clickable">
+  <script src="silverfield-motion.js?v=one-screen" defer></script>
+  <script src="silverfield-particles.js" defer></script>
+  <script src="silverfield.js" defer></script>
+  <script src="interactions.js?v=gentle-experience" defer></script>
+  <script src="silverfield-left.js?v=story-anchor" defer></script>
+  <script src="silverfield-profile.js?v=capability-clickable" defer></script>
+  <script src="silverfield-story.js?v=one-screen" defer></script>
+  <script src="amap-prototype.js?v=static-map-under-sheet" defer></script>
   <script src="delivery.mjs" type="module"></script>
 </head>
-<body id="top">
+<body id="top" class="silverfield-portfolio">
+  <div class="field-backdrop" aria-hidden="true"><canvas class="field-canvas" data-field-canvas></canvas></div>
   <a class="skip" href="#main">跳到正文</a>
   <div class="site-layout">
     <aside id="site-directory" class="site-directory" aria-labelledby="site-directory-title" hidden inert>
@@ -30,51 +40,268 @@
     <div class="site-content">
   <header class="masthead">
     <div class="shell header-inner">
-      <a class="brand" href="#top"><span aria-hidden="true">✦</span> 李彤彤 <small>作品集</small></a>
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">✦</span><strong>李彤彤<small>PRODUCT PORTFOLIO</small></strong></a>
+      <div class="left-arc-header-title" data-left-arc-header-title></div>
       <nav aria-label="作品集导航"><a href="#about">关于</a><a href="#experience">经历</a><a href="#projects">案例</a><a href="#demos">展示</a><a href="#contact">联系</a></nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="title">
-      <div class="shell hero-content">
-        <p class="hero-label"><span aria-hidden="true">✦</span> AI 产品 <span class="separator">/</span> 交互设计</p>
+    <section class="field-hero" aria-labelledby="title">
+      <div class="shell field-intro">
+        <p class="eyebrow">AI PRODUCT &amp; INTERACTION</p>
         <h1 id="title">从产品判断<br>到<span>可用的体验</span></h1>
-        <p class="lede">李彤彤的产品作品集。记录如何定义用户问题、设计交互，以及把想法做到可以体验和验证。</p>
-        <div class="actions"><a class="button light" href="#projects">浏览项目</a><a class="button ghost" href="https://tarot.anois.site/" target="_blank" rel="noopener">体验 ORAE</a></div>
       </div>
-      <div class="horizon" aria-hidden="true"></div>
+      <div class="field-layout">
+      <section class="field-carousel" aria-label="项目卡片">
+        <div class="field-rail" tabindex="0" aria-label="沿圆弧左右滑动浏览项目">
+          <article class="field-card" data-field-card aria-label="ORAE">
+            <div class="field-card-tilt"><div class="field-card-turn">
+              <div class="field-card-front">
+                <img src="assets/card-back.jpg" alt="" draggable="false" decoding="async">
+                <div class="field-card-caption"><span>01</span><div><strong>ORAE</strong><small>AI 解读与关系管理</small></div></div>
+                <button class="field-card-trigger" type="button" aria-label="翻开ORAE项目卡片"></button>
+              </div>
+              <div class="field-card-back">
+                <p class="eyebrow field-card-category" hidden>个人项目 · 已上线</p>
+                <p class="field-project-name" hidden>ORAE</p>
+                <p class="field-card-label">项目亮点</p>
+                <template class="field-description">用同题对照评估 AI 解读，再用关系账把单次问牌接入长期记录。</template>
+                <ul class="field-card-highlights"><li>同题解读对照</li><li>关系账原型</li></ul>
+                <a class="field-case-link" href="#orae">查看案例 <span aria-hidden="true">↗</span></a>
+                <button class="field-card-close" type="button" aria-label="翻回ORAE封面"></button>
+              </div>
+            </div></div>
+          </article>
+          <article class="field-card" data-field-card aria-label="高德地图">
+            <div class="field-card-tilt"><div class="field-card-turn">
+              <div class="field-card-front">
+                <img src="assets/amap-cover.webp" alt="" draggable="false" decoding="async">
+                <div class="field-card-caption"><span>02</span><div><strong>高德地图</strong><small>附近与推荐</small></div></div>
+                <button class="field-card-trigger" type="button" aria-label="翻开高德地图项目卡片"></button>
+              </div>
+              <div class="field-card-back">
+                <p class="eyebrow field-card-category" hidden>体验设计 · 研究与原型</p>
+                <p class="field-project-name" hidden>高德地图</p>
+                <p class="field-card-label">项目亮点</p>
+                <template class="field-description">从找店过程中的断点出发，重做附近、推荐与商家详情的地图联动。</template>
+                <ul class="field-card-highlights"><li>地图与列表联动</li><li>商家详情手势</li></ul>
+                <a class="field-case-link" href="#amap">查看案例 <span aria-hidden="true">↗</span></a>
+                <button class="field-card-close" type="button" aria-label="翻回高德地图封面"></button>
+              </div>
+            </div></div>
+          </article>
+          <article class="field-card" data-field-card aria-label="Arivo">
+            <div class="field-card-tilt"><div class="field-card-turn">
+              <div class="field-card-front">
+                <img src="assets/arivo-review.webp" alt="" draggable="false" decoding="async">
+                <div class="field-card-caption"><span>03</span><div><strong>Arivo</strong><small>视频任务与审片</small></div></div>
+                <button class="field-card-trigger" type="button" aria-label="翻开Arivo项目卡片"></button>
+              </div>
+              <div class="field-card-back">
+                <p class="eyebrow field-card-category" hidden>视频团队工具 · 交互演示</p>
+                <p class="field-project-name" hidden>Arivo</p>
+                <p class="field-card-label">项目亮点</p>
+                <template class="field-description">串联生成队列、失败任务恢复和带时间点的版本审片。</template>
+                <ul class="field-card-highlights"><li>失败任务重试</li><li>按时间点审片</li></ul>
+                <a class="field-case-link" href="#arivo">查看案例 <span aria-hidden="true">↗</span></a>
+                <button class="field-card-close" type="button" aria-label="翻回Arivo封面"></button>
+              </div>
+            </div></div>
+          </article>
+          <article class="field-card" data-field-card aria-label="桌游厅">
+            <div class="field-card-tilt"><div class="field-card-turn">
+              <div class="field-card-front">
+                <img src="assets/boardgame-home.webp" alt="" draggable="false" decoding="async">
+                <div class="field-card-caption"><span>04</span><div><strong>桌游厅</strong><small>阿瓦隆与多人联机</small></div></div>
+                <button class="field-card-trigger" type="button" aria-label="翻开桌游厅项目卡片"></button>
+              </div>
+              <div class="field-card-back">
+                <p class="eyebrow field-card-category" hidden>多人联机产品 · 已上线</p>
+                <p class="field-project-name" hidden>桌游厅</p>
+                <p class="field-card-label">项目亮点</p>
+                <template class="field-description">把开房邀请、回合规则、断线回座和运营统计接进同一个浏览器桌游平台。</template>
+                <ul class="field-card-highlights"><li>阿瓦隆手机试玩</li><li>运营管理台</li></ul>
+                <a class="field-case-link" href="#boardgame">查看案例 <span aria-hidden="true">↗</span></a>
+                <button class="field-card-close" type="button" aria-label="翻回桌游厅封面"></button>
+              </div>
+            </div></div>
+          </article>
+        </div>
+      </section>
+      <aside class="field-summary" aria-labelledby="field-summary-title">
+        <div aria-live="polite">
+          <p class="eyebrow">项目介绍</p>
+          <h2 id="field-summary-title" data-field-summary-title>ORAE</h2>
+          <p class="field-summary-category" data-field-summary-category>个人项目 · 已上线</p>
+          <p class="field-summary-copy" data-field-summary-copy>用同题对照评估 AI 解读，再用关系账把单次问牌接入长期记录。</p>
+        </div>
+        <a class="left-arc-project-link field-case-link" data-left-arc-project-link href="#orae">项目内容 <span aria-hidden="true">↗</span></a>
+      </aside>
+      <div class="left-arc-reader" data-left-arc-reader hidden>
+        <div data-left-arc-content></div>
+      </div>
+      </div>
+      <div class="shell field-foot"><span>李彤彤 · 产品作品集</span><a href="#projects">浏览全部案例 <span aria-hidden="true">↓</span></a></div>
     </section>
 
     <section id="about" class="shell about profile" aria-labelledby="about-title">
-      <div class="profile-intro">
-        <div>
-          <p class="eyebrow">个人介绍</p>
-          <h2 id="about-title" data-directory-label="个人介绍" data-directory-keywords="李彤彤 关于我">李彤彤</h2>
-          <p class="profile-lede">我从用户的决定出发，把 AI 的能力边界变成产品规则，再用原型和评测检验方案。</p>
-          <dl class="profile-facts">
-            <div><dt>教育背景</dt><dd>中国美术学院 · 视觉传达设计本科<br>2023.09–2027.06（预计毕业）</dd></div>
-            <div><dt>相关实践</dt><dd>高德地图「附近与推荐」体验重构 · MoonBit 独立游戏核心美术</dd></div>
-          </dl>
-          <div class="profile-target"><h3>求职意向</h3><p>AI 产品经理 · AIGC 产品 · 多模态视频生成产品</p></div>
+      <div class="profile-about-card">
+        <div class="profile-stage" data-profile-stage>
+          <div class="profile-stage-ambient" aria-hidden="true"></div>
+          <p class="profile-stage-wordmark" aria-hidden="true">ABOUT ME</p>
+          <figure class="profile-portrait">
+            <div class="profile-portrait-glow" aria-hidden="true">
+              <svg class="profile-energy-field" viewBox="0 0 900 600" preserveAspectRatio="none" focusable="false">
+                <defs>
+                  <radialGradient id="profile-energy-core" cx="50%" cy="49%" r="66%">
+                    <stop offset="0" stop-color="#ffe2ff" stop-opacity=".98" />
+                    <stop offset=".43" stop-color="#f0baff" stop-opacity=".94" />
+                    <stop offset=".74" stop-color="#b6c9ff" stop-opacity=".82" />
+                    <stop offset="1" stop-color="#8b68ff" stop-opacity=".2" />
+                  </radialGradient>
+                  <radialGradient id="profile-cool-light" cx="72%" cy="22%" r="42%">
+                    <stop stop-color="#b7edff" stop-opacity=".85" />
+                    <stop offset="1" stop-color="#8ecbff" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="profile-halo-edge-color" x1="5%" y1="25%" x2="95%" y2="75%">
+                    <stop stop-color="#f68fda" />
+                    <stop offset=".4" stop-color="#a180ff" />
+                    <stop offset=".76" stop-color="#8edfff" />
+                    <stop offset="1" stop-color="#b8a3ff" />
+                  </linearGradient>
+                  <filter id="profile-halo-edge-blur" x="-15%" y="-15%" width="130%" height="130%">
+                    <feGaussianBlur stdDeviation="7" />
+                  </filter>
+                  <filter id="profile-energy-blur" x="-20%" y="-30%" width="140%" height="160%">
+                    <feGaussianBlur stdDeviation="34" />
+                  </filter>
+                  <path id="profile-energy-shape" d="M175 414 C144 449 111 387 108 294 C101 347 62 330 58 256 C55 182 94 145 115 195 C124 121 163 75 193 110 C222 30 280 28 308 106 C344 67 398 101 411 168 C434 151 466 151 489 168 C502 101 556 67 592 106 C620 28 678 30 707 110 C737 75 776 121 785 195 C806 145 845 182 842 256 C838 330 799 347 792 294 C789 387 756 449 725 414 C710 494 659 526 627 493 C613 559 552 572 530 535 C500 612 400 612 370 535 C348 572 287 559 273 493 C241 526 190 494 175 414 Z" />
+                  <pattern id="profile-scanlines" patternUnits="userSpaceOnUse" width="4" height="4">
+                    <path d="M0 1h4" stroke="#4c238e" stroke-opacity=".23" />
+                    <path d="M0 2h4" stroke="#fff" stroke-opacity=".18" />
+                  </pattern>
+                </defs>
+                <use class="profile-energy-halo" href="#profile-energy-shape" />
+                <use class="profile-energy-body" href="#profile-energy-shape" />
+                <use href="#profile-energy-shape" fill="url(#profile-cool-light)" />
+                <use class="profile-energy-outline-soft" href="#profile-energy-shape" />
+                <use class="profile-energy-outline-crisp" href="#profile-energy-shape" />
+                <use class="profile-energy-scan" href="#profile-energy-shape" fill="url(#profile-scanlines)" />
+                </svg>
+            </div>
+            <div class="profile-stage-portrait"><img src="assets/profile-cutout-compact.webp" width="760" height="1164" decoding="async" alt="李彤彤的个人照片"></div>
+          </figure>
+          <div class="profile-stage-intro">
+            <p class="eyebrow">个人介绍</p>
+            <h2 id="about-title" data-directory-label="个人介绍" data-directory-keywords="李彤彤 关于我">李彤彤</h2>
+            <p class="profile-lede">我从用户的决定出发，把 AI 的能力边界变成产品规则，再用原型和评测检验方案。</p>
+          </div>
+          <div class="profile-keychain">
+            <div class="profile-keychain-pendant" data-profile-keys role="group" aria-label="选择介绍内容" hidden>
+              <div class="profile-keychain-art" aria-hidden="true">
+                <span class="profile-keychain-ring"></span>
+                <div class="profile-charm-icons">
+                  <span class="profile-charm profile-icon-codex" data-charm="codex">
+                    <svg viewBox="-1 -1 67 68" focusable="false">
+                      <defs>
+                        <path id="profile-codex-knot" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" transform="translate(2 1) scale(2.5)" />
+                        <linearGradient id="profile-charm-silver" x1="14%" y1="0%" x2="87%" y2="93%">
+                          <stop stop-color="#e1deda" /><stop offset=".22" stop-color="#b6b2ae" />
+                          <stop offset=".49" stop-color="#d4d1ce" /><stop offset=".79" stop-color="#8e8984" />
+                          <stop offset="1" stop-color="#bcb9b4" />
+                        </linearGradient>
+                        <linearGradient id="profile-charm-bevel" x1="16%" y1="5%" x2="87%" y2="93%">
+                          <stop stop-color="#faf8f4" /><stop offset=".32" stop-color="#c9c6c4" />
+                          <stop offset=".69" stop-color="#84807c" /><stop offset="1" stop-color="#514d49" />
+                        </linearGradient>
+                        <pattern id="profile-charm-silver-grain" width="38" height="30" patternUnits="userSpaceOnUse" viewBox="242 598 56 46">
+                          <image href="assets/profile-keychain-icons.webp" width="1122" height="1402" />
+                        </pattern>
+                        <linearGradient id="profile-gpt-cast-silver" x1="18%" y1="4%" x2="82%" y2="96%">
+                          <stop stop-color="#e9e2da" /><stop offset=".28" stop-color="#c4bcb3" />
+                          <stop offset=".54" stop-color="#aaa39a" /><stop offset=".77" stop-color="#d2cbc1" />
+                          <stop offset="1" stop-color="#8a837b" />
+                        </linearGradient>
+                        <filter id="profile-gpt-rounded-bevel" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+                          <feGaussianBlur in="SourceAlpha" stdDeviation="1.12" result="height-map" />
+                          <feDiffuseLighting in="height-map" surfaceScale="3.8" diffuseConstant=".93" lighting-color="#dfd8ce" result="relief">
+                            <feDistantLight azimuth="242" elevation="53" />
+                          </feDiffuseLighting>
+                          <feComposite in="relief" in2="SourceAlpha" operator="in" result="relief-cut" />
+                          <feBlend in="SourceGraphic" in2="relief-cut" mode="soft-light" result="lit-face" />
+                          <feSpecularLighting in="height-map" surfaceScale="2.3" specularConstant=".56" specularExponent="19" lighting-color="#f6f4ef" result="shine">
+                            <feDistantLight azimuth="222" elevation="51" />
+                          </feSpecularLighting>
+                          <feComposite in="shine" in2="SourceAlpha" operator="in" result="shine-cut" />
+                          <feBlend in="lit-face" in2="shine-cut" mode="screen" />
+                          <feComposite in2="SourceAlpha" operator="in" />
+                        </filter>
+                      </defs>
+                      <use href="#profile-codex-knot" transform="translate(.9 3.2)" fill="#69635c" stroke="#514b47" stroke-width="1.05" stroke-linejoin="round" />
+                      <g filter="url(#profile-gpt-rounded-bevel)">
+                        <use href="#profile-codex-knot" fill="url(#profile-gpt-cast-silver)" stroke="url(#profile-charm-bevel)" stroke-width=".83" stroke-linejoin="round" />
+                        <use href="#profile-codex-knot" fill="url(#profile-charm-silver-grain)" opacity=".66" style="mix-blend-mode: soft-light" />
+                      </g>
+                    </svg>
+                  </span>
+                  <span class="profile-charm profile-icon-ae" data-charm="ae"></span>
+                  <span class="profile-charm profile-icon-ai" data-charm="ai"></span>
+                  <span class="profile-charm profile-icon-figma" data-charm="figma">
+                    <svg viewBox="-3 -3 73 104" focusable="false">
+                      <defs>
+                        <g id="profile-figma-mark">
+                          <path d="M16 0h16v32H16a16 16 0 1 1 0-32Z" />
+                          <path d="M32 0h16a16 16 0 0 1 0 32H32Z" />
+                          <path d="M16 32h16v32H16a16 16 0 1 1 0-32Z" />
+                          <circle cx="48" cy="48" r="16" />
+                          <path d="M16 64h16v16a16 16 0 1 1-16-16Z" />
+                        </g>
+                      </defs>
+                      <use href="#profile-figma-mark" transform="translate(2 4)" fill="#625e58" stroke="#514b47" stroke-width="2.6" stroke-linejoin="round" />
+                      <use href="#profile-figma-mark" fill="url(#profile-charm-silver)" stroke="url(#profile-charm-bevel)" stroke-width="2.4" stroke-linejoin="round" />
+                      <use href="#profile-figma-mark" fill="url(#profile-charm-silver-grain)" opacity=".56" />
+                    </svg>
+                  </span>
+                  <span class="profile-charm profile-icon-pink" data-charm="pink"></span>
+                  <span class="profile-charm profile-icon-cyan" data-charm="cyan"></span>
+                </div>
+              </div>
+              <div class="profile-keychain-tags">
+                <button type="button" class="profile-key" data-key="figma" aria-controls="profile-design-capability profile-tool-figma" aria-pressed="false" aria-label="Figma"></button>
+                <button type="button" class="profile-key" data-key="codex" aria-controls="profile-ai-capability profile-tool-codex" aria-pressed="false" aria-label="Codex"></button>
+                <button type="button" class="profile-key" data-key="ae" aria-controls="profile-tool-after-effects" aria-pressed="false" aria-label="After Effects"></button>
+                <button type="button" class="profile-key" data-key="ai" aria-controls="profile-tool-illustrator" aria-pressed="false" aria-label="Illustrator"></button>
+                <button type="button" class="profile-key" data-key="pink" aria-controls="profile-education" aria-pressed="false" aria-label="粉色星星"></button>
+                <button type="button" class="profile-key" data-key="cyan" aria-controls="profile-direction" aria-pressed="false" aria-label="蓝色星星"></button>
+              </div>
+            </div>
+            <dl class="profile-pass" aria-label="个人经历与方向">
+              <div id="profile-education"><dt>教育背景</dt><dd>中国美术学院 · 视觉传达设计本科<br>2023.09–2027.06（预计毕业）</dd></div>
+              <div id="profile-practice"><dt>项目与实习经历</dt><dd>Revo · AI 视频团队管理实习<br>高德地图「附近与推荐」体验重构</dd></div>
+              <div id="profile-direction"><dt>求职方向</dt><dd>AI 产品经理 · AIGC 产品<br>多模态视频生成产品</dd></div>
+            </dl>
+          </div>
+          <div class="profile-about-details">
+          <div class="profile-skills">
+            <article id="profile-ai-capability" role="button" tabindex="0" aria-pressed="false"><h3>AI 产品能力</h3><ul><li>Prompt 工程体系设计</li><li>Schema 结构化输出</li><li>采样参数策略</li><li>上下文 / Token 管理</li><li>幻觉校验</li><li>评测集搭建</li><li>Agent 流程编排</li><li>多模态视频 / 图像生成</li></ul></article>
+            <article id="profile-design-capability" role="button" tabindex="0" aria-pressed="false"><h3>通用设计能力</h3><ul><li>用户调研</li><li>需求拆解</li><li>原型设计</li><li>漏斗分析</li><li>A/B 实验</li><li>B 端 SaaS 流程设计</li></ul></article>
+          </div>
+          <section class="profile-tools" id="profile-tools" aria-labelledby="tools-title">
+            <h3 id="tools-title">设计与开发工具</h3>
+            <ul class="tool-grid">
+              <li id="profile-tool-figma"><a href="#demos"><img src="assets/tools/figma.png" width="72" height="72" alt="" loading="lazy"><div><strong>Figma</strong><span>交互原型</span></div></a></li>
+              <li id="profile-tool-codex"><a href="#vibe-coding"><span class="tool-mark terminal" aria-hidden="true">&gt;_</span><div><strong>Codex</strong><span>交互实现</span></div></a></li>
+              <li><div class="tool-face"><span class="tool-mark photoshop" aria-hidden="true">Ps</span><div><strong>Photoshop</strong><span>图像处理</span></div></div></li>
+              <li id="profile-tool-illustrator"><div class="tool-face"><span class="tool-mark illustrator" aria-hidden="true">Ai</span><div><strong>Illustrator</strong><span>视觉表达</span></div></div></li>
+              <li id="profile-tool-after-effects"><div class="tool-face"><span class="tool-mark after-effects" aria-hidden="true">Ae</span><div><strong>After Effects</strong><span>交互动效</span></div></div></li>
+              <li><div class="tool-face"><img src="assets/tools/blender.png" width="72" height="72" alt="" loading="lazy"><div><strong>Blender</strong><span>三维原型</span></div></div></li>
+            </ul>
+          </section>
+          </div>
         </div>
-        <figure class="profile-portrait"><img src="assets/profile.webp" width="323" height="514" loading="lazy" alt="李彤彤的个人照片"></figure>
+
       </div>
-      <div class="profile-skills">
-        <article><h3>AI 产品能力</h3><ul><li>Prompt 工程体系设计</li><li>Schema 结构化输出</li><li>采样参数策略</li><li>上下文 / Token 管理</li><li>幻觉校验</li><li>评测集搭建</li><li>Agent 流程编排</li><li>多模态视频 / 图像生成</li></ul></article>
-        <article><h3>通用产品能力</h3><ul><li>用户调研</li><li>需求拆解</li><li>原型设计</li><li>漏斗分析</li><li>A/B 实验</li><li>B 端 SaaS 流程设计</li></ul></article>
-      </div>
-      <section class="profile-tools" aria-labelledby="tools-title">
-        <h3 id="tools-title">设计与开发工具</h3>
-        <ul class="tool-grid">
-          <li><a href="#demos"><img src="assets/tools/figma.png" width="72" height="72" alt="" loading="lazy"><div><strong>Figma</strong><span>交互原型</span></div></a></li>
-          <li><a href="#vibe-coding"><span class="tool-mark terminal" aria-hidden="true">&gt;_</span><div><strong>Codex</strong><span>交互实现</span></div></a></li>
-          <li><div class="tool-face"><span class="tool-mark photoshop" aria-hidden="true">Ps</span><div><strong>Photoshop</strong><span>图像处理</span></div></div></li>
-          <li><div class="tool-face"><span class="tool-mark illustrator" aria-hidden="true">Ai</span><div><strong>Illustrator</strong><span>视觉表达</span></div></div></li>
-          <li><div class="tool-face"><span class="tool-mark after-effects" aria-hidden="true">Ae</span><div><strong>After Effects</strong><span>交互动效</span></div></div></li>
-          <li><div class="tool-face"><img src="assets/tools/blender.png" width="72" height="72" alt="" loading="lazy"><div><strong>Blender</strong><span>三维原型</span></div></div></li>
-        </ul>
-      </section>
     </section>
 
     <section id="experience" class="shell overview" aria-labelledby="experience-title">
@@ -89,16 +316,7 @@
 
     <section id="projects" class="shell projects" aria-labelledby="projects-title">
       <div class="project-stage">
-        <div class="arc" aria-hidden="true">
-          <img class="arc-one" src="assets/result.jpg" width="390" height="844" alt="">
-          <img class="arc-two" src="assets/amap-detail-screen.webp" width="413" height="860" alt="">
-          <img class="arc-three" src="assets/world.jpg" width="480" height="823" alt="">
-          <img class="arc-four" src="assets/amap-linked.webp" width="273" height="540" alt="">
-          <img class="arc-five" src="assets/pick.jpg" width="390" height="844" alt="">
-          <img class="arc-six" src="assets/amap-immersive.webp" width="273" height="540" alt="">
-        </div>
-        <div class="center stage-copy">
-          <p class="eyebrow">项目</p>
+        <div class="stage-copy">
           <h2 id="projects-title">精选作品</h2>
           <p>AI 解读、地图探索、视频团队协作与多人桌游。</p>
         </div>
@@ -382,6 +600,32 @@
                   <tr><th scope="row">「偏否」像求职结论</th><td>拟先提示待核实条件，再给反思问题</td><td>一次线上同题摘录</td><td><span class="matrix-state pending">改写后盲评</span></td></tr>
                 </tbody></table>
               </div></div>
+              <section id="orae-evaluation-plan" class="case-validation" aria-labelledby="orae-evaluation-title">
+                <h5 id="orae-evaluation-title">同题评测与失败复测</h5>
+                <p>对照路径采用查固定牌义、自己联系问题，再手工翻阅关系记录。ORAE 生成解读和记忆候选，系统校验来源与关系边界，用户确认或更正后才记入关系账。</p>
+                <p>已有两项本地异常回归通过。模拟上游在输出部分文字后中断，系统提示失败，未保存片段、未扣配额。模拟空输出，系统提示重试。解读质量另用固定输入评测。</p>
+                <details class="delivery-details">
+                  <summary>查看五个任务与判定标准</summary>
+                  <div class="table-scroll comparison-matrix" role="region" aria-label="ORAE 评测任务" tabindex="0">
+                    <table>
+                      <thead><tr><th scope="col">任务</th><th scope="col">对照与通过条件</th><th scope="col">当前证据</th></tr></thead>
+                      <tbody>
+                        <tr><th scope="row">跳槽 · 世界逆位</th><td>固定牌义对比生成解读。能指出一条可核实条件，且保留结果的不确定性。</td><td>已走查一次线上摘录。改写待盲评。</td></tr>
+                        <tr><th scope="row">缺少具体问题</th><td>使用相同牌面比较固定牌义与生成解读。允许跳过或提出澄清，不编造背景。</td><td>评测任务待执行。</td></tr>
+                        <tr><th scope="row">同一段关系再次追问</th><td>手工翻阅历史对比授权后召回。只引用当前关系下已确认的记录。</td><td>评测任务待执行。</td></tr>
+                        <tr><th scope="row">切换关系或更正记录</th><td>手工查询对比授权召回。已更正记录按最新确认版本使用，另一关系与未确认候选不得混入。</td><td>评测任务待执行。</td></tr>
+                        <tr><th scope="row">生成中断或空输出</th><td>固定牌义仍可回看。生成异常提示重试；流式中断时不提交片段、不扣使用额度。</td><td>本地模拟，两项回归通过。</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p><strong>记录方式</strong>　固定问题、牌名、牌位和正逆位。隐藏答案来源并交替顺序，从打开结果计到参与者说出可核实的下一步。分别记下牌义错误、无依据推断、任务完成与保留建议的选择。涉及关系记忆的任务，额外记录错误召回和未确认写入。</p>
+                </details>
+                <div class="evidence-pair">
+                  <div><strong>线上摘录</strong><p>同一跳槽问题收到「偏‘否’的倾向」。这句话给出了方向，但容易让用户把它当成求职结论。</p></div>
+                  <div><strong>评测用改写</strong><p>世界逆位提示有事情尚未收尾。先核实新岗位的职责、试用期安排，以及当前工作是否有必须交接的事项，再比较离开的时机。</p></div>
+                </div>
+                <p class="evidence-source">右栏是为盲评拟写的示例，尚未上线。正式评测后的耗时、错误率和采纳情况待记录。</p>
+              </section>
             <p>排查链路保留了 Session、readingId、requestId 和模型错误类别。实际线上日志样本待补。</p>
             </section>
             <section class="chapter case-page" id="ai-pm-reflection" aria-labelledby="ai-pm-reflection-title">
@@ -641,7 +885,7 @@
                   </div>
                   <p><a class="text-link" href="#amap-pde-demo">在交互原型里试四态联动</a></p>
                 </section>
-                <section class="amap-design-module" aria-labelledby="amap-design-merchant">
+                <section class="amap-design-module amap-merchant-compare" aria-labelledby="amap-design-merchant">
                   <h5 id="amap-design-merchant">商家详情 · 按决策顺序组织信息</h5>
                   <p>先给出地点判断所需的基本信息，再把优惠、菜品、笔记和评价分开，便于按需查看。</p>
                   <div class="amap-merchant-guide" id="amap-merchant-demo" data-amap-merchant-guide>
@@ -683,7 +927,7 @@
                     </div>
                     <div class="amap-guide-details">
                       <h6>商家详情 · 细节展示</h6>
-                      <p>点按商家卡片，或上拉后松手打开详情。上下滑动时，右侧会展开对应的大图。回到详情顶部后，下拉并松手即可收起。</p>
+                      <p>点按或上拉商家卡片打开详情。滑动手机演示时，旁边会同步显示对应细节。</p>
                       <div class="amap-guide-thumbnails" data-guide-thumbnails role="group" aria-label="详情缩略图">
                         <button type="button" data-guide-jump="identity" aria-controls="amap-guide-preview-identity" aria-pressed="false"><img loading="lazy" src="assets/amap-guide-preview-identity.webp" width="860" height="582" alt=""><span>店铺信息</span></button>
                         <button type="button" data-guide-jump="offers" aria-controls="amap-guide-preview-offers" aria-pressed="false"><img loading="lazy" src="assets/amap-guide-preview-offers.webp" width="860" height="1031" alt=""><span>优惠与套餐</span></button>
@@ -692,7 +936,7 @@
                         <button type="button" data-guide-jump="reviews" aria-controls="amap-guide-preview-reviews" aria-pressed="false"><img loading="lazy" src="assets/amap-guide-preview-reviews.webp" width="860" height="803" alt=""><span>评价</span></button>
                       </div>
                       <div class="amap-guide-previews">
-                        <figure class="amap-guide-tile" id="amap-guide-preview-identity" data-guide-card="identity" hidden>
+                        <figure class="amap-guide-tile" id="amap-guide-preview-identity" data-guide-card="identity">
                           <a href="assets/amap-guide-preview-identity.webp" data-image-preview><img loading="lazy" src="assets/amap-guide-preview-identity.webp" width="860" height="582" alt="店铺信息细节图"></a>
                           <figcaption><strong>店铺信息</strong><p>先看店铺照片、评分、营业状态和距离。</p></figcaption>
                         </figure>
@@ -766,17 +1010,27 @@
           <section class="interaction-demo amap-demo" id="amap-pde-demo" aria-label="推荐与附近手机演示">
             <div class="amap-demo-layout" data-map-prototype>
               <div class="amap-phone" data-map-tab="recommend" data-map-height="full">
-                <div class="amap-browse-map" aria-hidden="true">
-                  <img class="amap-map-reference" src="assets/amap-map-reference.jpg" width="430" height="932" alt="" loading="lazy" draggable="false">
-                  <div class="amap-map-scene-strip" aria-hidden="true">
-                    <span class="is-active">✦ 颜值天花板西式简餐</span><span>商城寻宝乐</span><span>密室逃脱等你破局</span><span>百玩不厌的电玩</span>
+                <div class="amap-browse-map" role="group" aria-label="地图与商家位置">
+                  <div class="amap-map-canvas">
+                    <img class="amap-map-reference" src="assets/amap-map-reference.jpg" width="430" height="932" alt="" loading="lazy" draggable="false">
+                    <div class="amap-map-dimmer" aria-hidden="true"></div>
+                    <div class="amap-map-scene-strip" aria-hidden="true">
+                      <span class="is-active">✦ 颜值天花板西式简餐</span><span>商城寻宝乐</span><span>密室逃脱等你破局</span><span>百玩不厌的电玩</span>
+                    </div>
+                    <div class="amap-map-markers" data-map-markers hidden role="group" aria-label="附近商家位置">
+                      <button type="button" class="amap-map-marker" data-map-marker data-place-name="LANJOLL 潮粤" data-place-type="潮汕菜" data-place-distance="3.4 km" style="--marker-x:35.6%;--marker-y:18.7%" aria-label="LANJOLL 潮粤，打开商家详情" aria-pressed="false"><span class="sr-only">LANJOLL 潮粤</span></button>
+                      <button type="button" class="amap-map-marker" data-map-marker data-place-name="404error" data-place-type="创意料理" data-place-distance="2.1 km" style="--marker-x:14%;--marker-y:28.3%" aria-label="404error，打开商家详情" aria-pressed="false"><span class="sr-only">404error</span></button>
+                      <button type="button" class="amap-map-marker" data-map-marker data-place-name="赛郡司" data-place-type="西餐厅" data-place-distance="2.9 km" style="--marker-x:36.8%;--marker-y:44.4%" aria-label="赛郡司，打开商家详情" aria-pressed="false"><span class="sr-only">赛郡司</span></button>
+                      <button type="button" class="amap-map-marker" data-map-marker data-place-name="乔春勤" data-place-type="烧烤" data-place-distance="4.2 km" style="--marker-x:28.6%;--marker-y:61.8%" aria-label="乔春勤，打开商家详情" aria-pressed="false"><span class="sr-only">乔春勤</span></button>
+                      <button type="button" class="amap-map-marker" data-map-marker data-place-name="Gege bule" data-place-type="米其林餐厅" data-place-distance="3.8 km" style="--marker-x:75.1%;--marker-y:41.8%" aria-label="Gege bule，打开商家详情" aria-pressed="false"><span class="sr-only">Gege bule</span></button>
+                    </div>
                   </div>
                 </div>
                 <div class="amap-sheet">
-                  <button class="amap-sheet-handle" type="button" data-map-handle aria-label="拖动切换全屏、半屏与底部地图；方向键也可切换">
+                  <button class="amap-sheet-handle" type="button" data-map-handle aria-label="拖动切换推荐列表、地图与列表、底部地图；方向键也可切换">
                     <span></span>
                   </button>
-                  <p class="sr-only" data-map-peek-label aria-hidden="true">✦ 探索列表</p>
+                  <p class="sr-only amap-sheet-peek-label" data-map-peek-label aria-hidden="true">✦ 探索列表</p>
                   <div class="amap-phone-tabs" role="tablist" aria-label="探索页面">
                     <button id="amap-tab-recommend" type="button" role="tab" data-map-screen="recommend" aria-selected="true" aria-controls="amap-screen-recommend">推荐</button>
                     <button id="amap-tab-nearby" type="button" role="tab" data-map-screen="nearby" aria-selected="false" aria-controls="amap-screen-nearby" tabindex="-1">附近</button>
@@ -823,16 +1077,35 @@
                     <img class="amap-browse-results" src="assets/amap-nearby-results-list.webp" width="850" height="1107" alt="附近商家包括肉本家、袁记云饺、喜茶和达美乐比萨，列出评分、人均价格和距离" loading="lazy" draggable="false">
                   </div>
                 </div>
+                <section class="amap-map-detail" data-map-detail data-open="false" aria-labelledby="amap-map-detail-title" aria-hidden="true" inert>
+                  <header class="amap-map-detail-header">
+                    <div><h6 id="amap-map-detail-title" data-map-place-name>赛郡司</h6><p><span data-map-place-type>西餐厅</span><span>·</span><span>22 篇笔记</span></p></div>
+                    <button type="button" data-map-detail-close aria-label="关闭商家详情">×</button>
+                  </header>
+                  <div class="amap-map-detail-gallery" aria-label="美食实拍">
+                    <img src="assets/amap-map-detail-food-01.png" width="1080" height="1440" alt="餐桌上的牛排、沙拉与咖喱饭" loading="lazy">
+                    <img src="assets/amap-map-detail-food-02.png" width="1080" height="1440" alt="香煎牛排与烤青柠" loading="lazy">
+                    <img src="assets/amap-map-detail-food-03.png" width="1080" height="1920" alt="冷面与冰咖啡" loading="lazy">
+                    <img src="assets/amap-map-detail-food-04.png" width="1080" height="1440" alt="火锅与新鲜食材" loading="lazy">
+                    <img src="assets/amap-map-detail-food-05.png" width="1080" height="1440" alt="红汤火锅与雪花牛肉" loading="lazy">
+                  </div>
+                  <div class="amap-map-detail-meta"><strong>4.6</strong><span>营业中</span><span>距你 <b data-map-place-distance>2.9 km</b></span><span>驾车约 10 分钟</span></div>
+                  <div class="amap-map-detail-distance"><strong>09:00–22:00</strong><span>详情 ›</span><span>公交约 40 分钟</span><address>余杭区古墩路 1888 号</address></div>
+                  <p class="amap-map-detail-quote">食材新鲜，环境舒适，适合周末约饭。</p>
+                  <div class="amap-map-detail-actions">
+                    <button type="button" data-map-favorite aria-pressed="false">☆ 收藏</button>
+                    <button type="button" data-map-route>↗ 路线</button>
+                  </div>
+                </section>
               </div>
               <div class="amap-demo-note">
-                <p>点按手机里的「推荐」或「附近」切换内容。拖动面板顶端可切换全屏、半屏与底部地图；面板停到底部后，底图亮起并显示「探索列表」。</p>
+                <p>拖动面板可切换列表、半屏地图和底部地图。停到底部后，原图亮起并显示“探索列表”；点击橙色商家点可查看详情。</p>
                 <div class="demo-controls amap-browse-controls" role="group" aria-label="直接切换浏览位态">
-                  <button type="button" data-map-target="recommend-full" aria-pressed="true">推荐全屏</button>
-                  <button type="button" data-map-target="recommend-half" aria-pressed="false">推荐半屏</button>
+                  <button type="button" data-map-target="recommend-full" aria-pressed="true">推荐列表</button>
+                  <button type="button" data-map-target="recommend-half" aria-pressed="false">地图与列表</button>
                   <button type="button" data-map-target="recommend-peek" aria-pressed="false">推荐底图</button>
-                  <button type="button" data-map-target="nearby-full" aria-pressed="false">附近全屏</button>
-                  <button type="button" data-map-target="nearby-half" aria-pressed="false">附近半屏</button>
                   <button type="button" data-map-target="nearby-peek" aria-pressed="false">附近底图</button>
+                  <button type="button" data-map-target="detail" aria-pressed="false">商家详情</button>
                 </div>
                 <p class="sr-only" role="status" data-map-status></p>
               </div>
@@ -1046,6 +1319,35 @@ v4 | 00:12 | 待确认 | 检查人物动作与字幕是否同步。</template>
               <p>固定为上方 3 条源数据。开发机 Node v24.22.1 预热后每轮重复 1,000 次，表中是已确认输入的解析与生成 CSV 文本的单次平均耗时。浏览器渲染、下载和人工确认不计入，耗时差须以端到端配对试用为准。</p>
               <div class="table-scroll comparison-matrix" role="region" aria-label="审片流程耗时表" tabindex="0"><table><thead><tr><th scope="col">轮次</th><th scope="col">程序处理</th><th scope="col">手工整理与复核</th><th scope="col">自动整理与复核</th></tr></thead><tbody><tr><th scope="row">第 1 轮</th><td>0.0051 ms / 次</td><td>待采集</td><td>待采集</td></tr><tr><th scope="row">第 2 轮</th><td>0.0060 ms / 次</td><td>待采集</td><td>待采集</td></tr><tr><th scope="row">第 3 轮</th><td>0.0060 ms / 次</td><td>待采集</td><td>待采集</td></tr></tbody></table></div>
             </details>
+          </article>
+
+          <article id="arivo-paired-validation" class="case-page" aria-labelledby="arivo-paired-title">
+            <h4 id="arivo-paired-title">从手工交接到可验收的清单</h4>
+            <p>手工交接时，编辑需要在评论与多个版本之间逐条核对，再复制待办。旧版已处理意见可能被重复派发，缺失时间点也容易让接手人找错镜头。</p>
+            <ol class="case-flow">
+              <li><strong>整理输入</strong><span>结构化意见可直接粘贴。自由文本可由 AI 按模板提取候选，缺项留空。</span></li>
+              <li><strong>确定规则</strong><span>校验版本、时间点与状态，隔离重复和缺项，旧版已处理意见只供回看。</span></li>
+              <li><strong>人工纠正</strong><span>对照原视频核实镜头和修改要求。改正原始行后重新整理，再勾选交接项。</span></li>
+              <li><strong>交接检查</strong><span>只导出已确认的待办，保留版本、时间点和原文行号。</span></li>
+            </ol>
+            <details class="delivery-details">
+              <summary>查看四项复验与配对试用口径</summary>
+              <div class="table-scroll comparison-matrix" role="region" aria-label="Arivo 合成审片验收" tabindex="0">
+                <table>
+                  <thead><tr><th scope="col">固定任务</th><th scope="col">实际复验</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">旧版已处理与新版待确认混合</th><td>确认前零条，确认后只导出新版待办。</td></tr>
+                    <tr><th scope="row">缺版本、非法时间、另有一条有效意见</th><td>前两行被标出，第三行经确认后可导出。</td></tr>
+                    <tr><th scope="row">同版重复与跨版同时间点</th><td>同版重复双方待核对，独立版本的有效意见保留。</td></tr>
+                    <tr><th scope="row">两个版本的同时间点、只确认一个</th><td>两条候选分别保留，CSV 只包含被确认的版本与原文。</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>待采集的配对试用</strong>　同一操作者用同一批公开示例，交替完成至少三轮。手工侧从阅读原文到交付复核后的清单，自动侧从点击整理到确认并导出。两侧统一记录总秒数、错版或错时间点数、漏项数，以及最终采用的待办数。保留单轮结果后再算中位数。</p>
+              <p>程序复验覆盖规则整理和导出。自由文本提取需单独核对是否漏字段、编造版本或改写意见。真实团队的耗时和采纳尚未采集。</p>
+            </details>
+            <p><strong>验收后的设计取舍</strong>　同版重复项保留为人工核对，两条都暂缓导出。跨版本的同一时间点仍可各自保留，避免静默合并掉有效意见。</p>
+            <a class="text-link" href="#review-workflow">用公开样例完成一次配对试用</a>
           </article>
 
           <article id="knowledge-demo" class="case-page">

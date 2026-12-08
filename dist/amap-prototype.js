@@ -5,6 +5,15 @@ if (prototype) {
   const sheet = prototype.querySelector('.amap-sheet')
   const handle = prototype.querySelector('[data-map-handle]')
   const peekLabel = prototype.querySelector('[data-map-peek-label]')
+  const mapMarkers = prototype.querySelector('[data-map-markers]')
+  const markers = [...prototype.querySelectorAll('[data-map-marker]')]
+  const detail = prototype.querySelector('[data-map-detail]')
+  const detailClose = prototype.querySelector('[data-map-detail-close]')
+  const detailName = prototype.querySelector('[data-map-place-name]')
+  const detailType = prototype.querySelector('[data-map-place-type]')
+  const detailDistance = prototype.querySelector('[data-map-place-distance]')
+  const favorite = prototype.querySelector('[data-map-favorite]')
+  const route = prototype.querySelector('[data-map-route]')
   const status = prototype.querySelector('[data-map-status]')
   const tabs = [...prototype.querySelectorAll('[data-map-screen]')]
   const panels = [...prototype.querySelectorAll('[data-map-view]')]
@@ -15,13 +24,15 @@ if (prototype) {
   let height = phone.dataset.mapHeight
   let drag
   let suppressClick = false
+  let detailOpen = false
+  let selectedMarker = null
   let settleTimer
 
   function commitSettledHeight(nextHeight) {
     window.clearTimeout(settleTimer)
     settleTimer = undefined
     phone.dataset.mapSettledHeight = nextHeight
-    peekLabel.setAttribute('aria-hidden', String(nextHeight !== 'peek'))
+    peekLabel.setAttribute('aria-hidden', String(nextHeight !== 'peek' || detailOpen))
   }
 
   function settleHeight(nextHeight, changed) {
@@ -39,29 +50,76 @@ if (prototype) {
     }, 420)
   }
 
+  function currentLabel() {
+    if (detailOpen && selectedMarker) return selectedMarker.dataset.placeName + '商家详情'
+    if (height === 'peek') return '附近全屏地图'
+    if (height === 'half') return '地图与列表'
+    return tab === 'recommend' ? '推荐列表' : '附近列表'
+  }
+
+  function updateStatus() {
+    status.textContent = currentLabel()
+  }
+
+  function updateControls() {
+    for (const button of targets) {
+      const selected = detailOpen
+        ? button.dataset.mapTarget === 'detail'
+        : button.dataset.mapTarget === tab + '-' + height
+      button.setAttribute('aria-pressed', String(selected))
+    }
+  }
+
+  function clearDetail() {
+    detailOpen = false
+    phone.dataset.mapDetail = 'closed'
+    detail.dataset.open = 'false'
+    detail.inert = true
+    detail.setAttribute('aria-hidden', 'true')
+    for (const marker of markers) marker.setAttribute('aria-pressed', 'false')
+    if (favorite) favorite.setAttribute('aria-pressed', 'false')
+  }
+
   function show(nextTab, nextHeight, positionChanged = false) {
-    const tabChanged = nextTab !== tab
+    if (detailOpen) clearDetail()
     const heightChanged = nextHeight !== height
     const sheetPositionChanged = heightChanged || positionChanged
+    const changed = nextTab !== tab || heightChanged
     tab = nextTab
     height = nextHeight
     phone.dataset.mapTab = tab
     phone.dataset.mapHeight = height
+    phone.dataset.mapDetail = 'closed'
     for (const panel of panels) {
       panel.hidden = panel.dataset.mapView !== tab
-      if (tabChanged || heightChanged) panel.scrollTop = 0
+      if (changed) panel.scrollTop = 0
     }
     for (const button of tabs) {
       const selected = button.dataset.mapScreen === tab
       button.setAttribute('aria-selected', String(selected))
       button.tabIndex = selected ? 0 : -1
     }
-    for (const button of targets) {
-      button.setAttribute('aria-pressed', String(button.dataset.mapTarget === `${tab}-${height}`))
-    }
+    mapMarkers.hidden = height === 'full'
+    phone.style.removeProperty('--amap-peek-progress')
+    delete phone.dataset.mapPeekPreview
     peekLabel.setAttribute('aria-hidden', 'true')
-    status.textContent = `${tab === 'recommend' ? '推荐' : '附近'}${height === 'full' ? '全屏' : height === 'half' ? '半屏' : '底部地图'}`
+    updateControls()
+    updateStatus()
     settleHeight(height, sheetPositionChanged)
+  }
+
+  sheet.addEventListener('transitionend', event => {
+    if (event.propertyName === 'inset-block-start' && !drag) {
+      window.clearTimeout(settleTimer)
+      commitSettledHeight(height)
+    }
+  })
+
+  function nearestHeight(top) {
+    return snapStops.reduce((best, stop) => {
+      const distance = Math.abs(top - phone.clientHeight * stop.fraction)
+      return distance < best.distance ? { name: stop.name, distance } : best
+    }, { name: 'full', distance: Infinity }).name
   }
 
   function updatePeekProgress(top) {
@@ -73,25 +131,41 @@ if (prototype) {
     else delete phone.dataset.mapPeekPreview
   }
 
-  function nearestHeight(top) {
-    return snapStops.reduce((best, stop) => {
-      const distance = Math.abs(top - phone.clientHeight * stop.fraction)
-      return distance < best.distance ? { name: stop.name, distance } : best
-    }, { name: 'full', distance: Infinity }).name
-  }
-
   function clearPeekPreview() {
     phone.style.removeProperty('--amap-peek-progress')
     delete phone.dataset.mapPeekPreview
     peekLabel.setAttribute('aria-hidden', 'true')
   }
 
-  sheet.addEventListener('transitionend', event => {
-    if (event.propertyName === 'inset-block-start' && !drag) {
-      window.clearTimeout(settleTimer)
-      commitSettledHeight(height)
-    }
-  })
+  function openDetail(marker, moveFocus = false) {
+    if (!marker) return
+    show('nearby', 'peek')
+    selectedMarker = marker
+    detailOpen = true
+    phone.dataset.mapDetail = 'open'
+    peekLabel.setAttribute('aria-hidden', 'true')
+    detail.dataset.open = 'true'
+    detail.inert = false
+    detail.setAttribute('aria-hidden', 'false')
+    detailName.textContent = marker.dataset.placeName
+    detailType.textContent = marker.dataset.placeType
+    detailDistance.textContent = marker.dataset.placeDistance
+    for (const item of markers) item.setAttribute('aria-pressed', String(item === marker))
+    updateControls()
+    updateStatus()
+    if (moveFocus) detailClose.focus({ preventScroll: true })
+  }
+
+  function closeDetail(restoreFocus = false) {
+    if (!detailOpen) return
+    const restore = selectedMarker
+    clearDetail()
+    selectedMarker = null
+    updateControls()
+    updateStatus()
+    if (!drag) commitSettledHeight(height)
+    if (restoreFocus && restore) restore.focus({ preventScroll: true })
+  }
 
   for (const [index, button] of tabs.entries()) {
     button.addEventListener('click', () => show(button.dataset.mapScreen, height))
@@ -105,8 +179,29 @@ if (prototype) {
   }
 
   for (const button of targets) {
-    button.addEventListener('click', () => show(...button.dataset.mapTarget.split('-')))
+    button.addEventListener('click', () => {
+      if (button.dataset.mapTarget === 'detail') {
+        openDetail(markers.find(marker => marker.dataset.placeName === '赛郡司') || markers[0], true)
+        return
+      }
+      const [nextTab, nextHeight] = button.dataset.mapTarget.split('-')
+      show(nextTab, nextHeight)
+    })
   }
+
+  for (const marker of markers) {
+    marker.addEventListener('click', event => openDetail(marker, event.detail === 0))
+  }
+  detailClose.addEventListener('click', () => closeDetail(true))
+  favorite.addEventListener('click', () => {
+    const saved = favorite.getAttribute('aria-pressed') !== 'true'
+    favorite.setAttribute('aria-pressed', String(saved))
+    favorite.textContent = saved ? '★ 已收藏' : '☆ 收藏'
+    status.textContent = saved ? '已收藏 ' + (selectedMarker?.dataset.placeName || '商家') : '已取消收藏'
+  })
+  route.addEventListener('click', () => {
+    status.textContent = '已为你规划前往 ' + (selectedMarker?.dataset.placeName || '商家') + ' 的路线'
+  })
 
   handle.addEventListener('keydown', event => {
     const current = snapStops.findIndex(stop => stop.name === height)
@@ -129,15 +224,18 @@ if (prototype) {
     phone.dataset.dragging = ''
     peekLabel.setAttribute('aria-hidden', 'true')
     sheet.classList.add('is-dragging')
-    sheet.style.setProperty('--amap-sheet-position', `${top}px`)
+    sheet.style.setProperty('--amap-sheet-position', top + 'px')
     updatePeekProgress(top)
   })
 
   handle.addEventListener('pointermove', event => {
     if (drag?.id !== event.pointerId) return
     const delta = event.clientY - drag.y
-    const top = Math.max(phone.clientHeight * snapStops[0].fraction, Math.min(phone.clientHeight * snapStops[2].fraction, drag.top + delta))
-    sheet.style.setProperty('--amap-sheet-position', `${top}px`)
+    const minTop = phone.clientHeight * snapStops[0].fraction
+    const maxTop = phone.clientHeight * snapStops[2].fraction
+    const top = Math.max(minTop, Math.min(maxTop, drag.top + delta))
+    sheet.style.setProperty('--amap-sheet-position', top + 'px')
+    mapMarkers.hidden = top < phone.clientHeight * .28
     updatePeekProgress(top)
   })
 
@@ -156,7 +254,10 @@ if (prototype) {
     clearPeekPreview()
     suppressClick = event.type !== 'pointerup' || Math.abs(delta) >= 6
     if (event.type === 'pointerup' && Math.abs(delta) >= 14) show(tab, nextHeight, true)
-    else settleHeight(height, Math.abs(delta) > 1)
+    else {
+      mapMarkers.hidden = height === 'full'
+      settleHeight(height, Math.abs(delta) > 1)
+    }
   }
 
   for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) handle.addEventListener(event, release)
@@ -204,7 +305,8 @@ for (const guide of document.querySelectorAll('[data-amap-merchant-guide]')) {
   function highlight(key) {
     if (active === key) return
     active = key
-    for (const tile of tiles) tile.hidden = tile.dataset.guideCard !== key
+    const previewKey = key || (guide.closest('.amap-merchant-compare') ? parts[0]?.dataset.guidePart : '')
+    for (const tile of tiles) tile.hidden = tile.dataset.guideCard !== previewKey
     const selectedTab = { identity: 'offers', notes: 'menu' }[key] ?? key
     for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.dataset.guideTab === selectedTab))
     for (const button of jumps) {
