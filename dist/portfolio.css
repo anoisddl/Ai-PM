@@ -878,3 +878,10 @@ body:has(.image-viewer[open]) { overflow: hidden; }
   .site-layout, .site-layout:has(.site-directory:not([hidden])) { display: block; }
   .image-viewer, .site-directory, .site-directory[hidden], .directory-trigger { display: none; }
 }
+
+/* delivery sections: boardgame */
+/* 交付板块的宽表：只用于五列以上的表，窄屏靠 .table-scroll 横向滚动 */
+.table-scroll.delivery-wide table { min-width: 52rem; font-size: .92rem; }
+.table-scroll.delivery-wide tbody th { min-width: 7rem; }
+@container portfolio (max-width: 34rem) { .table-scroll.delivery-wide table { min-width: 44rem; font-size: .88rem; } }
+@media print { .table-scroll.delivery-wide table { min-width: 0; } .table-scroll.delivery-wide tbody th { min-width: 0; } }
