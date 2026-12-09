@@ -1,0 +1,32 @@
+.portfolio-subpage { scroll-behavior: auto; }
+.portfolio-subpage .masthead { position: sticky; top: 0; z-index: 6; background: var(--base); }
+.project-page [id] { scroll-margin-top: 7rem; }
+.project-page { padding-block: clamp(1.75rem, 5vw, 4rem) 3rem; }
+.project-page-header { display: grid; gap: .85rem; margin-block-end: 1.5rem; }
+.project-page-header h1 { font-size: clamp(1.9rem, 5vw, 3.6rem); line-height: 1.15; }
+.project-page-header .case-links { margin: 0; }
+.project-opening { display: grid; gap: 1.2rem; align-items: start; }
+.project-opening > section { min-width: 0; }
+.project-opening h2, .project-chapter h2 { font-size: clamp(1.25rem, 2vw, 1.65rem); margin-block-end: .65rem; }
+.project-result, .project-chapter {
+  padding: clamp(1rem, 3vw, 1.45rem);
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+  background: var(--panel-tint);
+}
+.project-result p + p { margin-block-start: .75rem; }
+.project-chapter { margin-block: 1.1rem; }
+.project-chapter section + section { margin-block-start: .95rem; }
+.project-chapter h3 { font-size: 1rem; margin-block-end: .25rem; }
+.project-opening .case-page { margin-block-start: 0; }
+.case-fold { margin-block: 1rem; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: .75rem; }
+.case-fold > summary { cursor: pointer; font-weight: 650; }
+.case-fold[open] > summary { margin-block-end: .75rem; }
+.case-fold .case-track, .project-page .case-header { margin-block-start: 1rem; }
+.project-evidence-nav { margin-block-end: 1rem; }
+.project-evidence-nav a + a { margin-inline-start: 1rem; }
+@media (min-width: 56rem) {
+  .project-opening { grid-template-columns: minmax(0, 1.8fr) minmax(15rem, 1fr); }
+  .project-result { grid-column: 2; grid-row: 1; }
+  #prototype { grid-column: 1; grid-row: 1; }
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN" class="portfolio-subpage">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08080c">
+  <title>桌游厅 · 多人联机 · 李彤彤作品集</title>
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="amap-prototype.css?v=project-pages">
+  <link rel="stylesheet" href="project-pages.css">
+  <script src="interactions.js?v=project-pages" defer></script>
+  <script src="project-pages.js" defer></script>
+  <script src="amap-prototype.js?v=project-pages" defer></script>
+  <script src="delivery.mjs" type="module"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <div class="site-layout">
+    <aside id="site-directory" class="site-directory" aria-labelledby="site-directory-title" hidden inert>
+      <div class="directory-panel">
+        <div class="directory-heading">
+          <h2 id="site-directory-title" tabindex="-1">网站目录</h2>
+          <button type="button" class="button ghost" data-directory-close>收起</button>
+        </div>
+        <label class="sr-only" for="directory-query">搜索项目或章节</label>
+        <input id="directory-query" type="search" placeholder="搜索项目或章节" autocomplete="off">
+        <p class="sr-only" role="status" data-directory-status></p>
+        <nav class="directory-results" aria-label="目录结果"><template data-directory-projects><a href="orae.html">ORAE 塔罗解读</a><a href="amap.html">高德地图附近与推荐</a><a href="arivo.html">Arivo 视频团队协作</a><a href="boardgame.html">桌游厅 · 多人联机</a></template><div data-directory-list></div></nav>
+      </div>
+    </aside>
+
+    <div class="site-content">
+      <header class="masthead">
+        <div class="shell header-inner">
+          <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✦</span><strong>李彤彤<small>PRODUCT PORTFOLIO</small></strong></a>
+          <nav aria-label="作品集导航"><a href="index.html#projects">全部项目</a><a href="resources.html">资料</a><a href="index.html#contact">联系</a></nav>
+        </div>
+      </header>
+      <main id="main" class="shell project-page">
+        <header class="project-page-header" id="boardgame">
+          <h1>桌游厅 · 多人联机</h1>
+          <div class="case-links"><a class="button light" href="#prototype">试玩原型</a><a class="button ghost" href="#result">查看结果</a><a class="text-link" href="boardgame-details.html">设计细节与证据</a></div>
+        </header>
+        <div class="project-opening">
+          <section class="project-result" id="result" aria-labelledby="result-title">
+            <h2 id="result-title" data-directory-entry>项目结果</h2>
+            <p>已上线浏览器联机桌游厅，支持开桌、机器人补位和断线回座。仓库已有 107 项规则测试和 10 项服务端测试的记录。作品集提供手机试玩，线上运营数值与试玩反馈待补。</p>
+          </section>
+          <section id="prototype" aria-labelledby="prototype-title">
+            <h2 id="prototype-title" data-directory-entry>交互原型</h2>
+<section class="avalon-showcase interaction-demo" id="avalon-mobile-demo" data-avalon-showcase aria-labelledby="avalon-demo-title">
+            <h4 id="avalon-demo-title">阿瓦隆 · 手机端交互</h4>
+            <p>使用桌游厅原有的手机界面和动画，在演示房间里亲手操作。</p>
+            <div class="avalon-showcase-layout">
+              <div class="avalon-showcase-controls">
+                <nav aria-label="选择手机端演示">
+                  <a href="avalon-mobile/index.html?scene=room" target="avalon-phone" data-avalon-scene="room" aria-current="true">创建房间</a>
+                  <a href="avalon-mobile/index.html?scene=identity" target="avalon-phone" data-avalon-scene="identity">获得身份牌</a>
+                  <a href="avalon-mobile/index.html?scene=notebook" target="avalon-phone" data-avalon-scene="notebook">记笔记</a>
+                  <a href="avalon-mobile/index.html?scene=assassin" target="avalon-phone" data-avalon-scene="assassin">刺杀梅林</a>
+                  <a href="avalon-mobile/index.html?scene=speech" target="avalon-phone" data-avalon-scene="speech">机器人发言</a>
+                  <a href="avalon-mobile/index.html?scene=manual" target="avalon-phone" data-avalon-scene="manual">线下计时</a>
+                </nav>
+                <p data-avalon-instructions aria-live="polite">选择桌游，填好昵称后开房。进房后可以换座、选择人数和阵容，添加机器人补位。</p>
+                <div class="case-links">
+                  <a class="text-link" data-avalon-full href="avalon-mobile/index.html?scene=room" target="_blank" rel="noopener">单独打开</a>
+                  <button type="button" class="button ghost" data-avalon-restart hidden>重播当前场景</button>
+                </div>
+                <section class="avalon-design-detail" aria-labelledby="avalon-design-title">
+                  <h5 id="avalon-design-title">交互细节</h5>
+                  <p data-avalon-detail>房间人数和空位放在圆桌中央。换座和补位直接反馈到座位上，房主可一眼看出还差几人。</p>
+                  <figure class="avalon-detail-visual">
+                    <img data-avalon-detail-image src="assets/avalon-details/room.webp" alt="开局大厅的圆桌座位和待补人数" loading="lazy">
+                  </figure>
+                </section>
+                <section class="avalon-design-detail" aria-labelledby="avalon-markers-title">
+                  <h5 id="avalon-markers-title">任务进度徽章</h5>
+                  <figure class="avalon-detail-visual avalon-marker-visual">
+                    <img src="assets/avalon-details/progress.webp" width="772" height="170" alt="任务成功、任务失败、当前任务、两张失败牌和待开始的五种徽章状态" loading="lazy">
+                    <figcaption>数字表示上车人数，剑徽表示任务结果。双牌标记表示至少两张失败牌才会使任务失败。</figcaption>
+                  </figure>
+                </section>
+              </div>
+              <iframe class="avalon-showcase-phone" name="avalon-phone" title="阿瓦隆手机端互动演示" src="avalon-mobile/index.html?scene=room" loading="lazy"></iframe>
+            </div>
+          </section>
+            <div class="case-links"><a class="button light" href="https://games.anois.site/" target="_blank" rel="noopener">打开桌游厅</a></div>
+          </section>
+        </div>
+        <section class="project-chapter" id="context" aria-labelledby="context-title">
+          <h2 id="context-title" data-directory-entry>背景与问题</h2>
+          <section aria-labelledby="context-0"><h3 id="context-0" data-directory-entry>项目背景</h3><p>朋友临时约桌游时，下载和注册容易打断开局。在线牌桌还需要解决缺人、断线和隐藏信息问题。</p></section>
+          <section aria-labelledby="context-1"><h3 id="context-1" data-directory-entry>目标用户</h3><p>面向组织朋友局的房主、通过邀请加入的好友，以及维护房间和反馈的运营人员。</p></section>
+          <section aria-labelledby="context-2"><h3 id="context-2" data-directory-entry>解决的问题与卖点</h3><p>让玩家用浏览器、昵称和房间号快速入座，人少时可补机器人，断线后能恢复原座和当前对局。</p></section>
+          <section aria-labelledby="context-3"><h3 id="context-3" data-directory-entry>问题定义与优化点</h3><p>按邀请、入座、开局、行动、回座拆解流程，定位缺人、对局中断和操作权限等断点。首局降低入房门槛，把账号绑定放到需要找回座位时。</p></section>
+        </section>
+        <section class="project-chapter" id="solution" aria-labelledby="solution-title">
+          <h2 id="solution-title" data-directory-entry>产品方案与使用路径</h2>
+          <section aria-labelledby="solution-4"><h3 id="solution-4" data-directory-entry>产品架构</h3><p>共用大厅、房间与身份承载不同玩法；各桌游规则层负责阶段、合法行动和公开或私密信息；管理台提供运营查看。</p></section>
+          <section aria-labelledby="solution-5"><h3 id="solution-5" data-directory-entry>产品功能点</h3><p>选游戏、创建和加入房间、房主设置、机器人补位、回合提示、重连回座，以及原创桌游牌面与规则。</p></section>
+          <section aria-labelledby="solution-6"><h3 id="solution-6" data-directory-entry>用户使用路径</h3><p>选择桌游 → 填昵称并开房或输入房号 → 入座等待 → 房主调整阵容并开局 → 按提示行动 → 断线时重新连接原座。</p></section>
+        </section>
+        <section class="project-chapter" id="verification" aria-labelledby="verification-title">
+          <h2 id="verification-title" data-directory-entry>实现与验收</h2>
+          <section aria-labelledby="verification-7"><h3 id="verification-7" data-directory-entry>后端实现路径</h3><p>服务端维护房间、座位和权威对局状态；校验玩家身份、阶段与动作，再按座位发送可见状态。重连校验座位凭证，并返回当前状态。</p></section>
+          <section aria-labelledby="verification-8"><h3 id="verification-8" data-directory-entry>边界情况与兜底策略</h3><p>等待玩家时显示空位和开局条件；房号无效时返回可重新输入的提示；断线显示重连状态，凭证失效时提示使用账号回座或联系房主。</p></section>
+          <section aria-labelledby="verification-9"><h3 id="verification-9" data-directory-entry>验收标准</h3><p>邀请能进入正确房间；房主权限和人数条件生效；非法或重复动作不能推进回合；重连恢复原座且隐藏身份对非授权座位不可见。</p></section>
+        </section>
+        <div class="case-links"><a class="button ghost" href="boardgame-details.html">查看设计细节与验收证据</a></div>
+      </main>
+      <footer class="shell footer"><a href="index.html#projects">返回全部项目</a><a href="#top">回到顶部</a></footer>
+    </div>
+  </div>
+  <button type="button" class="directory-trigger" data-directory-trigger aria-expanded="false" aria-controls="site-directory" hidden><span class="directory-icon" aria-hidden="true"></span>目录</button>
+  <dialog class="image-viewer" aria-labelledby="viewer-title">
+    <header>
+      <h2 id="viewer-title">图片预览</h2>
+      <button type="button" class="button ghost" data-viewer-zoom aria-pressed="false">放大</button>
+      <form method="dialog"><button type="submit" class="button light" autofocus>关闭</button></form>
+    </header>
+    <div class="image-viewer-body" tabindex="0" aria-label="可滚动图片区域"><img alt=""></div>
+  </dialog>
+</body>
+</html>

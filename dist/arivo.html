@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN" class="portfolio-subpage">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08080c">
+  <title>Arivo 视频团队协作 · 李彤彤作品集</title>
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="amap-prototype.css?v=project-pages">
+  <link rel="stylesheet" href="project-pages.css">
+  <script src="interactions.js?v=project-pages" defer></script>
+  <script src="project-pages.js" defer></script>
+  <script src="amap-prototype.js?v=project-pages" defer></script>
+  <script src="delivery.mjs" type="module"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <div class="site-layout">
+    <aside id="site-directory" class="site-directory" aria-labelledby="site-directory-title" hidden inert>
+      <div class="directory-panel">
+        <div class="directory-heading">
+          <h2 id="site-directory-title" tabindex="-1">网站目录</h2>
+          <button type="button" class="button ghost" data-directory-close>收起</button>
+        </div>
+        <label class="sr-only" for="directory-query">搜索项目或章节</label>
+        <input id="directory-query" type="search" placeholder="搜索项目或章节" autocomplete="off">
+        <p class="sr-only" role="status" data-directory-status></p>
+        <nav class="directory-results" aria-label="目录结果"><template data-directory-projects><a href="orae.html">ORAE 塔罗解读</a><a href="amap.html">高德地图附近与推荐</a><a href="arivo.html">Arivo 视频团队协作</a><a href="boardgame.html">桌游厅 · 多人联机</a></template><div data-directory-list></div></nav>
+      </div>
+    </aside>
+
+    <div class="site-content">
+      <header class="masthead">
+        <div class="shell header-inner">
+          <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✦</span><strong>李彤彤<small>PRODUCT PORTFOLIO</small></strong></a>
+          <nav aria-label="作品集导航"><a href="index.html#projects">全部项目</a><a href="resources.html">资料</a><a href="index.html#contact">联系</a></nav>
+        </div>
+      </header>
+      <main id="main" class="shell project-page">
+        <header class="project-page-header" id="arivo">
+          <h1>Arivo 视频团队协作</h1>
+          <div class="case-links"><a class="button light" href="#prototype">试玩原型</a><a class="button ghost" href="#result">查看结果</a><a class="text-link" href="arivo-details.html">设计细节与证据</a></div>
+        </header>
+        <div class="project-opening">
+          <section class="project-result" id="result" aria-labelledby="result-title">
+            <h2 id="result-title" data-directory-entry>项目结果</h2>
+            <p>Arivo 一期已上线。线上复盘识别出三个二期优先问题：视频费用实扣可能高于预估、成片交付缺少信号、生成结果缺少人工采纳信号。作品集另提供可操作的审片清单，已用四种固定输入复验。</p><p>一期复盘基于线上任务、计费及项目记录，原始数据未公开。 <a href="arivo-details.html#arivo-ai-pm-iteration">查看一期复盘与二期优先项</a></p>
+          </section>
+          <section id="prototype" aria-labelledby="prototype-title">
+            <h2 id="prototype-title" data-directory-entry>交互原型</h2>
+<article id="review-workflow" class="case-page">
+            <h4>试用审片清单工作流</h4>
+            <p>预置三条来自 Arivo 演示站版本对比页的原始意见，含两条已处理旧版意见和一条待确认当前版意见。输入与计时在当前浏览器页面处理。<a href="https://arivo-studio-demo.anois-zhao208786.chatgpt.site/#/reviews/review-1/compare" target="_blank" rel="noopener">查看演示来源</a></p>
+            <template id="review-fixture">v3 | 00:08 | 已处理 | 转场略快，建议多留半秒。
+v3 | 00:19 | 已处理 | 片尾字幕安全区需调整。
+v4 | 00:12 | 待确认 | 检查人物动作与字幕是否同步。</template>
+            <form data-review-form class="delivery-form">
+              <label for="review-input">输入审片意见，每行一条</label>
+              <textarea id="review-input" rows="5" maxlength="12000" required aria-describedby="review-format" placeholder="v4 | 00:12 | 待确认 | 核对字幕同步"></textarea>
+              <p id="review-format" class="evidence-source">格式为「版本 | 时间点 | 原状态 | 原文」。状态可填「待确认」「待修改」或「已处理」。</p>
+              <div class="case-links">
+                <button type="button" class="button ghost" data-load-example>载入原始示例</button>
+                <button type="button" class="button ghost" data-manual-start>开始手工计时</button>
+                <button type="submit" class="button light">自动整理</button>
+                <button type="button" class="button ghost" data-review-download disabled>导出已确认项</button>
+              </div>
+              <p data-review-status role="status"></p>
+              <div data-review-output></div>
+              <p data-review-timing role="status">先固定同一份输入，再记录两种整理方式。</p>
+              <ol data-review-runs aria-label="本页耗时对照"></ol>
+            </form>
+            <p class="evidence-source">手工侧从开始整理到复核结束，自动侧从点击整理到确认并导出。用同一输入各做至少三轮，交替先后顺序。这里的历史只记录当前页面实际采集的配对耗时。</p>
+            <details class="delivery-details">
+              <summary>查看三轮程序计时与实测范围</summary>
+              <p>固定为上方 3 条源数据。开发机 Node v24.22.1 预热后每轮重复 1,000 次，表中是已确认输入的解析与生成 CSV 文本的单次平均耗时。浏览器渲染、下载和人工确认不计入，耗时差须以端到端配对试用为准。</p>
+              <div class="table-scroll comparison-matrix" role="region" aria-label="审片流程耗时表" tabindex="0"><table><thead><tr><th scope="col">轮次</th><th scope="col">程序处理</th><th scope="col">手工整理与复核</th><th scope="col">自动整理与复核</th></tr></thead><tbody><tr><th scope="row">第 1 轮</th><td>0.0051 ms / 次</td><td>待采集</td><td>待采集</td></tr><tr><th scope="row">第 2 轮</th><td>0.0060 ms / 次</td><td>待采集</td><td>待采集</td></tr><tr><th scope="row">第 3 轮</th><td>0.0060 ms / 次</td><td>待采集</td><td>待采集</td></tr></tbody></table></div>
+            </details>
+          </article><details class="case-fold"><summary>查看生成任务与版本审片演示</summary>
+<section class="interaction-demo" id="arivo-pde-demo" data-demo aria-labelledby="arivo-pde-demo-title">
+            <h4 id="arivo-pde-demo-title">从失败任务到版本审片</h4>
+            <p>选择步骤，查看本地模拟演示中的状态与后续操作。</p>
+            <div class="demo-controls" role="group" aria-label="从失败任务到版本审片步骤"><button type="button" data-demo-step aria-pressed="true" aria-controls="arivo-pde-step-1">定位失败</button><button type="button" data-demo-step aria-pressed="false" aria-controls="arivo-pde-step-2">原参数重试</button><button type="button" data-demo-step aria-pressed="false" aria-controls="arivo-pde-step-3">版本审片</button></div>
+            <p class="sr-only" role="status" data-demo-status></p>
+            <div class="demo-panel" id="arivo-pde-step-1"><img class="demo-image" src="assets/arivo-task.webp" width="1280" height="800" alt="Arivo 失败任务详情与错误信息" loading="lazy"><div class="demo-copy"><h4>定位失败</h4><p>任务详情显示素材读取超时，执行阶段尚未开始。</p></div></div><div class="demo-panel" id="arivo-pde-step-2" hidden><div class="demo-queue"><span>已提交</span><strong>待处理</strong><p>沿用提示词与生成参数</p></div><div class="demo-copy"><h4>原参数重试</h4><p>保留原提示词和参数，提交后创建一条新任务。</p></div></div><div class="demo-panel" id="arivo-pde-step-3" hidden><img class="demo-image" src="assets/arivo-review.webp" width="1280" height="800" alt="Arivo 审片中心和审核任务" loading="lazy"><div class="demo-copy"><h4>版本审片</h4><p>切换到已有可审版本，在时间轴上定位意见。</p></div></div>
+          </section>
+</details>
+            <div class="case-links"><a class="button light" href="https://studio.arivo.tv/" target="_blank" rel="noopener">打开网站</a></div>
+          </section>
+        </div>
+        <section class="project-chapter" id="context" aria-labelledby="context-title">
+          <h2 id="context-title" data-directory-entry>背景与问题</h2>
+          <section aria-labelledby="context-0"><h3 id="context-0" data-directory-entry>项目背景</h3><p>视频生成与审片经常跨越创作者、编辑和审核人。任务失败、版本更新和意见流转时，信息容易散落在不同页面。</p></section>
+          <section aria-labelledby="context-1"><h3 id="context-1" data-directory-entry>目标用户</h3><p>面向提交镜头的创作者、接收任务和修改版本的编辑，以及按时间点标注意见的审核人。</p></section>
+          <section aria-labelledby="context-2"><h3 id="context-2" data-directory-entry>解决的问题与卖点</h3><p>让任务失败能定位并恢复，让审片意见带着版本和时间点交接。我的角色是接手 vibe coding 界面草稿，负责信息架构、UI/UX、前端交互、一期数据复盘和二期排期。</p></section>
+          <section aria-labelledby="context-3"><h3 id="context-3" data-directory-entry>问题定义与优化点</h3><p>走查素材超时和审片交接，再用一期生成请求、计费账本和项目记录复核问题。排除测试账号、早期已修复、个别账号和观察窗口过短等因素后，五条优先候选中保留三条。</p></section>
+        </section>
+        <section class="project-chapter" id="solution" aria-labelledby="solution-title">
+          <h2 id="solution-title" data-directory-entry>产品方案与使用路径</h2>
+          <section aria-labelledby="solution-4"><h3 id="solution-4" data-directory-entry>产品架构</h3><p>生成面板负责输入；任务中心负责队列、状态和恢复；审片中心负责版本、时间轴和意见；交接清单负责校验、确认与导出。</p></section>
+          <section aria-labelledby="solution-5"><h3 id="solution-5" data-directory-entry>产品功能点</h3><p>新建任务、追踪队列、原参数重试、版本对照、时间点定位、意见校验与 CSV 导出。</p></section>
+          <section aria-labelledby="solution-6"><h3 id="solution-6" data-directory-entry>用户使用路径</h3><p>填写提示词与参考素材 → 提交并跟踪状态 → 成功后选版本审片，失败时先看原因再重试 → 审核人标注意见 → 编辑确认并导出。</p></section>
+        </section>
+        <section class="project-chapter" id="verification" aria-labelledby="verification-title">
+          <h2 id="verification-title" data-directory-entry>实现与验收</h2>
+          <section aria-labelledby="verification-7"><h3 id="verification-7" data-directory-entry>后端实现路径</h3><p>线上已有服务端任务和计费，由后端团队实现服务与模型接入。作品集以独立任务 ID 模拟素材读取、生成和状态更新，用版本与时间点校验审片记录。二期拟补计费对账、交付事件、采纳和重试来源。</p></section>
+          <section aria-labelledby="verification-8"><h3 id="verification-8" data-directory-entry>边界情况与兜底策略</h3><p>排队和运行分别显示状态；素材读取超时显示失败阶段与重试入口；用原参数创建新任务。缺版本、非法时间及同版本重复意见进入待核对，确认后才导出。</p></section>
+          <section aria-labelledby="verification-9"><h3 id="verification-9" data-directory-entry>验收标准</h3><p>重试继承原参数并生成独立 ID；意见定位到正确版本和时间点；旧版已处理意见留存，异常项待核对，只导出已确认内容。 二期验收聚焦提交时显示扣费上限、交付事件可统计、人工采纳与系统动作可区分。</p></section>
+        </section>
+        <div class="case-links"><a class="button ghost" href="arivo-details.html">查看设计细节与验收证据</a></div>
+      </main>
+      <footer class="shell footer"><a href="index.html#projects">返回全部项目</a><a href="#top">回到顶部</a></footer>
+    </div>
+  </div>
+  <button type="button" class="directory-trigger" data-directory-trigger aria-expanded="false" aria-controls="site-directory" hidden><span class="directory-icon" aria-hidden="true"></span>目录</button>
+  <dialog class="image-viewer" aria-labelledby="viewer-title">
+    <header>
+      <h2 id="viewer-title">图片预览</h2>
+      <button type="button" class="button ghost" data-viewer-zoom aria-pressed="false">放大</button>
+      <form method="dialog"><button type="submit" class="button light" autofocus>关闭</button></form>
+    </header>
+    <div class="image-viewer-body" tabindex="0" aria-label="可滚动图片区域"><img alt=""></div>
+  </dialog>
+</body>
+</html>

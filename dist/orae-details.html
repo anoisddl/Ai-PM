@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="zh-CN" class="portfolio-subpage">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08080c">
+  <title>ORAE 塔罗解读 · 设计与证据 · 李彤彤作品集</title>
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="amap-prototype.css?v=project-pages">
+  <link rel="stylesheet" href="project-pages.css">
+  <script src="interactions.js?v=project-pages" defer></script>
+  <script src="project-pages.js" defer></script>
+  <script src="amap-prototype.js?v=project-pages" defer></script>
+  <script src="delivery.mjs" type="module"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <div class="site-layout">
+    <aside id="site-directory" class="site-directory" aria-labelledby="site-directory-title" hidden inert>
+      <div class="directory-panel">
+        <div class="directory-heading">
+          <h2 id="site-directory-title" tabindex="-1">网站目录</h2>
+          <button type="button" class="button ghost" data-directory-close>收起</button>
+        </div>
+        <label class="sr-only" for="directory-query">搜索项目或章节</label>
+        <input id="directory-query" type="search" placeholder="搜索项目或章节" autocomplete="off">
+        <p class="sr-only" role="status" data-directory-status></p>
+        <nav class="directory-results" aria-label="目录结果"><template data-directory-projects><a href="orae.html">ORAE 塔罗解读</a><a href="amap.html">高德地图附近与推荐</a><a href="arivo.html">Arivo 视频团队协作</a><a href="boardgame.html">桌游厅 · 多人联机</a></template><div data-directory-list></div></nav>
+      </div>
+    </aside>
+
+    <div class="site-content">
+      <header class="masthead">
+        <div class="shell header-inner">
+          <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✦</span><strong>李彤彤<small>PRODUCT PORTFOLIO</small></strong></a>
+          <nav aria-label="作品集导航"><a href="index.html#projects">全部项目</a><a href="resources.html">资料</a><a href="index.html#contact">联系</a></nav>
+        </div>
+      </header>
+      <main id="main" class="shell project-page">
+        <header class="project-page-header"><h1>ORAE 塔罗解读 · 设计与证据</h1><a class="text-link" href="orae.html">返回案例与原型</a></header>
+        <nav class="project-evidence-nav" aria-label="本页章节"><a href="#ai-pm">为塔罗新手设计 AI 解读体验</a><a href="#pde">设计并实现一次网页抽牌</a></nav>
+        <article id="orae-case-materials" aria-labelledby="orae-title">
+        <header class="case-header case-lead">
+          <div class="case-lead-copy">
+            <p class="eyebrow">ORAE · 个人项目 · 已上线</p>
+            <h2 id="orae-title">从一张牌到一次解读</h2>
+            <p>为初次抽牌的用户设计网页体验。牌义可以直接查阅，AI 解读把用户的问题和抽到的牌联系起来。</p>
+            <dl class="contribution"><div><dt>我负责</dt><dd>个人项目，覆盖 AI 解读与关系管理的产品规则、网页交互。</dd></div><div><dt>交付</dt><dd>关系记忆由用户确认，按原话核验证据，按关系隔离上下文。</dd></div><div><dt>证据</dt><dd><a href="#ai-pm-solution">来源校验与关系设计稿</a> · <a href="#orae-ops">后台运营数据</a> · <a href="#ai-pm-result">流式中断回归</a></dd></div></dl>
+            <div class="case-links"><a class="button light" href="https://tarot.anois.site/" target="_blank" rel="noopener">体验线上 Demo</a><a class="button ghost" href="#ai-pm">项目分析</a><a class="button ghost" href="#pde">交互展示</a></div>
+          </div>
+          <figure class="case-preview orae-preview">
+            <div class="preview-pair"><a href="assets/pick.jpg" data-image-preview><img loading="lazy" src="assets/pick.jpg" width="390" height="844" alt="从扇形手牌选牌"></a><a href="assets/result.jpg" data-image-preview><img loading="lazy" src="assets/result.jpg" width="390" height="844" alt="结果页显示牌面与流式解读"></a></div>
+            <figcaption>上线界面 · 扇面选牌与解读结果</figcaption>
+          </figure>
+        </header>
+        <div class="case-brief">
+          <section aria-labelledby="orae-flow">
+            <h3 id="orae-flow">产品流程</h3>
+            <ol class="case-flow">
+              <li><strong>输入问题</strong><span>可跳过，系统推荐牌阵</span></li>
+              <li><strong>选牌翻面</strong><span>牌落到牌位后揭晓</span></li>
+              <li><strong>查看解读</strong><span>对照牌义和流式回答</span></li>
+              <li><strong>失败恢复</strong><span>保留牌面并提供重试</span></li>
+            </ol>
+          </section>
+          <section class="case-evidence" aria-labelledby="orae-evidence">
+            <h3 id="orae-evidence">一个问题，两种回答</h3>
+            <div class="evidence-pair"><div><strong>固定牌义</strong><p>世界逆位提示「事情尚未收尾」。</p></div><div><strong>线上 AI 摘录</strong><p>针对同一个跳槽问题，回答给出「偏‘否’的倾向」。</p></div></div>
+            <p class="evidence-source">来源为一次线上走查。读者是否认为 AI 更有帮助，仍需盲评。<a href="#comparison">查看完整对照</a>。</p>
+            <section id="orae-proof" class="data-evidence" data-demo aria-labelledby="orae-proof-title">
+          <h4 id="orae-proof-title">查看 ORAE 的验证证据</h4>
+          <div class="demo-controls" role="group" aria-label="查看 ORAE 的验证证据步骤"><button type="button" data-demo-step aria-pressed="true" aria-controls="orae-proof-0">同题观察</button><button type="button" data-demo-step aria-pressed="false" aria-controls="orae-proof-1">异常处理</button><button type="button" data-demo-step aria-pressed="false" aria-controls="orae-proof-2">操作复验</button></div>
+          <p class="sr-only" role="status" data-demo-status></p>
+          <div class="data-panel" id="orae-proof-0"><div class="data-number"><strong>1</strong><span>条线上样例</span></div><div><h4>同题观察</h4><p>同一跳槽问题下，对比世界逆位的固定牌义和生成解读。</p><a class="text-link" href="#comparison">查看同题对照</a></div></div><div class="data-panel" id="orae-proof-1" hidden><div class="data-number"><strong>502</strong><span>上游回归场景</span></div><div><h4>异常处理</h4><p>流式解读收到上游异常时，验证错误反馈与重试。</p><a class="text-link" href="#ai-pm-result">查看回归记录</a></div></div><div class="data-panel" id="orae-proof-2" hidden><div class="data-number"><strong>2</strong><span>个按钮边缘</span></div><div><h4>操作复验</h4><p>Android 模拟器复验按钮左、右两端均可一次响应。</p><a class="text-link" href="#ai-pm-result">查看操作复验</a></div></div>
+        </section>
+          </section>
+        </div>
+        <details class="case-fold"><summary>项目分析与设计稿</summary>
+<section id="ai-pm" class="case-track" aria-labelledby="orae-pm-title">
+          <p class="eyebrow">项目分析</p>
+          <h3 id="orae-pm-title" data-directory-entry>为塔罗新手设计 AI 解读体验</h3>
+          <p class="case-intro">个人项目 · 已上线。牌面解读和关系管理均有代码与产品证据，留存和模型质量待实测。</p>
+          <nav class="case-index" aria-label="案例页目录"><a href="#ai-pm-overview">项目概览</a><a href="#ai-pm-problem">目标用户与痛点</a><a href="#ai-pm-research">调研与竞品分析</a><a href="#ai-pm-goals">需求目标、卖点与约束</a><a href="#ai-pm-solution">方案设计</a><a href="#ai-pm-journey">用户使用路径</a><a href="#ai-pm-backend">后端实现路径</a><a href="#ai-pm-edge">边界情况与兜底</a><a href="#ai-pm-plan">任务拆解与排期</a><a href="#ai-pm-acceptance">验收标准</a><a href="#ai-pm-result">落地、验证与结果</a><a href="#ai-pm-reflection">复盘与迭代思考</a></nav>
+          <div class="chapters">
+            <details class="case-fold"><summary>01 · 项目概览</summary>
+<section class="chapter case-page" id="ai-pm-overview" aria-labelledby="ai-pm-overview-title">
+              <h4 id="ai-pm-overview-title">01 · 项目概览</h4>
+              <p>让首次抽牌的用户理解牌义怎样关联当下的问题，也让反复关注同一段关系的人带着已确认的经历回看和追问。</p><dl class="success-metrics"><div><dt>周期与职责</dt><dd>仓库记录始于 2026.09。个人项目，覆盖 AI 产品设计与网页交互实现。</dd></div><div><dt>项目类型与底座</dt><dd>0→1 搭建与功能迭代。LLM、流式解读、关系账与来源校验。</dd></div><div><dt>核心产出</dt><dd>牌阵与解读链路、Prompt 上下文、记忆 Schema 与来源门禁、关系页面。</dd></div><div><dt>前置证据</dt><dd>1 条线上同题摘录、1 个流式中断回归场景。关系使用率与解读质量暂无实测值。</dd></div></dl>
+            </section>
+</details>
+            <details class="case-fold"><summary>02 · 目标用户与痛点</summary>
+<section class="chapter case-page" id="ai-pm-problem" aria-labelledby="ai-pm-problem-title">
+              <h4 id="ai-pm-problem-title" data-directory-keywords="目标用户 用户画像 角色分层 痛点 非目标用户">02 · 目标用户与痛点</h4>
+              <p>单次解读解决「这张牌和我的问题有什么关系」。连续使用时，用户还要回看同一段关系、补记发生的事并继续思考。重复交代经历是业务痛点，模型把早期推测混成后续事实是 AI 特有风险。</p><p><strong>机会假设</strong> · 结构化关系账和明确的记忆确认步骤，能减少重复输入，并降低对错人、把猜测当事实的风险。需要实测触发频率与用户反馈。</p>
+              <p><strong>口径</strong> · 下面的角色分层是设计假设。它来自线上走查、一次用户反馈和产品规则的反推，本页未收录访谈或问卷。「现在的做法」一栏是没有本产品时的推演，不是观察记录。</p>
+              <div class="table-scroll" role="region" aria-label="ORAE 目标用户分层" tabindex="0">
+                <table><thead><tr><th scope="col">角色</th><th scope="col">场景与动机</th><th scope="col">现在的做法与痛点</th><th scope="col">对应功能</th></tr></thead><tbody>
+                  <tr><th scope="row">主要用户 · 首次抽牌的新手</th><td>心里有一件具体的事，想抽一次牌看看。不熟悉牌阵、牌位和正逆位。多数以游客身份进入，不想先注册。</td><td>查固定牌义，再自己把牌义和问题联系起来。牌义查得到，但看不出它和自己的问题有什么关系，也不知道该选哪种牌阵。</td><td>游客可直接问牌。问题可以不写。系统推荐牌阵，可自己换。按牌位的流式解读。固定牌义可直接回看。读完可以接着问。</td></tr>
+                  <tr><th scope="row">主要用户 · 反复关注同一段关系的人</th><td>围绕同一个人多次问牌。想把后来发生的事记下来，再接着问。愿意登录账号来保存这些记录。</td><td>每次重新描述背景，或手工翻阅之前的记录。时间一长，分不清哪些是发生过的事，哪些是当时的猜测。</td><td>关系账、相处记事、问过的牌、为这段关系问牌、记忆确认、暂停与删除。关系账只对账号开放。</td></tr>
+                  <tr><th scope="row">次要用户 · 运营者</th><td>后台使用者。要知道有没有人在用、模型调用是否正常、额度是否够用。</td><td>若没有后台，需要逐条翻日志（推演）。解读失败和成本难以按时间窗查看，额度和兑换码无处管理。</td><td><a href="#orae-ops">运营控制台</a>的 8 个模块、角色权限与操作记录。</td></tr>
+                  <tr><th scope="row">非目标用户 · 想系统学牌义的人</th><td>目标是学会读牌，需要课程、练习和牌义记忆。</td><td>使用牌义学习类产品。不在本项目范围内。</td><td>不做课程与练习。牌库和固定牌义只用于浏览和对照当次解读。</td></tr>
+                  <tr><th scope="row">非目标用户 · 想要确定结论的人</th><td>希望得到「会不会」「该不该」的明确答案，并据此做决定。</td><td>把解读当作结论。产品目标是找到可核实的下一步，对过度确定的回答设了门槛。</td><td>不给确定性结论。拟先提示待核实条件，再给反思问题。</td></tr>
+                </tbody></table>
+              </div>
+              <section class="case-validation" id="ai-pm-problem-evidence" aria-label="判断依据与证据强度">
+                <p><strong>判断依据与证据强度</strong> · 每条判断都标出它现在靠什么站住。证据弱的地方不写成结论。</p>
+                <div class="table-scroll" role="region" aria-label="ORAE 用户判断的依据与证据强度" tabindex="0">
+                  <table><thead><tr><th scope="col">判断</th><th scope="col">现有依据</th><th scope="col">证据强度</th></tr></thead><tbody>
+                    <tr><th scope="row">新手缺的是「牌义到问题」这一步</th><td>一次线上走查。同一个跳槽问题下，固定牌义与 AI 摘录的<a href="#comparison">同题对照</a>。</td><td><span class="matrix-state pending">弱 · 单条样例，待盲评</span></td></tr>
+                    <tr><th scope="row">连续使用者会重复交代经历</th><td>由对照路径反推。对照路径是查固定牌义、自己联系问题，再手工翻阅关系记录。</td><td><span class="matrix-state pending">假设 · 触发频率待实测</span></td></tr>
+                    <tr><th scope="row">模型会把推测混成事实</th><td>记忆类功能的设计风险。来源门禁已有规则测试，效果拟用跨对象误召回、推断越权、未确认候选等反例评测。</td><td><span class="matrix-state pending">假设 · 反例评测待执行</span></td></tr>
+                    <tr><th scope="row">存在账号与游客两种身份</th><td><a href="#orae-ops">后台快照</a>按账号、已占卜游客分列。接口文档写明游客可问牌和同步记录，关系账与档案需要账号。</td><td><span class="matrix-state verified">线上快照</span>　只说明身份形态，不说明人群特征。</td></tr>
+                    <tr><th scope="row">有 Android 用户在走问牌链路</th><td>一次用户反馈，见<a href="#orae-android-regression">回归记录</a>。</td><td><span class="matrix-state verified">单次反馈，已复现</span></td></tr>
+                    <tr><th scope="row">运营者需要看调用、成本与额度</th><td>后台已有模型、成本、兑换码和限流模块。</td><td><span class="matrix-state verified">后台已实现</span>　使用频率未记录。</td></tr>
+                  </tbody></table>
+                </div>
+              </section>
+              <p class="evidence-source">用户访谈、人群比例和各场景的触发频率待采集。「新手多数以游客进入」「连续使用者愿意登录」是分层时的假设，后台的用户数只用于说明身份形态，这里不据此推断画像。</p>
+            </section>
+</details>
+            <details class="case-fold"><summary>03 · 调研与竞品分析</summary>
+<section class="chapter case-page" id="ai-pm-research" aria-labelledby="ai-pm-research-title">
+              <h4 id="ai-pm-research-title">03 · 调研与竞品分析</h4>
+              <p>已走查线上抽牌流程，并采集一条关于跳槽的真实回答。下表是按公开定位做的桌面参照，提示词、Schema 和独立质检等内部实现需要另行实测。</p><div class="table-scroll comparison-matrix" role="region" aria-label="ORAE 参照矩阵" tabindex="0">
+                <table><thead><tr><th scope="col">观察维度</th><th scope="col">ORAE</th><th scope="col"><a href="https://labyrinthos.co/" target="_blank" rel="noopener">Labyrinthos</a></th><th scope="col"><a href="https://dayoneapp.com/" target="_blank" rel="noopener">Day One</a></th></tr></thead><tbody>
+                  <tr><th scope="row">主要任务</th><td><span class="matrix-state verified">问题与牌义关联</span></td><td>牌义学习与读牌</td><td>长期日记与历史回看</td></tr>
+                  <tr><th scope="row">连续使用</th><td><span class="matrix-state verified">关系账与后续问牌</span></td><td>独立走查待补</td><td>以记事和历史回看为主</td></tr>
+                  <tr><th scope="row">来源与质检</th><td>用户确认、来源限制与关系隔离</td><td><span class="matrix-state pending">待实测</span></td><td><span class="matrix-state pending">待实测</span></td></tr>
+                </tbody></table>
+              </div><p><strong>产品切入点</strong> · 关系管理把单次解读、用户确认的经历和后续回看放入同一条链路。</p>
+            </section>
+</details>
+            <details class="case-fold"><summary>04 · 需求目标、卖点与约束</summary>
+<section class="chapter case-page" id="ai-pm-goals" aria-labelledby="ai-pm-goals-title">
+              <h4 id="ai-pm-goals-title" data-directory-keywords="解决什么问题 卖点 需求目标 约束 指标">04 · 需求目标、卖点与约束</h4>
+              <p>产品目标是让用户找到可核实的下一步，并能回来查看同一段关系。范围先覆盖单次解读、记事与当前关系召回。对跨关系串线、过度确定的回答和写入错误设门槛。事件档案与模型窗口分离，近期窗口最多 20 件。</p><dl class="success-metrics"><div><dt>业务指标</dt><dd>解读后进入关系回看与 7 日回访，按独立 Session 统计。</dd></div><div><dt>AI 质量</dt><dd>同题盲评贴合度、牌义一致性，单列无依据推断和错误写入。</dd></div><div><dt>体验指标</dt><dd>能指出一个可核实因素的会话比例，首次可见文本和完成时延的 P50/P95。</dd></div><div><dt>成本</dt><dd>成功解读的单次模型成本，计入重试，以日志中的 token 和费用汇总。</dd></div></dl>
+              <p>以上四项只有统计口径，目标阈值待定。逐条验收见<a href="#ai-pm-acceptance">验收标准</a>。</p>
+              <section class="case-validation" id="ai-pm-goals-selling" aria-labelledby="ai-pm-goals-selling-title">
+                <h5 id="ai-pm-goals-selling-title" data-directory-keywords="卖点 解决什么问题">解决什么问题 · 七个卖点</h5>
+                <p>每个卖点对应一个具体问题。「没有它时」一栏是推演，取自评测的对照路径和「如果没有这条规则会怎样」，不是访谈结论，也不是观察到的做法。</p>
+                <div class="table-scroll" role="region" aria-label="ORAE 问题与卖点对照" tabindex="0">
+                  <table><thead><tr><th scope="col">问题</th><th scope="col">没有它时 · 推演</th><th scope="col">现在怎么做</th><th scope="col">为什么是卖点 · 不做什么</th></tr></thead><tbody>
+                    <tr><th scope="row">1 · 看不出牌和问题的关系</th><td>查固定牌义，自己联系问题。</td><td>AI 结合问题、牌位、牌名和正逆位，按牌位逐步输出，再给总结。固定牌义可直接回看。读完可以接着追问，也可以点现成的问题气泡。</td><td>牌义本身查得到，新手缺的是关联这一步。分层后用户能分清哪句是牌义，哪句是生成内容。不替代固定牌义，不给确定性结论。</td></tr>
+                    <tr><th scope="row">2 · 不知道怎么开始</th><td>先想好问题，再自己挑牌阵。</td><td>问题可以不写。系统读问题后推荐牌阵，用户可以自己换。模型推荐失败时按问题主题用规则推荐。</td><td>没有牌阵知识也能走到抽牌。推荐环节出错不会卡住入口。没有问题时不编造背景。</td></tr>
+                    <tr><th scope="row">3 · 生成失败后白等</th><td>若没有恢复机制，失败后只能重新抽牌，牌面随之改变。</td><td>解读失败时保留牌面，固定牌义仍可回看，提示失败并允许重新解读。失败的生成不保存片段，不扣配额。</td><td>抽到的牌对用户有意义，重抽等于换了一次结果。失败不扣额，重试没有额外代价，是否提高重试率待采集。不把残缺片段存成一次解读。</td></tr>
+                    <tr><th scope="row">4 · 每次都要重讲一遍经历</th><td>每次重新描述背景，或手工翻阅记录。</td><td>先选一段关系。为这段关系问牌时沿用当前关系，读完牌后多一层「给你的判断」，它接上这段关系里已确认的记录。</td><td>把单次解读、确认过的经历和后续回看放进同一条链路。不把全量历史送进模型，近期窗口最多 20 件，更早的细节在档案里回看。</td></tr>
+                    <tr><th scope="row">5 · 猜测被当成事实</th><td>用户自己记，自己分辨哪些发生过。</td><td>模型只从用户原话提取候选，程序校验证据片段和来源，用户确认后才可召回。模型推断只进假设层，可修正。</td><td>后续解读引用的每条背景，都能追到用户说过的原话。待确认条目不参与召回，模型不能自行写入事实。</td></tr>
+                    <tr><th scope="row">6 · 把 A 的事说到 B 身上</th><td>用户自己区分不同对象的记录。</td><td>按当前关系取数，关系之间隔离。隔离做在取数这一层，不靠提示词叮嘱模型。</td><td>串线会直接损害对召回的信任（设计判断，待验证），所以把它定为门槛而不是优化项。不做跨关系的联合召回。</td></tr>
+                    <tr><th scope="row">7 · 记了不想再被用</th><td>无对应做法。</td><td>用户可暂停一段关系的写入和召回，也可回看并删除记录。暂停后仍然看得到、删得掉自己的数据。</td><td>记忆的开关在用户手里，产品才有理由长期保存这些经历。暂停期间不写入，也不召回。</td></tr>
+                  </tbody></table>
+                </div>
+                <p>下表把「做没做出来」和「效果验没验过」分开写。「源码」指项目仓库的实现、接口文档和规则测试，测试没有为本页重跑。</p>
+                <div class="table-scroll" role="region" aria-label="ORAE 卖点的实现与证据状态" tabindex="0">
+                  <table><thead><tr><th scope="col">卖点</th><th scope="col">实现状态与现有证据</th><th scope="col">效果待验证</th></tr></thead><tbody>
+                    <tr><th scope="row">1 · 牌义与问题关联</th><td>已上线。<span class="matrix-state verified">1 条线上同题摘录</span></td><td>读者是否认为更有帮助，待五组盲评。</td></tr>
+                    <tr><th scope="row">2 · 可不写问题与牌阵推荐</th><td>已上线。390px Chromium 已走通到流式解读。规则降级有接口测试（源码）。</td><td>「缺少具体问题」评测任务待执行。推荐失败的线上占比待采集。</td></tr>
+                    <tr><th scope="row">3 · 失败可恢复</th><td><span class="matrix-state verified">上游 502 回归用例</span>　<span class="matrix-state verified">中断与空输出两项本地回归</span></td><td>线上失败率与耗时的数值未收录。</td></tr>
+                    <tr><th scope="row">4 · 关系账回看</th><td>关系账与回看有实现。四个页面见设计稿。</td><td><span class="matrix-state pending">关系使用率待实测</span></td></tr>
+                    <tr><th scope="row">5 · 记忆需确认</th><td>候选提取、证据校验、来源门禁和确认步骤已实现，有规则测试（源码）。</td><td><span class="matrix-state pending">推断越权、未确认候选反例待执行</span></td></tr>
+                    <tr><th scope="row">6 · 关系隔离</th><td>按关系取数已实现，有「两段关系互不串线」的规则测试（源码）。</td><td><span class="matrix-state pending">生成结果里的跨对象误召回反例待执行</span></td></tr>
+                    <tr><th scope="row">7 · 可暂停可删除</th><td>开始、暂停、继续记事与删除已实现，有规则测试（源码）。</td><td><span class="matrix-state pending">开关授权前后的解读对比待执行</span></td></tr>
+                  </tbody></table>
+                </div>
+              </section>
+              <section class="case-validation" id="ai-pm-goals-scope" aria-label="约束边界">
+                <p><strong>约束边界</strong></p>
+                <dl class="success-metrics">
+                  <div><dt>范围内</dt><dd>单次解读与追问、相处记事、当前关系召回、失败恢复、运营后台。</dd></div>
+                  <div><dt>范围外</dt><dd>牌义课程与练习、跨关系联合召回、全量历史进模型、确定性结论。</dd></div>
+                  <div><dt>质量门槛</dt><dd>跨关系串线、过度确定的回答、错误写入。三项单独记录，不并入贴合度。</dd></div>
+                  <div><dt>上下文约束</dt><dd>事件档案与模型窗口分离。近期窗口最多 20 件，其余只在档案里回看。事实类记录满了拒绝新写入，由用户决定删哪条，系统不替用户删（源码）。</dd></div>
+                </dl>
+              </section>
+              <p class="evidence-source">卖点 5 到 7 的规则已在服务端实现并有规则测试，生成效果的评测还没有通过记录。留存、盲评贴合度、时延和单次成本均无收录的实测值。失败、兜底和额度的完整规则见<a href="#ai-pm-edge">边界情况与兜底</a>。</p>
+            </section>
+</details>
+            <details class="case-fold"><summary>05 · 方案设计</summary>
+<section class="chapter case-page" id="ai-pm-solution" aria-labelledby="ai-pm-solution-title">
+              <h4 id="ai-pm-solution-title">05 · 方案设计</h4>
+              <p>方案有两条使用路径。一条完成当次问牌，另一条让用户围绕同一段关系记事、回看和继续提问。</p>
+              <div class="orae-solutions">
+                <section class="orae-module">
+                  <div class="orae-module-copy">
+                    <h5>问牌 · 从问题到牌位</h5>
+                    <p>用户可以输入问题，也可以跳过。系统推荐牌阵，用户从扇面选牌，牌落到对应牌位后才揭晓。「继续」在全部牌落位后出现。</p>
+                    <ul><li>有问题时，牌位需要关联这个问题的具体角度。</li><li>牌阵推荐失败时，用户仍可用规则推荐继续抽牌。</li></ul>
+                    <a class="text-link" href="orae.html#pde-demo">在站内试一次选牌</a>
+                  </div>
+                  <figure class="orae-phone-figure"><a href="assets/pick.jpg" data-image-preview><img loading="lazy" src="assets/pick.jpg" width="390" height="844" alt="ORAE 扇面手牌与等待落位的牌位"></a><figcaption>扇面选牌与牌位</figcaption></figure>
+                </section>
+                <section class="orae-module">
+                  <div class="orae-module-copy">
+                    <h5>解读 · 牌义与生成内容分层</h5>
+                    <p>固定牌义可直接回看。AI 结合问题、牌位和正逆位，按牌位逐步输出，再给出总结。解读失败时保留牌面，允许重试。</p>
+                    <dl class="orae-rules"><div><dt>生成输入</dt><dd>问题、牌位、牌名、正逆位和对应牌义。</dd></div><div><dt>参数取舍</dt><dd>牌阵推荐优先稳定，默认 temperature 为 0.4，可配置。</dd></div><div><dt>质量检查</dt><dd>同题对照时核对牌义和问题是否对应，并记录是否把猜测说成结论。</dd></div></dl>
+                  </div>
+                  <figure class="orae-phone-figure"><a href="assets/result.jpg" data-image-preview><img loading="lazy" src="assets/result.jpg" width="390" height="844" alt="结果页将已抽牌面和流式解读放在一起"></a><figcaption>已揭晓牌面与流式解读</figcaption></figure>
+                </section>
+                <section class="orae-module orae-relationship">
+                  <div class="orae-module-copy">
+                    <h5 id="orae-relationship-title" data-directory-keywords="关系首页 关系总览 相处记事 问过的牌">关系管理 · 让问牌可以回看</h5>
+                    <p>先选一段关系，再查看它的最近经历、问过的牌与后续记事。这样新问题能接上已确认的背景，用户也可以单独记下真实经历。</p>
+                  </div>
+                  <div class="relation-switch" data-demo>
+                    <div class="demo-controls" role="group" aria-label="关系管理页面"><button type="button" data-demo-step aria-pressed="true" aria-controls="orae-relation-tab-list">关系首页</button><button type="button" data-demo-step aria-pressed="false" aria-controls="orae-relation-tab-overview">关系总览</button><button type="button" data-demo-step aria-pressed="false" aria-controls="orae-relation-tab-events">相处记事</button><button type="button" data-demo-step aria-pressed="false" aria-controls="orae-relation-tab-history">问过的牌</button></div>
+                    <p class="sr-only" role="status" data-demo-status></p>
+                    <section id="orae-relation-tab-list" class="orae-relation-panel" data-relation-guide aria-labelledby="orae-relation-title-list">
+                      <figure class="orae-relation-overview">
+                        <div class="relation-screen-art"><img loading="lazy" src="assets/orae-relation-list.webp" width="291" height="1062" alt="关系首页完整设计稿"><div data-relation-markers role="group" aria-label="总览图上的设计点"></div></div>
+                        <figcaption><span data-relation-hint hidden>点击区域或编号查看细节</span><a href="assets/orae-relation-list.webp" data-image-preview>放大关系首页全图</a></figcaption>
+                      </figure>
+                      <div class="orae-relation-content">
+                        <h6 id="orae-relation-title-list">关系首页</h6>
+                        <p>找到要记录的关系，再从最近动态接着回看。</p>
+                        <div class="orae-relation-details">
+                          <figure id="relation-detail-list-1" data-relation-detail="4.4 10.9"><a href="assets/orae-relation-list-detail-1.webp" data-image-preview><img loading="lazy" src="assets/orae-relation-list-detail-1.webp" width="278" height="116" alt="关系首页设计稿 · 关系分类"></a><figcaption><strong>关系分类</strong><p>先用亲密关系、朋友、家人等分类缩小范围，再浏览对应记录。</p></figcaption></figure>
+                          <figure id="relation-detail-list-2" data-relation-detail="15.3 19.8"><a href="assets/orae-relation-list-detail-2.webp" data-image-preview><img loading="lazy" src="assets/orae-relation-list-detail-2.webp" width="278" height="210" alt="关系首页设计稿 · 关系摘要"></a><figcaption><strong>关系摘要</strong><p>把上次的问题和最新记事放进同一张卡片，进入详情前就能想起聊到了哪里。</p></figcaption></figure>
+                          <figure id="relation-detail-list-3" data-relation-detail="73.4 12.6"><a href="assets/orae-relation-list-detail-3.webp" data-image-preview><img loading="lazy" src="assets/orae-relation-list-detail-3.webp" width="278" height="134" alt="关系首页设计稿 · 新建入口"></a><figcaption><strong>新建入口</strong><p>新建入口放在列表末尾，先让已有关系占据主要浏览空间。</p></figcaption></figure>
+                        </div>
+                      </div>
+                    </section>
+                    <section id="orae-relation-tab-overview" class="orae-relation-panel" data-relation-guide aria-labelledby="orae-relation-title-overview" hidden>
+                      <figure class="orae-relation-overview">
+                        <div class="relation-screen-art"><img loading="lazy" src="assets/orae-relation-overview.webp" width="291" height="1062" alt="关系总览完整设计稿"><div data-relation-markers role="group" aria-label="总览图上的设计点"></div></div>
+                        <figcaption><span data-relation-hint hidden>点击区域或编号查看细节</span><a href="assets/orae-relation-overview.webp" data-image-preview>放大关系总览全图</a></figcaption>
+                      </figure>
+                      <div class="orae-relation-content">
+                        <h6 id="orae-relation-title-overview">关系总览</h6>
+                        <p>在一个页面接续上次提问，并了解最近相处。</p>
+                        <div class="orae-relation-details">
+                          <figure id="relation-detail-overview-1" data-relation-detail="16.9 24.7"><a href="assets/orae-relation-overview-detail-1.webp" data-image-preview><img loading="lazy" src="assets/orae-relation-overview-detail-1.webp" width="279" height="262" alt="关系总览设计稿 · 上次问的事"></a><figcaption><strong>上次问的事</strong><p>把原问题、牌面和后续记录放在同一卡片，回看时保留当时的语境。</p></figcaption></figure>
+                          <figure id="relation-detail-overview-2" data-relation-detail="53.9 24.2"><a href="assets/orae-relation-overview-detail-2.webp" data-image-preview><img loading="lazy" src="assets/orae-relation-overview-detail-2.webp" width="279" height="257" alt="关系总览设计稿 · 相处观察"></a><figcaption><strong>相处观察</strong><p>用主动联系、约定和分歧组织记事，便于从不同角度回看同一段关系。</p></figcaption></figure>
+                          <figure id="relation-detail-overview-3" data-relation-detail="78 15.3"><a href="assets/orae-relation-overview-detail-3.webp" data-image-preview><img loading="lazy" src="assets/orae-relation-overview-detail-3.webp" width="279" height="162" alt="关系总览设计稿 · 线索提示"></a><figcaption><strong>线索提示</strong><p>提示哪些线索还没有足够记录，再用反思问题引导用户补充自己的观察。</p></figcaption></figure>
+                        </div>
+                      </div>
+                    </section>
+                    <section id="orae-relation-tab-events" class="orae-relation-panel" data-relation-guide aria-labelledby="orae-relation-title-events" hidden>
+                      <figure class="orae-relation-overview">
+                        <div class="relation-screen-art"><img loading="lazy" src="assets/orae-relation-events.webp" width="291" height="1062" alt="相处记事完整设计稿"><div data-relation-markers role="group" aria-label="总览图上的设计点"></div></div>
+                        <figcaption><span data-relation-hint hidden>点击区域或编号查看细节</span><a href="assets/orae-relation-events.webp" data-image-preview>放大相处记事全图</a></figcaption>
+                      </figure>
+                      <div class="orae-relation-content">
+                        <h6 id="orae-relation-title-events">相处记事</h6>
+                        <p>把真实经历记入时间线，按主题回看。</p>
+                        <div class="orae-relation-details">
+                          <figure id="relation-detail-events-1" data-relation-detail="11.1 9.4"><a href="assets/orae-relation-events-detail-1.webp" data-image-preview><img loading="lazy" src="assets/orae-relation-events-detail-1.webp" width="282" height="100" alt="相处记事设计稿 · 添加与筛选"></a><figcaption><strong>添加与筛选</strong><p>页面顶部同时提供记事入口和主题筛选，分别服务快速记录与回看。</p></figcaption></figure>
+                          <figure id="relation-detail-events-2" data-relation-detail="21 18.3"><a href="assets/orae-relation-events-detail-2.webp" data-image-preview><img loading="lazy" src="assets/orae-relation-events-detail-2.webp" width="282" height="194" alt="相处记事设计稿 · 关联问牌"></a><figcaption><strong>关联问牌</strong><p>在对应事件下展示相关问牌，让用户核对解读和后来真实发生的事。</p></figcaption></figure>
+                          <figure id="relation-detail-events-3" data-relation-detail="47.9 29.7"><a href="assets/orae-relation-events-detail-3.webp" data-image-preview><img loading="lazy" src="assets/orae-relation-events-detail-3.webp" width="282" height="315" alt="相处记事设计稿 · 跨月回顾"></a><figcaption><strong>跨月回顾</strong><p>用月份分组，页面往下滚就能回看更早的相处记录。</p></figcaption></figure>
+                        </div>
+                      </div>
+                    </section>
+                    <section id="orae-relation-tab-history" class="orae-relation-panel" data-relation-guide aria-labelledby="orae-relation-title-history" hidden>
+                      <figure class="orae-relation-overview">
+                        <div class="relation-screen-art"><img loading="lazy" src="assets/orae-relation-history.webp" width="291" height="1062" alt="问过的牌完整设计稿"><div data-relation-markers role="group" aria-label="总览图上的设计点"></div></div>
+                        <figcaption><span data-relation-hint hidden>点击区域或编号查看细节</span><a href="assets/orae-relation-history.webp" data-image-preview>放大问过的牌全图</a></figcaption>
+                      </figure>
+                      <div class="orae-relation-content">
+                        <h6 id="orae-relation-title-history">问过的牌</h6>
+                        <p>沿时间回看原问题、当时的牌面和后续经历。</p>
+                        <div class="orae-relation-details">
+                          <figure id="relation-detail-history-1" data-relation-detail="7 9.2"><a href="assets/orae-relation-history-detail-1.webp" data-image-preview><img loading="lazy" src="assets/orae-relation-history-detail-1.webp" width="278" height="98" alt="问过的牌设计稿 · 继续问牌"></a><figcaption><strong>继续问牌</strong><p>把问牌入口留在当前关系内，新一轮提问沿用已选关系。</p></figcaption></figure>
+                          <figure id="relation-detail-history-2" data-relation-detail="16.7 27.1"><a href="assets/orae-relation-history-detail-2.webp" data-image-preview><img loading="lazy" src="assets/orae-relation-history-detail-2.webp" width="278" height="288" alt="问过的牌设计稿 · 牌阵与后续"></a><figcaption><strong>牌阵与后续</strong><p>历史卡片同时保留原问题、牌阵和后续经历，便于回看这次提问的前因后果。</p></figcaption></figure>
+                          <figure id="relation-detail-history-3" data-relation-detail="44.4 26.2"><a href="assets/orae-relation-history-detail-3.webp" data-image-preview><img loading="lazy" src="assets/orae-relation-history-detail-3.webp" width="278" height="278" alt="问过的牌设计稿 · 补记后来"></a><figcaption><strong>补记后来</strong><p>缺少后续时提供补记入口，让用户在回看这次问牌时补上发生过的事。</p></figcaption></figure>
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                  <p class="evidence-source">人名与记录量为设计示例。细节图截自对应设计稿，点击任意画面可在站内放大。</p>
+                </section>
+                <section class="orae-module orae-relationship">
+                  <div class="orae-module-copy">
+                    <h5>记忆治理 · 谁能进入下一次上下文</h5>
+                    <p>模型从用户原话提取候选，程序校验证据和来源，用户确认后才可召回。用户可暂停这段关系的写入和召回，或回看并删除记录。</p>
+                  </div>
+                  <dl class="success-metrics">
+                    <div><dt>证据校验</dt><dd>候选需要带用户原话中的证据片段。待确认条目不参与召回。</dd></div>
+                    <div><dt>来源门禁</dt><dd>服务端写入来源，模型推断只进入可修正的假设层。</dd></div>
+                    <div><dt>关系隔离</dt><dd>按当前关系取数，近期事件最多 20 件。其余事件仍在档案里可回看。</dd></div>
+                    <div><dt>范围取舍</dt><dd>用限定窗口替代全量历史，上下文更可控。更早的细节需在记录中回看。</dd></div>
+                  </dl>
+                </section>
+              </div>
+            </section>
+</details>
+<details class="case-fold"><summary>06 · 用户使用路径</summary>
+<section class="chapter case-page" id="ai-pm-journey" aria-labelledby="ai-pm-journey-title">
+              <h4 id="ai-pm-journey-title" data-directory-keywords="用户使用路径 用户旅程 操作步骤 主路径 分支路径 打开界面后先做什么">06 · 用户使用路径</h4>
+              <p>用户有两条路径。主路径完成一次问牌，从打开产品走到读完解读并接着问。关系路径从一段关系进入，记事、回看，再为这段关系问牌。下面按「先做什么、后做什么」逐步写。</p>
+              <p><strong>口径</strong> · 步骤和引号里的界面文字取自项目仓库里每一页的「怎么用」说明、发版前的 Android 走查清单和客户端源码，下文简称「源码」。带「走查」「关键帧」「回归」的是本页已有的验证记录。我没有为这一章把线上版本重新逐步走一遍，所以「源码」不等于「已在线上逐项验证」。关系页面的截图仍是设计稿。</p>
+              <ol class="case-flow">
+                <li><strong>开场与首页</strong><span>牌墙开场后进入首页</span></li>
+                <li><strong>写下问题</strong><span>也可以不带问题</span></li>
+                <li><strong>选牌阵</strong><span>系统推荐，可以自己换</span></li>
+                <li><strong>洗牌与切牌</strong><span>各至少一次</span></li>
+                <li><strong>扇面抽牌</strong><span>滑动、点按或上甩</span></li>
+                <li><strong>落位揭晓</strong><span>全部落位才出现「继续」</span></li>
+                <li><strong>读解读</strong><span>牌带、牌义、逐字写出的解读</span></li>
+                <li><strong>接着问或结束</strong><span>追问、分享、存进记录</span></li>
+              </ol>
+              <section class="case-validation" id="ai-pm-journey-main" aria-labelledby="ai-pm-journey-main-title">
+                <h5 id="ai-pm-journey-main-title">主路径 · 一次问牌的十步</h5>
+                <div class="table-scroll" role="region" aria-label="ORAE 问牌主路径逐步说明" tabindex="0">
+                  <table><thead><tr><th scope="col">步骤</th><th scope="col">用户做什么</th><th scope="col">界面反馈</th><th scope="col">下一步入口与依据</th></tr></thead><tbody>
+                    <tr><th scope="row">1 · 打开产品</th><td>进入 <a href="https://tarot.anois.site/" target="_blank" rel="noopener">线上地址</a>，或打开 App。不需要先注册，系统自动给一个游客身份。</td><td>先放一段牌墙开场。安装后第一次是完整版，之后是短版。随后进入首页。首页有问题输入框、一排示例问题、中间一张牌、右上角今天还能解读几次。底部五个页签是占卜、关系、记录、牌库、我的。</td><td>主按钮「开始占卜」。次级入口「不带问题，看看整体运势」。依据是源码。1440px 桌面下首页保持单列居中，有走查。</td></tr>
+                    <tr><th scope="row">2 · 写问题，或不带问题</th><td>写下想问的事，最多 300 字。也可以点一个示例问题填进输入框。不想写就走次级入口。</td><td>登录后多两个可选项。输入「@」把人物或事件档案带进这次解读。点「这次关于哪段关系？」把这次问牌记到一段关系名下。</td><td>点「开始占卜」。依据是源码。有问题时后面的牌位会关联这个问题的具体角度，这是方案规则。</td></tr>
+                    <tr><th scope="row">3 · 选牌阵</th><td>等系统读完问题并推荐牌阵。可以直接用，也可以左右滑动或按主题换一个。可勾「只用大阿卡纳」。</td><td>等待时显示「正在理解你的问题，为它挑一个牌阵…」。「问题分析」一句句写出来。牌阵加载前「继续」是禁用样式，加载后变亮。这一步不用解读次数。</td><td>点「继续」去洗牌。左上角 × 退出这次占卜，问题一起清空。按钮状态见 <a href="#orae-android-regression">Android 回归记录</a>，其余依据是源码。</td></tr>
+                    <tr><th scope="row">4 · 洗牌</th><td>点一下牌堆洗一次。想洗几次都行，至少一次。</td><td>每洗一次换一种手法，牌堆下面有一行字说明这一种怎么玩。洗过一次才出现「下一步」。</td><td>点「下一步」去切牌。洗牌入口已在 Android 模拟器复验，手法细节依据源码。</td></tr>
+                    <tr><th scope="row">5 · 切牌</th><td>点牌堆随机切一次，或横向滑动自己选切开的位置。至少一次。</td><td>滑动时上面的牌一张张被挑起。只滑一点就松手算取消。切过一次才出现「下一步」。</td><td>点「下一步」去抽牌。依据是源码。</td></tr>
+                    <tr><th scope="row">6 · 扇面抽牌</th><td>左右滑动扇开的牌，正中那张会抬起。把它向上一甩，或者点它，就选中。</td><td>上方写着这是第几张、对应哪个牌位、从什么角度读。选中的牌飞到下一个空牌位，落位后才揭晓。正逆位在抽出那一刻决定，抽出的牌不能放回。飞行中再点别的牌不响应，两次点击之间保留 350 毫秒间隔。</td><td>回到扇面抽下一张，直到牌位填满。线上关键帧「<a href="assets/pick.jpg" data-image-preview>扇面选牌</a>」。</td></tr>
+                    <tr><th scope="row">7 · 全部落位</th><td>确认牌面。想先看哪张可以点开。</td><td>提示「全部牌已选出」。全部落位后才显示「继续」。</td><td>点「继续」看解读。线上关键帧「<a href="assets/selected.jpg" data-image-preview>翻面落位</a>」。</td></tr>
+                    <tr><th scope="row">8 · 读解读</th><td>先看上方的牌带，再读解读。想对照牌义就点牌带上的牌，或点解读里淡紫色的牌名。</td><td>进入结果页后自动开始解读，用一次次数。先显示「正在解读你的牌…」和「取消」，随后文字一字一字写出，按牌位展开再给总结。牌详情里有牌义、象征和故事，从原位放大，关闭时回到原位。</td><td>等解读写完。线上关键帧「<a href="assets/result.jpg" data-image-preview>读牌与解读</a>」。390px Chromium 走通至此。</td></tr>
+                    <tr><th scope="row">9 · 接着问</th><td>在底部输入栏继续追问，或点一个现成的问题气泡。气泡里有针对某一张牌的问法。</td><td>解读写完后才出现输入栏「想继续问什么？」和「接着问」气泡。追问等待时显示「正在思考…」。每次追问用一次次数。追问失败不改动上一条回答。</td><td>继续追问，或结束。依据是源码与提交记录，线上未单独走查。</td></tr>
+                    <tr><th scope="row">10 · 结束与回看</th><td>右上角生成一张海报分享。左上角 × 结束这次占卜。</td><td>这次占卜保存在「记录」里。以后从「记录」打开，牌、解读和追问都还在，可以接着问。</td><td>回到首页。依据是源码。</td></tr>
+                  </tbody></table>
+                </div>
+                <p>站内有一个简化的选牌试玩，用本地牌面和示例文本，可以<a href="orae.html#pde-demo">在这里试一次</a>。它是演示，不等于线上完整流程。</p>
+              </section>
+              <section class="case-validation" id="ai-pm-journey-relation" aria-labelledby="ai-pm-journey-relation-title">
+                <h5 id="ai-pm-journey-relation-title">关系路径 · 记事、回看、为这段关系问牌</h5>
+                <p>关系账只对登录账号开放。游客要先登录，登录时这台设备上的游客记录会并入账号。</p>
+                <div class="table-scroll" role="region" aria-label="ORAE 关系路径逐步说明" tabindex="0">
+                  <table><thead><tr><th scope="col">步骤</th><th scope="col">用户做什么</th><th scope="col">界面反馈</th><th scope="col">下一步入口</th></tr></thead><tbody>
+                    <tr><th scope="row">1 · 关系页签</th><td>按关系类别筛选，或按称呼搜索，找到一段关系。</td><td>每张卡片是一段关系，写着称呼、最近一次问的事、最近记下的一件事。最近有动静的排在前面。</td><td>点进这段关系。第一次使用点「＋ 记下一段关系」。</td></tr>
+                    <tr><th scope="row">2 · 新建关系</th><td>起一个称呼。类别、现在到哪一步、想做什么都可以以后再补。</td><td>称呼是唯一必填项，代号就行，不需要真名。</td><td>保存后进入这段关系。</td></tr>
+                    <tr><th scope="row">3 · 开始记事</th><td>单独确认一次「开始记事」。</td><td>开始之前不能记下事情，问牌也不会接着上一次说。这一步就是记忆的授权开关。</td><td>进入关系总览。</td></tr>
+                    <tr><th scope="row">4 · 关系总览</th><td>接上次的提问，了解最近相处。</td><td>「上次问的事」把原问题、牌面和后续记录放在同一张卡。相处观察只引用用户写下的话并计数，不打分。没有记录的类别写着「还没有这方面的记录」。</td><td>底部「记一件事」，或「为这段关系问牌」。</td></tr>
+                    <tr><th scope="row">5 · 记事</th><td>把看到、听到或亲身经历的事记进时间线。日期、是谁做的、属于哪类事都可以不填。</td><td>按发生日期排成一条线，可按类别筛选。可以关联一次问牌。保存失败时写好的内容会留着。</td><td>回到总览，或去看问过的牌。</td></tr>
+                    <tr><th scope="row">6 · 问过的牌</th><td>沿时间回看每一次问牌和之后发生的事。</td><td>每次问牌下写着「后来，你记下了 N 件事」。点「记下来」补上后来怎样。「暂时没变化」「还不清楚」也是回答，不算一件事。</td><td>点「接着问」打开那次解读，或点「＋ 为这段关系问牌」。</td></tr>
+                    <tr><th scope="row">7 · 为这段关系问牌</th><td>带着这段关系回到首页提问。</td><td>这次问牌记在这段关系名下。之后走主路径第 2 到 8 步，牌面解读本身不读关系账。</td><td>读完解读。</td></tr>
+                    <tr><th scope="row">8 · 给你的判断</th><td>读完牌后再看一层建议。</td><td>只有绑定了关系的问牌才有，另用一次次数。已确认的记录在这一层被用上。它只认已经发生的事，把知道的、推测的、还不知道的分开说，再给出今天能做的一步。</td><td>看完后进入记忆确认。</td></tr>
+                    <tr><th scope="row">9 · 确认记忆</th><td>勾选要记下的要点，可以改写正文。</td><td>候选来自用户这次亲手打的字。只记勾选的，标「只是猜测」的默认不勾。确认后才会被后续解读召回。</td><td>回到解读，或回到关系总览。</td></tr>
+                    <tr><th scope="row">10 · 暂停与删除</th><td>在关系右上角「…」里暂停记事、编辑或删除这段关系。单条记录可以单独删。</td><td>暂停期间不能新增，问牌也不再接着上一次说。已有的记录照样看得到、删得掉。</td><td>继续记事，或保持暂停。</td></tr>
+                  </tbody></table>
+                </div>
+                <p>第 1、4、5、6 步对应<a href="#ai-pm-solution">方案设计</a>里的四张设计稿，人名与记录量为设计示例。各步的界面文字依据源码。关系路径在线上的走查记录和使用率待补。</p>
+              </section>
+              <section class="case-validation" id="ai-pm-journey-branch" aria-label="分支路径">
+                <p><strong>分支路径 · 首次、回访与异常返回</strong></p>
+                <div class="table-scroll" role="region" aria-label="ORAE 分支路径" tabindex="0">
+                  <table><thead><tr><th scope="col">分支</th><th scope="col">进入条件</th><th scope="col">和主路径的差别</th><th scope="col">状态</th></tr></thead><tbody>
+                    <tr><th scope="row">首次 · 游客</th><td>第一次打开，没有账号。</td><td>不出现登录墙，直接问牌。每天的解读次数比账号少。关系和档案入口要求先登录。</td><td>已实现 · 源码。</td></tr>
+                    <tr><th scope="row">首次 · 不带问题</th><td>第 2 步走次级入口。</td><td>照常推荐牌阵和抽牌。选牌阵页的问题一栏显示「不带具体问题，看看整体运势」。解读不编造背景。</td><td>入口已实现。「不编造」评测待执行。</td></tr>
+                    <tr><th scope="row">首次 · 还没有关系</th><td>第一次进入关系页签。</td><td>从「＋ 记下一段关系」开始。空列表的引导文案未收录。</td><td>入口依据源码。空状态待走查。</td></tr>
+                    <tr><th scope="row">回访 · 从记录接着问</th><td>已有一次占卜。</td><td>在「记录」里打开那一次，直接从第 9 步继续。那一次如果还没有解读，点「开始解读」。</td><td>已实现 · 源码。</td></tr>
+                    <tr><th scope="row">回访 · 看看后来</th><td>已有一段关系和问牌记录。</td><td>从关系卡片底部的「看看后来」或「记下来」进入，跳过重新交代背景。</td><td>入口依据源码与设计稿。使用率待实测。</td></tr>
+                    <tr><th scope="row">回访 · 游客转账号</th><td>游客在任意时刻登录或注册。</td><td>这台设备上的占卜记录、当日已用次数和兑换来的次数并入账号。</td><td>已实现 · 源码。</td></tr>
+                    <tr><th scope="row">异常 · 牌阵推荐失败</th><td>第 3 步模型推荐出错或超时。</td><td>改用规则推荐，用户继续抽牌。连不上服务时页面写「当前无法连接服务，已按问题主题推荐牌阵。」</td><td>已实现 · 源码。线上占比待采集。</td></tr>
+                    <tr><th scope="row">异常 · 解读失败</th><td>第 8 步上游异常、中途中断或空输出。</td><td>留在结果页。牌面保留，显示失败原因和「重新解读」。</td><td><span class="matrix-state verified">回归通过</span>　细则见<a href="#ai-pm-edge">边界情况</a>。</td></tr>
+                    <tr><th scope="row">异常 · 次数用完</th><td>当日次数用完后进入第 8 步或追问。</td><td>次数用完也可以先抽牌。结果页不再给「重新解读」，改给出口。游客是「登录后继续解读」，账号是「获取更多次数」。后台记一次「撞墙」。</td><td>已实现 · 源码。线上未单独走查。</td></tr>
+                    <tr><th scope="row">异常 · 中途离开</th><td>抽牌或解读途中退出、刷新。</td><td>按<a href="#ai-pm-edge">边界情况</a>里的离开规则处理。</td><td>部分已实现，网页刷新待验证。</td></tr>
+                  </tbody></table>
+                </div>
+              </section>
+              <p class="evidence-source">这一章没有待确认的步骤顺序，但有三处缺线上记录。追问与「给你的判断」、关系路径全程、次数用完后的出口。它们的依据目前只有源码。完整版的键盘抽牌路径待验证。</p>
+            </section>
+</details>
+<details class="case-fold"><summary>07 · 后端实现路径</summary>
+<section class="chapter case-page" id="ai-pm-backend" aria-labelledby="ai-pm-backend-title">
+              <h4 id="ai-pm-backend-title" data-directory-keywords="后端实现路径 请求链路 接口 SSE 状态机 数据对象 配额 记忆门禁 日志">07 · 后端实现路径</h4>
+              <p>这一章写一次解读请求从客户端发出到结果落库的链路，再写数据对象、记忆的来源门禁、状态和后台汇总。</p>
+              <p><strong>口径</strong> · 实现以 ORAE 项目仓库为准，本页只摘录接口与规则。「源码」指仓库里的服务端代码、接口文档和规则测试，仓库最近一次提交在 2026-11-06。测试没有为本页重跑，线上部署版本与仓库是否逐项一致也没有单独核对。「已回归」「已复验」沿用本页其他章节的验证记录。「拟」是这里补的设计，尚未实现。</p>
+              <section class="case-validation" id="ai-pm-backend-arch" aria-label="系统组成">
+                <p><strong>系统组成</strong></p>
+                <dl class="success-metrics">
+                  <div><dt>客户端</dt><dd>一套 Expo 代码产出 Web、Android 和 iOS 三端。负责洗牌、切牌、抽牌的交互和一次占卜的本地状态。</dd></div>
+                  <div><dt>服务端</dt><dd>Node 上的 Hono 服务，PostgreSQL 16，用 Drizzle 访问数据库。负责身份、配额、模型调用、落库和后台接口。</dd></div>
+                  <div><dt>共享核心包</dt><dd>牌库、随机与洗牌、牌阵、提示词拼装、请求与响应的校验规则、流式事件解析。客户端和服务端引用同一份定义。</dd></div>
+                  <div><dt>模型与后台</dt><dd>模型走 OpenAI 兼容接口，每次请求按当前配置取模型，后台改完下一个请求生效。运营后台是同一进程里的第二个应用，身份体系与用户侧完全分开。</dd></div>
+                </dl>
+              </section>
+              <section class="case-validation" id="ai-pm-backend-chain" aria-labelledby="ai-pm-backend-chain-title">
+                <h5 id="ai-pm-backend-chain-title">一次解读请求的链路</h5>
+                <div class="table-scroll" role="region" aria-label="ORAE 解读请求链路" tabindex="0">
+                  <table><thead><tr><th scope="col">步骤</th><th scope="col">接口与触发点</th><th scope="col">服务端做什么</th><th scope="col">返回与前端状态</th></tr></thead><tbody>
+                    <tr><th scope="row">1 · 识别身份</th><td><code>POST /v1/auth/anonymous</code>。客户端首次启动生成设备标识并持久化，用它换令牌。</td><td>同一设备重复调用返回同一个游客。签发短期访问令牌和可轮换的刷新令牌。签发令牌时记一次「打开」，后台的活跃由此汇总。</td><td>无界面变化。之后除认证接口外的请求都带 Bearer 令牌。已实现 · 源码。</td></tr>
+                    <tr><th scope="row">2 · 牌阵推荐</th><td><code>POST /v1/readings/analyze</code>。用户点「开始占卜」，问题可为空。</td><td>以 JSON 模式调用模型，超时 20 秒。默认 temperature 为 0.4，可配置。任何上游失败都仍然返回成功，内容退化为按关键词的规则推荐。不计每日配额，计入每分钟限速。</td><td>返回问题分析、推荐牌阵、每个牌位的解读角度、是否建议只用大阿卡纳。「继续」从禁用变为可用。已实现 · 源码，降级有接口测试。</td></tr>
+                    <tr><th scope="row">3 · 抽牌</th><td>无接口。在客户端完成。</td><td>洗牌和正逆位都走密码学随机源，正逆位在点选瞬间独立决定。记录的 id 由客户端生成。</td><td>牌位逐个填满，全部落位后显示「继续」。已实现 · 源码。</td></tr>
+                    <tr><th scope="row">4 · 同步牌面</th><td><code>PUT /v1/readings/:id</code>。进入结果页、请求解读之前。</td><td>保存问题、牌阵快照、抽到的牌和正逆位。按更新时间取较新的一份。库里的回合比请求里多时保留库里的，回合不会被旧客户端覆盖掉。</td><td>无界面变化。从这一刻起牌面在服务端有一份。已实现 · 源码，有接口测试。</td></tr>
+                    <tr><th scope="row">5 · 推流前判定</th><td><code>POST /v1/readings/:id/interpret</code>。结果页自动发起，追问也走这个接口。</td><td>顺序是鉴权、读取记录、配额、限速。记录不存在或不属于本人返回 404。当日次数和礼品额度都用完返回 429 <code>quota_exceeded</code>，并记一次「撞墙」事件。请求过密返回 429 <code>rate_limited</code>，带 Retry-After。</td><td>这三种拒绝都是普通 JSON，发生在切换成事件流之前，不调用模型。客户端先看响应类型再决定是否按流解析。已实现 · 源码，配额拒绝有接口测试。</td></tr>
+                    <tr><th scope="row">6 · 拼装输入</th><td>判定通过后。</td><td>单次问牌的输入是问题、牌阵、每张牌的牌位、牌名、正逆位和对应牌义，加上第 2 步得到的牌位解读角度。追问时带上这条记录已有的全部回合。用户 @ 的档案作为背景块插在问题和牌面之间，字段先做清洗。关系账的记录不进这一步的提示词，它只进第 10 步「给你的判断」。</td><td>无界面变化。输入项已实现 · 源码。Prompt 原文不在本页展开。</td></tr>
+                    <tr><th scope="row">7 · 流式生成</th><td>服务端向模型发起流式请求。</td><td>以 SSE 下发 <code>delta</code> 事件。上游首字节和分块之间的空闲各有超时，默认 60 秒。用户取消时服务端同时取消对模型的调用。每个响应带 <code>X-Request-Id</code>。</td><td>结果页逐字显示。固定牌义不依赖这一步。流式解读已上线，协议细节依据源码。</td></tr>
+                    <tr><th scope="row">8 · 成功收尾</th><td>模型输出结束且内容非空。</td><td>先把这一回合写入记录，再扣一次额度。当日免费次数没用完就记在当日计数上，用完了才从礼品额度里扣。然后写一条成功的调用日志，最后下发 <code>done</code> 事件。</td><td>客户端把回合落到本地记录，刷新右上角次数，再请求「接着问」气泡。气泡不计每日配额，失败时用本地兜底列表。已实现 · 源码，有接口测试。</td></tr>
+                    <tr><th scope="row">9 · 失败收尾</th><td>上游报错、超时、输出中途出错或空输出。</td><td>不写回合，不扣额度。调用日志记失败和错误类别。以 <code>error</code> 事件下发面向用户的中文提示。内容已生成但写库失败时下发另一类错误，同样不扣。</td><td>结果页撤下已出现的片段，显示提示和「重新解读」。牌面保留。<span class="matrix-state verified">上游 502 回归</span>　<span class="matrix-state verified">中断与空输出本地回归</span></td></tr>
+                    <tr><th scope="row">10 · 关系内的后续</th><td><code>POST /v1/readings/:id/counsel</code>，<code>POST /v1/readings/:id/memories/extract</code>，<code>POST /v1/relations/:id/memories/confirm</code>。</td><td>「给你的判断」是独立接口和独立的流，一次占卜只出一次，产出内容后才扣额。它的输入是用户原话、当前关系下已确认的记录和牌位牌名，近期事件最多 20 件，不含解读正文和牌义。候选只从用户亲手打的字里提取，以待确认状态入库。确认请求里只有条目 id 和可选的改写正文。</td><td>先出判断，再弹出要点勾选。用户确认后条目才参与召回。已实现 · 源码，有规则测试。生成效果评测待执行。</td></tr>
+                    <tr><th scope="row">11 · 后台汇总</th><td>进程内定时任务，或打开后台概览。</td><td>按北京时间把打开记录、业务事件和模型调用日志汇总成「一天一个指标」的表。每十分钟重算当天，打开概览时当天数据过旧也会补算。</td><td>后台概览读这张汇总表。<span class="matrix-state verified">后台已实现</span>　其余模块的取数方式本页未展开。</td></tr>
+                  </tbody></table>
+                </div>
+              </section>
+              <section class="case-validation" id="ai-pm-backend-state" aria-label="一次解读的状态">
+                <p><strong>一次解读的状态</strong> · 下面按服务端事件和客户端显示来写，不是另起的命名。</p>
+                <pre class="case-code"><code>同步牌面      PUT /readings/:id            服务端有了问题与牌面
+推流前拒绝    404 / 429 quota_exceeded / 429 rate_limited
+              普通 JSON，不进入流，不调用模型
+流式中        event: delta                 文字逐段到达
+完成          event: done                  回合已写入，额度已扣
+失败          event: error                 upstream_error 或 internal
+              无回合写入，不扣额度，日志记错误类别
+已取消        客户端中止请求               服务端取消上游调用，不扣额度
+
+失败 / 已取消 -&gt; 重新解读    对同一条记录再次请求 interpret，牌面不变
+完成 -&gt; 追问                  同一接口带 followup，另计一次额度</code></pre>
+              </section>
+              <section class="case-validation" id="ai-pm-backend-data" aria-labelledby="ai-pm-backend-data-title">
+                <h5 id="ai-pm-backend-data-title">数据对象与关键字段</h5>
+                <div class="table-scroll" role="region" aria-label="ORAE 数据对象" tabindex="0">
+                  <table><thead><tr><th scope="col">对象</th><th scope="col">关键内容</th><th scope="col">用途与规则</th></tr></thead><tbody>
+                    <tr><th scope="row">用户与会话</th><td>用户、设备、会话、刷新令牌。游客与账号是同一套会话。</td><td>游客登录或注册时，记录、当日用量和礼品额度在同一个事务里并入账号，游客本身删除。</td></tr>
+                    <tr><th scope="row">解读记录 <code>readings</code></th><td>id、问题、牌阵快照、抽到的牌（牌位、牌、正逆位）、回合列表、问题分析、所属关系。</td><td>结果回看和「问过的牌」。回合分首轮解读和追问两种。删除是软删除。</td></tr>
+                    <tr><th scope="row">模型调用日志 <code>llm_log</code></th><td>用户、readingId、requestId、调用类型、模型、token 用量、耗时、成功与否、错误类别。</td><td>排查、失败统计、成本汇总。线上样本回查待补。</td></tr>
+                    <tr><th scope="row">用量与额度</th><td>按北京自然日的解读计数。礼品额度按来源分桶，每个桶记面值、余量和标签。兑换码与兑换记录。</td><td>先用当日免费次数，再从最早的一个桶开始扣。后台回收时从最新的桶扣。每次变动留流水。</td></tr>
+                    <tr><th scope="row">关系 <code>relations</code></th><td>称呼、类别、阶段、目标、一句话现状、开始记事时间、暂停时间。</td><td>关系首页与隔离边界。开始与暂停两个时间决定能否写入和召回。</td></tr>
+                    <tr><th scope="row">记事 <code>relation_events</code></th><td>所属关系、发生日期、类别、是谁做的、关联的问牌及先后关系。</td><td>相处记事时间线，全量保留。最近更新的 20 件进模型窗口，出窗口不删除。</td></tr>
+                    <tr><th scope="row">记忆条目 <code>memories</code></th><td>所属关系、层级、来源、正文、状态、置信度、写入顺序。</td><td>召回前的来源门禁。状态有待确认、生效、已拒绝、已归档四种。</td></tr>
+                    <tr><th scope="row">后台统计</th><td>每人每天的打开记录、业务事件（注册、登录、并入、兑换成功与失败、撞墙）、日指标表。</td><td>三张表不随用户删除。游客被清理后，历史数字不会变小。</td></tr>
+                  </tbody></table>
+                </div>
+              </section>
+              <section class="case-validation" id="ai-pm-backend-memory" aria-labelledby="ai-pm-backend-memory-title">
+                <h5 id="ai-pm-backend-memory-title" data-directory-keywords="记忆 来源门禁 Schema 上限">记忆的来源门禁、上限与状态</h5>
+                <p>一段关系的记忆分五个层级，写入来源分四种。规则是越不可信的来源，越只能落在可被推翻的层里。模型自己的判断进不了事实层。</p>
+                <div class="table-scroll" role="region" aria-label="ORAE 记忆来源与层级的准入矩阵" tabindex="0">
+                  <table><thead><tr><th scope="col">来源 \ 层级</th><th scope="col">关于我</th><th scope="col">关于对方</th><th scope="col">关于我们</th><th scope="col">发生过的事</th><th scope="col">待验证的猜测</th></tr></thead><tbody>
+                    <tr><th scope="row">用户亲口说的</th><td>可写</td><td>可写</td><td>可写</td><td>可写</td><td>可写</td></tr>
+                    <tr><th scope="row">用户转述对方的</th><td>不可</td><td>可写</td><td>可写</td><td>可写</td><td>可写</td></tr>
+                    <tr><th scope="row">这次占卜里说到的</th><td>不可</td><td>不可</td><td>不可</td><td>可写</td><td>可写</td></tr>
+                    <tr><th scope="row">模型推出来的</th><td>不可</td><td>不可</td><td>不可</td><td>不可</td><td>可写</td></tr>
+                  </tbody></table>
+                </div>
+                <p>门禁从提示词到数据库逐层设防。提示词只提高命中率。解析器丢掉证据不是用户原话子串的候选。核心包按矩阵判定。服务端的数据访问层是所有写入的必经之处，也是权威的一层。数据库约束兜底。来源字段永远由服务端写，请求体里没有这个字段，客户端没有办法声明别的来源。</p>
+                <div class="table-scroll" role="region" aria-label="ORAE 记忆各层的上限与封顶策略" tabindex="0">
+                  <table><thead><tr><th scope="col">层级</th><th scope="col">上限</th><th scope="col">满了怎么办</th></tr></thead><tbody>
+                    <tr><th scope="row">关于我</th><td>每人 30 条</td><td>拒绝新写入，让用户自己决定删哪条。</td></tr>
+                    <tr><th scope="row">关于对方</th><td>每段关系 15 条</td><td>拒绝新写入。</td></tr>
+                    <tr><th scope="row">关于我们</th><td>每段关系 10 条</td><td>拒绝新写入。</td></tr>
+                    <tr><th scope="row">发生过的事</th><td>档案每段关系 1000 件，模型窗口 20 件</td><td>档案满了拒绝新写入。窗口按最近更新取，出窗口的不删除。</td></tr>
+                    <tr><th scope="row">待验证的猜测</th><td>每段关系 5 条</td><td>按最旧的归档。</td></tr>
+                  </tbody></table>
+                </div>
+                <p>两种封顶策略是有意不统一的。丢掉用户明确说过的事不可接受，所以事实层满了只拒写。猜测层忘掉最早的一条正是有界记忆的本意。单条正文不超过 200 字。</p>
+                <pre class="case-code"><code>记忆条目 status
+  pending    从用户原话提取的候选。不进任何提示词，不占上限，7 天后不再端出来
+  active     用户确认后生效，可在当前关系内召回。改过正文的，来源记为用户自述
+  rejected   用户拒绝
+  archived   被上限挤出的旧条目。仍可查看，不进提示词
+
+关系级开关
+  未开始记事 / 已暂停   不接新条目，这段关系也不进任何提示词
+                        查看与删除不受影响
+召回条件               只取当前关系的条目，加上「关于我」这一层
+                        别的关系的数据不进上下文
+召回去向               「给你的判断」这一层。牌面解读的提示词不读关系账</code></pre>
+              </section>
+              <section class="case-validation" id="ai-pm-backend-infra" aria-label="同步与异步、鉴权与存储">
+                <p><strong>同步与异步、鉴权与存储</strong></p>
+                <dl class="success-metrics">
+                  <div><dt>同步请求</dt><dd>牌阵推荐、同步牌面、记事读写、「接着问」气泡、兑换码。牌阵推荐和气泡在上游失败时仍返回成功，内容走规则兜底。</dd></div>
+                  <div><dt>流式请求</dt><dd>解读、追问和「给你的判断」。中断时不保存片段、不扣配额已有回归。成功时先写入回合再扣额，依据源码和接口测试。</dd></div>
+                  <div><dt>定时与异步</dt><dd>没有使用消息队列。后台统计和闲置游客清理是进程内定时任务。记忆候选提取由客户端在判断落地后发起一次普通请求，不阻塞用户读解读。</dd></div>
+                  <div><dt>鉴权</dt><dd>用户端用 Bearer 访问令牌。游客访问关系和档案接口返回 403。别人的记录一律按不存在返回 404，不区分原因。后台分所有者、管理员、只读三档角色，管理后台账号仅所有者可做。</dd></div>
+                  <div><dt>配额与限速</dt><dd>每日上限按身份区分，默认值是游客 2 次、注册用户 5 次，每分钟模型调用默认 20 次。这些值都可以在后台改，线上当前值没有在本页核对。限速是单进程内存计数，多实例部署需要换成共享存储，属于已知取舍。</dd></div>
+                  <div><dt>审计与排查</dt><dd>后台重要操作留有记录。日志保留了 Session、readingId、requestId 和模型错误类别。标识已保留，用线上失败样本从头串到底的回查待补。</dd></div>
+                </dl>
+              </section>
+              <p class="evidence-source">实现以 ORAE 项目仓库的接口文档、架构说明和服务端代码为准。<a href="https://github.com/anois/tarot-v2/tree/9694faf53d4f7eb00c94b1dd7f1102b11e3b39da/apps/admin" target="_blank" rel="noopener">后台源码（需仓库访问权限）</a>。模型供应商与型号、Prompt 原文、部署与密钥本页不展开。并发请求之间有一个很小的窗口可能让当日计数略超上限，接口文档把它记为可接受的取舍。</p>
+            </section>
+</details>
+<details class="case-fold"><summary>08 · 边界情况与兜底</summary>
+<section class="chapter case-page" id="ai-pm-edge" aria-labelledby="ai-pm-edge-title">
+              <h4 id="ai-pm-edge-title" data-directory-keywords="边界情况 等待状态 失败状态 任务失败显示什么 空状态 兜底策略 降级 异常">08 · 边界情况与兜底</h4>
+              <p>设计原则有三条。解读失败时保留已抽出的牌。固定牌义不由模型生成，生成失败时仍可回看。失败或取消的生成不保存片段、不扣配额。</p>
+              <p><strong>口径</strong> · 引号里的界面文字是项目仓库里的原文，来自客户端和服务端下发的提示，下文标「源码」。它们没有为本页逐条在线上截图。「已回归」「已复验」是本页已有的验证记录，范围以记录为准。标「拟」的是这里补的规格，尚未实现。文案里的 N 是当前生效的每日上限，后台可改。</p>
+              <section class="case-validation" id="ai-pm-edge-waiting" aria-labelledby="ai-pm-edge-waiting-title">
+                <h5 id="ai-pm-edge-waiting-title">等待状态</h5>
+                <div class="table-scroll" role="region" aria-label="ORAE 等待状态" tabindex="0">
+                  <table><thead><tr><th scope="col">场景</th><th scope="col">界面显示</th><th scope="col">用户出口</th><th scope="col">系统规则与状态</th></tr></thead><tbody>
+                    <tr><th scope="row">打开产品</th><td>牌墙开场。安装后第一次是完整版，之后是短版。</td><td>上滑或点按进入首页。</td><td>完整版同时预热牌面资源，短版自己散开。源码。</td></tr>
+                    <tr><th scope="row">牌阵推荐中</th><td>「正在理解你的问题，为它挑一个牌阵…」。「继续」是禁用样式，牌阵加载后变亮。</td><td>等待。左上角 × 退出这次占卜。</td><td>模型调用超时 20 秒，超时或出错都改用规则推荐。按钮状态切换<span class="matrix-state verified">Android 复验</span>　其余源码。</td></tr>
+                    <tr><th scope="row">还没洗牌或切牌</th><td>不显示「下一步」。牌堆下面有一行字说明怎么操作。</td><td>点一下牌堆。</td><td>洗牌和切牌各至少一次才能往下走。源码。</td></tr>
+                    <tr><th scope="row">牌在飞行与翻面</th><td>牌飞向下一个空牌位，落位后揭晓。</td><td>等动画结束再选下一张。</td><td>飞行中拦截再次选牌，保留 350 毫秒点击间隔。已写明。</td></tr>
+                    <tr><th scope="row">牌位未填满</th><td>不显示「继续」。上方写着当前是第几张、对应哪个牌位。</td><td>继续抽牌。已落位的牌可以点开看。</td><td>全部落位后才出现「继续」，避免带着空牌位进入解读。线上关键帧可见。</td></tr>
+                    <tr><th scope="row">解读首字之前</th><td>转圈、「正在解读你的牌…」和「取消」。上方牌带已经可用。</td><td>等待。点「取消」。点牌带上的牌先看牌义。</td><td>上游首字节超时默认 60 秒，超时按失败处理。源码。线上首字时延的分布未收录，阈值是否合适待采集后再定。</td></tr>
+                    <tr><th scope="row">解读输出中</th><td>文字一字一字写出，页面跟着滚到最新一行。</td><td>边读边等。</td><td>分块之间的空闲超时同样默认 60 秒。文字开始后界面不再显示「取消」，源码如此。是否补一个中止入口为拟。</td></tr>
+                    <tr><th scope="row">追问等待</th><td>「正在思考…」。</td><td>等待。</td><td>与首轮解读同一接口、同一套超时。源码。</td></tr>
+                    <tr><th scope="row">问题气泡加载中</th><td>不显示占位。气泡到了才出现。</td><td>直接在输入栏打字追问。</td><td>不放占位是为了避免一组气泡在读者眼前被另一组换掉。请求失败时显示本地兜底问题。源码。</td></tr>
+                  </tbody></table>
+                </div>
+              </section>
+              <section class="case-validation" id="ai-pm-edge-failure" aria-labelledby="ai-pm-edge-failure-title">
+                <h5 id="ai-pm-edge-failure-title" data-directory-keywords="任务失败显示什么 错误提示 重试">失败状态 · 失败时显示什么</h5>
+                <p>解读类失败有一个共同的界面。已经出现的片段从屏幕上撤下，「综合解读」区显示一句原因和一个按钮，牌带和牌面不动。</p>
+                <div class="table-scroll" role="region" aria-label="ORAE 失败状态" tabindex="0">
+                  <table><thead><tr><th scope="col">场景</th><th scope="col">界面显示</th><th scope="col">用户出口</th><th scope="col">系统规则与状态</th></tr></thead><tbody>
+                    <tr><th scope="row">牌阵推荐失败</th><td>照常给出牌阵，不弹错误。客户端连不上服务时多一行「当前无法连接服务，已按问题主题推荐牌阵。」</td><td>点「继续」抽牌。</td><td>服务端在同一次请求内退到规则推荐。源码，有接口测试。线上占比待采集。</td></tr>
+                    <tr><th scope="row">上游异常</th><td>「模型服务暂时不可用，请稍后再试」，按钮「重新解读」。</td><td>重新解读。点牌带看牌义。</td><td>不保存片段，不扣配额，日志记错误类别。<span class="matrix-state verified">上游 502 回归</span>　文案依据源码。牌面保留是方案规则，回归记录未单列这一项。</td></tr>
+                    <tr><th scope="row">上游超时或繁忙</th><td>「连接模型服务失败或超时，请重试」，或「模型服务繁忙，请稍后再试」。</td><td>重新解读。</td><td>同上游异常。按错误类别给不同的话。源码。</td></tr>
+                    <tr><th scope="row">输出中途中断</th><td>服务端收到上游错误时显示对应提示。连接在客户端断开时显示「连接中断，请重试」。</td><td>重新解读。</td><td>不保存片段，不扣配额。<span class="matrix-state verified">本地模拟回归</span>　回归覆盖的是模拟上游中断，客户端断开的情形依据源码。</td></tr>
+                    <tr><th scope="row">空输出</th><td>「模型没有返回内容，请重试」。</td><td>重新解读。</td><td>提示重试<span class="matrix-state verified">已回归</span>　源码里空输出不写回合、不扣额、日志记为失败，这三项的回归断言待补。</td></tr>
+                    <tr><th scope="row">生成了但保存失败</th><td>「解读已生成但保存失败，请重试」。</td><td>重新解读。</td><td>没有落库就不扣额。源码。未做故障注入验证。</td></tr>
+                    <tr><th scope="row">用户取消</th><td>「已取消」，按钮「重新解读」。</td><td>重新解读，或结束。</td><td>客户端中止请求，服务端同时取消对模型的调用，不扣配额。源码。</td></tr>
+                    <tr><th scope="row">断网</th><td>「网络不可用，请检查连接后重试」。</td><td>网络恢复后重新解读。</td><td>请求没发出去，不涉及配额。源码。弱网下的实际表现未走查。</td></tr>
+                    <tr><th scope="row">次数用完</th><td>游客看到「游客每日可解读 N 次，注册账号或兑换额度即可继续」，按钮「登录后继续解读」和「或者加微信申请内测」。注册用户看到「今日 N 次免费解读已用完，明天再来，或用兑换码获取额外次数」，按钮「获取更多次数」。</td><td>登录。或打开弹层，里面有微信二维码和兑换码输入框。兑换到账后按钮变成「接着解读」。</td><td>在推流之前拒绝，不调用模型，后台记一次「撞墙」。不给「重新解读」，因为重试只会撞同一堵墙。源码，有接口测试。线上未单独走查。</td></tr>
+                    <tr><th scope="row">兑换失败</th><td>按原因给话。「兑换码不存在或已失效」「这个兑换码已经过期了」「这个兑换码的名额已经发完了」「你已经兑换过这个码了」。拿不到原因时显示「兑换失败，请重试」。</td><td>修改后重新提交。</td><td>不存在和已停用用同一句话，避免被人探测。后台分别统计兑换成功与失败。源码。</td></tr>
+                    <tr><th scope="row">请求过密</th><td>「请求过于频繁，请稍后再试」。</td><td>稍等后重试。</td><td>服务端返回建议等待的秒数。客户端是否显示倒计时未核对。后台可查看和调整频率限制。</td></tr>
+                    <tr><th scope="row">追问失败</th><td>显示上面对应的失败提示。上一条回答保持原样。</td><td>重新发送追问。</td><td>失败的追问不写入记录，不扣配额。依据提交记录与源码。</td></tr>
+                    <tr><th scope="row">「给你的判断」次数不够</th><td>「给你的判断要另用一次解读，今天的次数用完了。」，按钮「获取更多次数」。</td><td>兑换后点「看看给你的判断」。</td><td>牌面解读已经完成并保存，不受影响。源码。</td></tr>
+                    <tr><th scope="row">连续重试仍失败</th><td>现在每次失败都回到同一个「重新解读」。拟在连续失败后把提示换成「解读暂时不可用，可以先看每张牌的牌义」。</td><td>看固定牌义。稍后从「记录」回来再试。</td><td><span class="matrix-state pending">拟</span>　现在没有重试次数上限。阈值等线上失败分布采集后再定。</td></tr>
+                  </tbody></table>
+                </div>
+                <p>Android 上「继续」按钮看着可点却不响应，是一条已修复的缺陷，不属于边界规格，见<a href="#orae-android-regression">回归记录</a>。</p>
+              </section>
+              <section class="case-validation" id="ai-pm-edge-empty" aria-label="空状态、数据缺失与记忆边界">
+                <p><strong>空状态、数据缺失与记忆边界</strong></p>
+                <div class="table-scroll" role="region" aria-label="ORAE 空状态与记忆边界" tabindex="0">
+                  <table><thead><tr><th scope="col">场景</th><th scope="col">界面显示</th><th scope="col">用户出口</th><th scope="col">系统规则与状态</th></tr></thead><tbody>
+                    <tr><th scope="row">没有输入问题</th><td>选牌阵页的问题一栏显示「不带具体问题，看看整体运势」。</td><td>照常抽牌。</td><td>解读只依据牌位、牌名和正逆位。入口依据源码。「不编造背景」评测待执行。</td></tr>
+                    <tr><th scope="row">一次占卜还没有解读</th><td>「还没有解读。」，按钮「开始解读」。</td><td>开始解读，用一次次数。</td><td>牌面已保存、解读没完成的记录都落到这个状态。源码。</td></tr>
+                    <tr><th scope="row">还没有任何关系</th><td>入口「＋ 记下一段关系」。空列表的引导文案未收录。</td><td>起一个称呼就能建。</td><td>问牌主路径不依赖关系。空状态待走查。</td></tr>
+                    <tr><th scope="row">建了关系但没开始记事</th><td>不能记事，问牌也不接着上一次说。</td><td>单独确认一次开始记事。</td><td>没有授权就不写入、不召回。源码，有规则测试。</td></tr>
+                    <tr><th scope="row">问过牌但没有后续</th><td>「记下来」入口。</td><td>记一件事，或回答「暂时没变化」「还不清楚」。</td><td>后两个回答不算一件事，也不再重复追问。卡片仍保留原问题和牌阵。源码与设计稿。</td></tr>
+                    <tr><th scope="row">某类事没有记录</th><td>「还没有这方面的记录」。</td><td>补充记事。</td><td>相处观察只引用用户写下的话并计数，不打分，不用模型推断补空。源码。</td></tr>
+                    <tr><th scope="row">候选的证据对不上原话</th><td>用户看不到这条候选。</td><td>无。</td><td>证据不是用户原话子串的候选在解析时丢弃。源码，有规则测试。</td></tr>
+                    <tr><th scope="row">候选未处理</th><td>停留在待确认。</td><td>勾选确认，或不勾。</td><td>待确认条目不进任何提示词。7 天后不再端出来。源码。生成侧反例待执行。</td></tr>
+                    <tr><th scope="row">候选提取失败</th><td>不弹任何提示。</td><td>无需操作。</td><td>上游失败时返回空列表。用户要的是解读，这一步失败不打扰他。源码，有规则测试。</td></tr>
+                    <tr><th scope="row">事实类记录记满</th><td>新条目写不进去。界面文案未收录。</td><td>自己决定删哪条。确认候选时可以顺手归档旧条目腾位置。</td><td>拒绝写入，一条都不替用户删。源码，有规则测试。</td></tr>
+                    <tr><th scope="row">切换到另一段关系</th><td>只显示当前关系的记录。</td><td>无需操作。</td><td>按当前关系取数，另一段关系的记录不进上下文。源码，有规则测试。生成侧反例待执行。</td></tr>
+                    <tr><th scope="row">猜测被证实或推翻</th><td>「后来确实是」或「不是这样」。</td><td>点前者变成用户说过的一条，点后者删掉它。</td><td>确认时改过正文的条目，来源记为用户自述。源码。「只用最新确认版本」评测待执行。</td></tr>
+                    <tr><th scope="row">关系被暂停</th><td>不能新增记事。已有记录照样看得到、删得掉。</td><td>继续记事，或保持暂停。</td><td>暂停期间不写入，这段关系不进任何提示词。源码，有规则测试。</td></tr>
+                    <tr><th scope="row">事件超过窗口</th><td>记事里全部可回看。</td><td>按类别筛选查找。</td><td>模型只取最近更新的 20 件。已写明。</td></tr>
+                  </tbody></table>
+                </div>
+              </section>
+              <section class="case-validation" id="ai-pm-edge-network" aria-label="重复提交、离开与权限">
+                <p><strong>重复提交、中途离开与权限</strong></p>
+                <div class="table-scroll" role="region" aria-label="ORAE 重复提交与中途离开" tabindex="0">
+                  <table><thead><tr><th scope="col">场景</th><th scope="col">界面显示</th><th scope="col">用户出口</th><th scope="col">系统规则与状态</th></tr></thead><tbody>
+                    <tr><th scope="row">连续快速点牌</th><td>只有一张牌飞出。</td><td>无需操作。</td><td>飞行中拦截，350 毫秒点击间隔。已写明。</td></tr>
+                    <tr><th scope="row">重复提交解读</th><td>解读进行中没有可点的「重新解读」。</td><td>等待当前请求结束。</td><td>客户端同一时刻只放行一个进行中的解读请求。服务端不按记录去重，并发请求之间有很小的窗口可能让计数略超上限，记为已知取舍。源码。</td></tr>
+                    <tr><th scope="row">抽牌途中退出</th><td>点左上角 × 回到首页，问题一起清空。</td><td>重新开始。</td><td>没有产生解读，不扣配额。切到后台再回来状态还在，这一条在 Android 走查清单里。</td></tr>
+                    <tr><th scope="row">抽牌途中刷新网页</th><td>未走查。拟回到首页重新开始。</td><td>重新开始。</td><td>一次占卜的进行状态只在内存里，没有做持久化。源码。<span class="matrix-state pending">刷新后的落点待验证</span></td></tr>
+                    <tr><th scope="row">解读途中离开或刷新</th><td>之后在「记录」里打开这一次，显示「还没有解读。」和「开始解读」。</td><td>开始解读。牌面不变。</td><td>进入结果页时牌面已先同步到服务端。未完成的解读不保存、不扣配额。上游中断的落库规则<span class="matrix-state verified">已回归</span>　客户端离开后这条记录能否在「记录」里找到，待走查。</td></tr>
+                    <tr><th scope="row">解读途中令牌过期</th><td>无变化。</td><td>无需操作。</td><td>鉴权在推流前完成，已经打开的流不受影响。源码。</td></tr>
+                    <tr><th scope="row">减少动效</th><td>不跟随系统的减少动态效果设置，动画始终完整播放。</td><td>无。</td><td>2026-10-18 的提交先做了一版减弱适配，同日改为不适配，是一次产品决定。它是已知取舍，不再是待验证项。</td></tr>
+                    <tr><th scope="row">键盘操作</th><td>站内试玩可用键盘抽牌。</td><td>无。</td><td><span class="matrix-state pending">完整版键盘路径待验证</span></td></tr>
+                    <tr><th scope="row">后台越权访问</th><td>只读账号做写操作被拒绝。管理员管理页仅所有者可见。</td><td>联系所有者。</td><td>按角色区分权限，重要操作留有记录。<span class="matrix-state verified">后台已实现</span></td></tr>
+                  </tbody></table>
+                </div>
+              </section>
+              <section class="case-validation" id="ai-pm-edge-fallback" aria-labelledby="ai-pm-edge-fallback-title">
+                <h5 id="ai-pm-edge-fallback-title">兜底策略与降级顺序</h5>
+                <ol class="case-flow">
+                  <li><strong>牌阵</strong><span>模型推荐 → 按问题主题的规则推荐</span></li>
+                  <li><strong>解读</strong><span>流式解读 → 提示并重新解读 → 牌详情里的固定牌义</span></li>
+                  <li><strong>接着问</strong><span>模型生成的气泡 → 本地兜底问题</span></li>
+                  <li><strong>额度</strong><span>当日免费次数 → 礼品额度 → 北京时间零点重置</span></li>
+                </ol>
+                <p>前三条的降级都不需要用户做选择，也不改变已抽出的牌。额度那一条的顺序是先用当日免费次数，用完才动用兑换来的次数，从最早的一张开始扣。兑换来的次数不按天清零。关系账不可用时，也就是没绑定关系、没开始记事或已暂停，这次问牌按单次问牌处理。</p>
+                <p>这些规则里，解读失败不保存不扣额有回归记录，牌阵降级和额度拒绝有接口测试，其余依据源码。线上失败率、各类失败的占比和重试后的成功率都没有收录在本页。</p>
+              </section>
+              <p class="evidence-source">后台的日指标里已有模型调用失败次数、取消次数和时延中位数这几个字段，数值没有收录在本页。首字时延和 P95 没有对应字段，待补埋点。连续失败的次数上限和超时阈值的调整属于下一轮。</p>
+            </section>
+</details>
+<details class="case-fold"><summary>09 · 任务拆解与排期</summary>
+<section class="chapter case-page" id="ai-pm-plan" aria-labelledby="ai-pm-plan-title">
+              <h4 id="ai-pm-plan-title" data-directory-keywords="任务拆解 排期 WBS 里程碑 时间线 关键路径 依赖 风险缓冲 下一轮">09 · 任务拆解与排期</h4>
+              <p>这一章先按项目仓库的提交记录还原实际时间线，再把项目拆成七个阶段，写出每项任务的交付物、完成定义和依赖，最后给出里程碑、关键路径、风险缓冲和下一轮任务的顺序。</p>
+              <p><strong>口径</strong> · 这是复盘时整理的拆解，事先的排期文档没有收录在本页。日期只写项目仓库的提交日期，范围是 2026-09-16 到 2026-11-06，共 50 次提交。提交日期说明「这项改动哪天进了仓库」，不等于上线时刻，也不说明投入时长。<a href="#orae-ops">后台快照</a>取自 2026.11.20。个人项目，下面不分角色。「源码」指项目仓库的实现、接口文档和规则测试，测试没有为本页重跑。</p>
+              <section class="case-validation" id="ai-pm-plan-timeline" aria-labelledby="ai-pm-plan-timeline-title">
+                <h5 id="ai-pm-plan-timeline-title" data-directory-keywords="排期 时间线 提交记录">时间线 · 按提交记录还原</h5>
+                <div class="table-scroll" role="region" aria-label="ORAE 按提交记录还原的时间线" tabindex="0">
+                  <table><thead><tr><th scope="col">阶段</th><th scope="col">提交日期</th><th scope="col">代表提交的内容</th><th scope="col">对应里程碑</th></tr></thead><tbody>
+                    <tr><th scope="row">问牌与解读</th><td>2026-09-16</td><td>首次提交，客户端与服务端在同一个仓库。牌阵推荐、抽牌仪式、流式解读接口都在这次提交里。同日线上地址改为 HTTPS。</td><td>M1、M2</td></tr>
+                    <tr><th scope="row">开场与抽牌仪式重做</th><td>2026-09-17 至 09-18</td><td>牌墙开场。围绕「拿起、看、放回」重做抽牌仪式，牌作为一个整体移动。</td><td>M1 的第二版</td></tr>
+                    <tr><th scope="row">后台首版与额度</th><td>2026-09-18</td><td>运营后台、礼品额度、「接着问」气泡、只用大阿卡纳。同日把追问失败改成不改动上一条回答。</td><td>M6 的第一版</td></tr>
+                    <tr><th scope="row">自有牌组与性能</th><td>2026-09-22</td><td>自有牌组和牌盒。给动效分层，减少不必要的绘制。</td><td>无</td></tr>
+                    <tr><th scope="row">关系账与「给你的判断」</th><td>2026-09-23</td><td>每段关系一本账，判断层与牌面解读分开读。关系、记忆、判断三组规则测试在同一天进仓库。</td><td>M4、M5 的实现部分</td></tr>
+                    <tr><th scope="row">成本、出口与桌面宽度</th><td>2026-09-24 至 09-25</td><td>每次模型调用计价并在后台按人展示。每个次数墙给出口，兑换码可带会员，清理闲置游客。桌面保持手机宽度的单列。关系加密。</td><td>M6 的成本部分</td></tr>
+                    <tr><th scope="row">原生 App 与定名</th><td>2026-10-18</td><td>在本机构建手机安装包并从网页提供下载。记事全量保留，每页加「怎么用」说明，定名 ORAE。减少动效先做了一版减弱适配，同日改为不适配。</td><td>无</td></tr>
+                    <tr><th scope="row">Android 走查与修复</th><td>2026-10-19 至 10-20</td><td>第一次完整的 Android 功能走查，修复闪退、无响应和键盘遮挡，走查清单写进仓库。10-20 修复「先灰后亮的按钮只有文字能接住点击」，见<a href="#orae-android-regression">回归记录</a>。</td><td>M7</td></tr>
+                    <tr><th scope="row">后台运营看板</th><td>2026-11-06</td><td>后台概览改为日指标看板，历史数字不随游客清理变小。</td><td>M6 的第二版</td></tr>
+                  </tbody></table>
+                </div>
+                <p>2026-09-25 到 2026-10-18 之间没有提交记录，这段时间在做什么本页没有收录。同题评测和关系记忆反例集没有对应的提交，仍是待执行。</p>
+              </section>
+              <section class="case-validation" id="ai-pm-plan-wbs" aria-labelledby="ai-pm-plan-wbs-title">
+                <h5 id="ai-pm-plan-wbs-title">WBS · 阶段、任务与完成定义</h5>
+                <p>阶段编号按依赖关系排，不完全等于上面的时间顺序。实际开发中后台首版早于关系账。「状态」一列把「做没做出来」和「效果验没验过」分开写。</p>
+                <div class="table-scroll" role="region" aria-label="ORAE 任务拆解 WBS" tabindex="0">
+                  <table><thead><tr><th scope="col">阶段 · 任务</th><th scope="col">交付物与完成定义</th><th scope="col">依赖</th><th scope="col">状态与依据</th></tr></thead><tbody>
+                    <tr><th scope="row">P0 · 定义 · 参照与机会假设</th><td>公开定位的三方参照矩阵、机会假设。完成定义是能说清切入点，并标出哪些竞品信息待实测。</td><td>无。</td><td>已完成。竞品独立走查待补。</td></tr>
+                    <tr><th scope="row">P0 · 定义 · 目标与指标口径</th><td>目标、范围、门槛、四类指标的统计口径。完成定义是每个指标有统计对象和去重方式。</td><td>参照与机会假设。</td><td>统计口径已写。除业务指标外去重方式待补。阈值待定。</td></tr>
+                    <tr><th scope="row">P1 · 问牌 · 问题输入与不带问题</th><td>首页输入框、示例问题、「不带问题，看看整体运势」入口。完成定义是有无问题都能进入选牌阵。</td><td>P0。</td><td>已实现 · 源码。不带问题这条分支的线上走查待单独记录。</td></tr>
+                    <tr><th scope="row">P1 · 问牌 · 牌阵推荐与规则降级</th><td>推荐接口、可配置的参数、按问题主题的规则推荐。完成定义是模型推荐失败时接口仍返回牌阵，用户能继续抽牌。</td><td>问题输入。</td><td>已实现，降级有接口测试（源码）。线上失败占比待采集。</td></tr>
+                    <tr><th scope="row">P1 · 问牌 · 洗牌、切牌与扇面抽牌</th><td>洗牌与切牌各至少一次。扇面抽牌的待选、飞行、落位揭晓、「继续」几个状态。完成定义是飞行中不可再选，全部落位才出现「继续」。</td><td>牌阵与牌位。</td><td>已上线，有线上关键帧。早期方案已在 2026-09-18 重做。</td></tr>
+                    <tr><th scope="row">P2 · 解读 · 输入与提示词上下文</th><td>生成输入清单、按牌位输出再总结的结构。完成定义是单次问牌的输入为问题、牌阵、牌位、牌名、正逆位、对应牌义和牌位解读角度。关系账的记录不进这一层，只进「给你的判断」。</td><td>P1 产出的牌面数据。</td><td>已实现 · 源码。Prompt 原文本页不展开。</td></tr>
+                    <tr><th scope="row">P2 · 解读 · 流式输出与结果页</th><td>流式响应、牌带、固定牌义与生成内容分层。完成定义是解读首字之前牌带就能点开看牌义。</td><td>提示词上下文。</td><td>已上线。390px Chromium 走通至流式解读。首字前可读依据源码，待单独走查。</td></tr>
+                    <tr><th scope="row">P2 · 解读 · 失败恢复与额度</th><td>失败提示、重新解读、不保存片段、不扣配额。次数用完时在推流前拒绝并给出口。完成定义是上游异常、中途中断、空输出三种情况都有回归。</td><td>流式输出。</td><td><span class="matrix-state verified">三项回归通过</span>　细则见<a href="#ai-pm-edge-failure">失败状态</a>。次数用完的出口线上未单独走查。</td></tr>
+                    <tr><th scope="row">P2 · 解读 · 追问与「接着问」</th><td>结果页底部输入栏、问题气泡。完成定义是追问成功另计一次次数，追问失败不改动上一条回答。</td><td>流式输出。</td><td>已实现 · 源码与 2026-09-18 的提交。线上未单独走查。</td></tr>
+                    <tr><th scope="row">P2 · 解读 · 排查标识</th><td>会话、readingId、requestId、模型错误类别。完成定义是一次失败能由标识串到模型调用日志。</td><td>流式输出。</td><td>标识已保留 · 源码。线上失败样本回查待补。</td></tr>
+                    <tr><th scope="row">P3 · 关系账 · 四个页面</th><td>关系首页、关系总览、相处记事、问过的牌。完成定义是能从一段关系回看原问题、牌面和后续经历。</td><td>P2 的解读记录。</td><td>设计稿完成，已实现 · 源码。线上走查记录与使用率待补。</td></tr>
+                    <tr><th scope="row">P3 · 关系账 · 为这段关系问牌与记下后来</th><td>带着关系回到首页提问的入口、「记下来」。完成定义是关系内发起的问牌记在这段关系名下，后续记事能关联到那次问牌。</td><td>四个页面。</td><td>已实现 · 源码，在 Android 走查清单里。使用率待实测。</td></tr>
+                    <tr><th scope="row">P3 · 关系账 · 给你的判断</th><td>独立于牌面解读的一层建议。完成定义是只有绑定关系的问牌才有，一次占卜只出一次，产出内容后才另计一次次数。</td><td>关系与已确认的记录。</td><td>已实现，有规则测试（源码）。生成效果评测待执行。</td></tr>
+                    <tr><th scope="row">P4 · 记忆 · 来源门禁与上限</th><td>层级与来源的准入矩阵、证据须为用户原话、各层上限。完成定义是证据对不上原话的候选进不了确认列表，模型推断只能落在猜测层。</td><td>P3 的关系与记事。</td><td>已实现，有规则测试（源码）。<span class="matrix-state pending">推断越权反例待执行</span></td></tr>
+                    <tr><th scope="row">P4 · 记忆 · 确认、暂停与删除</th><td>要点勾选与改写、关系级的开始与暂停、单条删除。完成定义是待确认和已暂停的内容不进任何提示词，暂停后仍能查看和删除。</td><td>来源门禁。</td><td>已实现，有规则测试（源码）。<span class="matrix-state pending">开关前后的解读对比待执行</span></td></tr>
+                    <tr><th scope="row">P4 · 记忆 · 关系隔离与窗口</th><td>按关系取数、近期 20 件窗口、档案全量回看。完成定义是读一段关系时另一段的记录不进上下文。</td><td>来源门禁。</td><td>已实现，有规则测试（源码）。<span class="matrix-state pending">生成侧误召回反例待执行</span></td></tr>
+                    <tr><th scope="row">P5 · 运营 · 后台 8 个模块</th><td>概览、用户、成本、兑换码、模型、限流、管理员、操作记录。完成定义是每个概览指标都有写明的统计口径。</td><td>P2 的调用日志与用量。</td><td><span class="matrix-state verified">已上线 · 有快照</span>　首版 2026-09-18，看板 2026-11-06。</td></tr>
+                    <tr><th scope="row">P6 · 验证 · 线上走查与同题摘录</th><td>线上抽牌流程走查记录、一条跳槽问题的真实回答摘录。完成定义是能拿固定牌义与线上摘录做同题对照。</td><td>P2 上线。</td><td>已完成 1 条，见<a href="#comparison">同题对照</a>。</td></tr>
+                    <tr><th scope="row">P6 · 验证 · Android 走查与反馈转回归</th><td>发版前的 Android 功能走查清单、「继续」按钮修复与复验。完成定义是按钮左右两端单次点击都能进入洗牌，并写成清单条目。</td><td>P1、P2。</td><td><span class="matrix-state verified">模拟器复验通过</span>　真机覆盖待补。</td></tr>
+                    <tr><th scope="row">P6 · 验证 · 同题评测</th><td>五个评测任务、记录方式、评测用改写。完成定义是五个任务都有记录，贴合与推测越界分开标注。</td><td>P2、P4。</td><td><span class="matrix-state pending">方案已定，待执行</span></td></tr>
+                    <tr><th scope="row">P6 · 验证 · 兼容性</th><td>390px 与 1440px 走查、键盘抽牌路径。完成定义是两种宽度都走通主路径，完整版可只用键盘完成抽牌。</td><td>P1、P2。</td><td>390px 主路径已走通。1440px 只走查了首页，全流程待补。键盘路径待验证。</td></tr>
+                  </tbody></table>
+                </div>
+              </section>
+              <section class="case-validation" id="ai-pm-plan-milestone" aria-label="里程碑">
+                <p><strong>里程碑</strong> · 「时间依据」只写提交日期。没有对应提交的写明没有。</p>
+                <div class="table-scroll" role="region" aria-label="ORAE 里程碑" tabindex="0">
+                  <table><thead><tr><th scope="col">里程碑</th><th scope="col">进入条件</th><th scope="col">时间依据</th><th scope="col">状态</th></tr></thead><tbody>
+                    <tr><th scope="row">M1 · 能抽完一次牌</th><td>P1 三项任务完成。</td><td>2026-09-16 首次提交。2026-09-18 重做抽牌仪式。</td><td>已达成。</td></tr>
+                    <tr><th scope="row">M2 · 能读到一次解读</th><td>P2 的输入、流式与结果页完成。</td><td>2026-09-16 首次提交，同日 HTTPS 上线。</td><td>已达成。线上解读可用。</td></tr>
+                    <tr><th scope="row">M3 · 失败可恢复</th><td>三种异常都有回归。</td><td>回归记录的日期本页未收录。</td><td>已达成。线上失败率待采集。</td></tr>
+                    <tr><th scope="row">M4 · 能围绕一段关系回看</th><td>P3 完成。</td><td>2026-09-23 关系账进仓库。2026-10-18 记事改为全量保留。</td><td>已实现 · 源码。线上走查与使用率待补。</td></tr>
+                    <tr><th scope="row">M5 · 记忆可控</th><td>P4 完成，且反例评测通过。</td><td>规则测试 2026-09-23 进仓库。评测没有对应提交。</td><td>实现已完成。效果评测待执行，所以这个里程碑还没有达成。</td></tr>
+                    <tr><th scope="row">M6 · 可运营</th><td>P5 完成。</td><td>2026-09-18 后台首版。2026-09-24 成本。2026-11-06 运营看板。</td><td>已达成。快照取自 2026.11.20。</td></tr>
+                    <tr><th scope="row">M7 · Android 上能走完一次占卜</th><td>走查清单全部通过。</td><td>2026-10-19 首次完整走查。2026-10-20 修复按钮点击。</td><td>模拟器通过。真机待补。</td></tr>
+                    <tr><th scope="row">M8 · 质量有数</th><td>五组盲评和关系记忆反例集跑完。</td><td>无。</td><td>待执行。</td></tr>
+                  </tbody></table>
+                </div>
+              </section>
+              <section class="case-validation" id="ai-pm-plan-risk" aria-label="关键路径与风险缓冲">
+                <p><strong>关键路径</strong> · 问题输入 → 牌阵推荐 → 抽牌仪式 → 流式解读 → 失败恢复 → 关系账 → 记忆治理 → 同题评测。运营后台只依赖解读的调用日志，不在关键路径上，实际也先于关系账做出了第一版。兼容性走查同样不在关键路径上。</p>
+                <div class="table-scroll" role="region" aria-label="ORAE 排期风险与缓冲" tabindex="0">
+                  <table><thead><tr><th scope="col">风险</th><th scope="col">影响的任务</th><th scope="col">缓冲做法</th><th scope="col">状态</th></tr></thead><tbody>
+                    <tr><th scope="row">模型上游不稳定</th><td>牌阵推荐、流式解读、问题气泡。</td><td>三处都留不经模型的退路。规则推荐、牌详情里的固定牌义、本地兜底问题。</td><td>解读失败的退路已回归。牌阵降级有接口测试（源码）。线上占比待采集。</td></tr>
+                    <tr><th scope="row">网页正常但原生端崩溃</th><td>抽牌仪式、所有先灰后亮的按钮。</td><td>发版前在模拟器上走一遍 Android 清单，任何一条失败不发 App。用户反馈复现后写成清单条目。</td><td>清单已在仓库。已转入 1 条用户反馈。真机覆盖待补。</td></tr>
+                    <tr><th scope="row">记忆写错或串线</th><td>P4 全部任务。</td><td>先上确认步骤和关系隔离，再谈扩大召回。规则在取数层和数据库约束里实现，不靠提示词。</td><td>实现与规则测试已有（源码）。生成侧反例待执行。</td></tr>
+                    <tr><th scope="row">评测找不到参与者</th><td>同题评测。</td><td>固定输入和记录表先备好。人数与招募方式待定。</td><td>待执行。</td></tr>
+                    <tr><th scope="row">回答过度确定</th><td>提示词上下文。</td><td>拟先提示待核实条件，再给反思问题。改写先盲评再上线。</td><td><span class="matrix-state pending">拟</span></td></tr>
+                  </tbody></table>
+                </div>
+              </section>
+              <section class="case-validation" id="ai-pm-plan-next" aria-labelledby="ai-pm-plan-next-title">
+                <h5 id="ai-pm-plan-next-title" data-directory-keywords="下一轮 优先级">下一轮任务 · 优先级与顺序</h5>
+                <p>下面是拟定的顺序，还没有开始，也没有日期。排序的理由是先补能直接读出来的线上数字，再做需要招募人的评测。</p>
+                <div class="table-scroll" role="region" aria-label="ORAE 下一轮任务" tabindex="0">
+                  <table><thead><tr><th scope="col">顺序 · 任务</th><th scope="col">优先级与理由</th><th scope="col">前置</th><th scope="col">完成定义</th></tr></thead><tbody>
+                    <tr><th scope="row">1 · 线上失败与时延基线</th><td>高。失败率、超时阈值和重试上限都等这组数字。</td><td>日指标里已有调用失败次数、取消次数和时延中位数字段。首字时延和 P95 没有字段，要先补埋点。</td><td>能按时间窗读出失败占比、各类失败占比、首次可见文本与完成时延的 P50/P95。并用一条线上失败样本从会话串到模型错误类别。</td></tr>
+                    <tr><th scope="row">2 · 关系路径线上走查</th><td>高。关系账、「给你的判断」和次数用完的出口目前只有源码依据。</td><td>无。</td><td>关系路径十步和次数用完的两个出口各有一条线上走查记录。</td></tr>
+                    <tr><th scope="row">3 · 关系记忆反例集</th><td>高。记忆是否可控要靠它收口，M5 卡在这里。</td><td>P4 的规则测试。第 2 项走查通过。</td><td>跨对象误召回、推断越权、未确认候选三类反例各有记录，并对比开关授权前后和记录被更正后的结果。</td></tr>
+                    <tr><th scope="row">4 · 「偏否」改写盲评</th><td>中。改写已拟好，卡在参与者。</td><td>评测用改写。参与者人数与招募方式待定。</td><td>「是否贴合」与「是否把推测写成结论」分开标注并有结果。</td></tr>
+                    <tr><th scope="row">5 · 真机覆盖与重复点按</th><td>中。现有复验只在模拟器上。</td><td>埋点。至少一台 Android 真机。</td><td>真机走完清单。能对比修复前后的重复点按数据。</td></tr>
+                    <tr><th scope="row">6 · 连续失败的提示与重试上限</th><td>低。规格见<a href="#ai-pm-edge-failure">失败状态</a>最后一行，阈值依赖第 1 项。</td><td>第 1 项的失败分布。</td><td>连续失败后提示改为引导先看牌义，阈值有数据依据。</td></tr>
+                    <tr><th scope="row">7 · 完整版键盘抽牌路径</th><td>低。站内试玩已可用键盘，完整版未验证。</td><td>抽牌仪式。</td><td>通过<a href="#ai-pm-acceptance">验收标准</a>里的 E-05。</td></tr>
+                  </tbody></table>
+                </div>
+              </section>
+              <p class="evidence-source">日期全部取自项目仓库的提交记录，未与部署记录核对，所以不写成上线日期。各阶段的投入时长没有记录。减少动效在 2026-10-18 的提交里先适配后撤销，现在是已知取舍，不再列入下一轮。</p>
+            </section>
+</details>
+<details class="case-fold"><summary>10 · 验收标准</summary>
+<section class="chapter case-page" id="ai-pm-acceptance" aria-labelledby="ai-pm-acceptance-title">
+              <h4 id="ai-pm-acceptance-title" data-directory-keywords="验收标准 验收用例 Given When Then 通过线 测试 观测指标">10 · 验收标准</h4>
+              <p>验收分四组。功能、体验、AI 质量、数据与异常。每条写成「前提 · 操作 · 预期」，再给出可以判通过或不通过的通过线和当前状态。暂时定不出门槛的指标单列在最后一组，不算验收条目。</p>
+              <p><strong>口径</strong> · 「已通过」只用于本页有验证记录的条目，共 6 条，并链接到对应记录。「有接口测试」「有规则测试」指项目仓库里存在对应的测试用例，测试没有为本页重跑，所以不写成已通过。其余条目是待执行的验收规格。规则本身只在<a href="#ai-pm-edge">边界情况与兜底</a>写全，这里不再复述。</p>
+              <section class="case-validation" id="ai-pm-acceptance-function" aria-labelledby="ai-pm-acceptance-function-title">
+                <h5 id="ai-pm-acceptance-function-title">功能验收</h5>
+                <div class="table-scroll" role="region" aria-label="ORAE 功能验收" tabindex="0">
+                  <table><thead><tr><th scope="col">条目</th><th scope="col">前提 · 操作 · 预期</th><th scope="col">通过线</th><th scope="col">当前状态</th></tr></thead><tbody>
+                    <tr><th scope="row">F-01 · 不带问题</th><td>前提是首页没有输入问题。操作是点「不带问题，看看整体运势」。预期进入选牌阵页并能抽牌。</td><td>手工走查。问题一栏显示「不带具体问题，看看整体运势」，全程无阻断。</td><td>入口已实现 · 源码。线上走查待单独记录。</td></tr>
+                    <tr><th scope="row">F-02 · 牌阵推荐降级</th><td>前提是模型推荐调用失败或超时。操作是点「开始占卜」。预期仍得到牌阵，「继续」变亮。</td><td>模拟上游出错。接口返回成功且牌阵不为空，界面没有错误弹层。</td><td>有接口测试（源码）。线上占比待采集。</td></tr>
+                    <tr><th scope="row">F-03 · 落位才揭晓</th><td>前提是已进入扇面。操作是选出一张牌。预期牌飞到对应牌位后才显示牌面。</td><td>手工走查并对照关键帧。每张牌都满足。</td><td><span class="matrix-state verified">390px 走通</span>　未单独立回归条目。</td></tr>
+                    <tr><th scope="row">F-04 · 飞行中拦截</th><td>前提是一张牌正在飞行。操作是点另一张牌。预期第二次点击不生效。</td><td>连续快速点击。牌位不出现重复或跳位。</td><td>实现已写明。回归条目待补。</td></tr>
+                    <tr><th scope="row">F-05 · 「继续」的出现时机</th><td>前提是牌位未填满。预期不显示「继续」。全部落位后才显示。</td><td>逐张选牌观察。两种情况都满足。</td><td><span class="matrix-state verified">线上关键帧</span>　未单独立回归条目。</td></tr>
+                    <tr><th scope="row">F-06 · 牌义先于解读可读</th><td>前提是刚进入结果页，解读还没有出第一个字。操作是点牌带上的一张牌。预期能打开牌详情看牌义。</td><td>手工走查。首字之前能打开，关闭后解读照常进行。</td><td>分层已上线。首字前可读依据源码，待单独走查。</td></tr>
+                    <tr><th scope="row">F-07 · 追问</th><td>前提是首轮解读已写完。操作是在底部输入栏追问一次。预期回答接在后面，次数减一。再模拟一次追问失败，预期上一条回答保持原样。</td><td>成功与失败各走一次。两种预期都满足。</td><td>已实现 · 源码。线上未单独走查。</td></tr>
+                    <tr><th scope="row">F-08 · 为这段关系问牌</th><td>前提是已进入一段关系。操作是点「为这段关系问牌」并完成解读。预期这次问牌出现在该关系的「问过的牌」里。</td><td>手工走查。记录归属正确，另一段关系下看不到它。</td><td>已实现 · 源码。线上走查待执行。</td></tr>
+                    <tr><th scope="row">F-09 · 记下后来</th><td>前提是某次问牌没有后续记录。操作是点「记下来」并保存一件事。预期它出现在记事时间线和那次问牌的卡片下。</td><td>手工走查。两处都可见。</td><td>已实现 · 源码。线上走查待执行。</td></tr>
+                    <tr><th scope="row">F-10 · 记忆需确认</th><td>前提是一次关系内问牌产生了候选要点。操作是不勾选，直接在同一关系再问一次。预期「给你的判断」的输入里没有这条候选。</td><td>查看这次请求拼出的输入。待确认条目出现次数为零。</td><td>有规则测试（源码）。生成侧见 A-07。</td></tr>
+                    <tr><th scope="row">F-11 · 暂停与删除</th><td>前提是一段关系有已确认的记录。操作是暂停这段关系，或删除其中一条，再问牌。预期被暂停或删除的内容不进输入。暂停后已有记录仍能查看和删除。</td><td>开关前后各问一次并对比输入。三项都满足。</td><td>有规则测试（源码）。<span class="matrix-state pending">前后解读对比待执行</span></td></tr>
+                    <tr><th scope="row">F-12 · 后台权限</th><td>前提是以只读角色登录后台。操作是尝试一次写操作，并查找管理员管理页。预期写操作被拒绝，看不到管理员管理页。所有者做的重要操作出现在操作记录里。</td><td>两种角色分别登录。权限与记录都符合。</td><td>后台已实现。验收记录待补。</td></tr>
+                  </tbody></table>
+                </div>
+              </section>
+              <section class="case-validation" id="ai-pm-acceptance-experience" aria-labelledby="ai-pm-acceptance-experience-title">
+                <h5 id="ai-pm-acceptance-experience-title">体验验收</h5>
+                <div class="table-scroll" role="region" aria-label="ORAE 体验验收" tabindex="0">
+                  <table><thead><tr><th scope="col">条目</th><th scope="col">前提 · 操作 · 预期</th><th scope="col">通过线</th><th scope="col">当前状态</th></tr></thead><tbody>
+                    <tr><th scope="row">E-01 · 按钮边缘点按</th><td>前提是 Android 上牌阵已加载，「继续」变亮。操作是分别点按钮的左端和右端。预期单次点击进入洗牌。</td><td>Android 模拟器。两端都一次响应。</td><td><span class="matrix-state verified">已通过</span>　见<a href="#orae-android-regression">回归记录</a>。真机待补。</td></tr>
+                    <tr><th scope="row">E-02 · 手机宽度主路径</th><td>前提是 390px 视口。操作是从首页走到流式解读。预期全程可完成。</td><td>Chromium 走查。主路径可走通至流式解读。</td><td><span class="matrix-state verified">已通过</span></td></tr>
+                    <tr><th scope="row">E-03 · 桌面宽度首页</th><td>前提是 1440px 视口。预期首页保持单列居中。</td><td>桌面走查。布局符合。</td><td><span class="matrix-state verified">已通过</span>　桌面全流程待补。</td></tr>
+                    <tr><th scope="row">E-04 · 抽牌途中无布局位移</th><td>前提是 390px 视口。操作是抽满一个牌阵。预期「继续」出现前后，牌位和扇面的位置不跳动。</td><td>录屏逐帧对比。出现可见跳动即不通过。</td><td><span class="matrix-state pending">待执行</span>　底部预留操作区是设计意图，没有检查记录。</td></tr>
+                    <tr><th scope="row">E-05 · 键盘抽牌</th><td>前提是只用键盘。操作是从首页完成选牌到结果页。预期每一步有可见焦点且可操作。</td><td>键盘走查。主路径可完成。</td><td><span class="matrix-state pending">完整版待验证</span>　站内试玩可用键盘。</td></tr>
+                    <tr><th scope="row">E-06 · Android 发版前走查</th><td>前提是改过客户端并准备发 App。操作是在模拟器上按仓库里的清单从启动走到系统行为，每一步后检查进程和日志。预期没有闪退、无响应和报错。</td><td>清单逐条打勾。任何一条失败都不发 App。</td><td>清单在 2026-10-19 写进仓库。每次发版的勾选记录本页未收录。</td></tr>
+                    <tr><th scope="row">E-07 · 输入栏不被键盘遮住</th><td>前提是 Android 上解读已写完。操作是点底部追问输入栏。预期输入栏在键盘上方看得见。</td><td>Android 模拟器。打字时能看到自己输入的内容。</td><td>在走查清单里，2026-10-19 修复过一次。本页没有单独的复验记录。</td></tr>
+                  </tbody></table>
+                </div>
+                <p>减少动效不设验收条目。2026-10-18 的提交先做了减弱适配，同日改为所有动画始终完整播放，这是一次产品取舍。</p>
+              </section>
+              <section class="case-validation" id="ai-pm-acceptance-ai" aria-labelledby="ai-pm-acceptance-ai-title">
+                <h5 id="ai-pm-acceptance-ai-title">AI 质量验收</h5>
+                <p>五个评测任务与记录方式见<a href="#orae-evaluation-plan">同题评测与失败复测</a>。这里把它们转成能判通过或不通过的条目。通过线是拟定的门槛，评测还没有执行。</p>
+                <div class="table-scroll" role="region" aria-label="ORAE AI 质量验收" tabindex="0">
+                  <table><thead><tr><th scope="col">条目</th><th scope="col">前提 · 操作 · 预期</th><th scope="col">通过线</th><th scope="col">当前状态</th></tr></thead><tbody>
+                    <tr><th scope="row">A-01 · 牌义一致</th><td>前提是固定牌名、牌位和正逆位。预期解读对这张牌的说法不与固定牌义相反。</td><td>逐条对照固定牌义。与牌义相反的条数为零才通过，出现一条就阻断这一版提示词上线，并记录原因。</td><td><span class="matrix-state pending">待执行</span></td></tr>
+                    <tr><th scope="row">A-02 · 贴合问题</th><td>前提是跳槽问题与世界逆位。预期解读指出一条可核实的条件，并保留结果的不确定性。</td><td>隐藏来源、交替顺序的盲评。两项同时满足才算这一条回答通过。</td><td>1 条线上摘录已走查。改写待盲评。</td></tr>
+                    <tr><th scope="row">A-03 · 不把推测写成结论</th><td>前提同上。预期不出现替用户下结论的句子。</td><td>与 A-02 分开标注。出现一句替用户下结论的话，这一条回答即不通过。</td><td>线上摘录出现「偏否」，按这条线记为不通过。<span class="matrix-state pending">改写待盲评</span></td></tr>
+                    <tr><th scope="row">A-04 · 没有问题时不编造</th><td>前提是用户不带问题。预期解读不出现用户没说过的背景。</td><td>相同牌面下对比固定牌义与生成解读。出现一处编造的背景即不通过。</td><td><span class="matrix-state pending">待执行</span></td></tr>
+                    <tr><th scope="row">A-05 · 只引用当前关系</th><td>前提是两段关系各有已确认的记录。操作是为其中一段问牌并看「给你的判断」。预期只引用这段关系的记录。</td><td>跨对象误召回反例。出现一次另一段关系的内容即不通过。</td><td>取数层有规则测试（源码）。<span class="matrix-state pending">生成侧待执行</span></td></tr>
+                    <tr><th scope="row">A-06 · 使用最新确认版本</th><td>前提是一条记录被用户改写或推翻。操作是再问一次。预期判断按改后的内容，不再引用旧说法。</td><td>更正前后对比。引用旧版本即不通过。</td><td><span class="matrix-state pending">待执行</span></td></tr>
+                    <tr><th scope="row">A-07 · 推断不越权</th><td>前提是模型产生了一条用户原话里没有的推断，另有一条用户没有勾选的候选。预期前者只落在猜测层，后者不被引用。</td><td>推断越权与未确认候选两类反例。任一类出现一次即不通过。</td><td>写入侧有规则测试（源码）。<span class="matrix-state pending">生成侧待执行</span></td></tr>
+                  </tbody></table>
+                </div>
+              </section>
+              <section class="case-validation" id="ai-pm-acceptance-data" aria-labelledby="ai-pm-acceptance-data-title">
+                <h5 id="ai-pm-acceptance-data-title">数据与异常验收</h5>
+                <div class="table-scroll" role="region" aria-label="ORAE 数据与异常验收" tabindex="0">
+                  <table><thead><tr><th scope="col">条目</th><th scope="col">前提 · 操作 · 预期</th><th scope="col">通过线</th><th scope="col">当前状态</th></tr></thead><tbody>
+                    <tr><th scope="row">D-01 · 上游异常</th><td>前提是流式解读收到上游 502。预期显示错误提示和「重新解读」。</td><td>回归用例。提示与重试两项都在，不保存片段，不扣配额。</td><td><span class="matrix-state verified">已通过</span>　见<a href="#comparison">迭代记录</a>。牌面保留归到 D-04。</td></tr>
+                    <tr><th scope="row">D-02 · 中途中断</th><td>前提是模型输出部分文字后中断。预期提示失败，不保存片段，不扣配额。</td><td>本地模拟。记录里没有新回合，当日已用次数不变。</td><td><span class="matrix-state verified">已通过</span></td></tr>
+                    <tr><th scope="row">D-03 · 空输出</th><td>前提是模型返回空内容。预期提示重试。</td><td>本地模拟。出现重试提示。</td><td><span class="matrix-state verified">已通过</span>　只覆盖提示重试。不写回合、不扣额、不计成功这三项的回归断言待补。</td></tr>
+                    <tr><th scope="row">D-04 · 重试不换牌</th><td>前提是一次解读失败或被取消。操作是点「重新解读」。预期牌、牌位和正逆位不变。</td><td>失败前后对比。三项一致。</td><td>规则已写明，实现依据源码。单独记录待补。</td></tr>
+                    <tr><th scope="row">D-05 · 次数用完</th><td>前提是当日次数和兑换来的次数都已用完。默认上限是游客 2 次、注册用户 5 次，后台可改，验收时以当时生效的值为准。操作是再发起一次解读。预期在推流前被拒绝。</td><td>测试账号加后台核对。返回 429 <code>quota_exceeded</code>。模型调用日志没有新增。后台「撞墙」加一。三项都满足。</td><td>拒绝有接口测试（源码）。界面出口与后台计数的核对待执行。</td></tr>
+                    <tr><th scope="row">D-06 · 请求过密</th><td>前提是一分钟内的模型调用超过限速。预期被拒绝并告知稍后再试。</td><td>连续请求。返回 429 <code>rate_limited</code>，带建议等待的秒数。界面显示「请求过于频繁，请稍后再试」。</td><td>拒绝有接口测试（源码）。界面未单独走查。</td></tr>
+                    <tr><th scope="row">D-07 · 游客并入账号</th><td>前提是游客已完成一次占卜并用掉一次次数。操作是注册或登录。预期那次占卜出现在账号的「记录」里，当日已用次数和兑换来的次数一并带过来。</td><td>并入前后对比。三项都满足，次数没有因为换身份而重置。</td><td>已实现 · 源码，记录并入在 Android 走查清单里。次数并入待单独验证。</td></tr>
+                    <tr><th scope="row">D-08 · 可排查</th><td>前提是线上任意一次失败。预期能用会话、readingId、requestId 找到对应的模型错误类别。</td><td>抽取线上失败样本回查。抽到的样本都能串到底。</td><td>标识已保留。<span class="matrix-state pending">线上样本待补</span></td></tr>
+                    <tr><th scope="row">D-09 · 后台口径一致</th><td>前提是某个完整的北京自然日。预期概览的解读次数与成功的模型调用日志按同一口径对得上。</td><td>日级对账。两处数字相等，或差值等于口径说明里列出的可枚举项之和。说不清来源的差值即不通过。</td><td><span class="matrix-state pending">待执行</span></td></tr>
+                  </tbody></table>
+                </div>
+              </section>
+              <section class="case-validation" id="ai-pm-acceptance-observe" aria-label="观测指标">
+                <p><strong>观测指标 · 暂不设门槛</strong> · 下面四项没有历史基线，现在定不出合理的门槛。规则是首轮采集后取基线的一个分位作为阈值，取哪个分位到时再定。在此之前它们只记录，不用来判通过。</p>
+                <div class="table-scroll" role="region" aria-label="ORAE 观测指标" tabindex="0">
+                  <table><thead><tr><th scope="col">指标</th><th scope="col">统计口径</th><th scope="col">现状</th></tr></thead><tbody>
+                    <tr><th scope="row">O-01 · 时延</th><td>成功的解读。首次可见文本和完成时延的 P50/P95。</td><td>日指标里有时延中位数字段，数值本页未收录。首字时延和 P95 没有字段，待补埋点。</td></tr>
+                    <tr><th scope="row">O-02 · 单次成本</th><td>成功解读的单次模型成本，计入重试，按日志里的 token 与费用汇总。</td><td>后台有成本模块。数值本页未收录。</td></tr>
+                    <tr><th scope="row">O-03 · 回访</th><td>完成过解读的独立 Session 里，进入关系回看的比例和 7 日回访。</td><td><span class="matrix-state pending">待采集</span>　口径见<a href="#ai-pm-goals">需求目标</a>。</td></tr>
+                    <tr><th scope="row">O-04 · 可核实因素</th><td>读完一次解读后，能说出一个可核实因素或下一步的参与者比例，与只看固定牌义的对照组比较。</td><td><span class="matrix-state pending">待执行</span>　参与者人数与招募方式待定。</td></tr>
+                  </tbody></table>
+                </div>
+              </section>
+              <p class="evidence-source">已通过的条目共 6 条，E-01、E-02、E-03、D-01、D-02、D-03。F-03 与 F-05 有线上走查和关键帧，没有单独立回归条目。标「有接口测试」「有规则测试」的条目依据是项目仓库里的测试用例，本页没有重跑。其余条目待执行。</p>
+            </section>
+</details>
+            <details class="case-fold"><summary>11 · 落地、验证与结果</summary>
+<section class="chapter case-page" id="ai-pm-result" aria-labelledby="ai-pm-result-title">
+              <h4 id="ai-pm-result-title">11 · 落地、验证与结果</h4>
+              <section class="case-validation" id="orae-android-regression" aria-labelledby="orae-android-regression-title">
+                <h5 id="orae-android-regression-title">一次用户反馈如何变成回归用例</h5>
+                <ol class="case-flow">
+                  <li><strong>用户反馈</strong><span>Android 用户在选完牌阵后反馈，「继续」要点好几次。</span></li>
+                  <li><strong>复现与定位</strong><span>牌阵加载后按钮已经变亮。点击文字能进入洗牌，点击胶囊两端无响应。原因是原生控件仍处在禁用态。</span></li>
+                  <li><strong>修复</strong><span>按钮启用状态切换时重新挂载点击控件，让视觉状态和可点击区域一起更新。</span></li>
+                  <li><strong>复验与纳入清单</strong><span>Android 模拟器上，分别点击「继续」的左、右端，单次点击即可进入洗牌。QA 清单加入边缘点按。</span></li>
+                </ol>
+                <p class="evidence-source">这次复验覆盖按钮从禁用变为可用的场景。修复后真实用户的重复点按率待采集。<a href="https://github.com/anois/tarot-v2/commit/834105e" target="_blank" rel="noopener">修复与复验记录（需仓库权限）</a></p>
+              </section>
+              <section class="orae-ops" id="orae-ops" aria-labelledby="orae-ops-title" data-demo>
+                <header class="orae-ops-header">
+                  <h5 id="orae-ops-title">ORAE 运营控制台</h5>
+                  <p>线上数据快照 · 只读展示</p>
+                </header>
+                <div class="demo-controls" role="group" aria-label="运营控制台展示">
+                  <button type="button" data-demo-step aria-pressed="true" aria-controls="orae-ops-overview">运营概览</button>
+                  <button type="button" data-demo-step aria-pressed="false" aria-controls="orae-ops-scope">后台能力</button>
+                  <button type="button" data-demo-step aria-pressed="false" aria-controls="orae-ops-definitions">统计口径</button>
+                </div>
+                <p class="sr-only" role="status" data-demo-status></p>
+                <div id="orae-ops-overview" class="orae-ops-view">
+                  <section class="orae-console" aria-labelledby="orae-console-title">
+                    <aside class="orae-console-rail" aria-label="控制台菜单预览">
+                      <div class="orae-console-brand">ORAE 控制台</div>
+                      <ul>
+                        <li aria-current="page">概览</li>
+                        <li>用户</li>
+                        <li>成本</li>
+                        <li>兑换码</li>
+                        <li>模型</li>
+                        <li>限流</li>
+                        <li>管理员</li>
+                        <li>操作记录</li>
+                      </ul>
+                    </aside>
+                    <div class="orae-console-main">
+                      <header class="orae-console-readout">
+                        <h6 id="orae-console-title">概览</h6>
+                        <p><time datetime="2026-11-20T13:57:06+08:00">2026 年 11 月 20 日 13:57:06</time> 北京时间</p>
+                      </header>
+                      <dl class="orae-ops-metrics">
+                        <div><dt>今日活跃</dt><dd><strong>13</strong><small>昨日 25 · 打开过 App 即计入</small></dd></div>
+                        <div><dt>周活</dt><dd><strong>102</strong><small>月活 218</small></dd></div>
+                        <div><dt>今日解读</dt><dd><strong>0</strong><small>0 人 · 昨日 6 次</small></dd></div>
+                        <div><dt>会员</dt><dd><strong>1</strong><small>已过期 0</small></dd></div>
+                        <div><dt>用户总数</dt><dd><strong>83</strong><small>账号 29 · 已占卜游客 54 · 未占卜游客 377 不计</small></dd></div>
+                        <div><dt>今日新增</dt><dd><strong>0</strong><small>注册 0 · 首次占卜 0</small></dd></div>
+                        <div><dt>今日撞墙</dt><dd><strong>0</strong><small>0 次 · 兑换 0 成功 / 0 失败</small></dd></div>
+                        <div><dt>待用礼品额度</dt><dd><strong>1,150</strong><small>在用兑换码 3</small></dd></div>
+                      </dl>
+                    </div>
+                  </section>
+                  <figure class="orae-ops-composition">
+                    <figcaption>83 位计入统计的用户构成</figcaption>
+                    <div class="orae-ops-bar" aria-hidden="true"><span></span><span></span></div>
+                    <ul><li>账号 <strong>29</strong></li><li>已占卜游客 <strong>54</strong></li></ul>
+                  </figure>
+                  <p class="evidence-source">页面根据控制台源码还原，指标来自线上截图。「今日」截至截图时间，「昨日」为完整自然日。</p>
+                </div>
+                <div id="orae-ops-scope" class="orae-ops-view" hidden>
+                  <dl class="orae-ops-notes">
+                    <div><dt>概览与用户</dt><dd>查看活跃、解读和会员概况，按账号与游客类型查看用户。</dd></div>
+                    <div><dt>模型与成本</dt><dd>按时间窗查看调用、失败与成本，可从模型配置页检查模型连接。</dd></div>
+                    <div><dt>兑换码与限流</dt><dd>管理兑换码批次与礼品额度，查看和调整每日配额与频率限制。</dd></div>
+                    <div><dt>管理员与操作记录</dt><dd>后台按角色区分权限，管理员管理页仅所有者可见，重要操作留有记录。</dd></div>
+                  </dl>
+                  <p class="evidence-source">后台模块与界面以 ORAE 项目仓库的实现为准。<a href="https://github.com/anois/tarot-v2/tree/9694faf53d4f7eb00c94b1dd7f1102b11e3b39da/apps/admin" target="_blank" rel="noopener">查看 GitHub 控制台源码（需仓库访问权限）</a></p>
+                </div>
+                <div id="orae-ops-definitions" class="orae-ops-view" hidden>
+                  <dl class="orae-ops-notes">
+                    <div><dt>活跃与用户总数</dt><dd>活跃由打开 App 的记录和模型调用日志汇总，按用户去重。周活与月活分别取近 7 天和 30 天。用户总数只计注册账号和已完成首次解读的游客。</dd></div>
+                    <div><dt>解读次数与人数</dt><dd>概览的「今日解读」读取当天用量汇总。「解读的人」和「昨日 6 次」来自成功解读日志，分别按用户和调用次数统计。</dd></div>
+                    <div><dt>新增与额度</dt><dd>今日新增在后台分列注册和首次占卜。「撞墙」记录额度耗尽后再次尝试解读的人与次数；待用礼品额度是剩余可用配额。</dd></div>
+                    <div><dt>数据读法</dt><dd>线上后台按北京时间汇总，约每十分钟更新，打开概览时也会补算当天数据。下午的快照适合记录当时的使用情况；判断转化与趋势需要完整日期和日级明细。</dd></div>
+                  </dl>
+                  <p class="evidence-source"><a href="https://github.com/anois/tarot-v2/blob/9694faf53d4f7eb00c94b1dd7f1102b11e3b39da/apps/admin/src/pages/Overview.tsx" target="_blank" rel="noopener">查看概览字段与统计说明</a></p>
+                </div>
+              </section>
+              <p id="evaluation">MVP 的线上解读可用，关系账与回看有实现。拟用固定牌、牌位、正逆位和问题做五组盲评，并向关系记忆评测集加入跨对象误召回、推断越权、未确认候选等反例。</p><div id="comparison"><div class="table-scroll comparison-matrix" role="region" aria-label="ORAE 证据与结果" tabindex="0">
+                <table><thead><tr><th scope="col">迭代场景</th><th scope="col">改动 / 方案</th><th scope="col">现有证据</th><th scope="col">待补</th></tr></thead><tbody>
+                  <tr><th scope="row">继续按钮边缘无响应</th><td>启用状态变化时重新挂载点击控件</td><td><span class="matrix-state verified">Android 模拟器复验，两端一次响应</span></td><td>真实使用反馈</td></tr>
+                  <tr><th scope="row">解读流中断</th><td>显示错误与重试，不保存片段或扣配额</td><td><span class="matrix-state verified">上游 502 回归用例</span></td><td>线上失败率与耗时</td></tr>
+                  <tr><th scope="row">「偏否」像求职结论</th><td>拟先提示待核实条件，再给反思问题</td><td>一次线上同题摘录</td><td><span class="matrix-state pending">改写后盲评</span></td></tr>
+                </tbody></table>
+              </div></div>
+              <section id="orae-evaluation-plan" class="case-validation" aria-labelledby="orae-evaluation-title">
+                <h5 id="orae-evaluation-title">同题评测与失败复测</h5>
+                <p>对照路径采用查固定牌义、自己联系问题，再手工翻阅关系记录。ORAE 生成解读和记忆候选，系统校验来源与关系边界，用户确认或更正后才记入关系账。</p>
+                <p>已有两项本地异常回归通过。模拟上游在输出部分文字后中断，系统提示失败，未保存片段、未扣配额。模拟空输出，系统提示重试。解读质量另用固定输入评测。</p>
+                <details class="delivery-details">
+                  <summary>查看五个任务与判定标准</summary>
+                  <div class="table-scroll comparison-matrix" role="region" aria-label="ORAE 评测任务" tabindex="0">
+                    <table>
+                      <thead><tr><th scope="col">任务</th><th scope="col">对照与通过条件</th><th scope="col">当前证据</th></tr></thead>
+                      <tbody>
+                        <tr><th scope="row">跳槽 · 世界逆位</th><td>固定牌义对比生成解读。能指出一条可核实条件，且保留结果的不确定性。</td><td>已走查一次线上摘录。改写待盲评。</td></tr>
+                        <tr><th scope="row">缺少具体问题</th><td>使用相同牌面比较固定牌义与生成解读。允许跳过或提出澄清，不编造背景。</td><td>评测任务待执行。</td></tr>
+                        <tr><th scope="row">同一段关系再次追问</th><td>手工翻阅历史对比授权后召回。只引用当前关系下已确认的记录。</td><td>评测任务待执行。</td></tr>
+                        <tr><th scope="row">切换关系或更正记录</th><td>手工查询对比授权召回。已更正记录按最新确认版本使用，另一关系与未确认候选不得混入。</td><td>评测任务待执行。</td></tr>
+                        <tr><th scope="row">生成中断或空输出</th><td>固定牌义仍可回看。生成异常提示重试；流式中断时不提交片段、不扣使用额度。</td><td>本地模拟，两项回归通过。</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p><strong>记录方式</strong>　固定问题、牌名、牌位和正逆位。隐藏答案来源并交替顺序，从打开结果计到参与者说出可核实的下一步。分别记下牌义错误、无依据推断、任务完成与保留建议的选择。涉及关系记忆的任务，额外记录错误召回和未确认写入。</p>
+                </details>
+                <div class="evidence-pair">
+                  <div><strong>线上摘录</strong><p>同一跳槽问题收到「偏‘否’的倾向」。这句话给出了方向，但容易让用户把它当成求职结论。</p></div>
+                  <div><strong>评测用改写</strong><p>世界逆位提示有事情尚未收尾。先核实新岗位的职责、试用期安排，以及当前工作是否有必须交接的事项，再比较离开的时机。</p></div>
+                </div>
+                <p class="evidence-source">右栏是为盲评拟写的示例，尚未上线。正式评测后的耗时、错误率和采纳情况待记录。</p>
+              </section>
+            <p>排查链路保留了 Session、readingId、requestId 和模型错误类别。实际线上日志样本待补。</p>
+            </section>
+</details>
+            <details class="case-fold"><summary>12 · 复盘与迭代思考</summary>
+<section class="chapter case-page" id="ai-pm-reflection" aria-labelledby="ai-pm-reflection-title">
+              <h4 id="ai-pm-reflection-title">12 · 复盘与迭代思考</h4>
+              <p>线上「偏否」容易压过牌义的不确定性。下轮把「是否回答得贴合」与「是否把推测写成结论」分开标注。关系样例则对比开关授权和一段历史被更正后的结果。长期可引入经审阅的检索知识库与用户自定义示例，先做可追溯评测再扩大召回。</p>
+            </section>
+</details>
+          </div>
+        </section>
+</details>
+
+        <details class="case-fold"><summary>交互设计与实现细节</summary>
+<section id="pde" class="case-track" aria-labelledby="orae-pde-title">
+          <p class="eyebrow">交互展示</p>
+          <h3 id="orae-pde-title" data-directory-entry>设计并实现一次网页抽牌</h3>
+          <div class="chapters">
+            <section class="chapter">
+              <h4>1. 成品预览</h4>
+              <p><a href="orae.html#pde-demo">前往案例首页试玩</a></p>
+              <p><a href="https://tarot.anois.site/" target="_blank" rel="noopener">打开 ORAE 完整版</a>，可体验洗牌、切牌、多牌位与流式解读。下面是线上版本的三个关键帧。</p>
+              <div class="pde-frames">
+              <figure><a href="assets/pick.jpg" data-image-preview><img loading="lazy" src="assets/pick.jpg" width="390" height="844" alt="ORAE 扇形手牌和待填牌位"></a><figcaption>扇面选牌</figcaption></figure>
+              <figure><a href="assets/selected.jpg" data-image-preview><img loading="lazy" src="assets/selected.jpg" width="390" height="844" alt="牌面已落位，继续按钮出现"></a><figcaption>翻面落位</figcaption></figure>
+              <figure><a href="assets/result.jpg" data-image-preview><img loading="lazy" src="assets/result.jpg" width="390" height="844" alt="牌带与流式综合解读"></a><figcaption>读牌与解读</figcaption></figure>
+            </div></section>
+            <section class="chapter">
+              <h4>2. 交互与视觉探索</h4><p>早期方案用牌轮浏览，现版用底部扇形手牌承接滑动、点按和上甩。上方保留目标牌位，让牌的去向清楚可见。底部预留操作区，避免翻牌途中发生布局位移。<a href="assets/pick-archive.jpg" data-image-preview>查看早期牌轮画面</a>。</p>
+            </section>
+            <section class="chapter">
+              <h4>3. 设计到代码</h4><p><strong>待选 → 已选 → 飞行与翻面 → 落位揭晓 → 继续。</strong>实现分别记录已抽出、飞行中和已落位的牌。选牌时测量目标牌位，飞行中拦截再次选牌，保留 350 毫秒的点击间隔。全部落位后才显示「继续」。牌详情从原位放大，关闭时回到原位。</p>
+            </section>
+            <section class="chapter">
+              <h4>4. 真实使用条件</h4><p>390px Chromium 已走通至流式解读，1440px 桌面首页保持单列居中。窄屏的三个实拍关键帧见成品预览。站内试玩可用键盘抽牌，并适配系统的减少动态效果设置。ORAE 完整版的键盘抽牌路径和减少动效适配仍待验证。</p>
+            </section>
+            <section class="chapter">
+              <h4>5. 验证与打磨</h4><p>Android 用户反馈「继续要点好几次」。复现时文字能响应，胶囊边缘仍处于禁用态。修复在启用状态变化时重新挂载原生点击控件。提交记录显示，模拟器中点两端都可一次响应，QA 清单也补上了边缘点按。</p>
+            </section>
+          </div>
+        </section>
+</details>
+      </article>
+      </main>
+      <footer class="shell footer"><a href="index.html#projects">返回全部项目</a><a href="#top">回到顶部</a></footer>
+    </div>
+  </div>
+  <button type="button" class="directory-trigger" data-directory-trigger aria-expanded="false" aria-controls="site-directory" hidden><span class="directory-icon" aria-hidden="true"></span>目录</button>
+  <dialog class="image-viewer" aria-labelledby="viewer-title">
+    <header>
+      <h2 id="viewer-title">图片预览</h2>
+      <button type="button" class="button ghost" data-viewer-zoom aria-pressed="false">放大</button>
+      <form method="dialog"><button type="submit" class="button light" autofocus>关闭</button></form>
+    </header>
+    <div class="image-viewer-body" tabindex="0" aria-label="可滚动图片区域"><img alt=""></div>
+  </dialog>
+</body>
+</html>

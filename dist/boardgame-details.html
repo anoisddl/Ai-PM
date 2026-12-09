@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="zh-CN" class="portfolio-subpage">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08080c">
+  <title>桌游厅 · 多人联机 · 设计与证据 · 李彤彤作品集</title>
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="amap-prototype.css?v=project-pages">
+  <link rel="stylesheet" href="project-pages.css">
+  <script src="interactions.js?v=project-pages" defer></script>
+  <script src="project-pages.js" defer></script>
+  <script src="amap-prototype.js?v=project-pages" defer></script>
+  <script src="delivery.mjs" type="module"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <div class="site-layout">
+    <aside id="site-directory" class="site-directory" aria-labelledby="site-directory-title" hidden inert>
+      <div class="directory-panel">
+        <div class="directory-heading">
+          <h2 id="site-directory-title" tabindex="-1">网站目录</h2>
+          <button type="button" class="button ghost" data-directory-close>收起</button>
+        </div>
+        <label class="sr-only" for="directory-query">搜索项目或章节</label>
+        <input id="directory-query" type="search" placeholder="搜索项目或章节" autocomplete="off">
+        <p class="sr-only" role="status" data-directory-status></p>
+        <nav class="directory-results" aria-label="目录结果"><template data-directory-projects><a href="orae.html">ORAE 塔罗解读</a><a href="amap.html">高德地图附近与推荐</a><a href="arivo.html">Arivo 视频团队协作</a><a href="boardgame.html">桌游厅 · 多人联机</a></template><div data-directory-list></div></nav>
+      </div>
+    </aside>
+
+    <div class="site-content">
+      <header class="masthead">
+        <div class="shell header-inner">
+          <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✦</span><strong>李彤彤<small>PRODUCT PORTFOLIO</small></strong></a>
+          <nav aria-label="作品集导航"><a href="index.html#projects">全部项目</a><a href="resources.html">资料</a><a href="index.html#contact">联系</a></nav>
+        </div>
+      </header>
+      <main id="main" class="shell project-page">
+        <header class="project-page-header"><h1>桌游厅 · 多人联机 · 设计与证据</h1><a class="text-link" href="boardgame.html">返回案例与原型</a></header>
+        <nav class="project-evidence-nav" aria-label="本页章节"><a href="#boardgame-ai-pm">让第一次入房和掉线回来都容易</a><a href="#boardgame-pde">从大厅到原创牌桌</a></nav>
+        <article id="boardgame-case-materials" aria-labelledby="boardgame-title">
+        <header class="case-header case-lead">
+          <div class="case-lead-copy">
+            <p class="eyebrow">桌游厅 · 浏览器多人桌游 · 已上线</p>
+            <h2 id="boardgame-title">从发出邀请到打完一局</h2>
+            <p>朋友用昵称和房间号就能入座。房主可以用机器人补位，浏览器断线重连后能回到原座。不同桌游共用房间，牌桌按各自的回合和信息规则运行。</p>
+            <dl class="contribution">
+              <div><dt>项目范围</dt><dd>联机大厅、回合与隐藏信息、原创桌游和运营管理台。</dd></div>
+              <div><dt>展示样本</dt><dd>用阿瓦隆大厅说明开桌流程，用原创《琉璃工坊》说明回合设计。</dd></div>
+              <div><dt>反馈</dt><dd><a href="#boardgame-feedback">运营数据与试玩反馈</a>留待更新。</dd></div>
+            </dl>
+            <div class="case-links">
+              <a class="button light" href="https://games.anois.site/" target="_blank" rel="noopener">打开桌游厅</a>
+              <a class="button ghost" href="#boardgame-ai-pm">项目分析</a>
+              <a class="button ghost" href="#boardgame-pde">交互展示</a>
+            </div>
+          </div>
+          <figure class="case-preview">
+            <a href="assets/boardgame-home.webp" data-image-preview><img src="assets/boardgame-home.webp" width="2880" height="1800" alt="桌游厅首页，支持选择桌游、填写昵称开桌或凭房间号加入" loading="lazy"></a>
+            <figcaption>项目仓库公开界面记录 · 选游戏、开新桌或加入房间</figcaption>
+          </figure>
+        </header>
+        <div class="case-brief">
+          <section aria-labelledby="boardgame-flow">
+            <h3 id="boardgame-flow">玩家流程</h3>
+            <ol class="case-flow">
+              <li><strong>选桌游</strong><span>查看玩法与人数要求。</span></li>
+              <li><strong>开房邀请</strong><span>发房间号或邀请链接。</span></li>
+              <li><strong>入座开局</strong><span>房主确认设置，人少时补机器人。</span></li>
+              <li><strong>按回合行动</strong><span>按牌桌提示完成操作，断线后重连回座。</span></li>
+            </ol>
+          </section>
+          <section class="case-evidence" aria-labelledby="boardgame-decision">
+            <h3 id="boardgame-decision">把登录放在需要找回座位时</h3>
+            <p>第一次来玩，填昵称就能入房。需要换设备找回座位时，再用账号续玩。这样，好友只需约定房间，愿意登录的玩家也能跨设备找回进行中的对局。</p>
+            <p class="evidence-source"><a href="https://github.com/ddl123123123/avalon#怎么玩" target="_blank" rel="noopener">查看入房与回座说明</a></p>
+          </section>
+        </div>
+        <details class="case-fold"><summary>项目分析与设计稿</summary>
+<section id="boardgame-ai-pm" class="case-track" aria-labelledby="boardgame-pm-title">
+          <p class="eyebrow">项目分析</p>
+          <h3 id="boardgame-pm-title" data-directory-entry>让第一次入房和掉线回来都容易</h3>
+          <nav class="case-index" aria-label="桌游厅案例目录">
+            <a href="#boardgame-overview">项目概览</a><a href="#boardgame-problem">目标用户与痛点</a><a href="#boardgame-research">调研与方案对照</a><a href="#boardgame-goals">需求目标、卖点与约束</a><a href="#boardgame-solution">方案设计</a><a href="#boardgame-journey">用户使用路径</a><a href="#boardgame-backend">后端实现路径</a><a href="#boardgame-edge">边界情况与兜底</a><a href="#boardgame-plan">任务拆解与排期</a><a href="#boardgame-acceptance">验收标准</a><a href="#boardgame-result">落地、验证与结果</a><a href="#boardgame-reflection">复盘与迭代思考</a>
+          </nav>
+          <div class="chapters">
+            <details class="case-fold"><summary>01 · 项目概览</summary>
+<section class="chapter case-page" id="boardgame-overview" aria-labelledby="boardgame-overview-title">
+              <h4 id="boardgame-overview-title">01 · 项目概览</h4>
+              <p>桌游厅服务于线下同桌和远程开局两种场景。阿瓦隆和富饶之城是线上规则改编，《琉璃工坊》是平台上的原创游戏。玩家在手机或电脑上共用同一套开房与回座流程。</p>
+            </section>
+</details>
+            <details class="case-fold"><summary>02 · 目标用户与痛点</summary>
+<section class="chapter case-page" id="boardgame-problem" aria-labelledby="boardgame-problem-title">
+  <h4 id="boardgame-problem-title" data-directory-keywords="目标用户 用户分层 房主 被邀请玩家 非目标用户 痛点">02 · 目标用户与痛点</h4>
+  <p>开局前，房主要凑齐人数、同步规则并确认座位。开局后，玩家要知道轮到谁、哪些信息已经公开，以及切回浏览器后怎么继续。隐藏身份游戏还要求系统只发放当前玩家有权限看到的信息。</p>
+  <p>桌游厅面向互相认识的一桌人。入房凭证是房间号或邀请链接，界面里没有陌生人匹配和公开房间列表。下面的用户分层来自产品形态和界面入口的推演，属于设计假设。目前没有访谈、问卷或运营数据支撑。</p>
+  <div class="table-scroll delivery-wide" role="region" aria-label="桌游厅目标用户分层" tabindex="0">
+    <table>
+      <thead><tr><th scope="col">角色</th><th scope="col">场景与动机</th><th scope="col">现状做法</th><th scope="col">痛点</th><th scope="col">判断依据 · 证据强度</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">主要 · 房主 · 组织者</th><td>约好一桌朋友，想尽快开始。负责选游戏、定人数和阵容、控制节奏。</td><td>线下自己洗牌分身份、口头记轮次。远程时在群里报规则、点名确认。</td><td>人数差一两个就开不了。分身份时自己容易看到别人的牌。计时和记票占用注意力。</td><td>大厅里只有房主能调人数、阵容、发言方式和加机器人。弱 · 来自界面权限设计，无访谈。</td></tr>
+        <tr><th scope="row">主要 · 被邀请的首次入房玩家</th><td>收到房间号或链接，第一次打开。只想坐下，不想先注册。</td><td>被拉进群后按房主口头指示操作。</td><td>注册门槛会让人在入座前放弃。不熟规则时不知道轮到自己该做什么。</td><td>首页只要求填名字，账号入口写成「想换设备接着玩？」。弱 · 来自入口设计，无转化数据。</td></tr>
+        <tr><th scope="row">主要 · 掉线或换设备回来的玩家</th><td>切到别的应用、锁屏或网络波动后回到浏览器，对局还在进行。</td><td>线下临时离座后回来问同桌「到哪了」。</td><td>回来后找不到原座位，或不知道当前阶段和自己是否欠一个操作。</td><td>首页有「你还在的房间」和「回到对局」，座位有「掉线了」标记。<a href="#boardgame-result">11 章</a>记录的测试场景里有「登录后换设备回原座」。中 · 有功能和测试场景记录，无回座数据。</td></tr>
+        <tr><th scope="row">次要 · 人数不齐的小局</th><td>只有两三个真人，想体验需要更多人的身份游戏。</td><td>等人或放弃。</td><td>机器人只会出牌不会发言时，讨论环节没有内容可看。</td><td>大厅有「添加机器人凑人数」，有机器人时默认进文字发言。弱 · 来自功能设计。</td></tr>
+        <tr><th scope="row">次要 · 管理员</th><td>想知道有没有人在用、哪款游戏开得多。</td><td>看服务日志或凭印象。</td><td>游客和登录账号混在一起时，活跃口径说不清。</td><td>有<a href="#boardgame-admin">运营管理台</a>字段预览，数值待补。弱 · 仅字段设计。</td></tr>
+        <tr><th scope="row">非目标 · 陌生人匹配玩家</th><td>想随时进一桌不认识的人。</td><td>使用带匹配和段位的桌游平台。</td><td>本产品不解决。</td><td>演示构建的界面里没有匹配、公开房间列表或举报入口。是否长期排除待作者确认。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>不做的功能 · 内置语音。</strong>远程局想语音讨论时另开语音软件，阿瓦隆的首页说明写着「建议开着语音一起玩」。牌桌不内置语音，线上讨论的系统内通道是逐位文字发言。需要语音的远程玩家仍是目标用户，排除的只是这项功能。</p>
+  <p>两种使用模式对应不同的主要痛点。线下面桌时人已经到齐，痛点在分身份和记结果。线上人机局的痛点在凑人和让讨论有记录可查。</p>
+  <dl class="boardgame-modes">
+    <div><dt>线下面桌 · 手机辅助</dt><dd>朋友已经围坐在一起，可以直接当面讨论。房主按需开始、停止或重开计时，手机负责发身份、计时和记录任务结果。</dd></div>
+    <div><dt>线上人机局 · 文字轮流发言</dt><dd>远程约局人数不齐时，用机器人补位。系统按座位推进发言，真人和机器人的发言都能按玩家、任务轮次回看。</dd></div>
+  </dl>
+  <section class="case-validation" id="boardgame-problem-priority" aria-labelledby="boardgame-problem-priority-title">
+    <h5 id="boardgame-problem-priority-title" data-directory-label="目标用户 · 痛点排序与取舍">痛点排序与取舍</h5>
+    <div class="table-scroll" role="region" aria-label="桌游厅痛点排序" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">痛点</th><th scope="col">发生环节</th><th scope="col">不解决的后果</th><th scope="col">排序理由</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">入座前要注册</th><td>开桌</td><td>被邀请的人没坐下，房主凑不齐。</td><td>排第一。坐不下就没有后面的牌局。</td></tr>
+          <tr><th scope="row">人数差一两个</th><td>开桌</td><td>整桌等待或散场。</td><td>排第二。机器人补位能直接解除阻塞。</td></tr>
+          <tr><th scope="row">隐藏信息泄露</th><td>牌局</td><td>身份游戏失去意义。</td><td>不参与排序，属于必须满足的底线。</td></tr>
+          <tr><th scope="row">不知道轮到谁</th><td>牌局</td><td>全桌互相等待。</td><td>排第三。靠阶段提示和进度文案解决。</td></tr>
+          <tr><th scope="row">掉线后回不来</th><td>牌局</td><td>一人掉线，全桌重开。</td><td>排第四。发生频率待采集，但单次代价高。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <p class="evidence-source">以上分层和排序是场景推演。访谈、各角色占比和掉线频率待采集，见<a href="#boardgame-feedback">数据与反馈</a>。</p>
+</section>
+</details>
+            <details class="case-fold"><summary>03 · 调研与方案对照</summary>
+<section class="chapter case-page" id="boardgame-research" aria-labelledby="boardgame-research-title">
+              <h4 id="boardgame-research-title">03 · 调研与方案对照</h4>
+              <p>把线下同桌的分牌、记轮次和临时离座作为设计参照。联机时保留朋友协商的空间，把发身份、推进回合和记公开结果交给系统。规则对照采用已有规则书和项目自己的实现说明。</p>
+              <p class="evidence-source"><a href="https://github.com/ddl123123123/avalon/blob/main/docs/rules.md" target="_blank" rel="noopener">查看规则实现范围</a></p>
+            </section>
+</details>
+            <details class="case-fold"><summary>04 · 需求目标、卖点与约束</summary>
+<section class="chapter case-page" id="boardgame-goals" aria-labelledby="boardgame-goals-title">
+  <h4 id="boardgame-goals-title" data-directory-keywords="解决什么问题 卖点 需求目标 约束 不做什么">04 · 需求目标、卖点与约束</h4>
+  <p>四项目标沿用一期定义。每项目标下面拆成具体卖点，逐条写清用户原来怎么做、现在怎么做、为什么算卖点、不做什么。</p>
+  <dl class="success-metrics">
+    <div><dt>降低开桌门槛</dt><dd>游客可凭昵称入房，邀请链接与房间号并行，房主可补机器人。</dd></div>
+    <div><dt>保证牌局信息边界</dt><dd>服务端裁定规则，每个座位收到对应的玩家视图。</dd></div>
+    <div><dt>恢复进行中的对局</dt><dd>浏览器断线时自动尝试回原座。当前房间保存在进程内，服务重启会中断对局。</dd></div>
+    <div><dt>辅助决策</dt><dd>阿瓦隆的 AI 助手由玩家主动使用，支持规则问答、队伍对比与对局复盘。演示构建里另有角色教练和发言准备，共五个入口，赛后复盘在对局结束前禁用。核心牌局由规则引擎推进。</dd></div>
+  </dl>
+  <section class="case-validation" id="boardgame-goals-selling" aria-labelledby="boardgame-goals-selling-title">
+    <h5 id="boardgame-goals-selling-title" data-directory-label="卖点 · 问题与卖点逐条对应">问题与卖点逐条对应</h5>
+    <div class="table-scroll delivery-wide" role="region" aria-label="桌游厅问题与卖点对应" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">卖点</th><th scope="col">用户原来怎么做</th><th scope="col">现在怎么做</th><th scope="col">为什么是卖点</th><th scope="col">不做什么</th><th scope="col">可核对的依据</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">填名字就能坐下</th><td>先注册或下载应用，再找房间。</td><td>首页填「你的名字」，点「开一间{游戏名}的房」或输房间号「加入房间」。</td><td>被邀请的人在入座前没有额外步骤。</td><td>不强制注册。不做手机号或实名校验。</td><td>首页界面。<a href="#boardgame-journey">06 章</a>第 1 至 3 步。</td></tr>
+          <tr><th scope="row">房间号和邀请链接并行</th><td>在群里反复报房间名或截图。</td><td>房主点「复制邀请链接」发出去，也可以口头报数字房间号。</td><td>当面用数字，远程用链接，两种场景都不卡。</td><td>不做好友列表和站内邀请。</td><td>大厅顶栏按钮。剪贴板不可用时改用手动复制框。</td></tr>
+          <tr><th scope="row">机器人补位</th><td>人不够就等人或散场。</td><td>房主点「添加机器人凑人数」，补到本局人数即可开始。</td><td>把开局条件从「凑齐真人」降到「有房主在」。</td><td>机器人不冒充真人，座位标「机器人」。不做陌生人匹配。</td><td>大厅界面。<a href="#boardgame-result">11 章</a>记录的测试场景里有「机器人走完《琉璃工坊》」。</td></tr>
+          <tr><th scope="row">按座位下发信息</th><td>线下闭眼分身份，容易看错或被看到。</td><td>每位玩家只在自己手机上看到自己的身份、视野和任务牌。</td><td>隐藏信息由系统保证，房主也能下场玩。</td><td>不在前端做隐藏。结束前不下发全员身份。</td><td>规则包的玩家视图函数。见<a href="#boardgame-backend">07 章</a>信息边界。</td></tr>
+          <tr><th scope="row">系统推进回合</th><td>靠房主喊「该谁了」，手记票数。</td><td>牌桌显示当前阶段和进度，例如「投票中 · n/m 人已投」。不该操作的人提交会被拒绝并给出原因。</td><td>减少全桌互相等待，规则争议交给系统裁定。</td><td>不替玩家做决定。阿瓦隆规则包里没有代投动作，服务端是否另有处理待确认。</td><td>规则包的拒绝文案。107 项规则测试，见<a href="#boardgame-result">11 章</a>。</td></tr>
+          <tr><th scope="row">两种发言方式</th><td>线下自由发言没有计时。线上打字没有顺序。</td><td>房主在大厅选「逐位发言」或「线下手动计时」。前者按座位轮流并存档，后者由房主开始、停止、重新计时。</td><td>同一款游戏同时适配面对面和远程两种桌。</td><td>不内置语音，远程局可另开语音软件。不强制所有局都计时。</td><td>大厅开局选项。<a href="boardgame.html#avalon-mobile-demo">交互展示</a>的机器人发言和线下计时场景。</td></tr>
+          <tr><th scope="row">掉线能回原座</th><td>一人掉线，全桌重开。</td><td>浏览器重连后自动尝试回原座。首页列出「你还在的房间」。登录账号后可换设备回座。</td><td>单人网络问题不再拖垮整局。</td><td>不承诺服务重启后恢复。当前房间保存在进程内。</td><td><a href="#boardgame-result">11 章</a>记录的测试场景里有「登录后换设备回原座」，具体断言待作者按测试源码确认。</td></tr>
+          <tr><th scope="row">僵局有出口</th><td>连续否决组队，一直拖。</td><td>房主可选第 3 车或第 5 车强制发车，默认第 5 车。前面的车全部被否决后，该车提交名单即执行任务，不再投票。发言有倒计时时，超时记为「发言时间已结束」。</td><td>保证一局能在可预期的轮数内推进。</td><td>不改动任务成败的判定规则。</td><td>大厅开局选项和规则包动作。</td></tr>
+          <tr><th scope="row">AI 助手按需使用</th><td>新手靠同桌讲解，复盘靠回忆。</td><td>玩家自己打开助手抽屉，选择功能后发起。结果只有自己可见。</td><td>降低新手门槛，同时不改变牌局本身。</td><td>助手不自动出牌、不自动发言，不向其他玩家透露结果。</td><td>助手抽屉界面与隐私说明。说明里写明身份、本人任务牌、已知线索、公开局势及本机预判和笔记会发送给 DeepSeek。回答质量待专项评测。</td></tr>
+          <tr><th scope="row">本机笔记</th><td>靠记忆或纸笔记谁说过什么。</td><td>在「工具 → 笔记」给座位标身份预判、写笔记，可按座位查询。</td><td>把推理过程留在牌桌内，不用切应用。</td><td>不做跨设备同步。笔记保存在本机，界面原文是「笔记、身份预判和发言记录保存在本机，仅自己可见」，换设备不带走。例外是玩家主动发起 AI 助手分析或「AI 总结本轮发言」时，本机预判、笔记或所选发言会随请求发给 DeepSeek，界面有隐私说明。</td><td><a href="boardgame.html#avalon-mobile-demo">交互展示</a>的记笔记场景。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="case-validation" id="boardgame-goals-constraints" aria-labelledby="boardgame-goals-constraints-title">
+    <h5 id="boardgame-goals-constraints-title" data-directory-label="卖点 · 约束与指标口径">约束与指标口径</h5>
+    <div class="table-scroll" role="region" aria-label="桌游厅约束与指标口径" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">目标</th><th scope="col">观察口径</th><th scope="col">已知约束</th><th scope="col">状态</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">降低开桌门槛</th><td>发出邀请后凑齐并开始的比例。从开房到开始的间隔。</td><td>11 章记录有开局登记的统计场景测试，线上取数待补。</td><td>待补</td></tr>
+          <tr><th scope="row">保证信息边界</th><td>任一座位收到的视图不含他人隐藏字段。</td><td>属于底线，不设比例，出现一例即不通过。</td><td>逐字段用例待补</td></tr>
+          <tr><th scope="row">恢复进行中的对局</th><td>掉线座位在对局结束前回到原座的比例。</td><td>服务重启会中断对局。回座次数的统计口径待定。</td><td>待补</td></tr>
+          <tr><th scope="row">辅助决策</th><td>助手发起次数、失败次数、规则问答的正确性抽检。</td><td>用量计入网站配置的 API Key 账户。评测集待建。</td><td>待专项评测</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <p class="evidence-source">卖点依据来自作品集内置的手机端演示构建，线上界面未逐条复核。目前没有真实转化、留存或回座数据。</p>
+</section>
+</details>
+            <details class="case-fold"><summary>05 · 方案设计</summary>
+<section class="chapter case-page" id="boardgame-solution" aria-labelledby="boardgame-solution-title">
+              <h4 id="boardgame-solution-title">05 · 方案设计</h4>
+              <p><strong>共用大厅。</strong>房间、座位、重连和机器人调度可以跨游戏复用，开局选项与牌桌由每款游戏独立定义。</p>
+              <p><strong>阿瓦隆发言方式。</strong>房主在大厅配置发言方式。线下手动计时由房主控制节奏。线上逐位发言有机器人参与时进入文字桌，记录按任务和提案归档，方便讨论后回看票型。</p>
+              <p><strong>原创玩法。</strong>《琉璃工坊》每回合只选取料、描样、烧制之一。烧制完成会降低以后同色造价，让玩家在眼前得分与长期积累之间取舍。</p>
+              <section class="boardgame-console" id="boardgame-admin" aria-labelledby="boardgame-admin-title">
+                <header class="boardgame-console-header">
+                  <h5 id="boardgame-admin-title">运营管理台</h5>
+                  <p>字段预览 · 数据待补</p>
+                </header>
+                <dl class="boardgame-console-metrics">
+                  <div><dt>注册用户</dt><dd>—</dd></div>
+                  <div><dt>近 7 天活跃账号</dt><dd>—</dd></div>
+                  <div><dt>近 7 天开局</dt><dd>—</dd></div>
+                  <div><dt>当前在线</dt><dd>—</dd></div>
+                  <div><dt>有效登录会话</dt><dd>—</dd></div>
+                </dl>
+                <p>管理台可按 7、30、90 或 180 天查看运营数据，包括每日活跃、注册累计、开局趋势、按桌游统计及用户列表。真实用户明细需要管理员权限。</p>
+              </section>
+            </section>
+</details>
+<details class="case-fold"><summary>06 · 用户使用路径</summary>
+<section class="chapter case-page" id="boardgame-journey" aria-labelledby="boardgame-journey-title">
+  <h4 id="boardgame-journey-title" data-directory-keywords="用户使用路径 操作步骤 首页 大厅 牌桌 回座 分支路径 被邀请玩家">06 · 用户使用路径</h4>
+  <p>路径按屏幕切换规则分三段。没有房间时在首页，房间状态是等待开局时在大厅，开始后在牌桌。下面的按钮和提示文字取自作品集内置的手机端演示构建，与线上版本是否逐条一致待核对。牌桌以阿瓦隆为例。</p>
+  <p><strong>打开后第一眼。</strong>首页顶部是品牌「桌游厅」和引导语「选一款桌游，开一张新桌」。中间是游戏页签和当前游戏的人数、时长说明，阿瓦隆的说明是「5 到 10 人，一局约半小时。身份由系统秘密发放，建议开着语音一起玩。」下面是「你的名字」输入框和主按钮。页面上有「登录 / 注册」入口，不登录也能继续。页面下方的「一局怎么进行」用三步讲这款游戏的流程和胜利条件。</p>
+  <section class="case-validation" id="boardgame-journey-main" aria-labelledby="boardgame-journey-main-title">
+    <h5 id="boardgame-journey-main-title" data-directory-label="使用路径 · 房主第一次开桌">主路径 · 房主第一次开桌</h5>
+    <div class="table-scroll" role="region" aria-label="房主第一次开桌的步骤" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">步骤</th><th scope="col">用户做什么</th><th scope="col">界面反馈</th><th scope="col">下一步入口</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1 · 选桌游</th><td>在首页点游戏页签。</td><td>切换该游戏的介绍、人数范围和「一局怎么进行」。上次选择记在本机。</td><td>名字输入框。</td></tr>
+          <tr><th scope="row">2 · 填名字</th><td>输入「你的名字」，最长 12 字。</td><td>占位提示「同桌的人会看到这个名字」。没填就点按钮时提示「先起个名字，同桌的人要靠它认出你」并聚焦输入框。</td><td>主按钮「开一间{游戏名}的房」。</td></tr>
+          <tr><th scope="row">3 · 开房</th><td>点主按钮。</td><td>进入集结大厅。顶栏显示房间号、「还需 N 人」和「x / y 人」。自己坐在圆桌上，座位标「你」和「房主」。</td><td>「复制邀请链接」。</td></tr>
+          <tr><th scope="row">4 · 发邀请</th><td>点「复制邀请链接」，或口头报房间号。</td><td>按钮短暂变为「链接已复制」。剪贴板不可用时弹出手动复制框「复制这个链接发给朋友」。</td><td>等朋友入座，同时调设置。</td></tr>
+          <tr><th scope="row">5 · 定人数与规则</th><td>选「本局人数」。阿瓦隆可选发言方式、发言倒计时、组队投票是否公开成员、强制发车车次、推荐或自定义阵容。</td><td>圆桌中央显示「还差 N 人开局」。小于已入座真人数的人数选项禁用。阵容不合法时「开始游戏」禁用并写出原因。</td><td>「添加机器人凑人数」或继续等人。</td></tr>
+          <tr><th scope="row">6 · 补机器人</th><td>点「添加机器人凑人数」。</td><td>空位出现机器人，座位标「机器人」。出现机器人对战设置，可选难度和模型。满员后按钮禁用。</td><td>「开始游戏」。</td></tr>
+          <tr><th scope="row">7 · 开始</th><td>中央显示「人齐了，可以开局」后点「开始游戏」。</td><td>全桌同时进入牌桌，进入身份阶段。</td><td>自己的身份牌。</td></tr>
+          <tr><th scope="row">8 · 看身份</th><td>点身份牌翻开，看完点确认。</td><td>显示「已确认身份 n / m」。未全员确认时显示「等待全员确认身份」。</td><td>全员确认后系统随机抽首任车头。</td></tr>
+          <tr><th scope="row">9 · 选候选队伍</th><td>车头点选队员。逐位文字发言的局由车头发起讨论。其他人等待。</td><td>非车头看到「车头正在组队」。机器人当车头时显示「机器人正在选队伍」。</td><td>发言。</td></tr>
+          <tr><th scope="row">10 · 发言</th><td>逐位发言时，轮到自己输入并发送，说完点「我说完了」，或点「跳过」。线下手动计时的局不进入系统内的发言阶段，由房主点「开始计时」，大家当面说。</td><td>输入框上方提示「轮到你发言」或「可先写草稿，轮到你时发送」。发言记录按「任务 N · 第 M 次组队」归档。</td><td>全员说完后回到车头，状态为「待提交队伍」。</td></tr>
+          <tr><th scope="row">11 · 提交队伍并投票</th><td>车头提交队伍。每人选赞成或反对。</td><td>投完的人看到「你投了赞成。等其他人表态」和「n / m 人已投票」。全员投完后亮票，显示「组队通过」或「组队被否决」。被否决时车头顺时针轮换。强制发车的前一车会提示「本车若流车，下一车将强制发车。」到强制发车那一车时，提交名单后不再投票。</td><td>通过进任务。否决回到第 9 步。</td></tr>
+          <tr><th scope="row">12 · 任务</th><td>上车的人各出一张任务牌。</td><td>出牌者看到「你的牌已经盖下。等队友出牌」。全桌看到「n / m 人已出牌 · 出齐后自动翻牌」。任务进度徽章记下结果。</td><td>下一轮组队。开启湖中仙女时先由持有者查验一人。</td></tr>
+          <tr><th scope="row">13 · 刺杀与结算</th><td>正义方先完成三次任务时，刺客点选一名玩家并确认。</td><td>进入结算，公开全员身份和胜负。所有人可点「复盘任务记录」。</td><td>房主点「回到大厅，再来一局」。其他人看到「等 {房主名} 开下一局」。</td></tr>
+          <tr><th scope="row">14 · 再来一局</th><td>房主回到大厅后可直接再开。</td><td>房间回到等待开局状态，游戏不变。座位和设置是否原样保留待作者确认。</td><td>回到第 5 步。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="case-validation" id="boardgame-journey-guest" aria-labelledby="boardgame-journey-guest-title">
+    <h5 id="boardgame-journey-guest-title" data-directory-label="使用路径 · 被邀请玩家首次入座">被邀请玩家 · 凭房间号首次入座</h5>
+    <p>被邀请的玩家是主要用户之一，单独列出。下表是凭房间号从首页进入的路径，每一步在演示构建里都有对应界面。经邀请链接直接进入时在哪一步填名字，演示构建里看不出来，待作者在线上走一遍后补入。</p>
+    <div class="table-scroll" role="region" aria-label="被邀请玩家凭房间号首次入座的步骤" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">步骤</th><th scope="col">用户做什么</th><th scope="col">界面反馈</th><th scope="col">下一步入口</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1 · 打开首页</th><td>从房主那里拿到数字房间号，打开桌游厅。</td><td>与房主看到的首页相同。</td><td>名字输入框。</td></tr>
+          <tr><th scope="row">2 · 填名字</th><td>输入「你的名字」，最长 12 字。</td><td>没填就点加入时提示「先起个名字，同桌的人要靠它认出你」。</td><td>「已经有房间号」一栏。</td></tr>
+          <tr><th scope="row">3 · 输房间号</th><td>在「已经有房间号」下输入数字，点「加入房间」。</td><td>输入框只收数字。格式不对时提示「房间号是 4 位数字，问问房主」。</td><td>大厅。</td></tr>
+          <tr><th scope="row">4 · 入座</th><td>进入大厅，按提示「点击空位选择座位」换到想坐的位置。</td><td>圆桌上出现自己的名字，座位标「你」。能看到房主、机器人和掉线的座位标记。看不到房主的设置项。</td><td>等房主开始。</td></tr>
+          <tr><th scope="row">5 · 等开始</th><td>等待。可点「‹ 离开房间」退出。</td><td>显示「等 {房主名} 开始游戏」。</td><td>房主开始后与全桌一起进入主路径第 8 步。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>房间不存在、已满或已经开局时，这条路径在第 3 步会走不通。线上各显示什么待确认，演示构建里有一句「你正在旁观这一局」，已开局后进入可能是旁观。拟定的提示见<a href="#boardgame-edge-failure">08 章失败状态</a>。</p>
+  </section>
+  <section class="case-validation" id="boardgame-journey-branches" aria-labelledby="boardgame-journey-branches-title">
+    <h5 id="boardgame-journey-branches-title" data-directory-label="使用路径 · 分支路径">分支路径</h5>
+    <div class="table-scroll" role="region" aria-label="桌游厅分支路径" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">分支</th><th scope="col">入口</th><th scope="col">与主路径的差异</th><th scope="col">汇入点</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">被邀请成员 · 邀请链接</th><td>打开房主发来的链接。演示替身的路由函数生成的地址形如 /room/{房间号}，线上地址待作者确认。</td><td>入座后的步骤同上表第 4、5 步。填名字的位置待确认。</td><td>主路径第 7 步。</td></tr>
+          <tr><th scope="row">回访 · 同一浏览器</th><td>首页「你还在的房间」列出房间号、游戏名和状态「等待开局 / 对局进行中 / 对局已结束」。</td><td>点「回到房间」或「回到对局」直接回原座，不用重填名字。</td><td>大厅或牌桌的当前阶段。</td></tr>
+          <tr><th scope="row">回访 · 历史房间</th><td>首页「最近进入的房间」，保存在本机，默认显示 3 条，可展开全部或移除记录。</td><td>点「重新加入」。房间已不存在时的提示待作者确认。</td><td>大厅。</td></tr>
+          <tr><th scope="row">异常返回 · 掉线重连</th><td>网络恢复或切回浏览器。</td><td>掉线期间其他人在牌桌上看到该座位标「掉线了」。发言框提示「连接中，草稿可以继续编辑」。浏览器自动尝试回原座，回来后按当前阶段显示。</td><td>牌桌的当前阶段。</td></tr>
+          <tr><th scope="row">异常返回 · 换设备</th><td>在新设备首页点「登录 / 注册」登录同一账号。</td><td>登录后回到原座。具体入口和步骤待作者按源码补充。</td><td>牌桌的当前阶段。</td></tr>
+          <tr><th scope="row">中途离开 · 大厅</th><td>大厅顶栏「‹ 离开房间」。</td><td>回到首页。房间留在「最近进入的房间」。房主离开后的房主归属待作者确认。</td><td>首页。</td></tr>
+          <tr><th scope="row">中途离开 · 牌局中</th><td>牌桌顶栏「离开」。</td><td>入口在演示构建里可查。离开后座位如何显示、对局是否等待、能否从「你还在的房间」回来，待作者按线上行为确认。</td><td>首页。</td></tr>
+          <tr><th scope="row">牌局内使用助手</th><td>在牌桌内打开「阿瓦隆 AI 助手」抽屉。</td><td>不占用回合，结果只有自己可见。失败不影响牌局。</td><td>回到当前阶段。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <p>可在<a href="boardgame.html#avalon-mobile-demo">交互展示</a>里逐步体验创建房间、获得身份牌、记笔记、刺杀、机器人发言和线下计时六个场景。该演示是本地模拟房间，不连接服务器，不能登录，AI 助手与润色不可用。</p>
+  <p class="evidence-source">步骤文案取自作品集内置的手机端演示构建。线上逐步走查记录、各步骤的到达率和停留时长待补。</p>
+</section>
+</details>
+<details class="case-fold"><summary>07 · 后端实现路径</summary>
+<section class="chapter case-page" id="boardgame-backend" aria-labelledby="boardgame-backend-title">
+  <h4 id="boardgame-backend-title" data-directory-keywords="后端实现路径 架构 规则引擎 玩家视图 状态机 数据对象 鉴权 存储">07 · 后端实现路径</h4>
+  <p>本章分三种口径。「可证实」指作品集仓库里能直接对上的线索，包括手机端演示构建和其中打包的共享规则包。「页面已述」指前文已经写明的事实。「待确认」指只存在于服务端源码里的实现，这里不写成已实现，集中列在本章最后一张表里。演示用的会话替身只用来说明前端需要什么，它的行为不当作服务端事实。</p>
+  <ol class="case-flow">
+    <li><strong>前端</strong><span>React / Vite / TypeScript。首页、大厅和各游戏牌桌。</span></li>
+    <li><strong>网络层</strong><span>client、route、account 三个模块，对页面暴露房间操作和订阅状态。</span></li>
+    <li><strong>房间服务</strong><span>房间、座位、重连和机器人调度跨游戏复用。房间保存在进程内。</span></li>
+    <li><strong>规则包</strong><span>每款游戏一份定义，负责开局、裁定动作和生成玩家视图。</span></li>
+  </ol>
+  <section class="case-validation" id="boardgame-backend-chain" aria-labelledby="boardgame-backend-chain-title">
+    <h5 id="boardgame-backend-chain-title" data-directory-label="后端 · 一次核心请求的链路">一次核心请求的链路 · 玩家提交牌桌动作</h5>
+    <p>以阿瓦隆的一次投票为例。</p>
+    <div class="table-scroll delivery-wide" role="region" aria-label="玩家提交牌桌动作的链路" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">环节</th><th scope="col">触发点</th><th scope="col">接口 / 服务</th><th scope="col">数据 / 模型</th><th scope="col">返回与前端状态</th><th scope="col">口径</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1 · 发起</th><td>玩家点赞成或反对。</td><td>网络层 <code>act(action)</code>。</td><td>动作对象，含类型 <code>vote</code> 和选择。</td><td>演示构建里没有乐观更新的痕迹。等下一份快照返回后，界面显示「你投了赞成。等其他人表态」和「n / m 人已投票」。</td><td><span class="matrix-state verified">可证实</span></td></tr>
+          <tr><th scope="row">2 · 传输</th><td>网络层把动作发给服务端。</td><td>协议与消息格式。</td><td>房间号、玩家标识、动作。</td><td>连接状态 <code>link</code> 不是 online 时，发言等操作在前端禁用。动作发出后有没有单独的回执待确认。</td><td><span class="matrix-state pending">待确认</span></td></tr>
+          <tr><th scope="row">3 · 定位房间</th><td>服务端收到动作。</td><td>房间服务按房间号找到进程内的房间。</td><td>房间、座位、当前对局状态。</td><td>房间不存在时的返回待确认。</td><td>页面已述 · 细节待确认</td></tr>
+          <tr><th scope="row">4 · 裁定</th><td>服务端调用规则包。</td><td><code>reduce(state, playerId, action, rng, ctx)</code>。</td><td><code>ctx</code> 含 hostId、offlinePlayers、botPlayers。</td><td>不合法时抛出带原因的错误，例如「你已经投过票了」「现在不是投票阶段」。</td><td><span class="matrix-state verified">可证实</span></td></tr>
+          <tr><th scope="row">5 · 推进</th><td>全员投完。</td><td>同一次 <code>reduce</code> 内结算票型并切换阶段。</td><td>phase 从 vote 进入 quest 或回到 team。</td><td>否决时否决次数加一。强制发车设为第 K 车时，同一任务连续否决 K 减 1 次后，第 K 车提交名单即跳过投票进任务。</td><td><span class="matrix-state verified">可证实</span></td></tr>
+          <tr><th scope="row">6 · 裁剪视图</th><td>状态变化后。</td><td><code>view(state, playerId)</code>，每个座位各算一份。</td><td>只含该玩家有权看到的字段。</td><td>投票设为只公开票数时，不下发逐人票。</td><td><span class="matrix-state verified">可证实</span></td></tr>
+          <tr><th scope="row">7 · 下发</th><td>服务端向房间内每个连接推送。</td><td>房间快照。</td><td>RoomSnapshot，其中 <code>view</code> 是上一步结果。</td><td>前端订阅到新的 <code>room</code>，牌桌重新渲染。</td><td>结构可证实 · 推送方式待确认</td></tr>
+          <tr><th scope="row">8 · 机器人接力</th><td>轮到机器人座位。</td><td>机器人调度调用 <code>botAction</code> 或外部模型。</td><td>机器人自己的身份视野和公开信息。</td><td>产生的动作同样走第 4 步。</td><td>本地规则可证实 · 调度待确认</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>规则只在一处裁定。前端收到的是已经裁剪过的视图，所以隐藏信息不会出现在其他玩家的浏览器里。重复的票会在第 4 步被拒绝，所以同一个动作重发一次不会改变结果。作品集里的演示把第 2、3、7 步换成了浏览器内的本地会话，第 4 至 6 步用的是同一份规则包。</p>
+  </section>
+  <section class="case-validation" id="boardgame-backend-data" aria-labelledby="boardgame-backend-data-title">
+    <h5 id="boardgame-backend-data-title" data-directory-label="后端 · 数据对象与关键字段">数据对象与关键字段</h5>
+    <div class="table-scroll" role="region" aria-label="桌游厅数据对象与关键字段" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">对象</th><th scope="col">关键字段</th><th scope="col">用途</th><th scope="col">口径</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">RoomSnapshot</th><td>code、hostId、you、players、status、startBlocker、gameSeq、view</td><td>前端渲染大厅和牌桌的唯一来源。<code>startBlocker</code> 非空时禁用「开始游戏」并显示原因。<code>gameSeq</code> 区分同一房间里的第几局，笔记按它分开存。</td><td><span class="matrix-state verified">可证实</span></td></tr>
+          <tr><th scope="row">RoomPlayer</th><td>id、name、seatIndex、connected、isBot</td><td>座位标签「你 / 房主 / 机器人 / 掉线了」。</td><td><span class="matrix-state verified">可证实</span></td></tr>
+          <tr><th scope="row">NetState</th><td>link、playerId、seats、recentRooms、room</td><td>前端网络层的状态。<code>seats</code> 和 <code>recentRooms</code> 支撑首页的回座入口。另有助手结果和错误两个字段。</td><td><span class="matrix-state verified">可证实</span></td></tr>
+          <tr><th scope="row">游戏定义</th><td>validateOptions、setup、reduce、view、isOver、botAction</td><td>每款游戏导出同一形状，另有名称、人数范围和默认选项。大厅和房间服务不需要知道具体规则。</td><td><span class="matrix-state verified">可证实</span></td></tr>
+          <tr><th scope="row">阿瓦隆动作</th><td>confirm_role、draft_team、start_discussion、submit_speech、finish_speech、timeout_speech、set_manual_timer、request_bot_proposal、propose_team、vote、quest、lady、assassinate</td><td>牌桌上所有可提交的操作。<code>submit_speech</code> 带轮次号。<code>set_manual_timer</code> 和 <code>request_bot_proposal</code> 带任务序号和否决次数。</td><td><span class="matrix-state verified">可证实</span></td></tr>
+          <tr><th scope="row">账号与登录会话</th><td>待确认</td><td>换设备回原座。管理台的「有效登录会话」。</td><td><span class="matrix-state pending">待确认</span></td></tr>
+          <tr><th scope="row">统计记录</th><td>待确认</td><td>开局登记、活跃去重、按桌游统计。</td><td><span class="matrix-state pending">待确认</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="case-validation" id="boardgame-backend-state" aria-labelledby="boardgame-backend-state-title">
+    <h5 id="boardgame-backend-state-title" data-directory-label="后端 · 状态机">状态机</h5>
+    <p>阶段、可提交的动作和拒绝文案来自规则包，可证实。房间状态在什么时候由谁切换，属于服务端逻辑，待确认。</p>
+    <p><strong>房间。</strong>三个状态，决定前端显示哪一屏。</p>
+    <pre class="case-code"><code>lobby ─开始游戏 · startBlocker 为空─&gt; playing
+playing ─isOver─&gt; ended
+ended ─房主回到大厅─&gt; lobby</code></pre>
+    <p>开新一局时 <code>gameSeq</code> 会变化，递增发生在回到大厅时还是开始游戏时待确认。</p>
+    <p><strong>阿瓦隆牌局。</strong>每个阶段只接受对应的动作，其他动作被拒绝并返回原因。线下手动计时模式跳过 discussion，全程在 team 阶段当面讨论。</p>
+    <pre class="case-code"><code>identity ─全员 confirm_role─&gt; team
+team ─start_discussion · 仅逐位文字发言模式─&gt; discussion
+discussion ─逐位发言走完─&gt; team · 可提交队伍
+team ─propose_team─&gt; vote
+team ─propose_team · 已到强制发车车次─&gt; quest
+vote ─通过─&gt; quest
+vote ─否决─&gt; team · 车头轮换，否决次数 + 1
+quest ─出齐─&gt; team · 下一任务
+quest ─出齐─&gt; lady · 开启湖中仙女时
+quest ─出齐─&gt; assassin 或 ended
+lady ─查验─&gt; team
+assassin ─assassinate─&gt; ended</code></pre>
+    <div class="table-scroll" role="region" aria-label="阿瓦隆各阶段的动作与权限" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">阶段</th><th scope="col">谁能操作</th><th scope="col">越权或错时的返回</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">identity</th><td>每位玩家确认自己的身份。规则包里没有自动确认逻辑，机器人座位由调度方代为确认。演示替身如此，服务端待确认。</td><td>「请等待所有玩家确认身份」</td></tr>
+          <tr><th scope="row">team</th><td>当任车头挑选队员、发起讨论、提交队伍。线下手动计时模式下不进入 discussion，房主在本阶段开始、停止计时，并可请机器人车头提交队伍。</td><td>「只有队长可以挑选队员」「只有队长可以提交队伍」「请先完成本轮文字讨论」。非房主控制计时返回「只有房主可以控制发言计时」。文字模式下设置计时返回「当前不能设置发言计时」。手动模式下发起讨论返回「本局使用线下手动发言」。</td></tr>
+          <tr><th scope="row">discussion</th><td>当前发言人。仅逐位文字发言模式会进入本阶段。</td><td>「当前文字发言轮次已更新」「现在还没轮到你发言」</td></tr>
+          <tr><th scope="row">vote</th><td>全体玩家各一票。</td><td>「现在不是投票阶段」「你已经投过票了」</td></tr>
+          <tr><th scope="row">quest</th><td>本次任务的队员。</td><td>「你不在这次任务的队伍里」「你已经出过任务牌了」「正义方只能出「成功」」</td></tr>
+          <tr><th scope="row">lady</th><td>湖中仙女持有者。</td><td>「不能查验自己，也不能查验持有过湖中仙女的人」</td></tr>
+          <tr><th scope="row">assassin</th><td>刺客。</td><td>「只有刺客可以动手」「只能指认一名正义方玩家」</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="case-validation" id="boardgame-backend-infra" aria-labelledby="boardgame-backend-infra-title">
+    <h5 id="boardgame-backend-infra-title" data-directory-label="后端 · 同步异步、鉴权与存储">同步与异步、鉴权、存储</h5>
+    <div class="table-scroll" role="region" aria-label="桌游厅同步异步、鉴权与存储" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">主题</th><th scope="col">做法</th><th scope="col">依据</th><th scope="col">已实现 / 拟</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">牌桌动作</th><td>同步裁定。一次动作对应一次 <code>reduce</code>，结果体现在下一份快照里。</td><td>规则包不持有外部状态，随机数和上下文由调用方传入。时间戳优先取动作里的 <code>now</code>，缺省时回退本机时间。</td><td><span class="matrix-state verified">已实现</span></td></tr>
+          <tr><th scope="row">过期动作</th><td>动作携带轮次或任务序号，与当前状态不一致时拒绝。</td><td><code>submit_speech</code> 带 <code>turn</code>，过期返回「当前文字发言轮次已更新」。其他游戏有「当前回合已经更新」等同类文案。</td><td><span class="matrix-state verified">已实现</span></td></tr>
+          <tr><th scope="row">计时</th><td>发言截止时间写在对局状态里，前端按服务端时间显示倒计时。到时由 <code>timeout_speech</code> 推进。</td><td>网络层有 <code>serverNow</code>。由谁触发超时动作待确认。</td><td>规则已实现 · 触发方待确认</td></tr>
+          <tr><th scope="row">AI 助手、总结与润色</th><td>异步。前端发起后带请求号等待，结果或错误按请求号回到助手结果和错误字段。牌局不等待它。</td><td>助手抽屉按 requestId 匹配结果。外部模型是 DeepSeek，见界面隐私说明。</td><td>前端已实现 · 服务端超时、重试、限流待确认</td></tr>
+          <tr><th scope="row">机器人发言</th><td>有外部模型时由模型生成。没有时用本地规则行动，发言轮次跳过。</td><td>大厅文案「服务器暂无可用的外部模型。机器人使用本地规则行动。」</td><td>本地规则已实现 · 模型调度待确认</td></tr>
+          <tr><th scope="row">操作权限</th><td>房主权限和阶段权限在规则包里按 <code>hostId</code> 与玩家标识校验，不依赖前端隐藏按钮。</td><td>拒绝文案「只有房主可以控制发言计时」等。</td><td><span class="matrix-state verified">已实现</span></td></tr>
+          <tr><th scope="row">信息边界</th><td>身份、视野、本人的票和任务牌只进本人的视图。全员身份只在结束阶段下发。</td><td>规则包的玩家视图函数。</td><td><span class="matrix-state verified">已实现</span></td></tr>
+          <tr><th scope="row">房间与对局存储</th><td>保存在服务进程内。服务重启会中断对局。</td><td>见<a href="#boardgame-goals">04 章</a>。</td><td>已实现 · 已知限制</td></tr>
+          <tr><th scope="row">本机存储</th><td>笔记按房间号、局序号和玩家分开存在浏览器本地。卡牌外观、上次选择的游戏、最近进入的房间也在本机。读写失败时回退默认值。例外是玩家主动发起助手分析或「AI 总结本轮发言」时，本机预判、笔记或所选发言会随请求经服务端发给 DeepSeek。</td><td>演示构建里的本地存储键和两处隐私说明。</td><td><span class="matrix-state verified">已实现</span></td></tr>
+          <tr><th scope="row">对局持久化</th><td>把房间快照和对局状态定期写入外部存储，重启后按房间号恢复。</td><td>针对「服务重启会中断对局」的二期候选。</td><td><span class="matrix-state pending">拟</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="case-validation" id="boardgame-backend-open" aria-labelledby="boardgame-backend-open-title">
+    <h5 id="boardgame-backend-open-title" data-directory-label="后端 · 待作者按服务端源码补充">待作者按服务端源码补充</h5>
+    <p>下面几项只在服务端源码里，作品集仓库的演示构建把网络层整体换成了本地替身，看不到接口地址和协议。正式发布前由作者对照<a href="https://github.com/ddl123123123/avalon/tree/13317d5c9e6a497bcaed13b4d925a89ef23d1748" target="_blank" rel="noopener">本次核对的源码版本</a>逐项填实，填不了的保留为待确认。</p>
+    <div class="table-scroll" role="region" aria-label="桌游厅后端待补充项" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">待补项</th><th scope="col">要回答的问题</th><th scope="col">影响的章节</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">传输与推送</th><td>用什么协议。消息格式。快照是全量还是增量。动作有没有回执。</td><td>本章链路第 2、7 步。08 章弱网。</td></tr>
+          <tr><th scope="row">玩家标识与重连</th><td>游客的 playerId 如何签发和保存。断线如何判定。重连握手和重试策略。座位保留多久。</td><td>06 章回座分支。08 章断线。10 章 D1。</td></tr>
+          <tr><th scope="row">定时与机器人调度</th><td><code>timeout_speech</code> 由谁触发。机器人何时行动、何时代确认身份。「机器人未能生成发言」在什么条件下写入。</td><td>本章计时。08 章等待与失败。</td></tr>
+          <tr><th scope="row">账号、统计与管理台</th><td>注册登录方式、会话有效期。统计存在哪里、去重对象是什么。管理员如何判定。</td><td>10 章 D2 至 D4、D8。</td></tr>
+          <tr><th scope="row">外部模型服务</th><td>助手的超时、重试、限流和用量上限。机器人接了哪些模型。</td><td>08 章助手失败。10 章 A 组。</td></tr>
+          <tr><th scope="row">语言、框架与部署</th><td>服务端语言与框架。部署方式。有没有消息队列或任务队列。服务端开局时是否再调一次 <code>validateOptions</code>。</td><td>本章架构概览。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <p class="evidence-source">可证实部分对应作品集内置的手机端演示构建及其打包的规则包。这份构建是否由上面链接的提交打出，仓库里没有记录，待作者确认。</p>
+</section>
+</details>
+<details class="case-fold"><summary>08 · 边界情况与兜底</summary>
+<section class="chapter case-page" id="boardgame-edge" aria-labelledby="boardgame-edge-title">
+  <h4 id="boardgame-edge-title" data-directory-keywords="边界情况 等待状态 失败状态 空状态 兜底策略 降级 弱网 超时 重复提交 权限">08 · 边界情况与兜底</h4>
+  <p>多人对局里，大部分时间是在等别人。本章按等待、失败、空状态和降级四类整理。状态列有四种取值。「界面已有」指作品集内置的手机端演示构建里能查到这条文案或逻辑，线上是否一致未逐条复核。「规则已有」指规则包会拒绝该动作并返回这句原因。「拟」是设计了但没有做或没有核实。「待确认」需要作者按服务端源码或线上行为补充。</p>
+  <section class="case-validation" id="boardgame-edge-waiting" aria-labelledby="boardgame-edge-waiting-title">
+    <h5 id="boardgame-edge-waiting-title" data-directory-label="边界情况 · 等待状态">等待状态</h5>
+    <p>现有等待提示都由事件驱动，写的是「在等谁、还差几个」，没有按等待时长分级。只有发言有倒计时，房主可选不计时、60、90 或 120 秒。</p>
+    <div class="table-scroll delivery-wide" role="region" aria-label="桌游厅等待状态" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">场景</th><th scope="col">触发条件</th><th scope="col">界面显示</th><th scope="col">用户出口</th><th scope="col">系统兜底</th><th scope="col">状态</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">大厅等人</th><td>入座人数少于本局人数。</td><td>顶栏「还需 N 人」。圆桌中央「还差 N 人开局」。「开始游戏」禁用并写出原因。</td><td>房主可复制邀请链接、添加机器人、改本局人数。任何人可点「‹ 离开房间」。</td><td>开局条件由 startBlocker 统一给出，前端不自己判断。</td><td><span class="matrix-state verified">界面已有</span></td></tr>
+          <tr><th scope="row">成员等房主开始</th><td>人已齐，房主未点开始。</td><td>「等 {房主名} 开始游戏」。</td><td>换座位或离开房间。</td><td>无自动开始。房主长时间不操作时的提醒为拟。</td><td><span class="matrix-state verified">界面已有</span></td></tr>
+          <tr><th scope="row">等全员确认身份</th><td>开局后有人未确认身份牌。</td><td>「已确认身份 n / m」「等待全员确认身份」。</td><td>已确认的人只能等待。</td><td>机器人座位由调度方代为确认，演示替身如此，服务端待确认。真人迟迟不确认时没有超时推进，拟由房主催促或代确认。</td><td>界面已有 · 超时为拟</td></tr>
+          <tr><th scope="row">等车头组队</th><td>车头未提交队伍。</td><td>「车头正在组队」「机器人正在选队伍」「待提交队伍」。</td><td>非车头可看发言与票型记录、写笔记。</td><td>手动计时模式下，房主可点「让机器人组队」推动机器人车头。</td><td><span class="matrix-state verified">界面已有</span></td></tr>
+          <tr><th scope="row">等别人发言</th><td>逐位发言，未轮到自己。</td><td>发言框提示「可先写草稿，轮到你时发送」。</td><td>提前写草稿，轮到时发送或跳过。</td><td>设了倒计时则到点记为「发言时间已结束」并轮到下一位。不计时的局没有自动推进。</td><td>界面已有 · 超时触发方待确认</td></tr>
+          <tr><th scope="row">等投票</th><td>有人未投票。</td><td>已投的人看到「你投了赞成。等其他人表态」和「n / m 人已投票」。</td><td>已投的人等待。未投的人投票。</td><td>强制发车的前一车提示「本车若流车，下一车将强制发车。」到强制发车那一车时不再投票。</td><td><span class="matrix-state verified">界面已有</span></td></tr>
+          <tr><th scope="row">等任务出牌</th><td>队员未出齐任务牌。</td><td>「n / m 人已出牌 · 出齐后自动翻牌」。已出者看到「你的牌已经盖下。等队友出牌」。</td><td>队员出牌。其他人等待。</td><td>机器人按本地规则出牌。真人掉线时的推进见失败状态。</td><td><span class="matrix-state verified">界面已有</span></td></tr>
+          <tr><th scope="row">AI 助手处理中</th><td>玩家发起一次分析。</td><td>按钮变「处理中…」。提示「正在整理可见线索并请求 DeepSeek 分析，请稍候…」。</td><td>牌局照常推进，不用等结果。能否取消一次请求待确认。</td><td>结果附注「分析基于发起请求时的局面。」，提醒局面可能已变。超时上限为拟。</td><td>界面已有 · 取消与超时待确认</td></tr>
+          <tr><th scope="row">AI 润色中</th><td>玩家点「AI 润色」。</td><td>「润色中…」。</td><td>不等润色，直接发送原稿。</td><td>润色稿单独显示，仅自己可见，不会自动发出。</td><td><span class="matrix-state verified">界面已有</span></td></tr>
+          <tr><th scope="row">结算后等房主</th><td>对局结束，房主未回到大厅。</td><td>房主看到「回到大厅，再来一局」。其他人看到「等 {房主名} 开下一局」。</td><td>查看结算，点「复盘任务记录」。</td><td>房主已离开时由谁回到大厅待确认。</td><td>界面已有 · 房主缺席待确认</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>拟定的等待分级。</strong>拟分两级，不写具体秒数。短等待只显示在等谁。等待超过房主设定的发言时长后，向房主显示催促或跳过入口。阈值待按真实对局时长确定。这套分级依赖阿瓦隆的离线座位处理，列在<a href="#boardgame-plan-next">二期候选</a>里。</p>
+    <p><strong>牌局中主动离开。</strong>牌桌顶栏有「离开」入口，演示构建里可查。离开后座位如何显示、全桌是否继续等这个座位、能否从首页「你还在的房间」回来，待作者按线上行为确认。</p>
+  </section>
+  <section class="case-validation" id="boardgame-edge-failure" aria-labelledby="boardgame-edge-failure-title">
+    <h5 id="boardgame-edge-failure-title" data-directory-label="边界情况 · 失败状态">失败状态</h5>
+    <p>原则有三条。失败提示写原因和下一步。用户已经输入的内容不清空。单人的失败不阻塞全桌。下面按发生位置分三组。</p>
+    <p><strong>入房与开局</strong></p>
+    <div class="table-scroll delivery-wide" role="region" aria-label="桌游厅入房与开局的失败状态" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">场景</th><th scope="col">触发条件</th><th scope="col">界面显示</th><th scope="col">用户出口</th><th scope="col">系统兜底</th><th scope="col">状态</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">没填名字</th><td>名字为空就点开房或加入。</td><td>「先起个名字，同桌的人要靠它认出你」。</td><td>焦点回到名字输入框。</td><td>不发请求。</td><td><span class="matrix-state verified">界面已有</span></td></tr>
+          <tr><th scope="row">房间号格式不对</th><td>输入不是 4 到 8 位数字。</td><td>「房间号是 4 位数字，问问房主」。</td><td>改正后重试。</td><td>输入框只收数字，最多 8 位。校验接受 4 到 8 位，提示文案只写了 4 位，属于待修的文案不一致。</td><td>界面已有 · 文案待修</td></tr>
+          <tr><th scope="row">房间不存在、已满或已开局</th><td>房间号格式正确但无法入座。</td><td>线上文案待确认。演示构建里有「你正在旁观这一局」，已开局后进入可能是旁观。拟写明原因，例如「没有找到这个房间，向房主确认房间号」「这桌已经坐满」。</td><td>拟提供「返回首页」和「自己开一桌」。</td><td>拟从「最近进入的房间」里移除失效记录。</td><td><span class="matrix-state pending">待确认</span></td></tr>
+          <tr><th scope="row">开局条件不满足</th><td>人数不足、超员或阵容不合法。</td><td>「开始游戏」禁用，旁边显示原因，例如「还差 N 人才能开局（至少 M 人）」「最多 M 人」。</td><td>加机器人、改人数或「恢复推荐阵容」。</td><td>阻塞原因由规则包的 validateOptions 给出，经 startBlocker 下发。服务端开局时是否再校验一次待确认。</td><td>文案与校验函数已有 · 服务端二次校验待确认</td></tr>
+          <tr><th scope="row">复制链接失败</th><td>浏览器不允许写剪贴板。</td><td>弹出手动复制框「复制这个链接发给朋友」。</td><td>手动复制，或口头报房间号。</td><td>无。</td><td><span class="matrix-state verified">界面已有</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>牌局动作</strong></p>
+    <p>越权操作、重复提交和过期动作都由规则包拒绝，对局状态不变，拒绝文案见<a href="#boardgame-backend-state">07 章状态机</a>的阶段表。重复的票或任务牌只保留第一次。过期的发言提交返回「当前文字发言轮次已更新」，玩家按新的界面状态重新操作。这三类不在下表重复列出。</p>
+    <div class="table-scroll delivery-wide" role="region" aria-label="桌游厅牌局动作的失败状态" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">场景</th><th scope="col">触发条件</th><th scope="col">界面显示</th><th scope="col">用户出口</th><th scope="col">系统兜底</th><th scope="col">状态</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">发言为空或超时</th><td>空内容点发送，或倒计时结束后才发送。</td><td>「请先输入发言，或选择跳过」「你的发言时间已结束」。发言框提示「发言时间已到」。</td><td>补写内容或选择跳过。</td><td>记录里记为「选择跳过」或「发言时间已结束」，轮到下一位。</td><td><span class="matrix-state verified">规则已有</span></td></tr>
+          <tr><th scope="row">动作已发出但没有收到新快照</th><td>弱网下点了投票或出牌，界面没有变化。</td><td>演示构建里未见针对这种情况的单独提示。线上表现待确认。</td><td>再点一次。</td><td>重发是安全的。第一次已生效时，第二次被规则包以「你已经投过票了」「你已经出过任务牌了」拒绝，结果不变。拟补「正在提交」的中间态。</td><td>幂等已有 · 提示为拟</td></tr>
+          <tr><th scope="row">机器人发言生成失败</th><td>外部模型未返回可用发言。</td><td>前端有一条记录标签「机器人未能生成发言」。</td><td>无需操作。</td><td>大厅文案对无模型的说法是「机器人的发言轮次会跳过」。这条标签由谁在什么条件下写入、是否留下记录待确认。</td><td>标签已有 · 触发条件与是否留记录待确认</td></tr>
+          <tr><th scope="row">真人掉线且轮到其操作</th><td>掉线的真人欠一票、一张任务牌或一次发言。</td><td>牌桌上该座位标「掉线了」，进度停在等待提示。</td><td>等对方回来。</td><td>阿瓦隆规则包里没有房主代行或跳过的动作。平台上的其他游戏，例如七宗罪、宫门夜令、真心话，房主可跳过或代行离线座位。阿瓦隆拟补同类动作。</td><td>标记已有 · 阿瓦隆代行为拟</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>连接与外部依赖</strong></p>
+    <div class="table-scroll delivery-wide" role="region" aria-label="桌游厅连接与外部依赖的失败状态" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">场景</th><th scope="col">触发条件</th><th scope="col">界面显示</th><th scope="col">用户出口</th><th scope="col">系统兜底</th><th scope="col">状态</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">自己断线</th><td>连接状态不是 online。</td><td>发言框提示「连接中，草稿可以继续编辑」，发送禁用。</td><td>继续写草稿，等待恢复。</td><td>浏览器自动尝试回原座。重试次数和间隔待确认。</td><td>界面已有 · 重试策略待确认</td></tr>
+          <tr><th scope="row">他人断线</th><td>某座位 connected 为否。</td><td>牌桌上该座位标「掉线了」。大厅里的标签优先级是房主、机器人、掉线了，所以房主座位始终显示「房主」，房主掉线时大厅里不显示「掉线了」。</td><td>等对方回来。大厅阶段房主可请其离开。</td><td>座位保留多久待确认。</td><td>标记已有 · 保留时长待确认</td></tr>
+          <tr><th scope="row">房主掉线或离开</th><td>对局中房主断线，或大厅阶段房主离开。</td><td>大厅里无掉线标记。牌桌内房主座位是否有别的提示待确认。</td><td>拟在房主离线超过一定时间后，把房主权限移交给座位顺序下一位在线真人。</td><td>阈值未定，不写数字。</td><td><span class="matrix-state pending">待确认</span></td></tr>
+          <tr><th scope="row">AI 助手失败</th><td>服务端返回错误，或断网时发起。</td><td>按请求号匹配到的服务端错误说明，以警示样式显示。断网时助手抽屉自身的提示文案待确认。</td><td>可再次发起。已填内容是否保留待核对。</td><td>牌局不受影响。服务端超时、重试和限流待确认。</td><td>错误展示位已有 · 断网文案与服务端待确认</td></tr>
+          <tr><th scope="row">笔记 · AI 总结本轮发言失败</th><td>请求未发出或网络断开。</td><td>「未能发送请求，请重连后重试。」「网络已断开，请重连后重试。」</td><td>重连后再点。断网时按钮禁用。</td><td>发言记录本身保存在本机，不受影响。</td><td><span class="matrix-state verified">界面已有</span></td></tr>
+          <tr><th scope="row">AI 润色失败</th><td>润色请求失败。</td><td>「AI 润色暂时不可用。」</td><td>直接发送原稿。</td><td>发言流程不依赖润色。</td><td><span class="matrix-state verified">界面已有</span></td></tr>
+          <tr><th scope="row">本机存储不可用</th><td>无痕模式或存储被禁用。</td><td>无提示。笔记和偏好按空值与默认值处理。</td><td>照常游戏。</td><td>读写都有回退，不报错。拟在笔记页提示「本次笔记不会保存」。</td><td>回退已有 · 提示为拟</td></tr>
+          <tr><th scope="row">服务重启</th><td>服务进程重启，进程内的房间丢失。</td><td>线上表现待确认。拟提示「这一局因服务维护中断，请房主重新开桌」。</td><td>拟提供「返回首页」和「用同一批人再开一桌」。</td><td>当前无恢复手段，属于已知限制。持久化为二期候选。</td><td><span class="matrix-state pending">待确认</span></td></tr>
+          <tr><th scope="row">昵称重名</th><td>同桌两人填了相同名字。</td><td>待确认。</td><td>拟允许重名，靠座位号区分。</td><td>笔记和发言记录本来就支持按座位号检索。</td><td><span class="matrix-state pending">待确认</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="case-validation" id="boardgame-edge-empty" aria-labelledby="boardgame-edge-empty-title">
+    <h5 id="boardgame-edge-empty-title" data-directory-label="边界情况 · 空状态与降级顺序">空状态与降级顺序</h5>
+    <div class="table-scroll" role="region" aria-label="桌游厅空状态" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">空状态</th><th scope="col">界面显示</th><th scope="col">下一步</th><th scope="col">状态</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">首页没有历史房间</th><td>「你还在的房间」和「最近进入的房间」两块不出现。</td><td>直接开房或输房间号。</td><td><span class="matrix-state verified">界面已有</span></td></tr>
+          <tr><th scope="row">助手 · 还没有候选队伍</th><td>「等队长选出候选队伍后，就能比较这支队伍。」</td><td>换用规则问答或角色教练。</td><td><span class="matrix-state verified">界面已有</span></td></tr>
+          <tr><th scope="row">助手 · 对局未结束</th><td>赛后复盘禁用，标「对局结束后开放」。</td><td>结束后再用。</td><td><span class="matrix-state verified">界面已有</span></td></tr>
+          <tr><th scope="row">助手 · 规则问题为空</th><td>「先写下你想问的规则问题。」</td><td>输入问题。</td><td><span class="matrix-state verified">界面已有</span></td></tr>
+          <tr><th scope="row">没有可用的外部模型</th><td>「服务器暂无可用的外部模型。机器人使用本地规则行动。机器人的发言轮次会跳过。」</td><td>照常开局，或改用线下手动计时。</td><td><span class="matrix-state verified">界面已有</span></td></tr>
+          <tr><th scope="row">管理台没有数据</th><td>指标显示「—」。</td><td>见<a href="#boardgame-admin">运营管理台</a>。</td><td>字段预览 · 数据待补</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>降级顺序按「先保牌局，再保辅助功能」排列。</p>
+    <div class="table-scroll" role="region" aria-label="桌游厅降级顺序" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">能力</th><th scope="col">首选</th><th scope="col">第一层兜底</th><th scope="col">第二层兜底</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">回到对局</th><td>浏览器自动回原座。</td><td>首页「你还在的房间」手动回。</td><td>登录账号后换设备回座。</td></tr>
+          <tr><th scope="row">发邀请</th><td>复制邀请链接。</td><td>手动复制框。</td><td>口头报数字房间号。</td></tr>
+          <tr><th scope="row">机器人行动</th><td>外部模型生成发言和决策。</td><td>本地规则行动，发言轮次跳过。</td><td>开局前房主可移除机器人改等真人。对局中无此出口。</td></tr>
+          <tr><th scope="row">讨论推进</th><td>逐位发言按时完成。</td><td>倒计时到点记为超时。</td><td>到强制发车车次时不再投票。</td></tr>
+          <tr><th scope="row">AI 助手</th><td>返回分析结果。</td><td>显示失败原因。已填内容是否保留待核对。</td><td>不用助手，牌局照常进行。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <p class="evidence-source">状态列含「待确认」的场景没有在作品集仓库里找到对应文案或实现，线上真实表现需要作者补充。弱网和服务重启下的实测记录待补。</p>
+</section>
+</details>
+<details class="case-fold"><summary>09 · 任务拆解与排期</summary>
+<section class="chapter case-page" id="boardgame-plan" aria-labelledby="boardgame-plan-title">
+  <h4 id="boardgame-plan-title" data-directory-keywords="任务拆解 排期 WBS 里程碑 依赖 关键路径 风险缓冲 二期">09 · 任务拆解与排期</h4>
+  <p>本章是复盘整理口径。作品集仓库里没有桌游厅自身的开发日期，所以不写日历时间，只写阶段顺序、交付物、依赖和完成定义。工作量用相对档位表示，小、中、大三档是事后估计，不是实际工时。「所需工种」一列是工种划分，不代表人数，也不代表有对应的人。项目是个人完成还是多人协作、作者本人承担哪几行，仓库里查不到，待作者补充后写在本段。</p>
+  <ol class="case-flow">
+    <li><strong>M1 · 能开一桌</strong><span>大厅、房间号、入座、开始游戏。</span></li>
+    <li><strong>M2 · 能打完一局</strong><span>阿瓦隆规则、玩家视图、牌桌、机器人。</span></li>
+    <li><strong>M3 · 掉线能回来</strong><span>断线标记、自动回座、账号换设备。</span></li>
+    <li><strong>M4 · 两种桌都好用</strong><span>逐位文字发言、线下手动计时、笔记。</span></li>
+    <li><strong>M5 · 多款游戏</strong><span>游戏定义接口、富饶之城、原创《琉璃工坊》等。</span></li>
+    <li><strong>M6 · 辅助与运营</strong><span>AI 助手、润色、运营管理台。</span></li>
+    <li><strong>M7 · 核对</strong><span>规则测试、服务端测试、作品集演示构建。</span></li>
+    <li><strong>M8 · 二期候选</strong><span>持久化、离线代行、数据补齐。均为拟。</span></li>
+  </ol>
+  <section class="case-validation" id="boardgame-plan-wbs" aria-labelledby="boardgame-plan-wbs-title">
+    <h5 id="boardgame-plan-wbs-title" data-directory-label="任务拆解 · 一期任务拆解">一期任务拆解</h5>
+    <div class="table-scroll delivery-wide" role="region" aria-label="桌游厅一期任务拆解" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">阶段 · 任务</th><th scope="col">交付物</th><th scope="col">所需工种</th><th scope="col">依赖</th><th scope="col">完成定义</th><th scope="col">工作量</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">M1 · 首页与入房</th><td>选游戏、填名字、开房、输房间号加入。校验文案。</td><td>产品 · 前端</td><td>无</td><td>不注册可进入大厅。空名字和错误房间号有提示。</td><td>小</td></tr>
+          <tr><th scope="row">M1 · 房间与座位</th><td>房间快照结构、选座、房主标记、请人离开、离开房间。</td><td>服务端 · 前端</td><td>首页与入房</td><td>多人看到一致的座位。房主权限只对房主生效。</td><td>中</td></tr>
+          <tr><th scope="row">M1 · 邀请</th><td>邀请链接、数字房间号、复制失败的手动复制框。</td><td>前端</td><td>房间与座位</td><td>链接和房间号都能进同一房间。</td><td>小</td></tr>
+          <tr><th scope="row">M1 · 开局条件</th><td>本局人数、startBlocker 原因文案、开始游戏。</td><td>产品 · 服务端</td><td>房间与座位</td><td>条件不满足时按钮禁用并写出原因。</td><td>小</td></tr>
+          <tr><th scope="row">M2 · 阿瓦隆规则</th><td>开局发身份、阶段状态机、动作校验与拒绝文案、胜负判定。</td><td>产品 · 规则</td><td>规则书对照</td><td>规则测试通过。每个阶段只接受对应动作。</td><td>大</td></tr>
+          <tr><th scope="row">M2 · 玩家视图</th><td>按玩家裁剪的视图函数。投票可见性选项。</td><td>规则 · 服务端</td><td>阿瓦隆规则</td><td>任一玩家的视图不含他人隐藏字段。</td><td>中</td></tr>
+          <tr><th scope="row">M2 · 牌桌界面</th><td>身份牌、组队、投票、任务牌、进度徽章、结算、复盘任务记录、回到大厅。</td><td>设计 · 前端</td><td>玩家视图</td><td>一局可从身份阶段走到结算再回大厅。</td><td>大</td></tr>
+          <tr><th scope="row">M2 · 机器人补位</th><td>添加机器人、本地规则行动、机器人座位标记。</td><td>规则 · 服务端</td><td>阿瓦隆规则</td><td>机器人补到本局人数后可开局，并按本地规则行动到结算。</td><td>中</td></tr>
+          <tr><th scope="row">M3 · 断线与回座</th><td>掉线标记、自动回原座、首页「你还在的房间」、最近房间记录。</td><td>服务端 · 前端</td><td>房间与座位</td><td>刷新或断网恢复后回到原座和当前阶段。</td><td>中</td></tr>
+          <tr><th scope="row">M3 · 账号</th><td>注册登录、登录后换设备回原座。</td><td>服务端 · 前端</td><td>断线与回座</td><td>登录同一账号后在新设备回到原座。11 章记录有「登录后换设备回原座」的测试场景，断言内容待作者按测试源码确认。</td><td>中</td></tr>
+          <tr><th scope="row">M4 · 逐位文字发言</th><td>发言顺序、轮次号、倒计时、跳过与超时、发言记录归档与检索。</td><td>产品 · 规则 · 前端</td><td>阿瓦隆规则</td><td>过期提交被拒绝。记录按任务和组队次数可回看。</td><td>大</td></tr>
+          <tr><th scope="row">M4 · 线下手动计时</th><td>房主开始、停止、重新计时。请机器人车头提交队伍。</td><td>产品 · 前端</td><td>阿瓦隆规则</td><td>只有房主能控制。到时全桌看到提示。</td><td>小</td></tr>
+          <tr><th scope="row">M4 · 开局选项</th><td>发言方式、倒计时、投票可见性、强制发车、推荐与自定义阵容。</td><td>产品 · 规则</td><td>开局条件</td><td>不合法组合无法开始并给出原因。</td><td>中</td></tr>
+          <tr><th scope="row">M4 · 笔记</th><td>座位身份预判、笔记、座位索引与查询。本机存储。</td><td>前端</td><td>牌桌界面</td><td>刷新后笔记还在。存储不可用时不报错。</td><td>小</td></tr>
+          <tr><th scope="row">M5 · 游戏定义接口</th><td>统一的 setup / reduce / view / isOver / botAction 形状和游戏注册表。</td><td>规则 · 服务端</td><td>阿瓦隆规则</td><td>大厅和房间服务不含具体游戏的判断。</td><td>中</td></tr>
+          <tr><th scope="row">M5 · 更多游戏</th><td>富饶之城、原创《琉璃工坊》等游戏及其牌桌和机器人。完整游戏清单以线上首页为准。</td><td>产品 · 规则 · 前端</td><td>游戏定义接口</td><td>机器人可走完《琉璃工坊》一局。</td><td>大</td></tr>
+          <tr><th scope="row">M6 · AI 助手</th><td>助手抽屉、隐私说明、请求与结果匹配、失败提示。发言润色。</td><td>产品 · 服务端 · 前端</td><td>玩家视图</td><td>结果只对发起人可见。失败不影响牌局。</td><td>中</td></tr>
+          <tr><th scope="row">M6 · 外部模型机器人</th><td>模型选择、难度、无模型时回退本地规则。</td><td>服务端</td><td>机器人补位 · 逐位文字发言</td><td>无可用模型时对局仍可完成。</td><td>中</td></tr>
+          <tr><th scope="row">M6 · 运营管理台</th><td>指标字段、时间窗、按桌游统计、用户列表、管理员权限。开局登记和重连去重两类统计场景。</td><td>产品 · 服务端 · 前端</td><td>账号 · 开局登记</td><td>非管理员看不到用户明细。重连去重行为与测试一致，去重对象是座位还是活跃统计待作者确认。</td><td>中</td></tr>
+          <tr><th scope="row">M7 · 测试核对</th><td>规则测试与服务端测试。固定源码版本。</td><td>测试 · 规则</td><td>以上全部</td><td>107 项规则测试与 10 项服务端测试通过，见<a href="#boardgame-result">11 章</a>。两套测试各自断言什么待作者补充。</td><td>中</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="case-validation" id="boardgame-plan-path" aria-labelledby="boardgame-plan-path-title">
+    <h5 id="boardgame-plan-path-title" data-directory-label="任务拆解 · 关键路径与风险缓冲">关键路径与风险缓冲</h5>
+    <p>关键路径是「房间与座位 → 阿瓦隆规则 → 玩家视图 → 牌桌界面 → 逐位文字发言」。这条线上任何一环没完成，都打不完一局线上人机局。账号、AI 助手和管理台不在关键路径上，可以并行或后置。</p>
+    <div class="table-scroll" role="region" aria-label="桌游厅排期风险与缓冲" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">风险</th><th scope="col">影响的任务</th><th scope="col">缓冲做法</th><th scope="col">状态</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">规则细节反复</th><td>阿瓦隆规则 · 牌桌界面</td><td>规则集中在规则包里并配测试，界面只读视图。改规则不用改界面结构。</td><td>已按此实现</td></tr>
+          <tr><th scope="row">外部模型不稳定</th><td>外部模型机器人 · AI 助手</td><td>本地规则机器人可独立行动，模型只做增强。没有可用模型时回退本地规则。</td><td>回退已实现 · 开发先后待作者确认</td></tr>
+          <tr><th scope="row">重连边界多</th><td>断线与回座 · 账号</td><td>拟先做同浏览器回座，再做换设备。用测试固定回座和去重行为。</td><td>有测试场景记录 · 实际先后待作者确认</td></tr>
+          <tr><th scope="row">原创规则难理解</th><td>更多游戏</td><td>首页「一局怎么进行」三步说明。平衡性留给真人试玩反馈。</td><td>试玩反馈待补</td></tr>
+          <tr><th scope="row">进程内房间</th><td>全部牌局</td><td>一期保留该限制，原因待作者补充。发布时避开有人在玩的时段为拟。</td><td>已知限制</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="case-validation" id="boardgame-plan-next" aria-labelledby="boardgame-plan-next-title">
+    <h5 id="boardgame-plan-next-title" data-directory-label="任务拆解 · 二期候选任务">二期候选任务</h5>
+    <p>以下任务来自<a href="#boardgame-edge">08 章</a>的已知限制和<a href="#boardgame-feedback">数据与反馈</a>的待补项。全部为拟，尚未排入日程，不写日历日期。排序规则是先补能判断优先级的数据，再按对「打完一局」的影响排，同档里成本低的在前。对局持久化影响最大但工作量也最大，放在离线座位处理之后。工作量沿用小、中、大三档，是估计。批次一是运营取数、异常入房提示和离线座位处理。批次二是房主移交和对局持久化。AI 助手评测和真人试玩不依赖前两批，可并行。</p>
+    <div class="table-scroll delivery-wide" role="region" aria-label="桌游厅二期候选任务" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">顺序 · 任务</th><th scope="col">要解决的问题</th><th scope="col">交付物</th><th scope="col">依赖</th><th scope="col">完成定义</th><th scope="col">批次 · 工作量 · 状态</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1 · 运营取数</th><td>没有活跃、开局和打完的真实数字。</td><td>按统一去重口径导出一个时间窗的数据，补进管理台和 11 章。</td><td>管理台上线状态确认</td><td>三行「待补」中至少前两行有数。</td><td><span class="matrix-state pending">批次一 · 小 · 拟</span></td></tr>
+          <tr><th scope="row">2 · 阿瓦隆离线座位处理</th><td>真人掉线且轮到其操作时全桌卡住。</td><td>房主跳过或代行离线座位的动作和界面，对齐平台上其他游戏的做法。等待分级和牌局中主动离开的处理一并定义。</td><td>阿瓦隆规则</td><td>任一真人掉线后，房主能让对局继续。</td><td><span class="matrix-state pending">批次一 · 中 · 拟</span></td></tr>
+          <tr><th scope="row">3 · 异常入房提示</th><td>房间不存在、已满、已开局时的提示未核实。</td><td>三类提示文案和出口。失效历史记录清理。把「房间号是 4 位数字」的提示改成与 4 到 8 位的校验一致。</td><td>线上现状核对</td><td>每类失败都有原因和下一步。</td><td><span class="matrix-state pending">批次一 · 小 · 拟</span></td></tr>
+          <tr><th scope="row">4 · 对局持久化</th><td>服务重启会中断对局。</td><td>房间与对局状态落盘和重启恢复。中断时的用户提示。</td><td>存储选型</td><td>重启后进行中的对局可回到重启前的阶段。</td><td><span class="matrix-state pending">批次二 · 大 · 拟</span></td></tr>
+          <tr><th scope="row">5 · 房主移交</th><td>房主离线后无人能推进大厅和结算。</td><td>移交规则和提示。结算后房主缺席时谁能回到大厅。</td><td>离线座位处理</td><td>房主离线时仍有人能开始游戏或回到大厅。</td><td><span class="matrix-state pending">批次二 · 中 · 拟</span></td></tr>
+          <tr><th scope="row">6 · AI 助手评测</th><td>回答质量没有评测。</td><td>规则问答评测集、抽检流程、超时与用量上限。</td><td>助手服务端现状核对</td><td>评测集和判定规则成文，跑过一轮。</td><td><span class="matrix-state pending">并行 · 中 · 拟</span></td></tr>
+          <tr><th scope="row">7 · 真人试玩</th><td>原创规则的理解和平衡没有反馈。</td><td>一轮试玩记录，至少记下一处卡点、对应改动和复测结果。</td><td>运营取数</td><td>11 章「试玩反馈」一行不再是待补。</td><td><span class="matrix-state pending">并行 · 小 · 拟</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <p class="evidence-source">阶段顺序按依赖关系整理，不代表实际开发的先后。立项、上线和各游戏加入的日期，以及团队规模和分工，待作者提供后补入。</p>
+</section>
+</details>
+<details class="case-fold"><summary>10 · 验收标准</summary>
+<section class="chapter case-page" id="boardgame-acceptance" aria-labelledby="boardgame-acceptance-title">
+  <h4 id="boardgame-acceptance-title" data-directory-keywords="验收标准 验收用例 通过线 Given When Then 功能 体验 AI 质量 数据与异常">10 · 验收标准</h4>
+  <p>验收条目按功能、体验、AI 质量、数据与异常四组列出。验收方法用「给定 / 当 / 则」写成可执行的步骤。通过线没有数据依据的地方写判定规则，不写比例和时延数字。当前状态固定用四个词。「有测试场景记录」指<a href="#boardgame-result">11 章</a>的测试记录里提到了同名场景，具体断言未在作品集仓库核对，待作者按测试源码确认。「演示构建可查 · 未留验收记录」指作品集内置的手机端演示构建或规则包里能查到对应文案或逻辑，但没有留下线上走查记录。「待验证」指没有任何依据，需要实际执行。「待专项评测」指需要先建评测集或判定规则。产品已上线，线上走查记录待作者用两台设备补一轮，建议先走 F1 至 F4、F8 至 F11、D1、D5、D7。</p>
+  <section class="case-validation" id="boardgame-acceptance-function" aria-labelledby="boardgame-acceptance-function-title">
+    <h5 id="boardgame-acceptance-function-title" data-directory-label="验收 · 功能">功能</h5>
+    <div class="table-scroll" role="region" aria-label="桌游厅功能验收条目" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">条目</th><th scope="col">验收方法</th><th scope="col">通过线</th><th scope="col">当前状态</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">F1 · 游客开房</th><td>给定未登录的新浏览器。当填名字并点开房。则进入大厅，自己是房主并已入座。</td><td>全程不出现登录或注册拦截。</td><td>演示构建可查 · 未留验收记录</td></tr>
+          <tr><th scope="row">F2 · 凭房间号加入</th><td>给定一个等待开局的房间。当第二个浏览器输入该房间号并加入。则两端看到相同的座位列表。</td><td>两端座位、人数、房主标记一致。</td><td>待验证</td></tr>
+          <tr><th scope="row">F3 · 邀请链接</th><td>给定房主复制的链接。当另一设备打开。则进入同一房间。</td><td>链接与房间号进入的是同一房间。剪贴板不可用时出现手动复制框。</td><td>演示构建可查 · 未留验收记录</td></tr>
+          <tr><th scope="row">F4 · 开局条件</th><td>给定人数不足的大厅。当房主查看开始按钮。则按钮禁用并显示原因。当补齐机器人。则按钮可点。</td><td>每种阻塞原因都有对应文案。条件满足后可开始。</td><td>演示构建可查 · 未留验收记录</td></tr>
+          <tr><th scope="row">F5 · 机器人走完一局</th><td>给定机器人补位的一局，真人与机器人的配比待作者按测试源码确认。当开局并持续操作。则对局进入结算。</td><td>不出现需要人工干预才能继续的卡点。</td><td>《琉璃工坊》有测试场景记录 · 断言待确认。阿瓦隆待验证</td></tr>
+          <tr><th scope="row">F6 · 信息边界</th><td>给定进行中的阿瓦隆。当逐个检查每个座位收到的视图。则只含该玩家的身份、视野、本人票和本人任务牌。</td><td>出现一个越界字段即不通过。结束前不含全员身份。</td><td>演示构建可查 · 未留验收记录。逐字段用例待补</td></tr>
+          <tr><th scope="row">F7 · 阶段权限</th><td>给定任一阶段。当无权限的玩家提交动作。则被拒绝并返回原因，对局状态不变。</td><td>07 章阶段表里的每条拒绝文案各有一个用例。</td><td>演示构建可查 · 未留验收记录。用例对应关系待核对</td></tr>
+          <tr><th scope="row">F8 · 逐位发言</th><td>给定文字发言局。当按顺序发言、跳过、超时各一次。则记录里分别是正文、「选择跳过」、「发言时间已结束」。</td><td>三种结果都归档到正确的任务和组队次数下。</td><td>演示构建可查 · 未留验收记录</td></tr>
+          <tr><th scope="row">F9 · 线下手动计时</th><td>给定手动计时局，处于组队阶段。当房主开始、停止、重新计时。则全桌看到一致的计时状态。当非房主尝试控制。则被拒绝并返回「只有房主可以控制发言计时」。</td><td>只有房主能控制。到时出现「发言时间到」。全程不进入系统内的发言阶段。</td><td>演示构建可查 · 未留验收记录</td></tr>
+          <tr><th scope="row">F10 · 强制发车</th><td>给定强制发车设为第 3 车。当同一任务连续否决 2 次。则第 3 车提交名单后不投票直接进任务。</td><td>车次与设置一致。第 2 车投票时出现「本车若流车，下一车将强制发车。」设为第 5 车时同理。</td><td>演示构建可查 · 未留验收记录</td></tr>
+          <tr><th scope="row">F11 · 再来一局</th><td>给定已结算的阿瓦隆对局。当房主点「回到大厅，再来一局」。则全员回到同一房间的大厅。在此之前其他人看到「等 {房主名} 开下一局」，所有人可点「复盘任务记录」。</td><td>房间号不变。上一局的身份信息不带入新局。</td><td>待验证</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="case-validation" id="boardgame-acceptance-experience" aria-labelledby="boardgame-acceptance-experience-title">
+    <h5 id="boardgame-acceptance-experience-title" data-directory-label="验收 · 体验">体验</h5>
+    <div class="table-scroll" role="region" aria-label="桌游厅体验验收条目" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">条目</th><th scope="col">验收方法</th><th scope="col">通过线</th><th scope="col">当前状态</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">E1 · 首次入座不看说明</th><td>给定没用过的试玩者和一个房间号。当不给任何口头指导。则观察其能否入座。</td><td>不需要旁人提示即入座。记录卡住的步骤。</td><td>待验证 · 试玩待安排</td></tr>
+          <tr><th scope="row">E2 · 每个阶段知道在等谁</th><td>给定进行中的对局。当逐个阶段截图。则每张图上能找到「在等谁」或「还差几个」的提示。</td><td>08 章等待表的每一行都有对应界面。</td><td>演示构建可查 · 未留验收记录</td></tr>
+          <tr><th scope="row">E3 · 轮到自己时有明确提示</th><td>给定文字发言局。当轮到某玩家。则其发言框提示从「可先写草稿」变为「轮到你发言」。</td><td>提示随轮次变化，不需要刷新。</td><td>演示构建可查 · 未留验收记录</td></tr>
+          <tr><th scope="row">E4 · 失败提示可行动</th><td>给定 08 章失败表的每个场景。当触发。则提示里有原因和下一步。</td><td>没有只写「操作失败」的提示。</td><td>待验证 · 08 章标待确认的场景先补线上表现</td></tr>
+          <tr><th scope="row">E5 · 手机与电脑</th><td>给定手机浏览器和电脑浏览器。当各走一遍主路径。则功能一致。</td><td>主路径 14 步在两端都能完成。支持的浏览器范围待定。</td><td>待验证</td></tr>
+          <tr><th scope="row">E6 · 减少动效</th><td>给定系统开启「减少动态效果」。当翻身份牌和亮票。则动效按系统设置减弱。</td><td>不影响操作结果。</td><td>演示构建可查 · 未留验收记录</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="case-validation" id="boardgame-acceptance-ai" aria-labelledby="boardgame-acceptance-ai-title">
+    <h5 id="boardgame-acceptance-ai-title" data-directory-label="验收 · AI 质量">AI 质量</h5>
+    <div class="table-scroll" role="region" aria-label="桌游厅 AI 质量验收条目" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">条目</th><th scope="col">验收方法</th><th scope="col">通过线</th><th scope="col">当前状态</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A1 · 助手不泄露隐藏信息</th><td>给定玩家甲发起分析。当检查发往模型的内容和返回结果。则只含甲的身份、本人任务牌、已知线索、公开局势，以及甲本机的预判和笔记。</td><td>出现他人身份或他人任务牌即不通过。</td><td>待专项评测</td></tr>
+          <tr><th scope="row">A2 · 结果只对本人可见</th><td>给定甲发起分析。当乙、丙查看各自界面。则看不到甲的结果。</td><td>其他座位没有任何结果痕迹。</td><td>演示构建可查 · 未留验收记录</td></tr>
+          <tr><th scope="row">A3 · 规则问答正确性</th><td>给定一组对照规则说明写好的问答题。当逐题提问。则由人对照规则说明判定对错。</td><td>与规则实现冲突的回答记为错误。合格比例待评测集建立后确定。</td><td>待专项评测 · 评测集待建</td></tr>
+          <tr><th scope="row">A4 · 助手失败不影响牌局</th><td>给定进行中的对局。当模型不可用时发起分析。则以警示样式显示服务端返回的说明，对局可继续。断网时助手抽屉显示什么待确认。</td><td>失败后其他玩家无感知，发起人可继续操作。</td><td>待验证</td></tr>
+          <tr><th scope="row">A5 · 机器人发言回退</th><td>给定没有可用外部模型的服务。当开一局文字发言人机局。则机器人发言轮次跳过，对局走到结算。</td><td>不因机器人发言失败卡住。记录里是否标明未生成，以线上行为为准，待确认。</td><td>待验证</td></tr>
+          <tr><th scope="row">A6 · 机器人行为合理</th><td>给定多局人机局记录。当人工检查机器人的组队、投票和任务牌。则没有违反自身阵营利益的明显错误。</td><td>判定规则待定。先记录问题样例，不设比例。</td><td>待专项评测</td></tr>
+          <tr><th scope="row">A7 · 润色不改变立场</th><td>给定若干条原始发言。当使用 AI 润色。则润色稿不新增原稿没有的指认或承诺。</td><td>人工对照。出现立场变化记为不通过。</td><td>待专项评测</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="case-validation" id="boardgame-acceptance-data" aria-labelledby="boardgame-acceptance-data-title">
+    <h5 id="boardgame-acceptance-data-title" data-directory-label="验收 · 数据与异常">数据与异常</h5>
+    <div class="table-scroll" role="region" aria-label="桌游厅数据与异常验收条目" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">条目</th><th scope="col">验收方法</th><th scope="col">通过线</th><th scope="col">当前状态</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">D1 · 同浏览器回座</th><td>给定进行中的对局。当某玩家刷新页面或断网后恢复。则回到原座和当前阶段。</td><td>座位号不变。欠的操作仍可完成。</td><td>待验证</td></tr>
+          <tr><th scope="row">D2 · 登录后换设备回原座</th><td>给定已登录玩家在对局中。当在另一设备登录同一账号。则回到原座。</td><td>座位不变。拟要求原设备与新设备不同时占座。</td><td>有测试场景记录 · 断言待确认</td></tr>
+          <tr><th scope="row">D3 · 重连去重</th><td>给定同一玩家多次断线重连。当查看去重后的结果。则只计一次。去重对象是座位还是活跃统计待作者确认，原页面把它归在统计场景里。</td><td>去重口径成文，并与测试一致。</td><td>有测试场景记录 · 断言待确认</td></tr>
+          <tr><th scope="row">D4 · 开局登记</th><td>给定一次开局。当查看统计。则该局被登记到对应桌游。</td><td>开局数与实际开局一致。拟区分真人与机器人座位。</td><td>有测试场景记录 · 断言待确认。线上数据待补</td></tr>
+          <tr><th scope="row">D5 · 重复提交</th><td>给定投票阶段。当同一玩家连续提交两次。则第二次被拒绝，票型不变。</td><td>结果只反映第一次提交。</td><td>演示构建可查 · 未留验收记录</td></tr>
+          <tr><th scope="row">D6 · 过期动作</th><td>给定轮次已推进。当提交上一轮的发言。则被拒绝并提示轮次已更新。</td><td>过期动作不改变当前状态。</td><td>演示构建可查 · 未留验收记录</td></tr>
+          <tr><th scope="row">D7 · 他人掉线</th><td>给定进行中的对局。当一名非房主真人断网。则牌桌上其座位标「掉线了」，其余人可看到。</td><td>标记及时出现并在回来后消失。大厅里房主座位只显示「房主」属于已知表现。阿瓦隆的代行为二期。</td><td>演示构建可查 · 未留验收记录</td></tr>
+          <tr><th scope="row">D8 · 管理台权限</th><td>给定非管理员账号。当访问用户明细。则被拒绝。</td><td>非管理员拿不到任何用户明细字段。</td><td>待验证</td></tr>
+          <tr><th scope="row">D9 · 服务重启</th><td>给定进行中的对局。当服务重启。则玩家看到明确的中断说明。</td><td>一期只要求有说明。恢复对局为二期。</td><td>待验证 · 已知限制</td></tr>
+          <tr><th scope="row">D10 · 本机存储不可用</th><td>给定禁用本地存储的浏览器。当进入牌桌并打开笔记。则不报错。</td><td>牌局功能不受影响。</td><td>演示构建可查 · 未留验收记录</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <p>已有的验收记录只有一条，即<a href="#boardgame-result">11 章</a>的 107 项规则测试与 10 项服务端测试。F5、D2、D3、D4 对应该记录提到的场景名称，具体断言未在作品集仓库核对。线上运营口径见<a href="#boardgame-feedback">数据与反馈</a>，三行均为待补。</p>
+  <p class="evidence-source">本章是验收规格，不是验收结果。四条有测试场景记录，其余条目没有留下执行记录。</p>
+</section>
+</details>
+            <details class="case-fold"><summary>11 · 落地、验证与结果</summary>
+<section class="chapter case-page" id="boardgame-result" aria-labelledby="boardgame-result-title">
+              <h4 id="boardgame-result-title">11 · 落地、验证与结果</h4>
+              <p>线上版本提供开房、入座和在线对局。本次核对仓库时，107 项规则测试与 10 项服务端测试通过，覆盖机器人走完《琉璃工坊》、登录后换设备回原座，以及重连去重与开局登记等统计场景。</p>
+              <p class="evidence-source"><a href="https://github.com/ddl123123123/avalon/tree/13317d5c9e6a497bcaed13b4d925a89ef23d1748" target="_blank" rel="noopener">查看本次核对的源码版本</a></p>
+              <section class="case-validation" id="boardgame-feedback" aria-labelledby="boardgame-feedback-title">
+                <h5 id="boardgame-feedback-title">数据与反馈</h5>
+                <div class="table-scroll comparison-matrix" role="region" aria-label="桌游厅待补的数据与反馈" tabindex="0">
+                  <table>
+                    <thead><tr><th scope="col">观察项</th><th scope="col">待补内容</th><th scope="col">状态</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">用户活跃</th><td>统计日期、活跃登录账号与活跃游客，分别注明去重口径。</td><td>待补</td></tr>
+                      <tr><th scope="row">开局与打完</th><td>同一时间窗的开局、打完及按桌游的分布，区分真人与机器人座位。</td><td>待补</td></tr>
+                      <tr><th scope="row">试玩反馈</th><td>记录一处入房、回合提示或原创规则理解的卡点，补上改动与下一轮反馈。</td><td>待补</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </section>
+</details>
+            <details class="case-fold"><summary>12 · 复盘与迭代思考</summary>
+<section class="chapter case-page" id="boardgame-reflection" aria-labelledby="boardgame-reflection-title">
+              <h4 id="boardgame-reflection-title">12 · 复盘与迭代思考</h4>
+              <p>后续把开桌与牌局分开观察。开桌看发邀请后能否顺利凑齐并开始。牌局看首回合能否独立完成，以及断线回来后能否识别当前行动。原创规则的理解与平衡，优先用真人试玩反馈复验。</p>
+            </section>
+</details>
+          </div>
+        </section>
+</details>
+        <details class="case-fold"><summary>交互设计与实现细节</summary>
+<section id="boardgame-pde" class="case-track" aria-labelledby="boardgame-pde-title">
+          <p class="eyebrow">交互展示</p>
+          <h3 id="boardgame-pde-title" data-directory-entry>从大厅到原创牌桌</h3>
+          <section class="interaction-demo" data-demo aria-labelledby="boardgame-demo-title">
+            <h4 id="boardgame-demo-title">桌游厅界面回看</h4>
+            <div class="demo-controls" role="group" aria-label="桌游厅界面">
+              <button type="button" data-demo-step aria-pressed="true" aria-controls="boardgame-demo-lobby">开局大厅</button>
+              <button type="button" data-demo-step aria-pressed="false" aria-controls="boardgame-demo-table">琉璃工坊牌桌</button>
+            </div>
+            <p class="sr-only" role="status" data-demo-status></p>
+            <div class="demo-panel" id="boardgame-demo-lobby">
+              <a href="assets/boardgame-lobby.webp" data-image-preview><img class="demo-image" src="assets/boardgame-lobby.webp" width="2880" height="1800" alt="阿瓦隆开局大厅显示座次与房主的开局设置" loading="lazy"></a>
+              <div class="demo-copy"><h5>开局大厅</h5><p>座位与开局条件在同一页显示。房主在设置区调整人数和阵容，确认后开局。</p></div>
+            </div>
+            <div class="demo-panel" id="boardgame-demo-table" hidden>
+              <a href="assets/boardgame-glassworks-board.webp" data-image-preview><img class="demo-image" src="assets/boardgame-glassworks-board.webp" width="2880" height="1800" alt="琉璃工坊牌桌显示委托、窗片、玻璃料晾架与各家炉色" loading="lazy"></a>
+              <div class="demo-copy"><h5>琉璃工坊牌桌</h5><p>公开区摆放委托、窗片与玻璃料，玩家在自己的操作区选择取料、描样或烧制。</p></div>
+            </div>
+          </section>
+          <p><a href="boardgame.html#avalon-mobile-demo">前往案例首页试玩</a></p>
+          <div class="case-links"><a class="button ghost" href="https://games.anois.site/" target="_blank" rel="noopener">线上试玩</a><a class="text-link" href="#boardgame-admin">查看管理台字段</a></div>
+        </section>
+</details>
+      </article>
+      </main>
+      <footer class="shell footer"><a href="index.html#projects">返回全部项目</a><a href="#top">回到顶部</a></footer>
+    </div>
+  </div>
+  <button type="button" class="directory-trigger" data-directory-trigger aria-expanded="false" aria-controls="site-directory" hidden><span class="directory-icon" aria-hidden="true"></span>目录</button>
+  <dialog class="image-viewer" aria-labelledby="viewer-title">
+    <header>
+      <h2 id="viewer-title">图片预览</h2>
+      <button type="button" class="button ghost" data-viewer-zoom aria-pressed="false">放大</button>
+      <form method="dialog"><button type="submit" class="button light" autofocus>关闭</button></form>
+    </header>
+    <div class="image-viewer-body" tabindex="0" aria-label="可滚动图片区域"><img alt=""></div>
+  </dialog>
+</body>
+</html>

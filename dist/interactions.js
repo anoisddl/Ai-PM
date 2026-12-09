@@ -569,38 +569,24 @@ if (directory) {
   const status = directory.querySelector('[data-directory-status]')
   const list = directory.querySelector('[data-directory-list]')
   const ids = new Set([...document.querySelectorAll('[id]')].map(element => element.id))
-  const caseNames = new Map([...document.querySelectorAll('.project-content h3 a')].map(link => [
-    link.hash.slice(1), link.textContent.trim(),
-  ]))
+  const projectLinks = [...directory.querySelector('[data-directory-projects]').content.querySelectorAll('a')]
   const groups = []
   let group
   let track = ''
   let readingPosition = 0
 
-  for (const heading of document.querySelectorAll('main :is(h2, h3, h4, h5, h6)')) {
-    const demo = heading.closest('[data-demo]')
-    if (heading.closest('[hidden]') || (demo && demo.getAttribute('aria-labelledby') !== heading.id)) continue
-    const label = heading.dataset.directoryLabel || heading.textContent.trim().replace(/^\d+\s*[.、·]\s*/u, '')
-    if (!label) continue
+  for (const heading of document.querySelectorAll('main [data-directory-entry]')) {
+    const label = heading.dataset.directoryLabel || heading.textContent.trim()
     const labelledSection = heading.closest('[aria-labelledby][id]')
     const target = labelledSection?.getAttribute('aria-labelledby') === heading.id ? labelledSection : heading
     const level = Number(heading.tagName.slice(1))
-    if (!target.id) {
-      const ancestor = target.parentElement.closest('[id]')
-      const slug = label.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '')
-      const key = `${ancestor?.id || 'page'}-${slug}`
-      let id = key
-      for (let suffix = 2; ids.has(id); suffix++) id = `${key}-${suffix}`
-      target.id = id
-      ids.add(id)
-    }
-    if (level === 2) {
-      group = { name: caseNames.get(target.id) || label, entries: [] }
+    if (!target.id || !ids.has(target.id)) continue
+    if (level === 2 || !heading.closest('.project-chapter')) {
+      group = { name: label, entries: [] }
       groups.push(group)
-      track = ''
+      track = label
     }
     if (!group) continue
-    if (level === 3) track = heading.closest('.case-track')?.querySelector('.eyebrow')?.textContent.trim() || ''
     const keywords = `${group.name} ${track} ${label} ${heading.dataset.directoryKeywords || ''}`
     group.entries.push({ label, target, level, track, keywords: keywords.normalize('NFKC').toLowerCase() })
   }
@@ -613,7 +599,7 @@ if (directory) {
       const context = document.createElement('small')
       context.textContent = entry.track
       link.append(context)
-    } else if (entry.level >= 4) {
+    } else if (entry.level >= 3 && entry.label !== entry.track) {
       link.classList.add('directory-subentry')
     }
     link.addEventListener('click', event => {
@@ -631,7 +617,28 @@ if (directory) {
     const terms = query.value.normalize('NFKC').trim().toLowerCase().split(/\s+/).filter(Boolean)
     const searching = terms.length > 0
     list.replaceChildren()
-    let count = 0
+    const projects = projectLinks.filter(link => terms.every(term => link.textContent.normalize('NFKC').toLowerCase().includes(term)))
+    let count = projects.length
+    if (projects.length) {
+      const section = document.createElement('details')
+      section.open = true
+      const label = document.createElement('summary')
+      label.textContent = '全部项目'
+      const links = document.createElement('div')
+      links.className = 'directory-links'
+      for (const project of projects) {
+        const link = project.cloneNode(true)
+        if (new URL(link.href).pathname === location.pathname) link.setAttribute('aria-current', 'page')
+        links.append(link)
+      }
+      section.append(label, links)
+      list.append(section)
+    }
+    if (!searching && groups.length) {
+      const heading = document.createElement('h3')
+      heading.textContent = '本页章节'
+      list.append(heading)
+    }
     for (const item of groups) {
       const entries = item.entries.filter(entry => terms.every(term => entry.keywords.includes(term)))
       if (!entries.length) continue
