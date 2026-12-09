@@ -24,16 +24,16 @@
 .case-fold[open] > summary { margin-block-end: .75rem; }
 .case-fold .case-track, .project-page .case-header { margin-block-start: 1rem; }
 .project-evidence-nav { margin-block-end: 1rem; }
-.project-evidence-nav a + a { margin-inline-start: 1rem; }
 
 .project-page:has(.project-evidence-nav) {
   --project-sticky-top: var(--project-masthead-height, 4.4rem);
   --project-section-offset: calc(var(--project-sticky-top) + 3.5rem);
 }
-.project-page:has(.project-evidence-nav) article [id] {
+.project-page:has(.project-evidence-nav[data-detailed]) article [id] {
   scroll-margin-top: var(--project-section-offset);
 }
-.project-page > article > .case-fold[open] > summary {
+.project-page > article > .case-fold[open] > summary,
+.project-reading > section > h2 {
   position: sticky;
   z-index: 3;
   top: var(--project-sticky-top);
@@ -45,8 +45,7 @@
 .project-evidence-nav[data-section-rail] {
   display: block;
 }
-.project-evidence-nav[data-section-rail] > ul,
-.project-section-children {
+.project-evidence-nav[data-section-rail] > ul {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -62,13 +61,20 @@
   color: var(--text);
   font-weight: 650;
 }
-.project-section-children { padding-inline-start: .7rem; }
-.project-section-children[hidden] { display: none; }
+.project-evidence-nav[data-section-rail] .project-rail-name {
+  margin-block-end: .55rem;
+  padding-inline-start: 0;
+  color: var(--text);
+  font-weight: 650;
+}
+.project-section-title { margin-block-end: .85rem; font-size: clamp(1.25rem, 2vw, 1.65rem); }
+.project-chapter :is(p, .project-path, .project-checks) + :is(p, div, h3, ul) { margin-block-start: .8rem; }
+.project-path, .project-checks { margin-block: .5rem 0; padding-inline-start: 1.25rem; }
+.project-path li + li, .project-checks li + li { margin-block-start: .25rem; }
 
 @media (width < 64rem) {
   .project-evidence-nav[data-section-rail] > ul { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
   .project-evidence-nav[data-section-rail] a { padding-inline: 0; }
-  .project-section-children { display: none; }
 }
 
 @media screen and (min-width: 64rem) {
@@ -104,7 +110,6 @@
     background: var(--text);
     translate: -55% -50%;
   }
-  .project-section-children a[aria-current="location"]::before { inset-inline-start: -.7rem; }
 }
 @media (min-width: 56rem) {
   .project-opening { grid-template-columns: minmax(0, 1.8fr) minmax(15rem, 1fr); }

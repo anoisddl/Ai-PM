@@ -568,97 +568,48 @@ if (directory) {
   const wideLayout = window.matchMedia('(min-width: 64rem)')
   const status = directory.querySelector('[data-directory-status]')
   const list = directory.querySelector('[data-directory-list]')
-  const ids = new Set([...document.querySelectorAll('[id]')].map(element => element.id))
   const projectLinks = [...directory.querySelector('[data-directory-projects]').content.querySelectorAll('a')]
-  const groups = []
-  let group
-  let track = ''
+  const rail = document.querySelector('[data-section-rail]')
+  const currentProject = rail?.querySelector('.project-rail-name').getAttribute('href')
+  const sectionLinks = [...(rail?.querySelectorAll('[data-rail-section]') || [])]
   let readingPosition = 0
-
-  for (const heading of document.querySelectorAll('main [data-directory-entry]')) {
-    const label = heading.dataset.directoryLabel || heading.textContent.trim()
-    const labelledSection = heading.closest('[aria-labelledby][id]')
-    const target = labelledSection?.getAttribute('aria-labelledby') === heading.id ? labelledSection : heading
-    const level = Number(heading.tagName.slice(1))
-    if (!target.id || !ids.has(target.id)) continue
-    if (level === 2 || !heading.closest('.project-chapter')) {
-      group = { name: label, entries: [] }
-      groups.push(group)
-      track = label
-    }
-    if (!group) continue
-    const keywords = `${group.name} ${track} ${label} ${heading.dataset.directoryKeywords || ''}`
-    group.entries.push({ label, target, level, track, keywords: keywords.normalize('NFKC').toLowerCase() })
-  }
-
-  function resultLink(entry, searching) {
-    const link = document.createElement('a')
-    link.href = `#${encodeURIComponent(entry.target.id)}`
-    link.textContent = entry.label
-    if (searching && entry.track) {
-      const context = document.createElement('small')
-      context.textContent = entry.track
-      link.append(context)
-    } else if (entry.level >= 3 && entry.label !== entry.track) {
-      link.classList.add('directory-subentry')
-    }
-    link.addEventListener('click', event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-      if (!wideLayout.matches) setDirectoryOpen(false)
-      list.querySelector('[aria-current]')?.removeAttribute('aria-current')
-      link.setAttribute('aria-current', 'location')
-      entry.target.setAttribute('tabindex', '-1')
-      entry.target.focus({ preventScroll: true })
-    })
-    return link
-  }
 
   function renderDirectory() {
     const terms = query.value.normalize('NFKC').trim().toLowerCase().split(/\s+/).filter(Boolean)
-    const searching = terms.length > 0
+    const matches = text => terms.every(term => text.normalize('NFKC').toLowerCase().includes(term))
     list.replaceChildren()
-    const projects = projectLinks.filter(link => terms.every(term => link.textContent.normalize('NFKC').toLowerCase().includes(term)))
-    let count = projects.length
-    if (projects.length) {
-      const section = document.createElement('details')
-      section.open = true
-      const label = document.createElement('summary')
-      label.textContent = '全部项目'
-      const links = document.createElement('div')
-      links.className = 'directory-links'
-      for (const project of projects) {
-        const link = project.cloneNode(true)
-        if (new URL(link.href).pathname === location.pathname) link.setAttribute('aria-current', 'page')
-        links.append(link)
-      }
-      section.append(label, links)
-      list.append(section)
-    }
-    if (!searching && groups.length) {
-      const heading = document.createElement('h3')
-      heading.textContent = '本页章节'
-      list.append(heading)
-    }
-    for (const item of groups) {
-      const entries = item.entries.filter(entry => terms.every(term => entry.keywords.includes(term)))
-      if (!entries.length) continue
-      count += entries.length
-      if (!searching && entries.length === 1) {
-        list.append(resultLink(entries[0], false))
-        continue
-      }
+    let count = 0
 
-      const section = document.createElement(searching ? 'section' : 'details')
-      const label = document.createElement(searching ? 'h3' : 'summary')
-      label.textContent = item.name
-      section.append(label)
-      const links = document.createElement('div')
-      links.className = 'directory-links'
-      links.append(...entries.map(entry => resultLink(entry, searching)))
-      section.append(links)
-      list.append(section)
+    for (const project of projectLinks) {
+      const current = project.getAttribute('href') === currentProject
+      const sections = current ? sectionLinks.filter(link => matches(project.textContent + ' ' + link.textContent)) : []
+      if (!matches(project.textContent) && !sections.length) continue
+
+      const entry = document.createElement('div')
+      const link = project.cloneNode(true)
+      if (current) link.setAttribute('aria-current', 'page')
+      entry.append(link)
+      count++
+      if (sections.length) {
+        const children = document.createElement('div')
+        children.className = 'directory-links'
+        for (const section of sections) {
+          const link = section.cloneNode(true)
+          link.removeAttribute('aria-current')
+          link.classList.add('directory-subentry')
+          link.addEventListener('click', event => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+            if (!wideLayout.matches) setDirectoryOpen(false)
+          })
+          children.append(link)
+        }
+        entry.append(children)
+        count += sections.length
+      }
+      list.append(entry)
     }
-    status.textContent = searching ? `找到 ${count} 个位置` : ''
+
+    status.textContent = terms.length ? `找到 ${count} 个位置` : ''
     if (!count) {
       const empty = document.createElement('p')
       empty.textContent = '没有匹配的项目或章节。'
