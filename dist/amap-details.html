@@ -46,7 +46,7 @@
             <h2 id="amap-title">附近与推荐体验设计</h2>
             <p>围绕周末探店和差旅找店，把内容推荐、地图位置和商家信息接到同一条决策路径。</p>
             <dl class="contribution"><div><dt>我负责</dt><dd>附近与推荐的体验重构和信息架构。</dd></div><div><dt>交付</dt><dd>用户行为分群，高保真原型与地图、列表四态联动。</dd></div><div><dt>证据</dt><dd><a href="assets/amap-research.webp" data-image-preview>262 人问卷分群研究样本</a> · <a href="amap.html#amap-pde-demo">四态原型</a></dd></div></dl>
-            <div class="case-links"><a class="button ghost" href="#amap-ai-pm">项目分析</a><a class="button ghost" href="#amap-pde">交互展示</a></div>
+            <div class="case-links"><a class="button ghost" href="#amap-ai-pm">问题与方案</a><a class="button ghost" href="#amap-pde">交互展示</a></div>
           </div>
           <figure class="case-preview amap-case-preview">
             <a href="assets/amap-immersive.webp" data-image-preview><img loading="lazy" src="assets/amap-immersive.webp" width="273" height="540" alt="高德推荐页原型"></a>
@@ -96,10 +96,42 @@
             <p class="evidence-source">点击分群查看设计启示。比例沿用原稿四舍五入口径，分组样本用于研究分析。<a href="assets/amap-research.webp" data-image-preview>查看调研原稿</a>。</p>
           </section>
         </div>
-        <details class="case-fold"><summary>项目分析与设计稿</summary>
-<section id="amap-ai-pm" class="case-track" aria-labelledby="amap-pm-title">
+
+        <details class="case-fold case-short-section" open>
+          <summary>问题与方案</summary>
+          <section id="amap-ai-pm" class="case-track case-short-track" aria-labelledby="amap-short-problem-title">
+            <p class="eyebrow">问题与方案</p>
+            <h3 id="amap-short-problem-title">从推荐发现到商家决策</h3>
+            <div class="case-page">
+              <p>周末探店者和差旅用户常要先在内容里发现餐厅，再到地图找店、另开详情核对营业与口碑。项目原稿的研究走查记录了推荐相似、详情难扫读和跨页核对；262 份问卷用于行为分群，尚不能证明访客已能独立、更快地完成决策。方案把推荐、附近列表与地图、商家详情接成一条路径，重点减少重复检索。</p>
+              <p class="evidence-source"><strong>判断依据：</strong>262 份问卷的行为分群，以及同一找店任务的跨 App 路径与原型方案走查；独立访客测试待执行。</p>
+            </div>
+            <section class="case-validation">
+              <h4>一条主路径</h4>
+              <ol class="case-flow case-main-path"><li><strong>发现候选</strong><span>在推荐内容中按场景浏览，选中感兴趣的餐厅。</span></li><li><strong>列表切地图</strong><span>切到「附近」，先在列表比较，再拖动面板到地图定位点位。</span></li><li><strong>确认商家</strong><span>点地图标记打开详情，核对距离、价格和营业时间后决定收藏或导航。</span></li></ol>
+              <p class="evidence-source"><strong>产品结构与功能：</strong>「推荐 / 附近」两个 Tab 共用全屏、半屏和底部三档面板；附近列表、地图点位和单店详情按同一 POI 对齐。</p>
+            </section>
+          </section>
+        </details>
+        <details class="case-fold case-short-section" open>
+          <summary>实现与验证</summary>
+          <section id="amap-ai-pm-acceptance" class="case-track case-short-track" aria-labelledby="amap-short-implementation-title">
+            <p class="eyebrow">实现与验证</p>
+            <h3 id="amap-short-implementation-title">关键实现、异常与验收</h3>
+            <div class="case-page">
+              <p><strong>代表性实现：</strong>站内原型实现 Tab、面板吸附、地图点位和商家详情的前端状态；店铺信息使用固定样例，没有真实定位、搜索接口或后端数据。</p>
+              <p><strong>关键异常：</strong>拖动中断或误触时，面板回到原档位并取消误触点击；无结果和网络失败状态尚未实现，因为当前原型不请求真实数据。</p>
+              <p><strong>验收结论：</strong><span class="matrix-state verified">样例走查完成</span> 示例商家满足「3.5 公里内、人均不超 ¥120、20:00 营业」条件；列表和详情可互相核对。首次访客能否独立完成仍<span class="matrix-state pending">待验证</span>。</p>
+            </div>
+          </section>
+        </details>
+        <details class="case-fold case-appendix">
+          <summary>补充材料：完整调研、设计稿、排期与复盘</summary>
+          <p class="evidence-source">以下保留原始过程记录，供需要核对设计细节与历史依据时展开。</p>
+          <details class="case-fold"><summary>完整调研与过程资料</summary>
+<section id="archive-amap-ai-pm" class="case-track" aria-labelledby="amap-pm-title">
           <p class="eyebrow">项目分析</p>
-          <h3 id="amap-pm-title" data-directory-entry>让找店和比较在地图里完成</h3>
+          <h3 id="amap-pm-title">让找店和比较在地图里完成</h3>
           <p class="case-intro">体验设计项目 · 研究与原型已完成。AI 辅助筛选为扩展方案，当前证据来自原稿。</p>
           <div class="chapters">
             <details class="case-fold"><summary>01 · 项目概览</summary>
@@ -175,7 +207,7 @@
   <dl class="success-metrics"><div><dt>任务完成率</dt><dd>选中满足全部硬条件地点的参与者比例。</dd></div><div><dt>质量</dt><dd>硬条件命中、地点事实正确率、字段缺失时的处理。</dd></div><div><dt>体验</dt><dd>到候选列表的 P50/P95、确认地点的总耗时与返回次数。</dd></div><div><dt>成本</dt><dd>一次成功推荐的检索与模型费用，计入重试。</dd></div></dl>
   <p>四项指标目前只有定义，没有目标值和实测值。通过线的判定规则写在 <a href="#amap-ai-pm-acceptance">验收标准</a>。</p>
   <section class="case-validation" id="amap-ai-pm-goals-value" aria-labelledby="amap-ai-pm-goals-value-title">
-    <h5 id="amap-ai-pm-goals-value-title" data-directory-label="解决什么问题（卖点）">解决什么问题 · 问题与卖点逐条对应</h5>
+    <h5 id="amap-ai-pm-goals-value-title">解决什么问题 · 问题与卖点逐条对应</h5>
     <p>卖点在这里指设计主张。每一条都对应一个痛点和一个可验收的界面行为，效果是否成立要等同任务实测。</p>
     <div class="table-scroll delivery-wide" role="region" aria-label="高德案例问题与卖点对应" tabindex="0">
       <table>
@@ -705,7 +737,7 @@
     </div>
   </section>
   <section class="case-validation" id="amap-ai-pm-plan-path" aria-labelledby="amap-ai-pm-plan-path-title">
-    <h5 id="amap-ai-pm-plan-path-title" data-directory-label="里程碑与关键路径">里程碑顺序、关键路径与风险缓冲</h5>
+    <h5 id="amap-ai-pm-plan-path-title">里程碑顺序、关键路径与风险缓冲</h5>
     <ol class="case-flow">
       <li><strong>M1 · 研究结论</strong><span>分群和问题总结。已完成</span></li>
       <li><strong>M2 · 方案定稿</strong><span>位态定义和高保真。已完成</span></li>
@@ -735,11 +767,11 @@
 </section>
 </details>
 <details class="case-fold"><summary>10 · 验收标准</summary>
-<section class="chapter case-page" id="amap-ai-pm-acceptance" aria-labelledby="amap-ai-pm-acceptance-title">
+<section class="chapter case-page" id="archive-amap-ai-pm-acceptance" aria-labelledby="amap-ai-pm-acceptance-title">
   <h4 id="amap-ai-pm-acceptance-title" data-directory-keywords="验收标准 验收用例 通过线 Given When Then 测试 已知缺陷">10 · 验收标准</h4>
   <p>验收分四组，功能、体验、AI 质量、数据与异常。功能一组可以在站内原型上逐条操作核对。其余三组依赖实测或真实接口，目前只有判定规则，没有结果。指标定义沿用 <a href="#amap-ai-pm-goals">需求目标</a>，已有的核对记录见 <a href="#amap-dining-walkthrough">设计走查</a>。</p>
   <section class="case-validation" id="amap-ai-pm-acceptance-function" aria-labelledby="amap-ai-pm-acceptance-function-title">
-    <h5 id="amap-ai-pm-acceptance-function-title" data-directory-label="功能验收">功能 · 位态与单店</h5>
+    <h5 id="amap-ai-pm-acceptance-function-title">功能 · 位态与单店</h5>
     <p>当前状态里的「原型可复现」表示按步骤操作能看到预期结果，依据是原型源码逻辑。仓库里没有自动化测试脚本，也没有留存的验收记录，所以不写「测试通过」。</p>
     <div class="table-scroll delivery-wide" role="region" aria-label="高德案例功能验收用例" tabindex="0">
       <table>
@@ -774,7 +806,7 @@
     <p>另有一处与正式规则的差异，不算缺陷但需要在 B1 改掉。原型关闭单店卡片后停在附近底图并清除选中标记，正式规则要求回到进入前的位态并保留选中，见 F7 和 F8。</p>
   </section>
   <section class="case-validation" id="amap-ai-pm-acceptance-ux" aria-labelledby="amap-ai-pm-acceptance-ux-title">
-    <h5 id="amap-ai-pm-acceptance-ux-title" data-directory-label="体验验收">体验 · 设计走查与拟实测</h5>
+    <h5 id="amap-ai-pm-acceptance-ux-title">体验 · 设计走查与拟实测</h5>
     <div class="table-scroll" role="region" aria-label="高德案例体验验收条目" tabindex="0">
       <table>
         <thead><tr><th scope="col">条目</th><th scope="col">验收方法</th><th scope="col">通过线</th><th scope="col">当前状态</th></tr></thead>
@@ -790,7 +822,7 @@
     </div>
   </section>
   <section class="case-validation" id="amap-ai-pm-acceptance-ai" aria-labelledby="amap-ai-pm-acceptance-ai-title">
-    <h5 id="amap-ai-pm-acceptance-ai-title" data-directory-label="AI 质量验收">AI 质量 · 扩展构想</h5>
+    <h5 id="amap-ai-pm-acceptance-ai-title">AI 质量 · 扩展构想</h5>
     <div class="table-scroll" role="region" aria-label="高德案例 AI 质量验收条目" tabindex="0">
       <table>
         <thead><tr><th scope="col">条目</th><th scope="col">验收方法</th><th scope="col">通过线</th><th scope="col">当前状态</th></tr></thead>
@@ -807,7 +839,7 @@
     </div>
   </section>
   <section class="case-validation" id="amap-ai-pm-acceptance-data" aria-labelledby="amap-ai-pm-acceptance-data-title">
-    <h5 id="amap-ai-pm-acceptance-data-title" data-directory-label="数据与异常验收">数据与异常</h5>
+    <h5 id="amap-ai-pm-acceptance-data-title">数据与异常</h5>
     <div class="table-scroll" role="region" aria-label="高德案例数据与异常验收条目" tabindex="0">
       <table>
         <thead><tr><th scope="col">条目</th><th scope="col">验收方法</th><th scope="col">通过线</th><th scope="col">当前状态</th></tr></thead>
@@ -867,13 +899,14 @@
         </section>
 </details>
 
-        <details class="case-fold"><summary>交互设计与实现细节</summary>
+        <details class="case-fold"><summary>完整交互设计与实现细节</summary>
 <section id="amap-pde" class="case-track" aria-labelledby="amap-pde-title">
           <p class="eyebrow">交互展示</p>
-          <h3 id="amap-pde-title" data-directory-entry>推荐与附近的浏览位态</h3>
+          <h3 id="amap-pde-title">推荐与附近的浏览位态</h3>
           <p><a href="amap.html#amap-pde-demo">前往案例首页试玩</a></p>
         </section>
 </details>
+        </details>
       </article>
       </main>
       <footer class="shell footer"><a href="index.html#projects">返回项目列表</a><a href="#top">回到顶部</a></footer>

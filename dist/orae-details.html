@@ -46,7 +46,7 @@
             <h2 id="orae-title">从一张牌到一次解读</h2>
             <p>为初次抽牌的用户设计网页体验。牌义可以直接查阅，AI 解读把用户的问题和抽到的牌联系起来。</p>
             <dl class="contribution"><div><dt>我负责</dt><dd>个人项目，覆盖 AI 解读与关系管理的产品规则、网页交互。</dd></div><div><dt>交付</dt><dd>关系记忆由用户确认，按原话核验证据，按关系隔离上下文。</dd></div><div><dt>证据</dt><dd><a href="#ai-pm-solution">来源校验与关系设计稿</a> · <a href="#orae-ops">后台运营数据</a> · <a href="#ai-pm-result">流式中断回归</a></dd></div></dl>
-            <div class="case-links"><a class="button light" href="https://tarot.anois.site/" target="_blank" rel="noopener">体验线上 Demo</a><a class="button ghost" href="#ai-pm">项目分析</a><a class="button ghost" href="#pde">交互展示</a></div>
+            <div class="case-links"><a class="button light" href="https://tarot.anois.site/" target="_blank" rel="noopener">体验线上 Demo</a><a class="button ghost" href="#ai-pm">问题与方案</a><a class="button ghost" href="#pde">交互展示</a></div>
           </div>
           <figure class="case-preview orae-preview">
             <div class="preview-pair"><a href="assets/pick.jpg" data-image-preview><img loading="lazy" src="assets/pick.jpg" width="390" height="844" alt="从扇形手牌选牌"></a><a href="assets/result.jpg" data-image-preview><img loading="lazy" src="assets/result.jpg" width="390" height="844" alt="结果页显示牌面与流式解读"></a></div>
@@ -75,10 +75,42 @@
         </section>
           </section>
         </div>
-        <details class="case-fold"><summary>项目分析与设计稿</summary>
-<section id="ai-pm" class="case-track" aria-labelledby="orae-pm-title">
+
+        <details class="case-fold case-short-section" open>
+          <summary>问题与方案</summary>
+          <section id="ai-pm" class="case-track case-short-track" aria-labelledby="orae-short-problem-title">
+            <p class="eyebrow">问题与方案</p>
+            <h3 id="orae-short-problem-title">关系背景如何进入一次解读</h3>
+            <div class="case-page">
+              <p>反复围绕同一段关系问牌的人，需要重复交代经历，也容易把已发生的事和当时推测混在一起。现有依据是一条线上同题走查和来源校验规则；重复输入的频率、关系背景能否改善解读，仍是待访谈与盲评的假设。ORAE 将用户确认的事实按关系隔离，作为补充上下文进入 DeepSeek 的「给你的判断」，让用户少重复描述并能追溯依据。</p>
+              <p class="evidence-source"><strong>判断依据：</strong>现有一条线上同题回答和记忆来源规则测试；关系记忆的使用频率与解读效果尚无实测数据。</p>
+            </div>
+            <section class="case-validation">
+              <h4>一条主路径</h4>
+              <ol class="case-flow case-main-path"><li><strong>选择关系</strong><span>输入问题和抽牌时关联一段已有关系。</span></li><li><strong>读取已确认经历</strong><span>服务端只取这段关系中用户确认的事实，不取猜测或其他关系记录。</span></li><li><strong>生成关系判断</strong><span>DeepSeek 在基础牌面解读之后获得这段背景，单独生成「给你的判断」，用户可继续追问或回看来源。</span></li></ol>
+              <p class="evidence-source"><strong>产品结构与功能：</strong>产品由基础牌面解读与关系判断两条相连的服务组成；关系记忆须经过原话证据校验和用户确认，再按关系隔离召回。</p>
+            </section>
+          </section>
+        </details>
+        <details class="case-fold case-short-section" open>
+          <summary>实现与验证</summary>
+          <section id="ai-pm-backend" class="case-track case-short-track" aria-labelledby="orae-short-implementation-title">
+            <p class="eyebrow">实现与验证</p>
+            <h3 id="orae-short-implementation-title">关键实现、异常与验收</h3>
+            <div class="case-page">
+              <p><strong>代表性实现：</strong>服务端按当前关系读取已确认记忆，再调用 DeepSeek 生成关系判断；基础牌面解读不读取关系账。每条记忆保留用户原话来源，关系之间在取数层隔离。</p>
+              <p><strong>关键异常：</strong>没有已确认记忆时，不把候选或模型猜测送进关系判断；基础牌面解读仍可独立完成。</p>
+              <p><strong>验收结论：</strong><span class="matrix-state pending">待验证</span> 固定同一问题、牌面和关系背景，成对比较「不带背景 / 带已确认背景」的输出，核对背景是否影响相关判断、引用是否都来自该关系原话。当前真实模型对照尚未完成。</p>
+            </div>
+          </section>
+        </details>
+        <details class="case-fold case-appendix">
+          <summary>补充材料：完整调研、设计稿、排期与复盘</summary>
+          <p class="evidence-source">以下保留原始过程记录，供需要核对设计细节与历史依据时展开。</p>
+          <details class="case-fold"><summary>完整调研与过程资料</summary>
+<section id="archive-ai-pm" class="case-track" aria-labelledby="orae-pm-title">
           <p class="eyebrow">项目分析</p>
-          <h3 id="orae-pm-title" data-directory-entry>为塔罗新手设计 AI 解读体验</h3>
+          <h3 id="orae-pm-title">为塔罗新手设计 AI 解读体验</h3>
           <p class="case-intro">个人项目 · 已上线。牌面解读和关系管理均有代码与产品证据，留存和模型质量待实测。</p>
           <div class="chapters">
             <details class="case-fold"><summary>01 · 项目概览</summary>
@@ -354,7 +386,7 @@
             </section>
 </details>
 <details class="case-fold"><summary>07 · 后端实现路径</summary>
-<section class="chapter case-page" id="ai-pm-backend" aria-labelledby="ai-pm-backend-title">
+<section class="chapter case-page" id="archive-ai-pm-backend" aria-labelledby="ai-pm-backend-title">
               <h4 id="ai-pm-backend-title" data-directory-keywords="后端实现路径 请求链路 接口 SSE 状态机 数据对象 配额 记忆门禁 日志">07 · 后端实现路径</h4>
               <p>这一章写一次解读请求从客户端发出到结果落库的链路，再写数据对象、记忆的来源门禁、状态和后台汇总。</p>
               <p><strong>口径</strong> · 实现以 ORAE 项目仓库为准，本页只摘录接口与规则。「源码」指仓库里的服务端代码、接口文档和规则测试，仓库最近一次提交在 2026-11-06。测试没有为本页重跑，线上部署版本与仓库是否逐项一致也没有单独核对。「已回归」「已复验」沿用本页其他章节的验证记录。「拟」是这里补的设计，尚未实现。</p>
@@ -866,10 +898,10 @@
         </section>
 </details>
 
-        <details class="case-fold"><summary>交互设计与实现细节</summary>
+        <details class="case-fold"><summary>完整交互设计与实现细节</summary>
 <section id="pde" class="case-track" aria-labelledby="orae-pde-title">
           <p class="eyebrow">交互展示</p>
-          <h3 id="orae-pde-title" data-directory-entry>设计并实现一次网页抽牌</h3>
+          <h3 id="orae-pde-title">设计并实现一次网页抽牌</h3>
           <div class="chapters">
             <section class="chapter">
               <h4>1. 成品预览</h4>
@@ -895,6 +927,7 @@
           </div>
         </section>
 </details>
+        </details>
       </article>
       </main>
       <footer class="shell footer"><a href="index.html#projects">返回项目列表</a><a href="#top">回到顶部</a></footer>

@@ -46,7 +46,7 @@
             <h2 id="arivo-title">让生成任务能追踪，让审片意见能定位</h2>
             <p>创作者提交生成任务，编辑接手结果，审阅人用时间点标注意见。失败任务保留参数，可从详情重新提交。</p>
             <dl class="contribution"><div><dt>我的角色</dt><dd>接手 vibe coding 生成的界面草稿，把它做成现在的产品。负责信息架构、UI/UX、前端链路与交互，以及数据调研分析和一期、二期排期。后端服务与模型接入由后端团队完成。</dd></div><div><dt>作品集附加交付</dt><dd>版本与时间点校验、异常隔离、人工确认与 CSV 导出。</dd></div><div><dt>证据</dt><dd><a href="arivo.html#review-workflow">用原始演示样例运行</a> · <a href="#prd-acceptance">验收记录</a></dd></div></dl>
-            <div class="case-links"><a class="button light" href="https://studio.arivo.tv/" target="_blank" rel="noopener">打开网站</a><a class="button ghost" href="#arivo-ai-pm">项目分析</a><a class="button ghost" href="#arivo-pde">交互展示</a></div>
+            <div class="case-links"><a class="button light" href="https://studio.arivo.tv/" target="_blank" rel="noopener">打开网站</a><a class="button ghost" href="#arivo-ai-pm">问题与方案</a><a class="button ghost" href="#arivo-pde">交互展示</a></div>
           </div>
           <figure class="case-preview">
             <a href="assets/arivo-task.webp" data-image-preview><img loading="lazy" src="assets/arivo-task.webp" width="1280" height="800" alt="Arivo 任务详情显示参考素材读取超时、请求参数和恢复入口"></a>
@@ -69,10 +69,42 @@
             <p class="evidence-source">来源为演示任务 72f0c241。真实模型质量与团队使用效果待验证。<a href="https://arivo-studio-demo.anois-zhao208786.chatgpt.site/#/tasks/72f0c241" target="_blank" rel="noopener">打开失败任务</a>。</p>
           </section>
         </div>
-        <details class="case-fold"><summary>项目分析与设计稿</summary>
-<section id="arivo-ai-pm" class="case-track" aria-labelledby="arivo-pm-title">
+
+        <details class="case-fold case-short-section" open>
+          <summary>问题与方案</summary>
+          <section id="arivo-ai-pm" class="case-track case-short-track" aria-labelledby="arivo-short-problem-title">
+            <p class="eyebrow">问题与方案</p>
+            <h3 id="arivo-short-problem-title">让生成任务顺利交接到审片</h3>
+            <div class="case-page">
+              <p>创作者提交生成任务，审阅人按版本和时间点留意见，编辑据此修改；提示词、参考素材、失败原因或评论定位一旦丢失，就会增加重复填参和找错镜头的返工。现有依据是公开演示中的任务失败样例与审片流程走查，团队访谈和问题频率尚未采集。方案把任务参数、版本、时间点和意见串在一起，并保留人工确认的交接清单。</p>
+              <p class="evidence-source"><strong>判断依据：</strong>演示中可复现素材读取超时任务，审片示例含版本与时间点；实际团队效率和意见采纳数据未采集。</p>
+            </div>
+            <section class="case-validation">
+              <h4>一条主路径</h4>
+              <ol class="case-flow case-main-path"><li><strong>任务提交</strong><span>创作者提交提示词、参考素材和生成参数，在任务中心查看状态。</span></li><li><strong>版本审片</strong><span>审阅人打开生成版本，在对应时间点留言并给出审核结论。</span></li><li><strong>反馈交接</strong><span>编辑按版本和时间点核对修改意见，人工确认后整理为待办并提交新版本。</span></li></ol>
+              <p class="evidence-source"><strong>产品结构与功能：</strong>生成工作台产生任务和版本；任务中心追踪状态；审片中心保存版本时间点意见；编辑确认后接收待改清单。</p>
+            </section>
+          </section>
+        </details>
+        <details class="case-fold case-short-section" open>
+          <summary>实现与验证</summary>
+          <section id="arivo-ai-pm-acceptance" class="case-track case-short-track" aria-labelledby="arivo-short-implementation-title">
+            <p class="eyebrow">实现与验证</p>
+            <h3 id="arivo-short-implementation-title">关键实现、异常与验收</h3>
+            <div class="case-page">
+              <p><strong>代表性实现：</strong>作品集演示用浏览器计时和 localStorage 模拟任务状态，没有接真实模型。审片整理保留意见原文与行号，程序筛查缺项和重复，最终由人确认导出。线上服务和模型接入由后端团队完成，本页不推断其内部链路。</p>
+              <p><strong>关键异常：</strong>素材读取超时后，演示保留提示词和参数，用原参数创建新任务；旧失败任务仍可回看，不会被覆盖。</p>
+              <p><strong>验收结论：</strong><span class="matrix-state verified">演示可复现</span> 模拟任务 72f0c241 保留失败记录，按原参数重试会创建新任务。真实模型质量、团队协作耗时和采纳率<span class="matrix-state pending">待验证</span>。</p>
+            </div>
+          </section>
+        </details>
+        <details class="case-fold case-appendix">
+          <summary>补充材料：完整调研、设计稿、排期与复盘</summary>
+          <p class="evidence-source">以下保留原始过程记录，供需要核对设计细节与历史依据时展开。</p>
+          <details class="case-fold"><summary>完整调研与过程资料</summary>
+<section id="archive-arivo-ai-pm" class="case-track" aria-labelledby="arivo-pm-title">
           <p class="eyebrow">项目分析</p>
-          <h3 id="arivo-pm-title" data-directory-entry>让团队看得见生成进度与失败原因</h3>
+          <h3 id="arivo-pm-title">让团队看得见生成进度与失败原因</h3>
           <p class="case-intro">React / Vite 交互演示 · 生成状态使用本地模拟数据。真实模型、独立质检和团队试点仍待接入。线上版本一期的数据复盘与二期 T0 见<a href="#arivo-ai-pm-iteration">第 13 章</a>。</p>
           <div class="chapters">
                         <details class="case-fold"><summary>01 · 项目概览</summary>
@@ -459,7 +491,7 @@
                 <p><strong>依赖最深的两条链</strong> · 没有工期记录，这里按依赖深度和返工影响判断，不是严格的关键路径计算。第一条是任务线：1.3 范围，2.2 状态机，3.1 生成工作室，3.2 任务详情，4.1 失败详情，4.2 重新生成。复盘口径下，状态机应排在界面之前，它定不下来，后面四项都要返工。当时的实际先后顺序待补。第二条是审片线：2.1 信息架构，5.1 审片中心，5.2 时间点意见，6.1 整理器，6.2 验收记录。它和任务线一样长，只是两条线之间没有依赖，可以并行。</p>
               </section>
               <section class="case-validation" id="arivo-ai-pm-plan-next" aria-labelledby="arivo-ai-pm-plan-next-title">
-                <h5 id="arivo-ai-pm-plan-next-title" data-directory-label="演示缺口计划 · 8.x 迭代顺序与退出条件">二期计划 · 迭代顺序与退出条件</h5>
+                <h5 id="arivo-ai-pm-plan-next-title">二期计划 · 迭代顺序与退出条件</h5>
                 <p>下表全部为拟。迭代 1 到迭代 5 表示先后顺序，单个迭代的长度待团队配置确定后再定。顺序先按依赖排。拿到使用数据后，再按问题的影响范围重排优先级。</p>
                 <p><strong>拿到数据之后</strong> · 这张表是在没有线上数据时拟的，对象是公开演示和本作品集仓库的缺口。线上版本已经有服务端任务和计费，所以 8.2、8.6 里「真实任务跑起来才有数据」的前提只对演示成立。线上版本一期的快照复盘后，二期拟最先做三条 T0：视频计费可预期、成片交付可度量、结果采纳可度量。依据见 <a href="#arivo-ai-pm-iteration">13 · 一期数据复盘与 T0 问题</a>，方案、排序和验收见 <a href="#arivo-ai-pm-phase2">14 · 二期方案、排期与验收</a>。那里的任务编号 9.x 接在本表之后，执行顺序排在本表之前。下表 8.1 到 8.6 的内容没有改动。和 T0 有交集的是四处：8.1 的重试来源由 9.x 的失败重试自动记来源覆盖；8.6 的访谈并入 9.x 的访谈，指标基线改由 9.x 的埋点提供口径；8.4 上线后用 T0 的人工信号指标验证效果；D5、D6 的积分规则并入 9.x 的计费规则文档。</p>
                 <div class="table-scroll delivery-wide" role="region" aria-label="Arivo 二期计划 · 拟" tabindex="0">
@@ -487,7 +519,7 @@
             </section>
 </details>
 <details class="case-fold"><summary>10 · 验收标准</summary>
-<section class="chapter case-page" id="arivo-ai-pm-acceptance" aria-labelledby="arivo-ai-pm-acceptance-title">
+<section class="chapter case-page" id="archive-arivo-ai-pm-acceptance" aria-labelledby="arivo-ai-pm-acceptance-title">
               <h4 id="arivo-ai-pm-acceptance-title" data-directory-keywords="验收标准 验收用例 通过线 Given When Then 功能验收 体验 AI 质量 异常">10 · 验收标准</h4>
               <p>验收分四组。功能和体验可以在公开演示站上验。公开演示没有接入真实模型，AI 质量组在这个范围内全部为拟。数据与异常里，整理器的部分已有程序样例验收，这里只引用结果。每条通过线都写成当场可以判定的规则。需要基线才能定的数值不放进通过线，单列在表后的「待采集的度量」里。</p>
               <section class="case-validation" id="arivo-ai-pm-acceptance-function" aria-labelledby="arivo-ai-pm-acceptance-function-title">
@@ -622,7 +654,7 @@
                 </div>
               </section>
               <section class="case-validation" id="arivo-ai-pm-iteration-t0" aria-labelledby="arivo-ai-pm-iteration-t0-title">
-                <h5 id="arivo-ai-pm-iteration-t0-title" data-directory-label="一期 T0 总览">一期 T0 总览</h5>
+                <h5 id="arivo-ai-pm-iteration-t0-title">一期 T0 总览</h5>
                 <p><strong>先回看前文的假设</strong> · 前文的卖点和指标是按演示拟的。线上运营数据能对上的部分如下，每一行都指向一条 T0。</p>
                 <div class="table-scroll" role="region" aria-label="Arivo 前文假设在线上运营中的对应" tabindex="0">
                   <table><thead><tr><th scope="col">前文的假设或指标</th><th scope="col">线上看到的</th><th scope="col">去向</th></tr></thead><tbody>
@@ -703,7 +735,7 @@
                 </div>
               </section>
               <section class="case-validation" id="arivo-ai-pm-iteration-rest" aria-labelledby="arivo-ai-pm-iteration-rest-title">
-                <h5 id="arivo-ai-pm-iteration-rest-title" data-directory-label="一期复核后降级的 T0 候选">复核后降级的两条候选</h5>
+                <h5 id="arivo-ai-pm-iteration-rest-title">复核后降级的两条候选</h5>
                 <p>这两条降级，是因为对照 A 的三项，定级依据站不住。</p>
                 <div class="table-scroll" role="region" aria-label="Arivo 复核后降级的 T0 候选" tabindex="0">
                   <table><thead><tr><th scope="col">候选</th><th scope="col">级别</th><th scope="col">对照 A 的三项</th></tr></thead><tbody>
@@ -722,7 +754,7 @@
               <p>这一章全部是计划，二期方案为拟定，没有结果可写。每条方案对应 <a href="#arivo-ai-pm-iteration">上一章</a> 的一条 T0，验收条目只写判定规则，基线以二期埋点上线后首个四周的观测值为准，目标线等基线出来再定。二期里信息架构、交互、前端链路、埋点方案和排期由我负责，服务端、计费与模型侧的改动由后端团队承接。排期表按这个分工写角色，不写人名和日历日期。</p>
               <p>有三件事不依赖开发：计费规则草案、两个入口提交界面的走查、访谈提纲与名单。它们排在迭代 0。写这一页时，这三件事还没有可以写上来的进展，这里不虚构。</p>
               <section class="case-validation" id="arivo-ai-pm-phase2-solution" aria-labelledby="arivo-ai-pm-phase2-solution-title">
-                <h5 id="arivo-ai-pm-phase2-solution-title" data-directory-label="二期 T0 方案 · 规则、文案、流程与埋点">二期方案 · 规则、文案、流程与埋点</h5>
+                <h5 id="arivo-ai-pm-phase2-solution-title">二期方案 · 规则、文案、流程与埋点</h5>
                 <p><strong>T0-1 · 让视频扣费可预期</strong> · 先定规则，再改界面。规则确认之前不改计费代码。走查和入口核查不等规则，先做。</p>
                 <div class="table-scroll" role="region" aria-label="T0-1 二期方案 · 拟" tabindex="0">
                   <table><thead><tr><th scope="col">类别</th><th scope="col">拟做什么</th><th scope="col">说明</th></tr></thead><tbody>
@@ -761,7 +793,7 @@
                 <p>「重做次数偏高时提示换模型或改参数」这类引导没有排进来。它建立在「重做等于不满意」上，上一章已经写明这一点现在不能说。做不做，等四周数据出来再定。</p>
               </section>
               <section class="case-validation" id="arivo-ai-pm-phase2-acceptance" aria-labelledby="arivo-ai-pm-phase2-acceptance-title">
-                <h5 id="arivo-ai-pm-phase2-acceptance-title" data-directory-label="二期 T0 验收 · 判定规则">二期验收 · 判定规则</h5>
+                <h5 id="arivo-ai-pm-phase2-acceptance-title">二期验收 · 判定规则</h5>
                 <p>条目编号用 B、V、A 三组，分别对应计费、交付、采纳，避开 <a href="#arivo-ai-pm-acceptance">验收标准</a> 里已有的 F、E、Q、D。一期列只写观察到的现象，基线以二期埋点上线后首个四周的观测值为准。</p>
                 <div class="table-scroll delivery-wide" role="region" aria-label="Arivo 二期 T0 验收条目 · 拟" tabindex="0">
                   <table><thead><tr><th scope="col">条目</th><th scope="col">验收方法</th><th scope="col">一期观察到的现象（定性）</th><th scope="col">通过线或判定规则</th><th scope="col">状态</th></tr></thead><tbody>
@@ -783,7 +815,7 @@
                 <p><strong>怎么算二期 T0 验收通过</strong> · B1 是硬前置，它不通过，B2 到 B4 不开始验。V1、V3、A2 属于「能不能度量」，上线即可验。B3、B5、V2、A1、A3 要连续观察，先看判定规则，数值目标等基线。任一条不满足，回到对应任务修改后重验，写法和 <a href="#arivo-ai-pm-acceptance">验收标准</a> 一致。</p>
               </section>
               <section class="case-validation" id="arivo-ai-pm-phase2-schedule" aria-labelledby="arivo-ai-pm-phase2-schedule-title">
-                <h5 id="arivo-ai-pm-phase2-schedule-title" data-directory-label="二期 T0 排期 · 9.x">二期排期 · 按 T0 的依赖排序</h5>
+                <h5 id="arivo-ai-pm-phase2-schedule-title">二期排期 · 按 T0 的依赖排序</h5>
                 <p>顺序用相对迭代表示，单个迭代的长度按团队配置再定。任务编号接在 <a href="#arivo-ai-pm-plan-next">第 09 章</a> 的 8.x 之后，执行顺序上 9.x 先于 8.x。规模是相对估算。</p>
                 <div class="table-scroll delivery-wide" role="region" aria-label="Arivo 二期 T0 排期 · 拟" tabindex="0">
                   <table><thead><tr><th scope="col">顺序与任务</th><th scope="col">交付物</th><th scope="col">前置</th><th scope="col">角色 · 规模</th><th scope="col">对应验收</th><th scope="col">完成定义</th></tr></thead><tbody>
@@ -803,7 +835,7 @@
                 <p><strong>和第 09 章 8.x 的关系</strong> · 8.x 针对的是公开演示和作品集仓库的缺口，继续保留，排在 9.x 之后。两者有四处交集。8.1 的重试来源由 9.7 覆盖。8.6「团队试点与基线」的访谈并入 9.3，指标基线由 9.5 和 9.8 提供口径。8.4「独立内容质检」上线后，用 A1 的指标验证效果。<a href="#arivo-ai-pm-acceptance-data">D5、D6</a> 的积分退还和重复提交规则，并进 9.1 的规则文档一起定。</p>
               </section>
               <section class="case-validation" id="arivo-ai-pm-phase2-risk" aria-labelledby="arivo-ai-pm-phase2-risk-title">
-                <h5 id="arivo-ai-pm-phase2-risk-title" data-directory-label="二期 T0 的依赖与风险">二期 T0 的依赖与风险</h5>
+                <h5 id="arivo-ai-pm-phase2-risk-title">二期 T0 的依赖与风险</h5>
                 <div class="table-scroll" role="region" aria-label="Arivo 二期 T0 的依赖与风险" tabindex="0">
                   <table><thead><tr><th scope="col">风险或依赖</th><th scope="col">影响的任务</th><th scope="col">缓冲做法</th></tr></thead><tbody>
                     <tr><th scope="row">计费规则需要三方确认，可能拖延</th><td>9.1、9.6</td><td>9.3、9.4 和 9.5 的结算记录不等规则，先做。规则只卡 9.6 的文案和上限。</td></tr>
@@ -825,10 +857,10 @@
         </section>
 </details>
 
-        <details class="case-fold"><summary>交互设计与实现细节</summary>
+        <details class="case-fold"><summary>完整交互设计与实现细节</summary>
 <section id="arivo-pde" class="case-track" aria-labelledby="arivo-pde-title">
           <p class="eyebrow">交互展示</p>
-          <h3 id="arivo-pde-title" data-directory-entry>把任务状态和审片时间轴做进浏览器</h3>
+          <h3 id="arivo-pde-title">把任务状态和审片时间轴做进浏览器</h3>
           <p><a href="arivo.html#arivo-pde-demo">前往案例首页试玩</a></p>
           <div class="chapters">
             <section class="chapter">
@@ -851,7 +883,7 @@
 </details>
         <details class="case-fold"><summary>交付、验收与实测记录</summary>
 <section id="arivo-delivery" class="case-track" aria-labelledby="arivo-delivery-title">
-          <h3 id="arivo-delivery-title" data-directory-entry>Arivo 交付与验收</h3>
+          <h3 id="arivo-delivery-title">Arivo 交付与验收</h3>
           <article id="review-prd" class="case-page">
             <h4>简版 PRD · Arivo 审片意见整理</h4>
             <p>审阅人给出带时间点的意见，编辑需要拿到对应版本的待改清单。首版从有版本、时间点和处理状态的评论开始，输出保留原文与行号的 CSV。</p>
@@ -938,6 +970,7 @@
           </article>
         </section>
 </details>
+        </details>
       </article>
       </main>
       <footer class="shell footer"><a href="index.html#projects">返回项目列表</a><a href="#top">回到顶部</a></footer>

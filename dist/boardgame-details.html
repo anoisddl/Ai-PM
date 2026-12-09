@@ -52,7 +52,7 @@
             </dl>
             <div class="case-links">
               <a class="button light" href="https://games.anois.site/" target="_blank" rel="noopener">打开桌游厅</a>
-              <a class="button ghost" href="#boardgame-ai-pm">项目分析</a>
+              <a class="button ghost" href="#boardgame-ai-pm">问题与方案</a>
               <a class="button ghost" href="#boardgame-pde">交互展示</a>
             </div>
           </div>
@@ -77,10 +77,42 @@
             <p class="evidence-source"><a href="https://github.com/ddl123123123/avalon#怎么玩" target="_blank" rel="noopener">查看入房与回座说明</a></p>
           </section>
         </div>
-        <details class="case-fold"><summary>项目分析与设计稿</summary>
-<section id="boardgame-ai-pm" class="case-track" aria-labelledby="boardgame-pm-title">
+
+        <details class="case-fold case-short-section" open>
+          <summary>问题与方案</summary>
+          <section id="boardgame-ai-pm" class="case-track case-short-track" aria-labelledby="boardgame-short-problem-title">
+            <p class="eyebrow">问题与方案</p>
+            <h3 id="boardgame-short-problem-title">模型给出动作，规则决定能否推进</h3>
+            <div class="case-page">
+              <p>朋友远程玩阿瓦隆、用机器人补位时，重复投票或错阶段动作会破坏回合。现有依据是规则包里的阶段校验、拒绝原因和测试记录，没有玩家访谈或真实模型端到端记录。方案让机器人或模型只提供动作候选，由桌游规则校验后再推进状态；当前证据已覆盖规则裁定，模型调度是否全链路接入仍待核实。</p>
+              <p class="evidence-source"><strong>判断依据：</strong>规则源码与测试记录可核对动作裁定；外部模型的机器人调度路径尚未完成端到端确认。</p>
+            </div>
+            <section class="case-validation">
+              <h4>一条主路径</h4>
+              <ol class="case-flow case-main-path"><li><strong>读取当前视图</strong><span>机器人只获得该座位可见身份、线索和公开局势。</span></li><li><strong>生成动作候选</strong><span>模型或本地机器人提出本轮投票等动作；AI 助手分析结果不直接改写牌局。</span></li><li><strong>规则校验并结算</strong><span>reduce 检查阶段、操作者和重复提交；合法动作才产生新状态。</span></li></ol>
+              <p class="evidence-source"><strong>产品结构与功能：</strong>房间服务接收动作，游戏规则包是状态裁定入口，各座位只收到权限范围内的玩家视图；模型属于可替换的动作来源。</p>
+            </section>
+          </section>
+        </details>
+        <details class="case-fold case-short-section" open>
+          <summary>实现与验证</summary>
+          <section id="boardgame-backend" class="case-track case-short-track" aria-labelledby="boardgame-short-implementation-title">
+            <p class="eyebrow">实现与验证</p>
+            <h3 id="boardgame-short-implementation-title">关键实现、异常与验收</h3>
+            <div class="case-page">
+              <p><strong>代表性实现：</strong>规则包通过 reduce(state, playerId, action, rng, ctx) 同步校验动作并返回新状态或带原因的拒绝；外部模型调度和拒绝后的自动重提策略尚待确认。</p>
+              <p><strong>关键异常：</strong>重复投票会返回「你已经投过票了」，错误阶段会返回「现在不是投票阶段」；非法动作不写入，对局状态保持原样。</p>
+              <p><strong>验收结论：</strong><span class="matrix-state verified">已有测试记录</span> 仓库记录 107 项规则测试与 10 项服务端测试通过，本次未重跑。非法动作拒绝有代码依据；模型生成到规则拒绝的端到端链路<span class="matrix-state pending">待确认</span>。</p>
+            </div>
+          </section>
+        </details>
+        <details class="case-fold case-appendix">
+          <summary>补充材料：完整调研、设计稿、排期与复盘</summary>
+          <p class="evidence-source">以下保留原始过程记录，供需要核对设计细节与历史依据时展开。</p>
+          <details class="case-fold"><summary>完整调研与过程资料</summary>
+<section id="archive-boardgame-ai-pm" class="case-track" aria-labelledby="boardgame-pm-title">
           <p class="eyebrow">项目分析</p>
-          <h3 id="boardgame-pm-title" data-directory-entry>让第一次入房和掉线回来都容易</h3>
+          <h3 id="boardgame-pm-title">让第一次入房和掉线回来都容易</h3>
           <div class="chapters">
             <details class="case-fold"><summary>01 · 项目概览</summary>
 <section class="chapter case-page" id="boardgame-overview" aria-labelledby="boardgame-overview-title">
@@ -113,7 +145,7 @@
     <div><dt>线上人机局 · 文字轮流发言</dt><dd>远程约局人数不齐时，用机器人补位。系统按座位推进发言，真人和机器人的发言都能按玩家、任务轮次回看。</dd></div>
   </dl>
   <section class="case-validation" id="boardgame-problem-priority" aria-labelledby="boardgame-problem-priority-title">
-    <h5 id="boardgame-problem-priority-title" data-directory-label="目标用户 · 痛点排序与取舍">痛点排序与取舍</h5>
+    <h5 id="boardgame-problem-priority-title">痛点排序与取舍</h5>
     <div class="table-scroll" role="region" aria-label="桌游厅痛点排序" tabindex="0">
       <table>
         <thead><tr><th scope="col">痛点</th><th scope="col">发生环节</th><th scope="col">不解决的后果</th><th scope="col">排序理由</th></tr></thead>
@@ -148,7 +180,7 @@
     <div><dt>辅助决策</dt><dd>阿瓦隆的 AI 助手由玩家主动使用，支持规则问答、队伍对比与对局复盘。演示构建里另有角色教练和发言准备，共五个入口，赛后复盘在对局结束前禁用。核心牌局由规则引擎推进。</dd></div>
   </dl>
   <section class="case-validation" id="boardgame-goals-selling" aria-labelledby="boardgame-goals-selling-title">
-    <h5 id="boardgame-goals-selling-title" data-directory-label="卖点 · 问题与卖点逐条对应">问题与卖点逐条对应</h5>
+    <h5 id="boardgame-goals-selling-title">问题与卖点逐条对应</h5>
     <div class="table-scroll delivery-wide" role="region" aria-label="桌游厅问题与卖点对应" tabindex="0">
       <table>
         <thead><tr><th scope="col">卖点</th><th scope="col">用户原来怎么做</th><th scope="col">现在怎么做</th><th scope="col">为什么是卖点</th><th scope="col">不做什么</th><th scope="col">可核对的依据</th></tr></thead>
@@ -168,7 +200,7 @@
     </div>
   </section>
   <section class="case-validation" id="boardgame-goals-constraints" aria-labelledby="boardgame-goals-constraints-title">
-    <h5 id="boardgame-goals-constraints-title" data-directory-label="卖点 · 约束与指标口径">约束与指标口径</h5>
+    <h5 id="boardgame-goals-constraints-title">约束与指标口径</h5>
     <div class="table-scroll" role="region" aria-label="桌游厅约束与指标口径" tabindex="0">
       <table>
         <thead><tr><th scope="col">目标</th><th scope="col">观察口径</th><th scope="col">已知约束</th><th scope="col">状态</th></tr></thead>
@@ -212,7 +244,7 @@
   <p>路径按屏幕切换规则分三段。没有房间时在首页，房间状态是等待开局时在大厅，开始后在牌桌。下面的按钮和提示文字取自作品集内置的手机端演示构建，与线上版本是否逐条一致待核对。牌桌以阿瓦隆为例。</p>
   <p><strong>打开后第一眼。</strong>首页顶部是品牌「桌游厅」和引导语「选一款桌游，开一张新桌」。中间是游戏页签和当前游戏的人数、时长说明，阿瓦隆的说明是「5 到 10 人，一局约半小时。身份由系统秘密发放，建议开着语音一起玩。」下面是「你的名字」输入框和主按钮。页面上有「登录 / 注册」入口，不登录也能继续。页面下方的「一局怎么进行」用三步讲这款游戏的流程和胜利条件。</p>
   <section class="case-validation" id="boardgame-journey-main" aria-labelledby="boardgame-journey-main-title">
-    <h5 id="boardgame-journey-main-title" data-directory-label="使用路径 · 房主第一次开桌">主路径 · 房主第一次开桌</h5>
+    <h5 id="boardgame-journey-main-title">主路径 · 房主第一次开桌</h5>
     <div class="table-scroll" role="region" aria-label="房主第一次开桌的步骤" tabindex="0">
       <table>
         <thead><tr><th scope="col">步骤</th><th scope="col">用户做什么</th><th scope="col">界面反馈</th><th scope="col">下一步入口</th></tr></thead>
@@ -236,7 +268,7 @@
     </div>
   </section>
   <section class="case-validation" id="boardgame-journey-guest" aria-labelledby="boardgame-journey-guest-title">
-    <h5 id="boardgame-journey-guest-title" data-directory-label="使用路径 · 被邀请玩家首次入座">被邀请玩家 · 凭房间号首次入座</h5>
+    <h5 id="boardgame-journey-guest-title">被邀请玩家 · 凭房间号首次入座</h5>
     <p>被邀请的玩家是主要用户之一，单独列出。下表是凭房间号从首页进入的路径，每一步在演示构建里都有对应界面。经邀请链接直接进入时在哪一步填名字，演示构建里看不出来，待作者在线上走一遍后补入。</p>
     <div class="table-scroll" role="region" aria-label="被邀请玩家凭房间号首次入座的步骤" tabindex="0">
       <table>
@@ -253,7 +285,7 @@
     <p>房间不存在、已满或已经开局时，这条路径在第 3 步会走不通。线上各显示什么待确认，演示构建里有一句「你正在旁观这一局」，已开局后进入可能是旁观。拟定的提示见<a href="#boardgame-edge-failure">08 章失败状态</a>。</p>
   </section>
   <section class="case-validation" id="boardgame-journey-branches" aria-labelledby="boardgame-journey-branches-title">
-    <h5 id="boardgame-journey-branches-title" data-directory-label="使用路径 · 分支路径">分支路径</h5>
+    <h5 id="boardgame-journey-branches-title">分支路径</h5>
     <div class="table-scroll" role="region" aria-label="桌游厅分支路径" tabindex="0">
       <table>
         <thead><tr><th scope="col">分支</th><th scope="col">入口</th><th scope="col">与主路径的差异</th><th scope="col">汇入点</th></tr></thead>
@@ -275,7 +307,7 @@
 </section>
 </details>
 <details class="case-fold"><summary>07 · 后端实现路径</summary>
-<section class="chapter case-page" id="boardgame-backend" aria-labelledby="boardgame-backend-title">
+<section class="chapter case-page" id="archive-boardgame-backend" aria-labelledby="boardgame-backend-title">
   <h4 id="boardgame-backend-title" data-directory-keywords="后端实现路径 架构 规则引擎 玩家视图 状态机 数据对象 鉴权 存储">07 · 后端实现路径</h4>
   <p>本章分三种口径。「可证实」指作品集仓库里能直接对上的线索，包括手机端演示构建和其中打包的共享规则包。「页面已述」指前文已经写明的事实。「待确认」指只存在于服务端源码里的实现，这里不写成已实现，集中列在本章最后一张表里。演示用的会话替身只用来说明前端需要什么，它的行为不当作服务端事实。</p>
   <ol class="case-flow">
@@ -285,7 +317,7 @@
     <li><strong>规则包</strong><span>每款游戏一份定义，负责开局、裁定动作和生成玩家视图。</span></li>
   </ol>
   <section class="case-validation" id="boardgame-backend-chain" aria-labelledby="boardgame-backend-chain-title">
-    <h5 id="boardgame-backend-chain-title" data-directory-label="后端 · 一次核心请求的链路">一次核心请求的链路 · 玩家提交牌桌动作</h5>
+    <h5 id="boardgame-backend-chain-title">一次核心请求的链路 · 玩家提交牌桌动作</h5>
     <p>以阿瓦隆的一次投票为例。</p>
     <div class="table-scroll delivery-wide" role="region" aria-label="玩家提交牌桌动作的链路" tabindex="0">
       <table>
@@ -305,7 +337,7 @@
     <p>规则只在一处裁定。前端收到的是已经裁剪过的视图，所以隐藏信息不会出现在其他玩家的浏览器里。重复的票会在第 4 步被拒绝，所以同一个动作重发一次不会改变结果。作品集里的演示把第 2、3、7 步换成了浏览器内的本地会话，第 4 至 6 步用的是同一份规则包。</p>
   </section>
   <section class="case-validation" id="boardgame-backend-data" aria-labelledby="boardgame-backend-data-title">
-    <h5 id="boardgame-backend-data-title" data-directory-label="后端 · 数据对象与关键字段">数据对象与关键字段</h5>
+    <h5 id="boardgame-backend-data-title">数据对象与关键字段</h5>
     <div class="table-scroll" role="region" aria-label="桌游厅数据对象与关键字段" tabindex="0">
       <table>
         <thead><tr><th scope="col">对象</th><th scope="col">关键字段</th><th scope="col">用途</th><th scope="col">口径</th></tr></thead>
@@ -322,7 +354,7 @@
     </div>
   </section>
   <section class="case-validation" id="boardgame-backend-state" aria-labelledby="boardgame-backend-state-title">
-    <h5 id="boardgame-backend-state-title" data-directory-label="后端 · 状态机">状态机</h5>
+    <h5 id="boardgame-backend-state-title">状态机</h5>
     <p>阶段、可提交的动作和拒绝文案来自规则包，可证实。房间状态在什么时候由谁切换，属于服务端逻辑，待确认。</p>
     <p><strong>房间。</strong>三个状态，决定前端显示哪一屏。</p>
     <pre class="case-code"><code>lobby ─开始游戏 · startBlocker 为空─&gt; playing
@@ -358,7 +390,7 @@ assassin ─assassinate─&gt; ended</code></pre>
     </div>
   </section>
   <section class="case-validation" id="boardgame-backend-infra" aria-labelledby="boardgame-backend-infra-title">
-    <h5 id="boardgame-backend-infra-title" data-directory-label="后端 · 同步异步、鉴权与存储">同步与异步、鉴权、存储</h5>
+    <h5 id="boardgame-backend-infra-title">同步与异步、鉴权、存储</h5>
     <div class="table-scroll" role="region" aria-label="桌游厅同步异步、鉴权与存储" tabindex="0">
       <table>
         <thead><tr><th scope="col">主题</th><th scope="col">做法</th><th scope="col">依据</th><th scope="col">已实现 / 拟</th></tr></thead>
@@ -378,7 +410,7 @@ assassin ─assassinate─&gt; ended</code></pre>
     </div>
   </section>
   <section class="case-validation" id="boardgame-backend-open" aria-labelledby="boardgame-backend-open-title">
-    <h5 id="boardgame-backend-open-title" data-directory-label="后端 · 待作者按服务端源码补充">待作者按服务端源码补充</h5>
+    <h5 id="boardgame-backend-open-title">待作者按服务端源码补充</h5>
     <p>下面几项只在服务端源码里，作品集仓库的演示构建把网络层整体换成了本地替身，看不到接口地址和协议。正式发布前由作者对照<a href="https://github.com/ddl123123123/avalon/tree/13317d5c9e6a497bcaed13b4d925a89ef23d1748" target="_blank" rel="noopener">本次核对的源码版本</a>逐项填实，填不了的保留为待确认。</p>
     <div class="table-scroll" role="region" aria-label="桌游厅后端待补充项" tabindex="0">
       <table>
@@ -402,7 +434,7 @@ assassin ─assassinate─&gt; ended</code></pre>
   <h4 id="boardgame-edge-title" data-directory-keywords="边界情况 等待状态 失败状态 空状态 兜底策略 降级 弱网 超时 重复提交 权限">08 · 边界情况与兜底</h4>
   <p>多人对局里，大部分时间是在等别人。本章按等待、失败、空状态和降级四类整理。状态列有四种取值。「界面已有」指作品集内置的手机端演示构建里能查到这条文案或逻辑，线上是否一致未逐条复核。「规则已有」指规则包会拒绝该动作并返回这句原因。「拟」是设计了但没有做或没有核实。「待确认」需要作者按服务端源码或线上行为补充。</p>
   <section class="case-validation" id="boardgame-edge-waiting" aria-labelledby="boardgame-edge-waiting-title">
-    <h5 id="boardgame-edge-waiting-title" data-directory-label="边界情况 · 等待状态">等待状态</h5>
+    <h5 id="boardgame-edge-waiting-title">等待状态</h5>
     <p>现有等待提示都由事件驱动，写的是「在等谁、还差几个」，没有按等待时长分级。只有发言有倒计时，房主可选不计时、60、90 或 120 秒。</p>
     <div class="table-scroll delivery-wide" role="region" aria-label="桌游厅等待状态" tabindex="0">
       <table>
@@ -425,7 +457,7 @@ assassin ─assassinate─&gt; ended</code></pre>
     <p><strong>牌局中主动离开。</strong>牌桌顶栏有「离开」入口，演示构建里可查。离开后座位如何显示、全桌是否继续等这个座位、能否从首页「你还在的房间」回来，待作者按线上行为确认。</p>
   </section>
   <section class="case-validation" id="boardgame-edge-failure" aria-labelledby="boardgame-edge-failure-title">
-    <h5 id="boardgame-edge-failure-title" data-directory-label="边界情况 · 失败状态">失败状态</h5>
+    <h5 id="boardgame-edge-failure-title">失败状态</h5>
     <p>原则有三条。失败提示写原因和下一步。用户已经输入的内容不清空。单人的失败不阻塞全桌。下面按发生位置分三组。</p>
     <p><strong>入房与开局</strong></p>
     <div class="table-scroll delivery-wide" role="region" aria-label="桌游厅入房与开局的失败状态" tabindex="0">
@@ -472,7 +504,7 @@ assassin ─assassinate─&gt; ended</code></pre>
     </div>
   </section>
   <section class="case-validation" id="boardgame-edge-empty" aria-labelledby="boardgame-edge-empty-title">
-    <h5 id="boardgame-edge-empty-title" data-directory-label="边界情况 · 空状态与降级顺序">空状态与降级顺序</h5>
+    <h5 id="boardgame-edge-empty-title">空状态与降级顺序</h5>
     <div class="table-scroll" role="region" aria-label="桌游厅空状态" tabindex="0">
       <table>
         <thead><tr><th scope="col">空状态</th><th scope="col">界面显示</th><th scope="col">下一步</th><th scope="col">状态</th></tr></thead>
@@ -518,7 +550,7 @@ assassin ─assassinate─&gt; ended</code></pre>
     <li><strong>M8 · 二期候选</strong><span>持久化、离线代行、数据补齐。均为拟。</span></li>
   </ol>
   <section class="case-validation" id="boardgame-plan-wbs" aria-labelledby="boardgame-plan-wbs-title">
-    <h5 id="boardgame-plan-wbs-title" data-directory-label="任务拆解 · 一期任务拆解">一期任务拆解</h5>
+    <h5 id="boardgame-plan-wbs-title">一期任务拆解</h5>
     <div class="table-scroll delivery-wide" role="region" aria-label="桌游厅一期任务拆解" tabindex="0">
       <table>
         <thead><tr><th scope="col">阶段 · 任务</th><th scope="col">交付物</th><th scope="col">所需工种</th><th scope="col">依赖</th><th scope="col">完成定义</th><th scope="col">工作量</th></tr></thead>
@@ -548,7 +580,7 @@ assassin ─assassinate─&gt; ended</code></pre>
     </div>
   </section>
   <section class="case-validation" id="boardgame-plan-path" aria-labelledby="boardgame-plan-path-title">
-    <h5 id="boardgame-plan-path-title" data-directory-label="任务拆解 · 关键路径与风险缓冲">关键路径与风险缓冲</h5>
+    <h5 id="boardgame-plan-path-title">关键路径与风险缓冲</h5>
     <p>关键路径是「房间与座位 → 阿瓦隆规则 → 玩家视图 → 牌桌界面 → 逐位文字发言」。这条线上任何一环没完成，都打不完一局线上人机局。账号、AI 助手和管理台不在关键路径上，可以并行或后置。</p>
     <div class="table-scroll" role="region" aria-label="桌游厅排期风险与缓冲" tabindex="0">
       <table>
@@ -564,7 +596,7 @@ assassin ─assassinate─&gt; ended</code></pre>
     </div>
   </section>
   <section class="case-validation" id="boardgame-plan-next" aria-labelledby="boardgame-plan-next-title">
-    <h5 id="boardgame-plan-next-title" data-directory-label="任务拆解 · 二期候选任务">二期候选任务</h5>
+    <h5 id="boardgame-plan-next-title">二期候选任务</h5>
     <p>以下任务来自<a href="#boardgame-edge">08 章</a>的已知限制和<a href="#boardgame-feedback">数据与反馈</a>的待补项。全部为拟，尚未排入日程，不写日历日期。排序规则是先补能判断优先级的数据，再按对「打完一局」的影响排，同档里成本低的在前。对局持久化影响最大但工作量也最大，放在离线座位处理之后。工作量沿用小、中、大三档，是估计。批次一是运营取数、异常入房提示和离线座位处理。批次二是房主移交和对局持久化。AI 助手评测和真人试玩不依赖前两批，可并行。</p>
     <div class="table-scroll delivery-wide" role="region" aria-label="桌游厅二期候选任务" tabindex="0">
       <table>
@@ -589,7 +621,7 @@ assassin ─assassinate─&gt; ended</code></pre>
   <h4 id="boardgame-acceptance-title" data-directory-keywords="验收标准 验收用例 通过线 Given When Then 功能 体验 AI 质量 数据与异常">10 · 验收标准</h4>
   <p>验收条目按功能、体验、AI 质量、数据与异常四组列出。验收方法用「给定 / 当 / 则」写成可执行的步骤。通过线没有数据依据的地方写判定规则，不写比例和时延数字。当前状态固定用四个词。「有测试场景记录」指<a href="#boardgame-result">11 章</a>的测试记录里提到了同名场景，具体断言未在作品集仓库核对，待作者按测试源码确认。「演示构建可查 · 未留验收记录」指作品集内置的手机端演示构建或规则包里能查到对应文案或逻辑，但没有留下线上走查记录。「待验证」指没有任何依据，需要实际执行。「待专项评测」指需要先建评测集或判定规则。产品已上线，线上走查记录待作者用两台设备补一轮，建议先走 F1 至 F4、F8 至 F11、D1、D5、D7。</p>
   <section class="case-validation" id="boardgame-acceptance-function" aria-labelledby="boardgame-acceptance-function-title">
-    <h5 id="boardgame-acceptance-function-title" data-directory-label="验收 · 功能">功能</h5>
+    <h5 id="boardgame-acceptance-function-title">功能</h5>
     <div class="table-scroll" role="region" aria-label="桌游厅功能验收条目" tabindex="0">
       <table>
         <thead><tr><th scope="col">条目</th><th scope="col">验收方法</th><th scope="col">通过线</th><th scope="col">当前状态</th></tr></thead>
@@ -610,7 +642,7 @@ assassin ─assassinate─&gt; ended</code></pre>
     </div>
   </section>
   <section class="case-validation" id="boardgame-acceptance-experience" aria-labelledby="boardgame-acceptance-experience-title">
-    <h5 id="boardgame-acceptance-experience-title" data-directory-label="验收 · 体验">体验</h5>
+    <h5 id="boardgame-acceptance-experience-title">体验</h5>
     <div class="table-scroll" role="region" aria-label="桌游厅体验验收条目" tabindex="0">
       <table>
         <thead><tr><th scope="col">条目</th><th scope="col">验收方法</th><th scope="col">通过线</th><th scope="col">当前状态</th></tr></thead>
@@ -626,7 +658,7 @@ assassin ─assassinate─&gt; ended</code></pre>
     </div>
   </section>
   <section class="case-validation" id="boardgame-acceptance-ai" aria-labelledby="boardgame-acceptance-ai-title">
-    <h5 id="boardgame-acceptance-ai-title" data-directory-label="验收 · AI 质量">AI 质量</h5>
+    <h5 id="boardgame-acceptance-ai-title">AI 质量</h5>
     <div class="table-scroll" role="region" aria-label="桌游厅 AI 质量验收条目" tabindex="0">
       <table>
         <thead><tr><th scope="col">条目</th><th scope="col">验收方法</th><th scope="col">通过线</th><th scope="col">当前状态</th></tr></thead>
@@ -643,7 +675,7 @@ assassin ─assassinate─&gt; ended</code></pre>
     </div>
   </section>
   <section class="case-validation" id="boardgame-acceptance-data" aria-labelledby="boardgame-acceptance-data-title">
-    <h5 id="boardgame-acceptance-data-title" data-directory-label="验收 · 数据与异常">数据与异常</h5>
+    <h5 id="boardgame-acceptance-data-title">数据与异常</h5>
     <div class="table-scroll" role="region" aria-label="桌游厅数据与异常验收条目" tabindex="0">
       <table>
         <thead><tr><th scope="col">条目</th><th scope="col">验收方法</th><th scope="col">通过线</th><th scope="col">当前状态</th></tr></thead>
@@ -695,10 +727,10 @@ assassin ─assassinate─&gt; ended</code></pre>
           </div>
         </section>
 </details>
-        <details class="case-fold"><summary>交互设计与实现细节</summary>
+        <details class="case-fold"><summary>完整交互设计与实现细节</summary>
 <section id="boardgame-pde" class="case-track" aria-labelledby="boardgame-pde-title">
           <p class="eyebrow">交互展示</p>
-          <h3 id="boardgame-pde-title" data-directory-entry>从大厅到原创牌桌</h3>
+          <h3 id="boardgame-pde-title">从大厅到原创牌桌</h3>
           <section class="interaction-demo" data-demo aria-labelledby="boardgame-demo-title">
             <h4 id="boardgame-demo-title">桌游厅界面回看</h4>
             <div class="demo-controls" role="group" aria-label="桌游厅界面">
@@ -719,6 +751,7 @@ assassin ─assassinate─&gt; ended</code></pre>
           <div class="case-links"><a class="button ghost" href="https://games.anois.site/" target="_blank" rel="noopener">线上试玩</a><a class="text-link" href="#boardgame-admin">查看管理台字段</a></div>
         </section>
 </details>
+        </details>
       </article>
       </main>
       <footer class="shell footer"><a href="index.html#projects">返回项目列表</a><a href="#top">回到顶部</a></footer>
