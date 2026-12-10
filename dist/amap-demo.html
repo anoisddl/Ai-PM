@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>附近找店 · 高德地图项目 Demo</title>
+  <link rel="stylesheet" href="amap-demo.css">
+  <script type="module" src="amap-demo.mjs"></script>
+</head>
+<body>
+  <main class="demo">
+    <header class="top">
+      <a href="amap.html#amap">← 返回案例</a>
+      <span>杭州 · 良渚</span>
+    </header>
+    <section class="hero" aria-labelledby="demo-title">
+      <div>
+        <p class="location">中国美术学院良渚校区附近</p>
+        <h1 id="demo-title">附近找店</h1>
+        <p>说一句想吃什么，带你从推荐找到地图上的那家店。</p>
+      </div>
+      <button class="primary" id="start" type="button" aria-controls="request" aria-expanded="false">去体验 →</button>
+    </section>
+    <form id="request" hidden>
+      <label for="query">今天想吃什么？</label>
+      <textarea id="query" name="query" maxlength="120" rows="2" placeholder="试试：3 公里以内，人均 120 元的西餐" required></textarea>
+      <div class="examples" id="examples" aria-label="找店需求示例"></div>
+      <button class="primary" id="submit" type="submit">帮我找店</button>
+    </form>
+    <section class="results" aria-labelledby="results-title">
+      <div class="row">
+        <h2 id="results-title">附近推荐</h2>
+        <div class="switch" role="group" aria-label="查看方式">
+          <button type="button" id="list-view" aria-pressed="true">列表</button>
+          <button type="button" id="map-view" aria-pressed="false">地图</button>
+        </div>
+      </div>
+      <p id="status" role="status">示例商家 · 距离以良渚校区为起点</p>
+      <ul id="results-list"></ul>
+      <div id="map" hidden>
+        <div class="map-frame">
+          <div class="map-layer" id="pins">
+            <img src="assets/amap-map-reference.jpg" width="430" height="932" alt="良渚附近的项目参考地图">
+          </div>
+        </div>
+        <div id="map-details" aria-live="polite"></div>
+      </div>
+    </section>
+    <footer>作品集 Demo · 商家标签、价格、距离和图片为演示资料</footer>
+  </main>
+</body>
+</html>
