@@ -45,7 +45,13 @@ if (prototype) {
     dining: { title: '周末约会 · 西式简餐', name: 'Top Lounge 天空海岸', type: '西餐厅', distance: '19.5 km', cover: 'amap-story-equal-date.webp', photo: 'amap-map-detail-food-01.png', pin: ['59%', '25%'] },
     shopping: { title: '逛街寻宝 · 小众好物', name: 'Studio Doherty', type: '买手店', distance: '13.5 km', cover: 'amap-story-equal-boutique.webp', photo: 'amap-scene-shopping.webp', pin: ['53%', '24%'], note: '挑一个街区慢慢逛，留点时间给买手店和有趣的小店。' },
     escape: { title: '好友组队 · 密室探险', name: '情境密室', type: '密室逃脱', distance: '示例地点', cover: 'amap-scene-escape.webp', photo: 'amap-scene-escape-before.png', pin: ['57%', '38%'], note: '先确认人数和惊吓程度，再选适合全队的场次。' },
-    arcade: { title: '周末放松 · 电玩挑战', name: '电玩乐园', type: '电玩', distance: '示例地点', cover: 'amap-scene-arcade.webp', photo: 'amap-scene-arcade-before.png', pin: ['62%', '55%'], note: '双人对战、街机挑战和抓娃娃，适合和朋友轻松玩一晚。' },
+    arcade: { title: '周末放松 · 桌游开黑', name: '酸黄瓜俱乐部', type: '桌游店', distance: '7.4 km', cover: 'amap-story-equal-boardgame.webp', photo: 'amap-scene-arcade-before.png', pin: ['62%', '55%'] },
+  }
+  const shopMenus = {
+    dining: { label: '推荐菜', reason: '吃饭打卡必去，约会圣地！', offer: '双人西餐套餐', items: ['香煎牛排', '招牌意面', '主厨拼盘'], photos: ['amap-map-detail-food-02.png', 'amap-map-detail-food-03.png', 'amap-map-detail-food-01.png'] },
+    shopping: { label: '推荐好物', reason: '主理人穿搭审美超绝，都是不容易撞衫的精致孤品！', offer: '到店试穿与搭配体验', items: ['精选服饰', '当季配饰', '陈列好物'], crops: ['shopping-right', 'shopping-left', 'shopping-right'] },
+    escape: { label: '推荐主题', reason: '机关和剧情都很有代入感，适合好友组队。', offer: '好友组队场次', items: ['机关解谜', '剧情探索'], photos: ['amap-scene-escape.webp', 'amap-scene-escape-before.png'] },
+    arcade: { label: '推荐桌游', reason: '店内实景搭建非常带感，周末和朋友开黑的首选去处。', offer: '周末好友桌游场', items: ['入门派对局', '阵营推理局', '双人合作局'], crops: ['boardgame-left', 'boardgame-right', 'boardgame-left'] },
   }
   const notes = {
     dining: [
@@ -63,8 +69,8 @@ if (prototype) {
       { title: '朋友组队前，记得确认这三件事', author: '周末活动手记', views: 263, photo: 'amap-scene-escape-before.png', body: '确认人数、时段和能否临场加人。喜欢剧情的和喜欢机关的队友，可以提前一起选主题。' },
     ],
     arcade: [
-      { title: '周末玩电玩，先来两局双人对战', author: '电玩搭子日记', views: 318, photo: 'amap-scene-arcade.webp', body: '先试双人项目热身，再去玩自己喜欢的机台。几个人同行的话，轮流选游戏更容易玩到一起。' },
-      { title: '下雨天的室内约会，可以来这里', author: '城市娱乐手记', views: 197, photo: 'amap-scene-arcade-before.png', body: '不用提前安排很长的行程，约一两个小时就够。人多时，可以先看看空闲机台再决定从哪边开始。' },
+      { title: '三五好友，周末一起开桌', author: '桌游搭子日记', views: 318, crop: 'boardgame-left', body: '第一次来可以从轻松的派对桌游开始。熟悉玩法后，再换成需要推理和配合的阵营游戏。' },
+      { title: '下雨天，留两个小时给桌游', author: '城市娱乐手记', views: 197, crop: 'boardgame-right', body: '如果只有两个人，提前问店员有哪些双人游戏，再按时长挑一款。' },
     ],
   }
   const sceneMarkers = Object.fromEntries(Object.entries(scenes).map(([key, item]) => {
@@ -124,7 +130,7 @@ if (prototype) {
     return meta
   }
 
-  function openReader(label, title, content, origin) {
+  function openReader(label, title, content, origin, footer = null) {
     const header = makeElement('header', 'amap-scene-reader-header')
     const back = makeElement('button', '', '‹ 返回')
     back.type = 'button'
@@ -133,12 +139,19 @@ if (prototype) {
     const body = makeElement('div', 'amap-scene-reader-body')
     const heading = makeElement('h2', '', title)
     heading.id = 'amap-reader-title'
-    body.append(heading, content)
-    readerPages.push({ header, body, origin })
+    if (footer) content.querySelector('.amap-shop-identity').prepend(heading)
+    body.append(...(footer ? [content] : [heading, content]))
+    if (footer) body.classList.add('amap-scene-reader-body--shop')
+    readerPages.push({ header, body, origin, footer })
     reader.hidden = false
     for (const child of phone.children) if (child !== reader) child.inert = true
-    reader.replaceChildren(header, body)
+    renderReaderPage(readerPages.at(-1))
     back.focus({ preventScroll: true })
+  }
+
+  function renderReaderPage({ header, body, footer }) {
+    reader.toggleAttribute('data-shop-reader', Boolean(footer))
+    reader.replaceChildren(header, body, ...(footer ? [footer] : []))
   }
 
   function closeReader(restoreFocus = true) {
@@ -158,9 +171,9 @@ if (prototype) {
       return
     }
     const { origin } = readerPages.pop()
-    const { header, body, scrollTop } = readerPages.at(-1)
-    reader.replaceChildren(header, body)
-    body.scrollTop = scrollTop
+    const previous = readerPages.at(-1)
+    renderReaderPage(previous)
+    previous.body.scrollTop = previous.scrollTop ?? 0
     origin.focus({ preventScroll: true })
   }
 
@@ -171,7 +184,7 @@ if (prototype) {
       return
     }
     if (event.key !== 'Tab') return
-    const focusable = [...reader.querySelectorAll('button, a[href]')]
+    const focusable = [...reader.querySelectorAll('button, a[href], summary')]
     const edge = event.shiftKey ? focusable[0] : focusable.at(-1)
     if (document.activeElement === edge) {
       event.preventDefault()
@@ -197,14 +210,85 @@ if (prototype) {
 
   function openShop(key, origin) {
     const item = scenes[key]
+    const menu = shopMenus[key]
     const content = makeElement('div', 'amap-shop-detail')
     content.id = 'amap-shop-detail'
-    content.append(
-      rankPhoto(item),
-      makeElement('p', 'amap-shop-meta', [item.type, item.distance, '场景示例'].filter(Boolean).join(' · ')),
-      makeElement('h3', '', '探店推荐'),
-      makeElement('p', '', item.note || '适合周末约会和朋友聚餐，可参考笔记里的点单和到店建议。'),
-    )
+    const hero = rankPhoto(item)
+    hero.classList.add('amap-shop-hero')
+    const identity = makeElement('div', 'amap-shop-identity')
+    identity.append(makeElement('p', 'amap-shop-meta', item.type + ' · ' + item.distance + ' · 店铺示例'))
+    const reason = makeElement('p', 'amap-shop-reason')
+    reason.append(makeElement('strong', '', '推荐理由'), document.createTextNode(menu.reason))
+    identity.append(reason)
+
+    const tabs = makeElement('div', 'amap-shop-tabs')
+    const panel = makeElement('section', 'amap-shop-panel')
+    panel.id = 'amap-shop-tab-content'
+    tabs.setAttribute('role', 'group')
+    tabs.setAttribute('aria-label', '店铺详情栏目')
+    const shopTabs = [
+      ['优惠', () => {
+        const offer = makeElement('article', 'amap-shop-offer')
+        offer.append(makeElement('strong', '', menu.offer))
+        const rules = document.createElement('details')
+        rules.append(makeElement('summary', '', '查看使用说明'), makeElement('p', '', '此优惠用于作品集演示。实际项目、价格和可用时段以店铺为准。'))
+        offer.append(rules)
+        panel.append(offer)
+      }],
+      [menu.label, () => {
+        const grid = makeElement('div', 'amap-shop-item-grid')
+        menu.items.forEach((name, index) => {
+          const card = makeElement('article', 'amap-shop-item')
+          card.append(notePhoto({ title: name, photo: menu.photos?.[index], crop: menu.crops?.[index] }), makeElement('strong', '', name))
+          grid.append(card)
+        })
+        panel.append(grid)
+      }],
+      ['评价', () => {
+        const grid = makeElement('div', 'amap-shop-review-list')
+        for (const note of notes[key]) {
+          const button = makeElement('button', 'amap-shop-review')
+          button.type = 'button'
+          button.append(notePhoto(note), makeElement('strong', '', note.title))
+          button.addEventListener('click', () => {
+            readerPages.at(-1).scrollTop = readerPages.at(-1).body.scrollTop
+            openNote(key, note, button)
+          })
+          grid.append(button)
+        }
+        panel.append(grid)
+      }],
+    ]
+    shopTabs.forEach(([label, render], index) => {
+      const button = makeElement('button', '', label)
+      button.type = 'button'
+      button.setAttribute('aria-controls', panel.id)
+      button.setAttribute('aria-pressed', String(index === 0))
+      button.addEventListener('click', () => {
+        for (const tab of tabs.children) tab.setAttribute('aria-pressed', String(tab === button))
+        panel.replaceChildren()
+        render()
+      })
+      tabs.append(button)
+    })
+    shopTabs[0][1]()
+    content.append(hero, identity, tabs, panel)
+
+    const footer = makeElement('div', 'amap-shop-footer')
+    const saveButton = makeElement('button', 'amap-shop-save')
+    saveButton.type = 'button'
+    const marker = sceneMarkers[key]
+    function refreshSave() {
+      const saved = savedPlaces.has(marker)
+      saveButton.textContent = saved ? '★ 已收藏' : '☆ 收藏'
+      saveButton.setAttribute('aria-pressed', String(saved))
+    }
+    refreshSave()
+    saveButton.addEventListener('click', () => {
+      if (savedPlaces.has(marker)) savedPlaces.delete(marker)
+      else savedPlaces.add(marker)
+      refreshSave()
+    })
     const mapLink = makeElement('button', 'amap-shop-map-link', '在地图上看')
     mapLink.type = 'button'
     mapLink.addEventListener('click', () => {
@@ -212,8 +296,8 @@ if (prototype) {
       closeReader(false)
       openDetail(sceneMarkers[key], true, firstOrigin)
     })
-    content.append(mapLink)
-    openReader('店铺详情', item.name, content, origin)
+    footer.append(saveButton, mapLink)
+    openReader('店铺详情', item.name, content, origin, footer)
   }
 
   function rankPhoto(item) {
@@ -247,12 +331,15 @@ if (prototype) {
     const card = document.createElement('button')
     card.type = 'button'
     card.className = 'amap-theme-card'
+    card.dataset.rankScene = key
     card.setAttribute('aria-label', '查看 ' + item.name + ' 的示例详情')
     const photo = rankPhoto(item)
-    photo.append(makeElement('span', 'amap-rank-badge', 'Top 1'))
+    photo.append(makeElement('span', 'amap-rank-badge', 'Top.1'))
     const summary = makeElement('span', 'amap-rank-summary')
     summary.append(makeElement('strong', '', item.name), makeElement('small', '', item.type + ' · ' + item.distance))
-    card.append(photo, summary)
+    const reason = makeElement('span', 'amap-rank-reason')
+    reason.append(makeElement('strong', '', '👍 推荐理由'), document.createTextNode(shopMenus[key].reason))
+    card.append(photo, summary, reason)
     card.addEventListener('click', () => openShop(key, card))
     const feed = makeElement('div', 'amap-browse-notes-more')
     for (const note of notes[key]) {
