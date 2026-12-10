@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#08080c">
   <title>高德地图附近与推荐 · 李彤彤作品集</title>
   <link rel="stylesheet" href="portfolio.css">
-  <link rel="stylesheet" href="amap-prototype.css?v=vector-bottom-bar">
+  <link rel="stylesheet" href="amap-prototype.css?v=scene-flow">
   <link rel="stylesheet" href="project-pages.css?v=two-level-directory">
   <script src="interactions.js?v=two-level-directory" defer></script>
   <script src="project-pages.js?v=two-level-directory" defer></script>
-  <script src="amap-prototype.js?v=standalone-ui" defer></script>
+  <script src="amap-prototype.js?v=scene-flow" defer></script>
   <script src="delivery.mjs" type="module"></script>
 </head>
 <body id="top">
@@ -59,8 +59,11 @@
                   <div class="amap-map-canvas">
                     <img class="amap-map-reference" src="assets/amap-map-reference.jpg" width="430" height="932" alt="" loading="lazy" draggable="false">
                     <div class="amap-map-dimmer" aria-hidden="true"></div>
-                    <div class="amap-map-scene-strip" aria-hidden="true">
-                      <span class="is-active">✦ 颜值天花板西式简餐</span><span>商城寻宝乐</span><span>密室逃脱等你破局</span><span>百玩不厌的电玩</span>
+                    <div class="amap-map-scene-strip" role="group" aria-label="地图场景">
+                      <button type="button" data-map-scene="dining" aria-pressed="true">颜值天花板西式简餐</button>
+                      <button type="button" data-map-scene="shopping" aria-pressed="false">商城寻宝乐</button>
+                      <button type="button" data-map-scene="escape" aria-pressed="false">密室逃脱等你破局</button>
+                      <button type="button" data-map-scene="arcade" aria-pressed="false">百玩不厌的电玩</button>
                     </div>
                     <div class="amap-map-markers" data-map-markers hidden role="group" aria-label="附近商家位置">
                       <button type="button" class="amap-map-marker" data-map-marker data-place-name="LANJOLL 潮粤" data-place-type="潮汕菜" data-place-distance="3.4 km" style="--marker-x:35.6%;--marker-y:18.7%" aria-label="LANJOLL 潮粤，打开商家详情" aria-pressed="false"><span class="sr-only">LANJOLL 潮粤</span></button>
@@ -81,9 +84,23 @@
                     <button id="amap-tab-nearby" type="button" role="tab" data-map-screen="nearby" aria-selected="false" aria-controls="amap-screen-nearby" tabindex="-1">附近</button>
                   </div>
                   <div class="amap-browse-panel" id="amap-screen-recommend" data-map-view="recommend" role="tabpanel" aria-labelledby="amap-tab-recommend" tabindex="0">
-                    <img class="amap-browse-feature" src="assets/amap-browse-recommend-feature.webp" width="611" height="411" alt="情境卡和推荐地点 Top Lounge 天空海岸" loading="lazy" draggable="false">
-                    <img class="amap-browse-feed" src="assets/amap-browse-recommend-feed.webp" width="611" height="489" alt="两篇探店笔记，包含实拍、标题与浏览量" loading="lazy" draggable="false">
-                    <section class="amap-browse-notes-more" aria-label="更多探店笔记">
+                    <section class="amap-browse-scenes" aria-label="推荐场景">
+                      <button type="button" class="amap-scene-slide" data-map-scene="dining" aria-label="颜值天花板西式简餐" aria-pressed="true">
+                        <span class="amap-scene-face"><img class="amap-scene-frame amap-scene-frame--before" src="assets/amap-scene-dining-before.png" width="294" height="228" alt="" draggable="false"><img class="amap-scene-frame amap-scene-frame--after" src="assets/amap-scene-dining-after.png" width="294" height="266" alt="" draggable="false"></span>
+                      </button>
+                      <button type="button" class="amap-scene-slide" data-map-scene="shopping" aria-label="商城寻宝乐" aria-pressed="false">
+                        <span class="amap-scene-face"><img class="amap-scene-frame amap-scene-frame--before" src="assets/amap-scene-shopping-before.png" width="294" height="228" alt="" draggable="false"><img class="amap-scene-frame amap-scene-frame--after" src="assets/amap-scene-shopping-after.png" width="294" height="266" alt="" draggable="false"></span>
+                      </button>
+                      <button type="button" class="amap-scene-slide" data-map-scene="escape" aria-label="密室逃脱等你破局" aria-pressed="false">
+                        <span class="amap-scene-face"><img class="amap-scene-frame amap-scene-frame--before" src="assets/amap-scene-escape-before.png" width="294" height="228" alt="" draggable="false"><img class="amap-scene-frame amap-scene-frame--after" src="assets/amap-scene-escape-after.png" width="294" height="266" alt="" draggable="false"></span>
+                      </button>
+                      <button type="button" class="amap-scene-slide" data-map-scene="arcade" aria-label="百玩不厌的电玩" aria-pressed="false">
+                        <span class="amap-scene-face"><img class="amap-scene-frame amap-scene-frame--before" src="assets/amap-scene-arcade-before.png" width="294" height="228" alt="" draggable="false"><img class="amap-scene-frame amap-scene-frame--after" src="assets/amap-scene-arcade-after.png" width="294" height="266" alt="" draggable="false"></span>
+                      </button>
+                    </section>
+                    <section class="amap-theme" data-map-theme aria-label="当前场景推荐"></section>
+                    <img class="amap-browse-feed" data-dining-feed src="assets/amap-browse-recommend-feed.webp" width="611" height="489" alt="两篇探店笔记，包含实拍、标题与浏览量" loading="lazy" draggable="false">
+                    <section class="amap-browse-notes-more" data-dining-feed aria-label="更多探店笔记">
                       <article class="amap-browse-note">
                         <div class="amap-browse-note-photo"><img src="assets/amap-map-detail-food-01.png" width="1080" height="1440" alt="牛排、沙拉与咖喱饭的餐桌" loading="lazy" draggable="false"><span class="amap-browse-note-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-7.3 8-13a8 8 0 1 0-16 0c0 5.7 8 13 8 13Zm0-10.1A2.9 2.9 0 1 1 12 6a2.9 2.9 0 0 1 0 5.9Z"/></svg>杭州万象城 | 20km</span></div>
                         <p>多款美食拼桌分享，周末聚餐正合适</p>
@@ -118,8 +135,8 @@
                         <div><span class="amap-category-icon" style="--category-offset:100%"></span>出行</div>
                       </div>
                     </div>
-                    <div class="amap-browse-filters" aria-label="分类与筛选示意"><span>分类 ⌄</span><span>附近 ⌄</span><span>筛选 ⌄</span><span>江浙菜</span><span>饮品</span><span>火锅</span></div>
-                    <img class="amap-browse-results" src="assets/amap-nearby-results-list.webp" width="850" height="1107" alt="附近商家包括肉本家、袁记云饺、喜茶和达美乐比萨，列出评分、人均价格和距离" loading="lazy" draggable="false">
+                    <div class="amap-browse-filters" data-nearby-filters role="group" aria-label="筛选附近商家"></div>
+                    <ul class="amap-nearby-places" data-nearby-places aria-label="地图上的附近商家"></ul>
                   </div>
                 </div>
                 <section class="amap-map-detail" data-map-detail data-open="false" aria-labelledby="amap-map-detail-title" aria-hidden="true" inert>

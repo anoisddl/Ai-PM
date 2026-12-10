@@ -6,14 +6,25 @@ if (prototype) {
   const handle = prototype.querySelector('[data-map-handle]')
   const peekLabel = prototype.querySelector('[data-map-peek-label]')
   const mapMarkers = prototype.querySelector('[data-map-markers]')
-  const markers = [...prototype.querySelectorAll('[data-map-marker]')]
+  const foodMarkers = [...prototype.querySelectorAll('[data-map-marker]')]
+  const sceneButtons = [...prototype.querySelectorAll('[data-map-scene]')]
+  const themePanel = prototype.querySelector('[data-map-theme]')
+  const diningFeed = [...prototype.querySelectorAll('[data-dining-feed]')]
+  const nearbyPlaces = prototype.querySelector('[data-nearby-places]')
+  const nearbyFilters = prototype.querySelector('[data-nearby-filters]')
   const detail = prototype.querySelector('[data-map-detail]')
   const detailClose = prototype.querySelector('[data-map-detail-close]')
   const detailName = prototype.querySelector('[data-map-place-name]')
   const detailType = prototype.querySelector('[data-map-place-type]')
   const detailDistance = prototype.querySelector('[data-map-place-distance]')
+  const gallery = detail.querySelector('.amap-map-detail-gallery')
+  const foodPhotos = [...gallery.children]
   const favorite = prototype.querySelector('[data-map-favorite]')
   const route = prototype.querySelector('[data-map-route]')
+  const routeStatus = document.createElement('p')
+  routeStatus.className = 'amap-map-route-status'
+  routeStatus.setAttribute('role', 'status')
+  route.parentElement.after(routeStatus)
   const status = prototype.querySelector('[data-map-status]')
   const tabs = [...prototype.querySelectorAll('[data-map-screen]')]
   const panels = [...prototype.querySelectorAll('[data-map-view]')]
@@ -26,8 +37,77 @@ if (prototype) {
   let suppressClick = false
   let detailOpen = false
   let selectedMarker = null
+  let returnView
+  let scene = 'dining'
+  let nearbyType = '全部'
   let settleTimer
   const savedPlaces = new Set()
+  const scenes = {
+    dining: { title: '周末约会 · 西式简餐', name: 'Top Lounge 天空海岸', type: '西餐厅', distance: '19.5 km', cover: 'amap-story-equal-date.webp', photo: 'amap-map-detail-food-01.png', pin: ['59%', '25%'] },
+    shopping: { title: '逛街寻宝 · 小众好物', name: 'Studio Doherty', type: '买手店', distance: '13.5 km', cover: 'amap-story-equal-boutique.webp', photo: 'amap-scene-shopping.webp', pin: ['53%', '24%'], note: '挑一个街区慢慢逛，留点时间给买手店和有趣的小店。' },
+    escape: { title: '好友组队 · 密室探险', name: '情境密室', type: '密室逃脱', distance: '示例地点', cover: 'amap-scene-escape.webp', photo: 'amap-scene-escape-before.png', pin: ['57%', '38%'], note: '先确认人数和惊吓程度，再选适合全队的场次。' },
+    arcade: { title: '周末放松 · 电玩挑战', name: '电玩乐园', type: '电玩', distance: '示例地点', cover: 'amap-scene-arcade.webp', photo: 'amap-scene-arcade-before.png', pin: ['62%', '55%'], note: '双人对战、街机挑战和抓娃娃，适合和朋友轻松玩一晚。' },
+  }
+  const sceneMarkers = Object.fromEntries(Object.entries(scenes).map(([key, item]) => {
+    const marker = document.createElement('button')
+    marker.type = 'button'
+    marker.className = 'amap-map-marker amap-theme-marker'
+    marker.dataset.placeName = item.name
+    marker.dataset.placeType = item.type
+    marker.dataset.placeDistance = item.distance
+    marker.dataset.themeMarker = key
+    marker.style.setProperty('--marker-x', item.pin[0])
+    marker.style.setProperty('--marker-y', item.pin[1])
+    marker.setAttribute('aria-label', item.name + '，主题示例点位')
+    marker.hidden = true
+    mapMarkers.append(marker)
+    return [key, marker]
+  }))
+  const markers = [...foodMarkers, ...Object.values(sceneMarkers)]
+
+  function updateMarkers() {
+    for (const marker of foodMarkers) marker.hidden = tab === 'recommend'
+      ? scene !== 'dining'
+      : nearbyType !== '全部' && marker.dataset.placeType !== nearbyType
+    for (const [key, marker] of Object.entries(sceneMarkers)) marker.hidden = tab !== 'recommend' || key !== scene
+  }
+
+  function setScene(key) {
+    const item = scenes[key]
+    if (!item) return
+    if (detailOpen) closeDetail()
+    scene = key
+    for (const button of sceneButtons) button.setAttribute('aria-pressed', String(button.dataset.mapScene === key))
+    const mapButton = phone.querySelector('.amap-map-scene-strip [aria-pressed="true"]')
+    if (mapButton) mapButton.parentElement.scrollLeft = mapButton.offsetLeft - mapButton.parentElement.clientWidth / 2 + mapButton.clientWidth / 2
+    for (const block of diningFeed) block.hidden = key !== 'dining'
+    const title = document.createElement('h3')
+    title.textContent = item.title
+    const card = document.createElement('button')
+    card.type = 'button'
+    card.className = 'amap-theme-card'
+    card.setAttribute('aria-label', '查看 ' + item.name + ' 的示例详情')
+    const image = document.createElement('img')
+    image.src = 'assets/' + item.cover
+    image.alt = ''
+    image.draggable = false
+    card.append(image)
+    if (key === 'escape' || key === 'arcade') {
+      const label = document.createElement('span')
+      label.textContent = item.name + ' · ' + item.type
+      card.append(label)
+    }
+    card.addEventListener('click', () => openDetail(sceneMarkers[key], true, card))
+    themePanel.replaceChildren(title, card)
+    if (item.note) {
+      const note = document.createElement('p')
+      note.className = 'amap-theme-note'
+      note.textContent = item.note
+      themePanel.append(note)
+    }
+    updateMarkers()
+    updateStatus()
+  }
 
   function updateFavorite() {
     const saved = selectedMarker !== null && savedPlaces.has(selectedMarker)
@@ -62,9 +142,8 @@ if (prototype) {
 
   function currentLabel() {
     if (detailOpen && selectedMarker) return selectedMarker.dataset.placeName + '商家详情'
-    if (height === 'peek') return '附近全屏地图'
-    if (height === 'half') return '地图与列表'
-    return tab === 'recommend' ? '推荐列表' : '附近列表'
+    const mode = height === 'peek' ? '底部地图' : height === 'half' ? '地图与列表' : tab === 'recommend' ? '推荐列表' : '附近列表'
+    return tab === 'recommend' ? mode + ' · ' + scenes[scene].title : mode
   }
 
   function updateStatus() {
@@ -93,7 +172,6 @@ if (prototype) {
     if (detailOpen) clearDetail()
     const heightChanged = nextHeight !== height
     const sheetPositionChanged = heightChanged || positionChanged
-    const changed = nextTab !== tab || heightChanged
     tab = nextTab
     height = nextHeight
     phone.dataset.mapTab = tab
@@ -101,7 +179,6 @@ if (prototype) {
     phone.dataset.mapDetail = 'closed'
     for (const panel of panels) {
       panel.hidden = panel.dataset.mapView !== tab
-      if (changed) panel.scrollTop = 0
     }
     for (const button of tabs) {
       const selected = button.dataset.mapScreen === tab
@@ -109,6 +186,7 @@ if (prototype) {
       button.tabIndex = selected ? 0 : -1
     }
     mapMarkers.hidden = height === 'full'
+    updateMarkers()
     phone.style.removeProperty('--amap-peek-progress')
     delete phone.dataset.mapPeekPreview
     peekLabel.setAttribute('aria-hidden', 'true')
@@ -146,9 +224,12 @@ if (prototype) {
     peekLabel.setAttribute('aria-hidden', 'true')
   }
 
-  function openDetail(marker, moveFocus = false) {
+  function openDetail(marker, moveFocus = false, origin = marker) {
     if (!marker) return
-    show('nearby', 'peek')
+    if (!detailOpen) returnView = { tab, height, origin }
+    const item = scenes[marker.dataset.themeMarker]
+    if (item && marker.dataset.themeMarker !== scene) setScene(marker.dataset.themeMarker)
+    show(item ? 'recommend' : 'nearby', 'peek')
     selectedMarker = marker
     detailOpen = true
     phone.dataset.mapDetail = 'open'
@@ -156,9 +237,17 @@ if (prototype) {
     detail.dataset.open = 'true'
     detail.inert = false
     detail.setAttribute('aria-hidden', 'false')
+    routeStatus.textContent = ''
     detailName.textContent = marker.dataset.placeName
-    detailType.textContent = marker.dataset.placeType
+    detailType.textContent = marker.dataset.placeType + (item ? ' · 主题示例' : '')
     detailDistance.textContent = marker.dataset.placeDistance
+    if (item) {
+      const photo = document.createElement('img')
+      photo.src = 'assets/' + item.photo
+      photo.alt = item.name + '场景参考图'
+      gallery.replaceChildren(photo)
+    } else gallery.replaceChildren(...foodPhotos)
+    detail.toggleAttribute('data-theme-detail', Boolean(item))
     updateFavorite()
     for (const item of markers) item.setAttribute('aria-pressed', String(item === marker))
     updateControls()
@@ -168,13 +257,12 @@ if (prototype) {
 
   function closeDetail(restoreFocus = false) {
     if (!detailOpen) return
-    const restore = selectedMarker
+    const previous = returnView
     clearDetail()
     selectedMarker = null
-    updateControls()
-    updateStatus()
-    if (!drag) commitSettledHeight(height)
-    if (restoreFocus && restore) restore.focus({ preventScroll: true })
+    returnView = null
+    show(previous.tab, previous.height)
+    if (restoreFocus && previous.origin?.isConnected) previous.origin.focus({ preventScroll: true })
   }
 
   for (const [index, button] of tabs.entries()) {
@@ -191,7 +279,7 @@ if (prototype) {
   for (const button of targets) {
     button.addEventListener('click', () => {
       if (button.dataset.mapTarget === 'detail') {
-        openDetail(markers.find(marker => marker.dataset.placeName === '赛郡司') || markers[0], true)
+        openDetail(tab === 'recommend' ? sceneMarkers[scene] : foodMarkers.find(marker => marker.dataset.placeName === '赛郡司'), true, button)
         return
       }
       const [nextTab, nextHeight] = button.dataset.mapTarget.split('-')
@@ -202,7 +290,44 @@ if (prototype) {
   for (const marker of markers) {
     marker.addEventListener('click', event => openDetail(marker, event.detail === 0))
   }
+  for (const button of sceneButtons) {
+    button.addEventListener('click', () => {
+      setScene(button.dataset.mapScene)
+      if (button.closest('.amap-map-scene-strip') && tab !== 'recommend') show('recommend', height)
+    })
+  }
+  for (const marker of foodMarkers) {
+    const row = document.createElement('li')
+    const button = document.createElement('button')
+    button.type = 'button'
+    const name = document.createElement('strong')
+    const description = document.createElement('span')
+    name.textContent = marker.dataset.placeName
+    description.textContent = marker.dataset.placeType + ' · ' + marker.dataset.placeDistance + ' ›'
+    button.append(name, description)
+    button.addEventListener('click', () => openDetail(marker, true, button))
+    row.append(button)
+    row.dataset.placeType = marker.dataset.placeType
+    nearbyPlaces.append(row)
+  }
+  for (const type of ['全部', ...new Set(foodMarkers.map(marker => marker.dataset.placeType))]) {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.textContent = type
+    button.setAttribute('aria-pressed', String(type === nearbyType))
+    button.addEventListener('click', () => {
+      nearbyType = type
+      for (const filter of nearbyFilters.children) filter.setAttribute('aria-pressed', String(filter === button))
+      for (const row of nearbyPlaces.children) row.hidden = type !== '全部' && row.dataset.placeType !== type
+      updateMarkers()
+      status.textContent = '附近 · ' + type
+    })
+    nearbyFilters.append(button)
+  }
   detailClose.addEventListener('click', () => closeDetail(true))
+  detail.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeDetail(true)
+  })
   favorite.addEventListener('click', () => {
     if (!selectedMarker) return
     const saved = savedPlaces.has(selectedMarker)
@@ -212,7 +337,7 @@ if (prototype) {
     status.textContent = saved ? '已取消收藏' : '已收藏 ' + selectedMarker.dataset.placeName
   })
   route.addEventListener('click', () => {
-    status.textContent = '路线为原型示意，未连接实际导航。'
+    routeStatus.textContent = '当前为路线入口演示，未连接实际导航。'
   })
 
   handle.addEventListener('keydown', event => {
@@ -285,6 +410,7 @@ if (prototype) {
   })
 
   phone.dataset.mapSettledHeight = height
+  setScene(scene)
   show(tab, height)
 }
 
