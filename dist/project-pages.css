@@ -9,6 +9,40 @@
 .orae-project-header h1 { font-size: clamp(2.5rem, 9vw, 5rem); line-height: 1.08; letter-spacing: -.055em; }
 .orae-project-header .case-links { gap: .75rem; }
 .orae-project-header .button { min-height: 3.5rem; padding: .7rem 1.35rem; font-size: 1.1rem; }
+.journey-map-section { margin-block: 1.35rem 1.5rem; }
+.journey-map-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-block-end: .75rem; }
+.journey-map-heading > div { min-width: 0; }
+.journey-map-heading .eyebrow { margin-block-end: .22rem; font-size: .66rem; letter-spacing: .14em; }
+.journey-map-heading h5 { margin-block-end: .32rem; font-size: clamp(1.05rem, 2.4vw, 1.35rem); }
+.journey-map-heading > div > p:last-child { font-size: .84rem; }
+.journey-map-badge { flex: 0 0 auto; padding: .27rem .62rem; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); border-radius: 99px; color: var(--text-highlight); font-size: .7rem; white-space: nowrap; }
+.journey-map-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: .7rem; background: var(--panel-tint); overscroll-behavior-inline: contain; scrollbar-color: var(--accent-bar) var(--surface); }
+.journey-map-table { width: 100%; min-width: 970px; table-layout: fixed; border-collapse: separate; border-spacing: .35rem; font-size: .78rem; line-height: 1.55; }
+.journey-map-table th, .journey-map-table td { padding: .72rem; text-align: start; vertical-align: top; }
+.journey-map-table thead th { border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--line)); border-radius: .48rem; background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 18%, var(--surface)), var(--surface) 75%); }
+.journey-map-table thead th:not(:first-child) { min-width: 9.5rem; }
+.journey-map-table thead th > span { display: block; margin-block-end: .28rem; color: var(--accent); font-size: .6rem; font-weight: 700; letter-spacing: .08em; }
+.journey-map-table thead th > strong { color: var(--text); font-size: .88rem; }
+.journey-map-table .journey-axis, .journey-map-table tbody th { position: sticky; inset-inline-start: 0; z-index: 2; width: 8.3rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--surface); color: var(--text-highlight); font-size: .76rem; font-weight: 700; }
+.journey-map-table thead .journey-axis { z-index: 3; background: var(--surface); color: var(--muted); }
+.journey-map-table tbody td { border: 1px solid var(--line); border-radius: .45rem; background: var(--base); color: var(--muted); }
+.journey-map-table tbody tr.journey-behavior td { color: var(--text); }
+.journey-map-table tbody tr.journey-thought td { background: color-mix(in srgb, var(--accent) 6%, var(--base)); }
+.journey-map-table tbody tr.journey-risk td { border-color: color-mix(in srgb, #d4a25f 22%, var(--line)); }
+.journey-map-table tbody tr.journey-opportunity td { border-color: color-mix(in srgb, var(--accent) 27%, var(--line)); background: color-mix(in srgb, var(--accent) 9%, var(--base)); color: var(--text-highlight); }
+.journey-map-table tbody th small { display: block; margin-block-start: .25rem; color: var(--muted); font-size: .6rem; font-weight: 500; }
+.journey-curve { display: block; width: 100%; height: 5.6rem; overflow: visible; }
+.journey-curve-area { fill: url(#journey-curve-fill); }
+.journey-curve-line { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+.journey-curve-points circle { fill: var(--text-highlight); stroke: var(--accent); stroke-width: 3; }
+.journey-curve-labels { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .3rem; margin: -.1rem 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .68rem; text-align: center; }
+.journey-map-branch .journey-map-table { min-width: 840px; }
+.journey-map-branch .journey-map-table thead th:not(:first-child) { width: 12rem; }
+.journey-deep-dive { margin-block: .75rem 1rem; background: var(--base); }
+.journey-deep-dive > summary { color: var(--text-highlight); }
+.journey-deep-dive > section { margin-block: .9rem 1.25rem; }
+.journey-deep-dive > section > h5 { margin-block-end: .45rem; }
+.journey-deep-dive > section .table-scroll { margin-block-start: .7rem; }
 .project-opening { display: grid; gap: 1.2rem; align-items: start; }
 .project-opening > section { min-width: 0; }
 .project-opening h2, .project-chapter h2 { font-size: clamp(1.25rem, 2vw, 1.65rem); margin-block-end: .65rem; }
