@@ -15,6 +15,86 @@
   background: var(--panel-tint);
 }
 .project-result p + p { margin-block-start: .75rem; }
+.orae-result-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 15rem);
+  gap: clamp(1rem, 3vw, 2rem);
+  align-items: start;
+  padding: clamp(1rem, 2.6vw, 1.6rem);
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+  background: var(--panel-tint);
+}
+.orae-result-main { min-width: 0; }
+.orae-result-eyebrow { color: var(--accent); font-size: .7rem; font-weight: 720; letter-spacing: .14em; }
+.orae-result-main > h3 { margin-block: .35rem .45rem; font-size: clamp(1.45rem, 2.9vw, 2.25rem); letter-spacing: -.04em; }
+.orae-result-lede { max-width: 54rem; }
+.orae-outcome-status { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: .85rem 1.1rem; }
+.orae-outcome-status span { display: inline-flex; padding: .23rem .58rem; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-size: .7rem; line-height: 1.45; }
+.orae-outcome-status .is-live { border-color: color-mix(in srgb, #73c997 36%, var(--line)); color: #a8dfbd; }
+.orae-outcome-status .is-pending { border-color: color-mix(in srgb, #d6b47d 40%, var(--line)); color: #ddc493; }
+.orae-outcome-flow > h4, .orae-outcome-rules > h4 { margin-block-end: .55rem; color: var(--text-highlight); font-size: .96rem; }
+.orae-outcome-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin: 0; padding: 0; list-style: none; }
+.orae-outcome-steps > li { position: relative; min-width: 0; padding: .78rem; border: 1px solid color-mix(in srgb, var(--accent) 23%, var(--line)); border-radius: .6rem; background: var(--surface); }
+.orae-outcome-steps > li:not(:last-child)::after { content: "→"; position: absolute; z-index: 1; inset-inline-end: -.72rem; top: 1rem; display: grid; width: 1.45rem; aspect-ratio: 1; place-items: center; border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--line)); border-radius: 50%; background: var(--base); color: var(--accent); font-size: .85rem; }
+.orae-outcome-steps .step-number { display: inline-grid; width: 1.8rem; aspect-ratio: 1; place-items: center; border: 1px solid var(--accent); border-radius: 50%; color: var(--text-highlight); font-size: .72rem; }
+.orae-outcome-steps .step-stage { float: right; padding-block-start: .35rem; color: var(--accent); font-size: .65rem; }
+.orae-outcome-steps h5 { margin-block: .65rem .32rem; font-size: .9rem; }
+.orae-outcome-steps p { min-height: 3.1em; font-size: .75rem; line-height: 1.55; }
+.orae-outcome-steps .step-tags { display: flex; flex-wrap: wrap; gap: .25rem; margin-block-start: .55rem; }
+.orae-outcome-steps .step-tags span { padding: .12rem .42rem; border-radius: 99px; background: var(--panel-strong); color: var(--text-highlight); font-size: .62rem; }
+.orae-outcome-rules { margin-block-start: .95rem; }
+.orae-rule-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.orae-rule-grid article { min-width: 0; padding: .65rem .72rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--base); }
+.orae-rule-grid article > span { color: var(--accent); font-size: .62rem; letter-spacing: .04em; }
+.orae-rule-grid h5 { margin-block: .25rem; font-size: .78rem; }
+.orae-rule-grid p { font-size: .68rem; line-height: 1.5; }
+.orae-exception { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .35rem .55rem; margin-block-start: .55rem; padding: .52rem .65rem; border-inline-start: 2px solid var(--accent); border-radius: 0 .42rem .42rem 0; background: var(--surface); color: var(--muted); font-size: .7rem; }
+.orae-exception strong { color: var(--text-highlight); }
+.orae-output-compare { margin-block-start: .9rem; padding: .8rem; border: 1px solid var(--line); border-radius: .6rem; background: var(--surface); }
+.orae-output-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-block-end: .55rem; }
+.orae-output-head h4 { font-size: .92rem; }
+.orae-output-head > span { padding: .14rem .42rem; border: 1px solid #665238; border-radius: 99px; color: #dfc28f; font-size: .62rem; white-space: nowrap; }
+.orae-output-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.orae-output-grid article { padding: .58rem .65rem; border: 1px solid var(--line); border-radius: .42rem; background: var(--base); }
+.orae-output-grid article > span { color: var(--accent); font-size: .66rem; }
+.orae-output-grid p { margin-block-start: .23rem; color: var(--text); font-size: .75rem; line-height: 1.55; }
+.orae-live-snapshot { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(2.5rem, .7fr)); align-items: center; gap: .45rem; margin: .55rem 0 0; padding: .55rem .68rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--base); text-align: center; }
+.orae-live-snapshot > div + div { border-inline-start: 1px solid var(--line); }
+.orae-live-snapshot dt { color: var(--text); font-size: 1.1rem; font-weight: 720; line-height: 1.2; }
+.orae-live-snapshot dd { margin: .08rem 0 0; color: var(--muted); font-size: .62rem; }
+.orae-live-snapshot .snapshot-label { text-align: left; }
+.orae-live-snapshot .snapshot-label dt { font-size: .78rem; }
+.orae-snapshot-note { margin-block-start: .35rem; font-size: .65rem; }
+.orae-snapshot-note a { margin-inline-start: .25rem; color: var(--link); }
+.orae-product-sample { min-width: 0; text-align: center; }
+.orae-sample-label { margin-block-end: .55rem; color: var(--muted); font-size: .72rem; letter-spacing: .06em; }
+.orae-ui-preview { width: 100%; max-width: 14rem; margin-inline: auto; }
+.orae-ui-preview img { width: 100%; height: clamp(24rem, 42vw, 32rem); object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: .55rem; }
+.orae-ui-preview figcaption { display: grid; gap: .12rem; padding: .5rem .1rem .12rem; font-size: .78rem; }
+.orae-ui-preview figcaption span { color: var(--muted); font-size: .68rem; }
+.orae-live-link { display: inline-flex; align-items: center; gap: .35rem; margin-block-start: .55rem; color: var(--link); font-size: .75rem; font-weight: 650; text-decoration: none; }
+.orae-live-link:hover { text-decoration: underline; }
+
+@media (max-width: 55.99rem) {
+  .orae-result-board { grid-template-columns: minmax(0, 1fr); }
+  .orae-product-sample { display: grid; grid-template-columns: minmax(7.5rem, 11rem) minmax(0, 1fr); gap: .25rem 1rem; align-items: center; text-align: start; }
+  .orae-sample-label { grid-column: 1 / -1; }
+  .orae-ui-preview { grid-column: 1; grid-row: 2 / span 2; width: 100%; }
+  .orae-ui-preview img { height: 24rem; }
+  .orae-live-link { grid-column: 2; grid-row: 3; justify-self: start; }
+}
+@media (max-width: 41.99rem) {
+  .orae-outcome-steps, .orae-rule-grid, .orae-output-grid { grid-template-columns: minmax(0, 1fr); }
+  .orae-outcome-steps > li:not(:last-child)::after { content: "↓"; inset-inline-end: .7rem; top: auto; bottom: -.68rem; }
+  .orae-outcome-steps p { min-height: 0; }
+  .orae-output-head { align-items: flex-start; flex-direction: column; }
+  .orae-exception { grid-template-columns: minmax(0, 1fr); }
+  .orae-product-sample { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
+  .orae-ui-preview { grid-column: 1; grid-row: auto; max-width: 13rem; }
+  .orae-ui-preview img { height: 27rem; }
+  .orae-live-link { grid-column: 1; grid-row: auto; justify-self: center; }
+}
 .project-chapter { margin-block: 1.1rem; }
 .project-chapter section + section { margin-block-start: .95rem; }
 .project-chapter h3 { font-size: 1rem; margin-block-end: .25rem; }
