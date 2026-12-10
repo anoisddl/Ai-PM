@@ -7,7 +7,7 @@
   <title>ORAE 塔罗解读 · 李彤彤作品集</title>
   <link rel="stylesheet" href="portfolio.css">
   <link rel="stylesheet" href="amap-prototype.css?v=project-pages">
-  <link rel="stylesheet" href="project-pages.css?v=orae-flow-layout">
+  <link rel="stylesheet" href="project-pages.css?v=orae-spacing-2">
   <script src="interactions.js?v=two-level-directory" defer></script>
   <script src="project-pages.js?v=two-level-directory" defer></script>
   <script src="amap-prototype.js?v=project-pages" defer></script>
@@ -53,9 +53,7 @@
                 <div class="orae-outcome-status" aria-label="项目进度">
                   <span class="is-live">网页抽牌与流式解读已上线</span>
                   <span>中断后保留牌面与重试已复验</span>
-                  <span class="is-pending">关系背景效果待盲评</span>
                 </div>
-
                 <section class="orae-outcome-flow" aria-labelledby="orae-outcome-flow-title">
                   <h4 id="orae-outcome-flow-title">从单次牌义，到能被核对的关系建议</h4>
                   <ol class="orae-outcome-steps">
@@ -63,30 +61,8 @@
                     <li><span class="step-number">02</span><span class="step-stage">关系上下文</span><h5>补入已确认记录</h5><p>打开「给你的判断」，只读取当前关系里由用户确认的事实。</p><div class="step-tags"><span>按关系召回</span><span>事实有来源</span></div></li>
                     <li><span class="step-number">03</span><span class="step-stage">用户做决定</span><h5>形成可对照建议</h5><p>把牌面和具体背景放在一起；新记忆经用户确认后才会保存。</p><div class="step-tags"><span>独立生成</span><span>确认后保存</span></div></li>
                   </ol>
+                  <div class="orae-walkthrough-note"><span>同题走查观察</span><p>固定牌义给出通用解释；AI 解读会把抽到的牌与用户的跳槽问题联系起来。</p></div>
                 </section>
-
-                <section class="orae-outcome-rules" aria-labelledby="orae-outcome-rules-title">
-                  <h4 id="orae-outcome-rules-title">设计落点 · 让每一条建议都有边界</h4>
-                  <div class="orae-rule-grid">
-                    <article><span>01 / 双路解读</span><h5>基础牌义与个性判断分开</h5><p>基础输出读取问题、牌阵与牌义；关系背景只影响独立的判断请求。</p></article>
-                    <article><span>02 / 记忆可信</span><h5>只召回已确认的事实</h5><p>按当前关系读取记录，并核对候选内容的原话来源。</p></article>
-                    <article><span>03 / 用户决定</span><h5>确认之后才保存</h5><p>用户对照建议与已知事实，决定是否保留新增记忆。</p></article>
-                  </div>
-                </section>
-                <p class="orae-exception"><strong>异常恢复</strong><span>流式中断时保留问题与牌面；用户可先读固定牌义，再用原牌面重试。原话证据不匹配的记忆候选会被丢弃。</span></p>
-
-                <section class="orae-output-compare" aria-labelledby="orae-output-title">
-                  <div class="orae-output-head"><h4 id="orae-output-title">同一问题，关系背景改变了什么？</h4><span>验收预期 · 待盲评</span></div>
-                  <div class="orae-output-grid">
-                    <article><span>不带关系背景</span><p>「先核对你们对下次见面的安排，再决定是否主动联系。」</p></article>
-                    <article><span>带已确认背景 · 对方上次说周五出差</span><p>结合对方的出差安排，建议等对方回来后再确认见面时间。</p></article>
-                  </div>
-                </section>
-                <dl class="orae-live-snapshot" aria-label="线上使用快照">
-                  <div class="snapshot-label"><dt>线上使用快照</dt><dd>2026.11.20 控制台口径</dd></div>
-                  <div><dt>13</dt><dd>日活</dd></div><div><dt>102</dt><dd>周活</dd></div><div><dt>218</dt><dd>月活</dd></div>
-                </dl>
-                <p class="orae-snapshot-note">83 位计入统计的用户：29 位账号用户、54 位已占卜游客。数据仅反映当时口径。<a href="orae-details.html#orae-ops">查看后台快照</a></p>
               </div>
               <aside class="orae-product-sample" aria-label="ORAE 实际产品界面">
                 <p class="orae-sample-label">实际界面 · 关系总览</p>
@@ -96,6 +72,40 @@
                 </figure>
                 <a class="orae-live-link" href="https://tarot.anois.site/" target="_blank" rel="noopener">打开线上产品 <span aria-hidden="true">↗</span></a>
               </aside>
+            </section>
+
+            <section class="orae-design-review" aria-labelledby="orae-review-title">
+              <header class="orae-review-heading">
+                <p class="orae-result-eyebrow">DESIGN REVIEW</p>
+                <h3 id="orae-review-title">从用户困惑，到可验证的设计决策</h3>
+                <p>让建议有依据、记忆有边界，异常时也能继续完成解读。</p>
+              </header>
+              <ol class="orae-review-cards">
+                <li class="is-featured"><span>01 / 解读边界</span><h4>基础牌义与个性判断分开</h4><p>基础输出读取问题、牌阵与牌义；关系背景只影响独立的判断请求。</p></li>
+                <li><span>02 / 事实来源</span><h4>建议只引用确认记录</h4><p>按当前关系读取已确认事实；缺少原话依据的候选不进入后续记忆。</p></li>
+                <li><span>03 / 用户决定</span><h4>确认之后才保存</h4><p>用户对照建议与已知事实，决定是否保留新增记忆，之后才允许再次召回。</p></li>
+                <li><span>04 / 异常恢复</span><h4>中断后保留当前进度</h4><p>保留问题和牌面，可先读固定牌义，再用原牌面重试。</p><small>已复验</small></li>
+              </ol>
+            </section>
+
+            <section class="orae-validation" aria-labelledby="orae-validation-title">
+              <header class="orae-validation-heading">
+                <div><p class="orae-result-eyebrow">VALIDATION</p><h3 id="orae-validation-title">用同题对照，验证关系背景的帮助</h3><p>固定问题、牌面与模型设置，只切换关系背景。</p></div>
+                <span>效果待盲评</span>
+              </header>
+              <div class="orae-validation-grid">
+                <section class="orae-output-compare" aria-label="验收预期输出">
+                  <div class="orae-output-grid">
+                    <article><span>不带关系背景 · 预期输出</span><p>「先核对你们对下次见面的安排，再决定是否主动联系。」</p></article>
+                    <article><span>带已确认背景 · 对方上次说周五出差</span><p>结合对方的出差安排，建议等对方回来后再确认见面时间。</p></article>
+                  </div>
+                </section>
+                <aside class="orae-snapshot-card" aria-label="线上使用快照">
+                  <div class="orae-snapshot-heading"><h4>线上使用快照</h4><span>2026.11.20</span></div>
+                  <dl class="orae-live-snapshot"><div><dt>13</dt><dd>日活</dd></div><div><dt>102</dt><dd>周活</dd></div><div><dt>218</dt><dd>月活</dd></div></dl>
+                  <p>83 位计入统计的用户：29 位账号用户、54 位已占卜游客。数据仅反映当时口径。<a href="orae-details.html#orae-ops">查看后台快照</a></p>
+                </aside>
+              </div>
             </section>
           </section>
           <section id="prototype" aria-labelledby="prototype-title">
