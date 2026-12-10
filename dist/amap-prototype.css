@@ -162,7 +162,8 @@
 .amap-map-detail[data-theme-detail] .amap-map-detail-meta > :is(strong, span:nth-child(2), span:last-child),
 .amap-map-detail[data-theme-detail] .amap-map-detail-distance,
 .amap-map-detail[data-theme-detail] .amap-map-detail-quote { display: none; }
-.amap-map-detail[data-theme-detail] .amap-map-detail-gallery img { flex-basis: 100%; aspect-ratio: 2.8; }
+.amap-map-detail[data-theme-detail] .amap-map-detail-gallery > .amap-browse-note-photo { flex: 0 0 100%; aspect-ratio: 2.8; border-radius: 1.4cqi; }
+.amap-map-detail[data-theme-detail] .amap-map-detail-gallery img { width: 100%; height: 100%; aspect-ratio: auto; }
 .amap-map-detail-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 2cqi; }
 .amap-map-detail[data-theme-detail] .amap-map-detail-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .amap-map-detail-actions button { min-height: 8cqi; padding: 1cqi 2cqi; border: 1px solid #dadadd; border-radius: 5cqi; background: #fff; color: #44444b; font: inherit; font-size: 3cqi; cursor: pointer; }
@@ -185,10 +186,10 @@
 .amap-theme-card[data-rank-scene="shopping"] { background: linear-gradient(135deg, #fff1c8, #ffd7b0); --amap-rank-accent: #ffd88b; }
 .amap-theme-card[data-rank-scene="escape"],
 .amap-theme-card[data-rank-scene="arcade"] { background: linear-gradient(135deg, #dbe2ff, #b7d7ff); --amap-rank-accent: #a6b8ff; }
-.amap-rank-photo { position: relative; overflow: hidden; aspect-ratio: 3.2; background: #f2ede6; }
-.amap-rank-photo > img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.amap-rank-photo--crop { aspect-ratio: 3.8; }
-.amap-rank-photo--crop > img { position: absolute; inset: -22% auto auto -2.5%; width: 105%; max-width: none; height: auto; }
+.amap-rank-photo { position: relative; display: grid; grid-template-columns: 1.65fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 1px; overflow: hidden; aspect-ratio: 3.8; background: #f2ede6; }
+.amap-rank-photo > .amap-browse-note-photo { height: 100%; aspect-ratio: auto; border-radius: 0; }
+.amap-rank-photo > .amap-browse-note-photo:first-child { grid-row: span 2; }
+.amap-rank-photo img { height: 100%; }
 .amap-rank-badge { position: absolute; inset: 0 auto auto 0; padding: .3cqi 2.4cqi; border-radius: 0 1.5cqi 1.5cqi 0; background: var(--amap-rank-accent, #fae3a4); color: #171717; font: italic 900 4.1cqi/1.35 system-ui, sans-serif; }
 .amap-rank-summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45cqi 1.7cqi; padding: 1.65cqi 2.4cqi .35cqi; font-size: 4cqi; line-height: 1.35; }
 .amap-rank-summary small { color: #665746; font-size: 2.7cqi; }
@@ -217,16 +218,27 @@
 .amap-browse-note-photo { position: relative; overflow: hidden; border-radius: 2.3cqi 2.3cqi 0 0; }
 .amap-browse-note-photo,
 .amap-browse-note-photo > img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
-.amap-browse-note-photo[data-note-crop^="dining-"] { background: url("assets/amap-browse-recommend-feed.webp") var(--note-photo-x) 4.25% / 218.2% 131.8% no-repeat; }
-.amap-browse-note-photo[data-note-crop="dining-left"] { --note-photo-x: 4.53%; }
-.amap-browse-note-photo[data-note-crop="dining-right"] { --note-photo-x: 95.16%; }
-.amap-browse-note-photo[data-note-crop="dining-storefront"] { background: url("assets/amap-story-equal-date.webp") 10% 35% / 180% auto no-repeat; }
-.amap-browse-note-photo[data-note-crop^="shopping-"] { background: url("assets/amap-story-equal-boutique.webp") var(--note-photo-x) 9% / 500% auto no-repeat; }
-.amap-browse-note-photo[data-note-crop="shopping-left"] { --note-photo-x: 12%; }
-.amap-browse-note-photo[data-note-crop="shopping-right"] { --note-photo-x: 89%; }
-.amap-browse-note-photo[data-note-crop^="boardgame-"] { background: url("assets/amap-story-equal-boardgame.webp") var(--note-photo-x) 9% / 500% auto no-repeat; }
-.amap-browse-note-photo[data-note-crop="boardgame-left"] { --note-photo-x: 33%; }
-.amap-browse-note-photo[data-note-crop="boardgame-right"] { --note-photo-x: 92%; }
+/* Frame the photo area of the source art, then cover the card without stretching it. */
+.amap-browse-note-photo[data-note-crop] { container-type: size; }
+.amap-browse-note-photo[data-note-crop]::before {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: max(100%, calc(100cqh * var(--photo-ratio)));
+  aspect-ratio: var(--photo-ratio);
+  transform: translate(-50%, -50%);
+  background: var(--photo-image) var(--photo-frame);
+  content: "";
+}
+.amap-browse-note-photo[data-note-crop="dining-left"] { --photo-ratio: calc(276 / 330); --photo-image: url("assets/amap-browse-recommend-feed.webp"); --photo-frame: 4.776% 5.660% / 221.377% 148.182% no-repeat; }
+.amap-browse-note-photo[data-note-crop="dining-right"] { --photo-ratio: calc(276 / 365); --photo-image: url("assets/amap-browse-recommend-feed.webp"); --photo-frame: 94.627% 7.258% / 221.377% 133.973% no-repeat; }
+.amap-browse-note-photo[data-note-crop="shopping-left"] { --photo-ratio: calc(605 / 266); --photo-image: url("assets/amap-story-equal-boutique.webp"); --photo-frame: 1.946% 29.787% / 167.934% 170.677% no-repeat; }
+.amap-browse-note-photo[data-note-crop="shopping-right"] { --photo-ratio: calc(375 / 130); --photo-image: url("assets/amap-story-equal-boutique.webp"); --photo-frame: 97.816% 9.568% / 270.933% 349.231% no-repeat; }
+.amap-browse-note-photo[data-note-crop="shopping-lounge"] { --photo-ratio: calc(375 / 132); --photo-image: url("assets/amap-story-equal-boutique.webp"); --photo-frame: 97.816% 58.385% / 270.933% 343.939% no-repeat; }
+.amap-browse-note-photo[data-note-crop="boardgame-left"] { --photo-ratio: calc(432 / 261); --photo-image: url("assets/amap-story-equal-boardgame.webp"); --photo-frame: 30.993% 31.606% / 235.185% 173.946% no-repeat; }
+.amap-browse-note-photo[data-note-crop="boardgame-right"] { --photo-ratio: calc(372 / 143); --photo-image: url("assets/amap-story-equal-boardgame.webp"); --photo-frame: 97.050% 11.254% / 273.118% 317.483% no-repeat; }
+.amap-browse-note-photo[data-note-crop="boardgame-lounge"] { --photo-ratio: calc(372 / 130); --photo-image: url("assets/amap-story-equal-boardgame.webp"); --photo-frame: 97.050% 58.951% / 273.118% 349.231% no-repeat; }
+.amap-browse-note-photo[data-note-crop="escape-puzzle"] { --photo-ratio: calc(279 / 322); --photo-image: url("assets/amap-scene-escape.webp"); --photo-frame: 51.631% 70.652% / 286.738% 128.571% no-repeat; }
+.amap-browse-note-photo[data-note-crop="escape-story"] { --photo-ratio: calc(285 / 343); --photo-image: url("assets/amap-scene-escape.webp"); --photo-frame: 96.699% 47.887% / 280.702% 120.700% no-repeat; }
 .amap-note-title { display: -webkit-box; margin: 0; padding: 1.8cqi 2cqi 1.3cqi; overflow: hidden; font-size: 3.5cqi; font-weight: 750; line-height: 1.35; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .amap-browse-note-meta { display: flex; align-items: center; justify-content: space-between; gap: 1.5cqi; padding: 0 2cqi 2cqi; color: #666; font-size: 2.8cqi; white-space: nowrap; }
 .amap-browse-note-author { display: flex; min-width: 0; align-items: center; gap: 1.4cqi; overflow: hidden; }

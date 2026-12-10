@@ -193,10 +193,10 @@ if (prototype) {
   let settleTimer
   const savedPlaces = new Set()
   const scenes = {
-    dining: { title: '周末约会 · 西式简餐', name: 'Top Lounge 天空海岸', type: '西餐厅', distance: '19.5 km', cover: 'amap-story-equal-date.webp', photo: 'amap-shops/dining-room.webp', pin: ['59%', '25%'] },
-    shopping: { title: '逛街寻宝 · 小众好物', name: 'Studio Doherty', type: '买手店', distance: '13.5 km', cover: 'amap-story-equal-boutique.webp', photo: 'amap-scene-shopping.webp', pin: ['53%', '24%'], note: '挑一个街区慢慢逛，留点时间给买手店和有趣的小店。' },
-    escape: { title: '好友组队 · 密室探险', name: '情境密室', type: '密室逃脱', distance: '示例地点', cover: 'amap-scene-escape.webp', photo: 'amap-scene-escape-before.png', pin: ['57%', '38%'], note: '先确认人数和惊吓程度，再选适合全队的场次。' },
-    arcade: { title: '周末放松 · 桌游开黑', name: '酸黄瓜俱乐部', type: '桌游店', distance: '7.4 km', cover: 'amap-story-equal-boardgame.webp', photo: 'amap-scene-arcade-before.png', pin: ['62%', '55%'] },
+    dining: { title: '周末约会 · 西式简餐', name: 'Top Lounge 天空海岸', type: '西餐厅', distance: '19.5 km', pin: ['59%', '25%'] },
+    shopping: { title: '逛街寻宝 · 小众好物', name: 'Studio Doherty', type: '买手店', distance: '13.5 km', pin: ['53%', '24%'], note: '挑一个街区慢慢逛，留点时间给买手店和有趣的小店。' },
+    escape: { title: '好友组队 · 密室探险', name: '情境密室', type: '密室逃脱', distance: '示例地点', pin: ['57%', '38%'], note: '先确认人数和惊吓程度，再选适合全队的场次。' },
+    arcade: { title: '周末放松 · 桌游开黑', name: '酸黄瓜俱乐部', type: '桌游店', distance: '7.4 km', pin: ['62%', '55%'] },
   }
   const shopMenus = {
     dining: {
@@ -206,13 +206,28 @@ if (prototype) {
       offerPhotos: ['amap-shops/dining-western-set.webp', 'amap-shops/dining-shared-table.webp', 'amap-shops/dining-pasta.webp', 'amap-shops/dining-sandwich.webp'],
       items: ['香煎牛排', '招牌意面', '香煎羊排'],
       photos: ['amap-shops/dining-steak.webp', 'amap-shops/dining-pasta.webp', 'amap-shops/dining-lamb-chop.webp'],
-      galleryCrop: 'dining-storefront',
-      galleryPhotos: [{ photo: 'amap-shops/dining-room.webp', alt: '西餐用餐环境参考' }, { photo: 'amap-shops/dining-western-set.webp', alt: '牛排与意面摆盘参考' }],
+      gallery: [
+        { photo: 'amap-shops/dining-room.webp', alt: '西餐用餐环境参考' },
+        { photo: 'amap-shops/dining-western-set.webp', alt: '牛排与意面摆盘参考' },
+        { photo: 'amap-shops/dining-shared-table.webp', alt: '多人分享餐桌参考' },
+      ],
       photoCaption: '部分图片为西餐场景参考',
     },
-    shopping: { label: '推荐好物', reason: '主理人穿搭审美超绝，都是不容易撞衫的精致孤品！', offers: ['到店试穿体验', '到店搭配体验', '精选配饰试戴', '当季陈列导览'], items: ['精选服饰', '当季配饰', '陈列好物'], crops: ['shopping-right', 'shopping-left', 'shopping-right'], galleryCrop: 'shopping-left' },
-    escape: { label: '推荐主题', reason: '机关和剧情都很有代入感，适合好友组队。', offers: ['好友组队场次', '双人解谜场次', '机关主题体验', '剧情主题体验'], items: ['机关解谜', '剧情探索'], photos: ['amap-scene-escape.webp', 'amap-scene-escape-before.png'] },
-    arcade: { label: '推荐桌游', reason: '店内实景搭建非常带感，周末和朋友开黑的首选去处。', offers: ['周末好友桌游场', '双人桌游场', '入门派对局体验', '阵营推理局体验'], items: ['入门派对局', '阵营推理局', '双人合作局'], crops: ['boardgame-left', 'boardgame-right', 'boardgame-left'], galleryCrop: 'boardgame-left' },
+    shopping: { label: '推荐好物', reason: '主理人穿搭审美超绝，都是不容易撞衫的精致孤品！', offers: ['到店试穿体验', '到店搭配体验', '精选配饰试戴', '当季陈列导览'], items: ['精选服饰', '当季配饰', '陈列好物'], crops: ['shopping-right', 'shopping-left', 'shopping-lounge'], gallery: [
+      { crop: 'shopping-left', alt: '买手店陈列区' },
+      { crop: 'shopping-right', alt: '服饰陈列' },
+      { crop: 'shopping-lounge', alt: '店内休息区' },
+    ] },
+    escape: { label: '推荐主题', reason: '机关和剧情都很有代入感，适合好友组队。', offers: ['好友组队场次', '双人解谜场次', '机关主题体验', '剧情主题体验'], items: ['机关解谜', '剧情探索'], crops: ['escape-puzzle', 'escape-story'], gallery: [
+      { photo: 'amap-scene-escape.webp', alt: '密室场景全景' },
+      { crop: 'escape-puzzle', alt: '密室机关细节' },
+      { crop: 'escape-story', alt: '密室道具与场景' },
+    ] },
+    arcade: { label: '推荐桌游', reason: '店内实景搭建非常带感，周末和朋友开黑的首选去处。', offers: ['周末好友桌游场', '双人桌游场', '入门派对局体验', '阵营推理局体验'], items: ['入门派对局', '阵营推理局', '双人合作局'], crops: ['boardgame-left', 'boardgame-right', 'boardgame-lounge'], gallery: [
+      { crop: 'boardgame-left', alt: '桌游陈列区' },
+      { crop: 'boardgame-right', alt: '桌游对局区' },
+      { crop: 'boardgame-lounge', alt: '店内休息区' },
+    ] },
   }
   const notes = {
     dining: [
@@ -229,7 +244,7 @@ if (prototype) {
     ],
     escape: [
       { title: '第一次玩密室，怎么选主题？', author: '小满的组队日记', views: 426, photo: 'amap-scene-escape.webp', body: '先问清楚惊吓程度，再看人数和时长。第一次去可以选偏解谜的主题，避免队友因接受程度不同而扫兴。' },
-      { title: '朋友组队前，记得确认这三件事', author: '周末活动手记', views: 263, photo: 'amap-scene-escape-before.png', body: '确认人数、时段和能否临场加人。喜欢剧情的和喜欢机关的队友，可以提前一起选主题。' },
+      { title: '朋友组队前，记得确认这三件事', author: '周末活动手记', views: 263, crop: 'escape-story', body: '确认人数、时段和能否临场加人。喜欢剧情的和喜欢机关的队友，可以提前一起选主题。' },
     ],
     arcade: [
       { title: '三五好友，周末一起开桌', author: '桌游搭子日记', views: 318, crop: 'boardgame-left', body: '第一次来可以从轻松的派对桌游开始。熟悉玩法后，再换成需要推理和配合的阵营游戏。' },
@@ -285,7 +300,7 @@ if (prototype) {
     if (note.crop) {
       photo.dataset.noteCrop = note.crop
       photo.setAttribute('role', 'img')
-      photo.setAttribute('aria-label', note.title + '配图')
+      photo.setAttribute('aria-label', note.alt || note.title + '配图')
     } else {
       const image = makeElement('img')
       image.src = 'assets/' + note.photo
@@ -589,10 +604,6 @@ if (prototype) {
     appendShopIdentity(identity, { ...item, quote: menu.reason }, { ...shopContent[key], sample: true })
     if (menu.photoCaption) identity.append(makeElement('p', 'amap-shop-identity-foot', menu.photoCaption))
     const items = menu.items.map((title, index) => ({ title, photo: menu.photos?.[index], crop: menu.crops?.[index] }))
-    const gallery = [
-      { photo: item.photo, crop: menu.galleryCrop, title: item.name, alt: item.name + '参考图' },
-      ...(menu.galleryPhotos || items.slice(0, 2)),
-    ]
     const marker = sceneMarkers[key]
     const footer = makeShopFooter(marker, () => {
       const firstOrigin = readerPages[0]?.origin
@@ -601,24 +612,13 @@ if (prototype) {
     })
     openStructuredShop(item.name, origin, {
       ...completeShopExample(key, items, notes[key]),
-      gallery, identity, footer,
+      gallery: menu.gallery, identity, footer,
       shopKey: key,
       label: menu.label,
       offers: menu.offers,
       offerPhotos: menu.offerPhotos?.map(photo => ({ photo })),
       onNote: (note, button) => openNote(key, note, button),
     })
-  }
-
-  function rankPhoto(item) {
-    const photo = makeElement('div', 'amap-rank-photo')
-    if (item.cover.startsWith('amap-story-equal-')) photo.classList.add('amap-rank-photo--crop')
-    const image = makeElement('img')
-    image.src = 'assets/' + item.cover
-    image.alt = ''
-    image.draggable = false
-    photo.append(image)
-    return photo
   }
 
   function nearbyPhoto(store) {
@@ -724,7 +724,8 @@ if (prototype) {
     card.className = 'amap-theme-card'
     card.dataset.rankScene = key
     card.setAttribute('aria-label', '查看 ' + item.name + ' 的示例详情')
-    const photo = rankPhoto(item)
+    const photo = makeElement('div', 'amap-rank-photo')
+    for (const tile of shopMenus[key].gallery) photo.append(notePhoto(tile))
     photo.append(makeElement('span', 'amap-rank-badge', 'Top.1'))
     const summary = makeElement('span', 'amap-rank-summary')
     summary.append(makeElement('strong', '', item.name), makeElement('small', '', item.type + ' · ' + item.distance))
@@ -878,12 +879,8 @@ if (prototype) {
     detailName.textContent = marker.dataset.placeName
     detailType.textContent = marker.dataset.placeType + (item ? ' · 主题示例' : '')
     detailDistance.textContent = marker.dataset.placeDistance
-    if (item) {
-      const photo = document.createElement('img')
-      photo.src = 'assets/' + item.photo
-      photo.alt = item.name + '场景参考图'
-      gallery.replaceChildren(photo)
-    } else gallery.replaceChildren(...foodPhotos)
+    if (item) gallery.replaceChildren(notePhoto(shopMenus[marker.dataset.themeMarker].gallery[0]))
+    else gallery.replaceChildren(...foodPhotos)
     detail.toggleAttribute('data-theme-detail', Boolean(item))
     fullShop.hidden = !item
     updateFavorite()
