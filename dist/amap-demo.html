@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#101018">
   <title>附近与推荐 · 高德地图交互 Demo</title>
   <link rel="stylesheet" href="portfolio.css">
-  <link rel="stylesheet" href="amap-prototype.css?v=standalone-ui">
+  <link rel="stylesheet" href="amap-prototype.css?v=vector-bottom-bar">
   <link rel="stylesheet" href="amap-demo.css?v=original-ui">
   <script src="amap-prototype.js?v=standalone-ui" defer></script>
 </head>
@@ -105,6 +105,13 @@
             <button type="button" data-map-route>↗ 路线</button>
           </div>
         </section>
+        <ul class="amap-bottom-bar" aria-label="底栏">
+          <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="assets/amap-bottom-icons.svg#home"></use></svg><span>首页</span></li>
+          <li aria-current="page"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="assets/amap-bottom-icons.svg#explore"></use></svg><span>探索</span></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="assets/amap-bottom-icons.svg#voice"></use></svg><span>长按说话</span></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="assets/amap-bottom-icons.svg#ride"></use></svg><span>打车</span></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="assets/amap-bottom-icons.svg#profile"></use></svg><span>我的</span></li>
+        </ul>
       </div>
       <div class="amap-demo-note">
         <p>下拉列表顶部的短横条，露出地图。点击橙色点位打开商家详情，或点「探索列表」返回。</p>

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#08080c">
   <title>高德地图附近与推荐 · 李彤彤作品集</title>
   <link rel="stylesheet" href="portfolio.css">
-  <link rel="stylesheet" href="amap-prototype.css?v=standalone-ui">
+  <link rel="stylesheet" href="amap-prototype.css?v=vector-bottom-bar">
   <link rel="stylesheet" href="project-pages.css?v=two-level-directory">
   <script src="interactions.js?v=two-level-directory" defer></script>
   <script src="project-pages.js?v=two-level-directory" defer></script>
@@ -142,6 +142,13 @@
                     <button type="button" data-map-route>↗ 路线</button>
                   </div>
                 </section>
+                <ul class="amap-bottom-bar" aria-label="底栏">
+                  <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="assets/amap-bottom-icons.svg#home"></use></svg><span>首页</span></li>
+                  <li aria-current="page"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="assets/amap-bottom-icons.svg#explore"></use></svg><span>探索</span></li>
+                  <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="assets/amap-bottom-icons.svg#voice"></use></svg><span>长按说话</span></li>
+                  <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="assets/amap-bottom-icons.svg#ride"></use></svg><span>打车</span></li>
+                  <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="assets/amap-bottom-icons.svg#profile"></use></svg><span>我的</span></li>
+                </ul>
               </div>
               <div class="amap-demo-note">
                 <p>拖动面板可切换列表、半屏地图和底部地图。停到底部后，原图亮起并显示“探索列表”；点击橙色商家点可查看详情。</p>

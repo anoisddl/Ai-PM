@@ -36,6 +36,7 @@
   --amap-sheet-top: 11.5%;
   --amap-sheet-half: 51.7%;
   --amap-sheet-peek: 84.66%;
+  --amap-bottom-bar-height: 19.3cqi;
   position: relative;
   width: 100%;
   aspect-ratio: 430 / 932;
@@ -53,6 +54,33 @@
 .amap-phone[data-map-height="peek"] { --amap-sheet-top: var(--amap-sheet-peek); }
 .amap-phone [hidden] { display: none; }
 .amap-phone button:focus-visible, .amap-browse-panel:focus-visible { outline: 2px solid #2169cf; outline-offset: -2px; }
+.amap-bottom-bar {
+  position: absolute;
+  z-index: 4;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  height: var(--amap-bottom-bar-height);
+  margin: 0;
+  padding: 1.45cqi 0 0;
+  list-style: none;
+  border-top: 1px solid #f1f1f1;
+  background: #fff;
+  color: #626465;
+}
+.amap-bottom-bar li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .65cqi;
+  font-size: 2.7cqi;
+  font-weight: 650;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.amap-bottom-bar svg { display: block; width: 6.2cqi; height: 6.2cqi; }
+.amap-bottom-bar [aria-current] { color: #2368ff; }
+.amap-bottom-bar [aria-current] svg { color: #0085ff; }
 .amap-browse-map { position: absolute; z-index: 0; inset: 0; overflow: hidden; container-type: size; }
 .amap-map-markers { position: absolute; z-index: 1; inset: 0; }
 .amap-map-marker { position: absolute; left: var(--marker-x); top: var(--marker-y); display: grid; width: 4.8cqi; height: 4.8cqi; min-width: 1rem; min-height: 1rem; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; box-shadow: none; transform: translate(-50%, -50%); cursor: pointer; }
@@ -85,7 +113,7 @@
 .amap-sheet {
   position: absolute;
   z-index: 1;
-  inset: var(--amap-sheet-position, var(--amap-sheet-top)) 0 17.9cqi;
+  inset: var(--amap-sheet-position, var(--amap-sheet-top)) 0 var(--amap-bottom-bar-height);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -116,6 +144,7 @@
 }
 .amap-map-detail { position: absolute; z-index: 3; right: 2.7cqi; bottom: calc(18cqi + 2.1cqi); left: 2.7cqi; display: grid; gap: 1.6cqi; max-height: 55%; padding: 3cqi; overflow: auto; border-radius: 3.5cqi; background: #fff; box-shadow: 0 .5rem 1.5rem #18202b40; opacity: 0; pointer-events: none; transform: translateY(calc(100% + 1rem)); transition: transform .48s cubic-bezier(.22,.72,.26,1), opacity .36s ease; }
 .amap-map-detail[data-open="true"] { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.amap-phone:has(.amap-bottom-bar) .amap-map-detail { bottom: calc(var(--amap-bottom-bar-height) + 2.1cqi); }
 .amap-map-detail-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
 .amap-map-detail-header h6 { margin: 0; color: #181818; font-size: 4cqi; }
 .amap-map-detail-header p { display: flex; gap: 1cqi; margin: .8cqi 0 0; color: #707078; font-size: 2.8cqi; }
