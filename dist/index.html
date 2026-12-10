@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="amap-prototype.css?v=static-map-under-sheet">
   <link rel="stylesheet" href="silverfield.css">
   <link rel="stylesheet" href="silverfield-left.css?v=translucent-story">
-  <link rel="stylesheet" href="silverfield-profile.css?v=about-contact-open-pdf">
+  <link rel="stylesheet" href="silverfield-profile.css?v=profile-rollback-projects">
   <script src="silverfield-particles.js" defer></script>
   <script src="silverfield.js" defer></script>
   <script src="interactions.js?v=two-level-directory" defer></script>
@@ -142,36 +142,6 @@
         <div class="profile-stage" data-profile-stage>
           <div class="profile-stage-ambient" aria-hidden="true"></div>
           <p class="profile-stage-wordmark" aria-hidden="true">ABOUT ME</p>
-          <div class="profile-stage-intro">
-            <p class="eyebrow">个人介绍</p>
-            <h2 id="about-title" data-directory-entry data-directory-label="个人介绍" data-directory-keywords="李彤彤 关于我">李彤彤</h2>
-            <p class="profile-role">AI 产品经理 · AIGC 产品</p>
-            <div class="profile-school" id="profile-education">
-              <span>中国美术学院 · 视觉传达设计本科</span>
-              <span>2023.09—2027.06（预计毕业）</span>
-            </div>
-            <div class="profile-availability" aria-label="求职信息"><span>杭州 / 上海</span><span>一周内到岗</span></div>
-            <p class="profile-lede">关注 AI 能力如何转化为清晰、可验证的产品体验。项目实践覆盖 AI 视频创作、关系管理与多人联机产品。</p>
-          </div>
-          <div class="profile-about-details">
-            <div class="profile-skills">
-              <article id="profile-design-capability" role="button" tabindex="0" aria-pressed="false">
-                <h3>设计技能</h3>
-                <ul><li>用户调研</li><li>需求拆解</li><li>信息架构</li><li>用户流程</li><li>交互原型</li><li>高保真界面</li><li>原型验证</li></ul>
-              </article>
-            </div>
-            <section class="profile-tools" id="profile-tools" aria-labelledby="tools-title">
-              <h3 id="tools-title">设计软件</h3>
-              <ul class="tool-grid">
-                <li id="profile-tool-figma"><a href="resources.html#demos"><img src="assets/tools/figma.png" width="72" height="72" alt="" loading="lazy"><div><strong>Figma</strong><span>交互原型</span></div></a></li>
-                <li id="profile-tool-codex"><a href="resources.html#vibe-coding"><span class="tool-mark terminal" aria-hidden="true">&gt;_</span><div><strong>Codex</strong><span>交互实现</span></div></a></li>
-                <li><div class="tool-face"><span class="tool-mark photoshop" aria-hidden="true">Ps</span><div><strong>Photoshop</strong><span>图像处理</span></div></div></li>
-                <li id="profile-tool-illustrator"><div class="tool-face"><span class="tool-mark illustrator" aria-hidden="true">Ai</span><div><strong>Illustrator</strong><span>视觉表达</span></div></div></li>
-                <li id="profile-tool-after-effects"><div class="tool-face"><span class="tool-mark after-effects" aria-hidden="true">Ae</span><div><strong>After Effects</strong><span>交互动效</span></div></div></li>
-                <li><div class="tool-face"><img src="assets/tools/blender.png" width="72" height="72" alt="" loading="lazy"><div><strong>Blender</strong><span>三维原型</span></div></div></li>
-              </ul>
-            </section>
-          </div>
           <figure class="profile-portrait">
             <div class="profile-portrait-glow" aria-hidden="true">
               <svg class="profile-energy-field" viewBox="0 0 900 600" preserveAspectRatio="none" focusable="false">
@@ -214,6 +184,11 @@
             </div>
             <div class="profile-stage-portrait"><img src="assets/profile-cutout-compact.webp" width="760" height="1164" decoding="async" alt="李彤彤的个人照片"></div>
           </figure>
+          <div class="profile-stage-intro">
+            <p class="eyebrow">个人介绍</p>
+            <h2 id="about-title" data-directory-entry data-directory-label="个人介绍" data-directory-keywords="李彤彤 关于我">李彤彤</h2>
+            <p class="profile-lede">我从用户的决定出发，把 AI 的能力边界变成产品规则，再用原型和评测检验方案。</p>
+          </div>
           <div class="profile-keychain">
             <div class="profile-keychain-pendant" data-profile-keys role="group" aria-label="选择介绍内容" hidden>
               <div class="profile-keychain-art" aria-hidden="true">
@@ -286,26 +261,35 @@
               </div>
               <div class="profile-keychain-tags">
                 <button type="button" class="profile-key" data-key="figma" aria-controls="profile-design-capability profile-tool-figma" aria-pressed="false" aria-label="Figma"></button>
-                <button type="button" class="profile-key" data-key="codex" aria-controls="profile-design-capability profile-tool-codex" aria-pressed="false" aria-label="Codex"></button>
+                <button type="button" class="profile-key" data-key="codex" aria-controls="profile-ai-capability profile-tool-codex" aria-pressed="false" aria-label="Codex"></button>
                 <button type="button" class="profile-key" data-key="ae" aria-controls="profile-tool-after-effects" aria-pressed="false" aria-label="After Effects"></button>
                 <button type="button" class="profile-key" data-key="ai" aria-controls="profile-tool-illustrator" aria-pressed="false" aria-label="Illustrator"></button>
-                <button type="button" class="profile-key" data-key="pink" aria-controls="profile-education profile-project-arivo" aria-pressed="false" aria-label="个人信息与 Arivo 经历"></button>
-                <button type="button" class="profile-key" data-key="cyan" aria-controls="profile-direction" aria-pressed="false" aria-label="DeeVid 产品探索"></button>
+                <button type="button" class="profile-key" data-key="pink" aria-controls="profile-education" aria-pressed="false" aria-label="粉色星星"></button>
+                <button type="button" class="profile-key" data-key="cyan" aria-controls="profile-direction" aria-pressed="false" aria-label="蓝色星星"></button>
               </div>
             </div>
-            <dl class="profile-pass" aria-label="项目与经历">
-              <div id="profile-practice">
-                <dt>项目与经历</dt>
-                <dd>
-                  <ol class="profile-timeline">
-                    <li id="profile-project-arivo"><time datetime="2026-09">2026.09—至今</time><strong>Arivo · AI 视频团队协作工具</strong><span class="profile-entry-role">UI/UX 设计师</span><p>打通剧本、分镜、批量生成、审片与修改反馈流程。</p></li>
-                    <li id="profile-project-orae"><time datetime="2026-10">2026.10—至今</time><strong>ORAE · AI 塔罗解读与关系管理</strong><span class="profile-entry-role">AI 产品经理</span><p>设计流式解读与关系记录体验，参与线上 MVP 迭代。</p></li>
-                    <li id="profile-project-boardgame"><time datetime="2026-11">2026.11—至今</time><strong>桌游厅 · 浏览器多人联机平台</strong><span class="profile-entry-role">AI 产品经理</span><p>推进开房、邀请、对局与断线回座流程上线。</p></li>
-                  </ol>
-                </dd>
-              </div>
-              <div id="profile-direction"><dt>产品探索</dt><dd>DeeVid · 创作导航、灵感到发布流程与三种首页方向。</dd></div>
+            <dl class="profile-pass" aria-label="个人经历与方向">
+              <div id="profile-education"><dt>教育背景</dt><dd>中国美术学院 · 视觉传达设计本科<br>2023.09–2027.06（预计毕业）</dd></div>
+              <div id="profile-practice"><dt>项目经历</dt><dd><a href="#experience">Arivo · UI/UX 设计<br>ORAE · AI 产品<br>桌游厅 · AI 产品<br>高德地图 · 体验原型 <span aria-hidden="true">↗</span></a></dd></div>
+              <div id="profile-direction"><dt>求职方向</dt><dd>AI 产品经理 · AIGC 产品<br>杭州 / 上海 · 一周内到岗</dd></div>
             </dl>
+          </div>
+          <div class="profile-about-details">
+          <div class="profile-skills">
+            <article id="profile-ai-capability" role="button" tabindex="0" aria-pressed="false"><h3>AI 产品能力</h3><ul><li>Prompt 工程体系设计</li><li>Schema 结构化输出</li><li>采样参数策略</li><li>上下文 / Token 管理</li><li>幻觉校验</li><li>评测集搭建</li><li>Agent 流程编排</li><li>多模态视频 / 图像生成</li></ul></article>
+            <article id="profile-design-capability" role="button" tabindex="0" aria-pressed="false"><h3>通用设计能力</h3><ul><li>用户调研</li><li>需求拆解</li><li>原型设计</li><li>漏斗分析</li><li>A/B 实验</li><li>B 端 SaaS 流程设计</li></ul></article>
+          </div>
+          <section class="profile-tools" id="profile-tools" aria-labelledby="tools-title">
+            <h3 id="tools-title">设计与开发工具</h3>
+            <ul class="tool-grid">
+              <li id="profile-tool-figma"><a href="resources.html#demos"><img src="assets/tools/figma.png" width="72" height="72" alt="" loading="lazy"><div><strong>Figma</strong><span>交互原型</span></div></a></li>
+              <li id="profile-tool-codex"><a href="resources.html#vibe-coding"><span class="tool-mark terminal" aria-hidden="true">&gt;_</span><div><strong>Codex</strong><span>交互实现</span></div></a></li>
+              <li><div class="tool-face"><span class="tool-mark photoshop" aria-hidden="true">Ps</span><div><strong>Photoshop</strong><span>图像处理</span></div></div></li>
+              <li id="profile-tool-illustrator"><div class="tool-face"><span class="tool-mark illustrator" aria-hidden="true">Ai</span><div><strong>Illustrator</strong><span>视觉表达</span></div></div></li>
+              <li id="profile-tool-after-effects"><div class="tool-face"><span class="tool-mark after-effects" aria-hidden="true">Ae</span><div><strong>After Effects</strong><span>交互动效</span></div></div></li>
+              <li><div class="tool-face"><img src="assets/tools/blender.png" width="72" height="72" alt="" loading="lazy"><div><strong>Blender</strong><span>三维原型</span></div></div></li>
+            </ul>
+          </section>
           </div>
         </div>
 
@@ -315,10 +299,10 @@
     <section id="experience" class="shell overview" aria-labelledby="experience-title">
       <header class="overview-heading"><h2 id="experience-title" data-directory-entry>项目经历</h2></header>
       <ol class="practice-list">
-        <li><a href="orae.html#orae"><strong>ORAE</strong><span>个人项目 · 已上线</span></a><p>实现扇面选牌、流式解读与关系管理，并以同题对照检验 AI 回答。</p></li>
-        <li><a href="amap.html#amap"><strong>高德地图附近与推荐</strong><span>体验设计 · 研究与原型</span></a><p>根据问卷、访谈和走查梳理找店断点，用地图与列表联动的四态设计回应定位和比较需求。</p></li>
-        <li><a href="arivo.html#arivo"><strong>Arivo</strong><span>视频团队工具 · 已上线 · UI/UX 与前端</span></a><p>接手 vibe coding 生成的草稿，定下信息架构和功能模块，做成可用产品。负责前端链路与交互、一期数据复盘和二期排期。</p></li>
-        <li><a href="boardgame.html#boardgame"><strong>桌游厅</strong><span>多人联机产品 · 已上线</span></a><p>把开房邀请、回合规则、断线回座和运营统计接进同一个浏览器桌游平台。</p></li>
+        <li><a href="orae.html#orae"><strong>ORAE</strong><span>2026.10—至今 · AI 产品经理</span></a><p>围绕塔罗新手与关系记录场景，设计流式解读、关系管理和回看体验，参与线上 MVP 迭代。</p></li>
+        <li><a href="amap.html#amap"><strong>高德地图附近与推荐</strong><span>体验重构 · 交互原型</span></a><p>从问卷、访谈和跨 App 走查发现找店断点，设计推荐列表、地图切换与商家详情主路径。</p></li>
+        <li><a href="arivo.html#arivo"><strong>Arivo · AI 视频团队协作工具</strong><span>2026.09—至今 · UI/UX 设计师</span></a><p>设计任务提交、运行状态追踪、失败恢复与版本审片流程，交付高保真界面、交互原型和信息架构说明。</p></li>
+        <li><a href="boardgame.html#boardgame"><strong>桌游厅 · 浏览器多人联机平台</strong><span>2026.11—至今 · AI 产品经理</span></a><p>覆盖开房邀请、入座、机器人补位、完整对局和断线回座，支持多款桌游共用联机大厅。</p></li>
       </ol>
     </section>
 
