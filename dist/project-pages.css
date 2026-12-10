@@ -225,6 +225,6 @@
 }
 @media (min-width: 56rem) {
   .project-opening { grid-template-columns: minmax(0, 1.8fr) minmax(15rem, 1fr); }
-  .project-result { grid-column: 2; grid-row: 1; }
+  .project-opening > .project-result-column { grid-column: 2; grid-row: 1; }
   #prototype { grid-column: 1; grid-row: 1; }
 }

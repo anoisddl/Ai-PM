@@ -101,8 +101,8 @@
   object-fit: fill;
 }
 .amap-map-dimmer { position: absolute; z-index: 2; inset: 15.45% 0; background: rgb(19 23 31 / 48%); opacity: 1; pointer-events: none; }
-.amap-map-scene-strip { position: absolute; z-index: 3; top: 11.65%; inset-inline: 0; display: flex; align-items: center; gap: 1.3cqi; height: 7.8cqi; padding-inline: 2.8cqi; overflow-x: auto; background: #f3f7fa; scrollbar-width: none; white-space: nowrap; }
-.amap-map-scene-strip button { flex: 0 0 auto; height: 6.5cqi; padding-inline: 2.2cqi; border: 1px solid transparent; border-radius: 999px; background: #fff; color: #171717; font: 600 2.85cqi/1 system-ui, sans-serif; cursor: pointer; }
+.amap-map-scene-strip { position: absolute; z-index: 3; top: 11.65%; inset-inline: 0; display: flex; align-items: center; justify-content: space-between; gap: .6cqi; height: 7.8cqi; padding-inline: 1.5cqi; overflow-x: auto; background: #f3f7fa; overscroll-behavior-inline: contain; scrollbar-width: none; white-space: nowrap; }
+.amap-map-scene-strip button { flex: 0 0 auto; height: 6.2cqi; padding-inline: 1cqi; border: 1px solid transparent; border-radius: 999px; background: #fff; color: #171717; font: 600 2.75cqi/1 system-ui, sans-serif; cursor: pointer; }
 .amap-map-scene-strip button[aria-pressed="true"] { background: linear-gradient(#fff, #fff) padding-box, linear-gradient(110deg, #49a2ff, #58d2a5) border-box; }
 .amap-phone[data-map-height="full"] .amap-map-scene-strip { visibility: hidden; }
 .amap-map-marker.amap-theme-marker { width: 6cqi; height: 6cqi; border: 2px solid white; background: #ff882f; box-shadow: 0 .12rem .35rem #50321655; }
