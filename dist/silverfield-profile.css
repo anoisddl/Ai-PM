@@ -367,8 +367,9 @@
   .profile-keychain .profile-pass > div { transition: none; }
 }
 @container (max-width: 38rem) {
-  .profile-keychain { position: relative; inset: auto; width: auto; margin: 4.35rem .85rem .85rem; }
-  .profile-keychain-pendant { margin-inline: auto; }
+  /* Hang the pendant over the portrait instead of adding a standalone row. */
+  .profile-keychain { position: absolute; inset: clamp(3.2rem, 16cqi, 6.2rem) 11% auto auto; width: 6.5rem; margin: 0; }
+  .profile-keychain-pendant { width: 100%; margin: 0; }
   .profile-keychain-pendant::before { height: 4rem; }
 }
 
@@ -870,7 +871,7 @@
   .profile-about-details { order: 3; width: auto; margin: 0; pointer-events: auto; }
   .profile-about-details .profile-capability-stack .profile-skills { grid-template-columns: 1fr; gap: .75rem; }
   .profile-about-details .profile-capability-stack .tool-grid { --tool-columns: 3; }
-  .profile-keychain { position: absolute; inset: 1.6rem .75rem auto auto; width: 6.5rem; margin: 0; }
+  .profile-keychain { position: absolute; inset: 3.35rem 11% auto auto; width: 6.5rem; margin: 0; }
   .profile-keychain-pendant { width: 100%; margin: 0; }
   .profile-contact-row { order: 4; margin: 0; align-items: flex-start; flex-direction: column; gap: .65rem; }
   .profile-contact-row .contact-resume { margin-left: 0; }
