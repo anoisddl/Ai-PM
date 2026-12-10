@@ -7,7 +7,7 @@
   <title>桌游厅 · 多人联机 · 李彤彤作品集</title>
   <link rel="stylesheet" href="portfolio.css">
   <link rel="stylesheet" href="amap-prototype.css?v=project-pages">
-  <link rel="stylesheet" href="project-pages.css?v=results-heading-top">
+  <link rel="stylesheet" href="project-pages.css?v=project-directory-groups">
   <script src="interactions.js?v=two-level-directory" defer></script>
   <script src="project-pages.js?v=two-level-directory" defer></script>
   <script src="amap-prototype.js?v=project-pages" defer></script>
@@ -37,11 +37,8 @@
         </div>
       </header>
       <main id="main" class="shell project-page">
-        <header class="project-page-header" id="boardgame">
-          <h1>桌游厅 · 多人联机</h1>
-          <div class="case-links"><a class="button light" href="#prototype">体验产品</a><a class="button ghost" href="#result">查看结果</a></div>
-        </header>
-        <nav class="project-evidence-nav" data-section-rail aria-label="项目目录"><a class="project-rail-name" href="boardgame.html">桌游厅 · 多人联机</a><ul><li><a data-rail-section href="#outcomes">成果与体验</a></li><li><a data-rail-section href="#context">问题与方案</a></li><li><a data-rail-section href="#verification">实现与验证</a></li><li><a data-rail-section href="#evidence">设计细节与验收证据</a></li></ul></nav>
+        <header class="project-page-header project-unified-header" id="boardgame"><h1>桌游厅 · 多人联机</h1><div class="case-links"><a class="button ghost" href="#result">查看项目结果</a><a class="button light" href="#prototype">体验产品</a><a class="button ghost" href="boardgame-details.html#boardgame-overview">设计细节与验收</a></div></header>
+        <nav class="project-evidence-nav" data-section-rail aria-label="桌游厅 · 多人联机 项目目录"><a class="project-rail-name" href="boardgame.html">桌游厅 · 多人联机</a><ul class="project-rail-groups"><li><details class="project-rail-group" open><summary>结果</summary><ul><li><a data-rail-section href="#outcomes">成果与体验</a></li><li><a data-rail-section href="#result">项目结果</a></li><li><a data-rail-section href="#prototype">交互原型</a></li><li><a data-rail-section href="#context">问题与方案</a></li><li><a data-rail-section href="#verification">实现与验证</a></li></ul></details></li><li><details class="project-rail-group"><summary>设计</summary><ul><li><a data-rail-section href="boardgame-details.html#boardgame-overview">项目概览</a></li><li><a data-rail-section href="boardgame-details.html#boardgame-problem">目标用户与痛点</a></li><li><a data-rail-section href="boardgame-details.html#boardgame-research">调研与方案对照</a></li><li><a data-rail-section href="boardgame-details.html#boardgame-goals">需求目标、卖点与约束</a></li><li><a data-rail-section href="boardgame-details.html#boardgame-solution">方案设计</a></li><li><a data-rail-section href="boardgame-details.html#boardgame-journey">用户使用路径</a></li><li><a data-rail-section href="boardgame-details.html#archive-boardgame-backend">后端实现路径</a></li><li><a data-rail-section href="boardgame-details.html#boardgame-edge">边界情况与兜底</a></li><li><a data-rail-section href="boardgame-details.html#boardgame-pde">从大厅到原创牌桌</a></li><li><a data-rail-section href="boardgame-details.html#boardgame-plan">任务拆解与排期</a></li><li><a data-rail-section href="boardgame-details.html#boardgame-acceptance">验收标准</a></li><li><a data-rail-section href="boardgame-details.html#boardgame-result">落地、验证与结果</a></li><li><a data-rail-section href="boardgame-details.html#boardgame-reflection">复盘与迭代思考</a></li></ul></details></li></ul></nav>
         <article class="project-reading">
           <section id="outcomes" aria-labelledby="outcomes-title">
             <h2 id="outcomes-title" class="project-section-title">成果与体验</h2>
@@ -109,12 +106,6 @@
             <p><strong>关键异常</strong> · 已投过票或当前阶段不能投票时，规则包拒绝动作并给出原因，对局状态保持原样。没有可用外部模型时，机器人用本地规则行动并跳过文字发言。</p>
             <h3>验收标准</h3>
             <ul class="project-checks"><li><strong>已验证</strong> · 规则包能拒绝重复投票或错阶段投票，票数与阶段不变。依据是案例中的规则实现核对。</li><li><strong>待验证</strong> · 固定一个人机回合，观察外部模型产生非法候选后的重试或回退路径。</li></ul>
-          </section>
-
-          <section class="project-chapter" id="evidence" aria-labelledby="evidence-title">
-            <h2 id="evidence-title">设计细节与验收证据</h2>
-            <p>补充座位视图、机器人动作和规则校验的设计细节与测试证据。</p>
-            <div class="case-links"><a class="button ghost" href="boardgame-details.html#supplement-evidence">查看完整设计细节与验收证据</a></div>
           </section>
 
         </article>

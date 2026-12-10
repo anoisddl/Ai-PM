@@ -7,7 +7,7 @@
   <title>高德地图附近与推荐 · 李彤彤作品集</title>
   <link rel="stylesheet" href="portfolio.css">
   <link rel="stylesheet" href="amap-prototype.css?v=place-tags-fit">
-  <link rel="stylesheet" href="project-pages.css?v=results-heading-top">
+  <link rel="stylesheet" href="project-pages.css?v=project-directory-groups">
   <script src="interactions.js?v=two-level-directory" defer></script>
   <script src="project-pages.js?v=two-level-directory" defer></script>
   <script src="amap-prototype.js?v=scene-strip-fix" defer></script>
@@ -37,11 +37,8 @@
         </div>
       </header>
       <main id="main" class="shell project-page">
-        <header class="project-page-header" id="amap">
-          <h1>高德地图附近与推荐</h1>
-          <div class="case-links"><a class="button light" href="amap-demo.html">体验线上 Demo</a><a class="button ghost" href="#result">查看结果</a></div>
-        </header>
-        <nav class="project-evidence-nav" data-section-rail aria-label="项目目录"><a class="project-rail-name" href="amap.html">高德地图附近与推荐</a><ul><li><a data-rail-section href="#outcomes">成果与体验</a></li><li><a data-rail-section href="#context">问题与方案</a></li><li><a data-rail-section href="#verification">实现与验证</a></li><li><a data-rail-section href="#evidence">设计细节与验收证据</a></li></ul></nav>
+        <header class="project-page-header project-unified-header" id="amap"><h1>高德地图附近与推荐</h1><div class="case-links"><a class="button ghost" href="#result">查看项目结果</a><a class="button light" href="amap-demo.html">体验产品</a><a class="button ghost" href="amap-details.html#amap-ai-pm-overview">设计细节与验收</a></div></header>
+        <nav class="project-evidence-nav" data-section-rail aria-label="高德地图附近与推荐 项目目录"><a class="project-rail-name" href="amap.html">高德地图附近与推荐</a><ul class="project-rail-groups"><li><details class="project-rail-group" open><summary>结果</summary><ul><li><a data-rail-section href="#outcomes">成果与体验</a></li><li><a data-rail-section href="#result">项目结果</a></li><li><a data-rail-section href="#prototype">交互原型</a></li><li><a data-rail-section href="#context">问题与方案</a></li><li><a data-rail-section href="#verification">实现与验证</a></li></ul></details></li><li><details class="project-rail-group"><summary>设计</summary><ul><li><a data-rail-section href="amap-details.html#amap-ai-pm-overview">项目概览</a></li><li><a data-rail-section href="amap-details.html#amap-ai-pm-problem">目标用户与痛点</a></li><li><a data-rail-section href="amap-details.html#amap-ai-pm-research">调研与竞品分析</a></li><li><a data-rail-section href="amap-details.html#amap-ai-pm-goals">需求目标、卖点与约束</a></li><li><a data-rail-section href="amap-details.html#amap-ai-pm-solution">方案设计</a></li><li><a data-rail-section href="amap-details.html#amap-ai-pm-journey">用户使用路径</a></li><li><a data-rail-section href="amap-details.html#amap-ai-pm-backend">后端实现路径</a></li><li><a data-rail-section href="amap-details.html#amap-ai-pm-edge">边界情况与兜底</a></li><li><a data-rail-section href="amap-details.html#amap-pde">推荐与附近的浏览位态</a></li><li><a data-rail-section href="amap-details.html#amap-ai-pm-plan">任务拆解与排期</a></li><li><a data-rail-section href="amap-details.html#archive-amap-ai-pm-acceptance">验收标准</a></li><li><a data-rail-section href="amap-details.html#amap-ai-pm-result">落地、验证与结果</a></li><li><a data-rail-section href="amap-details.html#amap-ai-pm-reflection">复盘与迭代思考</a></li></ul></details></li></ul></nav>
         <article class="project-reading">
           <section id="outcomes" aria-labelledby="outcomes-title">
             <h2 id="outcomes-title" class="project-section-title">成果与体验</h2>
@@ -178,12 +175,6 @@
             <p><strong>关键异常</strong> · 列表停在半屏时保留当前页签；收到底部时恢复完整底图和「探索列表」入口，点开商家后可以退出详情继续浏览地图。</p>
             <h3>验收标准</h3>
             <ul class="project-checks"><li><strong>已验证</strong> · 站内原型可从推荐列表切换到底图并打开商家样例。依据是设计走查。</li><li><strong>待验证</strong> · 给首次访客一个目标店名，观察其能否无需提示从列表切到地图、打开正确商家；记录完成情况与卡点。</li></ul>
-          </section>
-
-          <section class="project-chapter" id="evidence" aria-labelledby="evidence-title">
-            <h2 id="evidence-title">设计细节与验收证据</h2>
-            <p>补充问卷与竞品依据、地图和列表状态细节，以及原型走查记录。</p>
-            <div class="case-links"><a class="button ghost" href="amap-details.html#supplement-evidence">查看完整设计细节与验收证据</a></div>
           </section>
 
         </article>
