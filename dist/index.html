@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="amap-prototype.css?v=static-map-under-sheet">
   <link rel="stylesheet" href="silverfield.css">
   <link rel="stylesheet" href="silverfield-left.css?v=translucent-story">
-  <link rel="stylesheet" href="silverfield-profile.css?v=profile-swapped-panels">
+  <link rel="stylesheet" href="silverfield-profile.css?v=profile-separate-panels">
   <script src="silverfield-particles.js" defer></script>
   <script src="silverfield.js" defer></script>
   <script src="interactions.js?v=two-level-directory" defer></script>
@@ -184,16 +184,18 @@
             </div>
             <div class="profile-stage-portrait"><img src="assets/profile-cutout-compact.webp" width="760" height="1164" decoding="async" alt="李彤彤的个人照片"></div>
           </figure>
-          <div class="profile-stage-intro">
-            <p class="eyebrow">个人介绍</p>
-            <h2 id="about-title" data-directory-entry data-directory-label="个人介绍" data-directory-keywords="李彤彤 关于我">李彤彤</h2>
-            <p class="profile-role">AI 产品经理 · AIGC 产品</p>
-            <p class="profile-lede">从用户决策出发，将 AI 能力转化为产品规则，并用原型和评测验证。</p>
+          <div class="profile-identity">
+            <div class="profile-stage-intro">
+              <p class="eyebrow">个人介绍</p>
+              <h2 id="about-title" data-directory-entry data-directory-label="个人介绍" data-directory-keywords="李彤彤 关于我">李彤彤</h2>
+              <p class="profile-role">AI 产品经理 · AIGC 产品</p>
+              <p class="profile-lede">从用户决策出发，将 AI 能力转化为产品规则，并用原型和评测验证。</p>
+            </div>
+            <dl class="profile-pass" aria-label="教育背景与求职方向">
+              <div id="profile-education"><dt>教育背景</dt><dd>中国美术学院 · 视觉传达设计本科<br>2023.09–2027.06（预计毕业）</dd></div>
+              <div id="profile-direction"><dt>求职方向</dt><dd>AI 产品经理 · AIGC 产品<br>杭州 / 上海 · 一周内到岗</dd></div>
+            </dl>
           </div>
-          <dl class="profile-pass" aria-label="教育背景与求职方向">
-            <div id="profile-education"><dt>教育背景</dt><dd>中国美术学院 · 视觉传达设计本科<br>2023.09–2027.06（预计毕业）</dd></div>
-            <div id="profile-direction"><dt>求职方向</dt><dd>AI 产品经理 · AIGC 产品<br>杭州 / 上海 · 一周内到岗</dd></div>
-          </dl>
           <div class="profile-keychain">
             <div class="profile-keychain-pendant" data-profile-keys role="group" aria-label="选择介绍内容" hidden>
               <div class="profile-keychain-art" aria-hidden="true">
@@ -275,7 +277,7 @@
             </div>
           </div>
           <div class="profile-about-details">
-            <div class="profile-capability-card">
+            <div class="profile-capability-stack">
               <div class="profile-skills">
                 <article id="profile-ai-capability" role="button" tabindex="0" aria-pressed="false"><h3>AI 产品能力</h3><ul><li>Prompt 工程体系设计</li><li>Schema 结构化输出</li><li>采样参数策略</li><li>上下文 / Token 管理</li><li>幻觉校验</li><li>评测集搭建</li><li>Agent 流程编排</li><li>多模态视频 / 图像生成</li></ul></article>
                 <article id="profile-design-capability" role="button" tabindex="0" aria-pressed="false"><h3>通用设计能力</h3><ul><li>用户调研</li><li>需求拆解</li><li>原型设计</li><li>漏斗分析</li><li>A/B 实验</li><li>B 端 SaaS 流程设计</li></ul></article>
