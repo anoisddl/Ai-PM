@@ -199,6 +199,8 @@
 .amap-nearby-photo { display: grid; place-items: center; overflow: hidden; width: 100%; aspect-ratio: 1; border-radius: 1.6cqi; background: #f0ebd4; color: #6b4c2e; font-size: 4cqi; font-weight: 700; }
 .amap-nearby-photo img { width: 100%; height: 100%; object-fit: cover; }
 .amap-nearby-photo[data-nearby-crop] { background: url("assets/amap-nearby-results-list.webp") 2.6% var(--nearby-photo-y) / 433.7% 564.8% no-repeat; }
+.amap-nearby-photo[data-nearby-crop="bbq"] { --nearby-photo-y: 2.25%; background-size: 433.7% 507.8%; }
+.amap-nearby-photo[data-nearby-crop="dumplings"] { --nearby-photo-y: 35.2%; background-size: 433.7% 576.6%; }
 .amap-nearby-photo[data-nearby-crop="tea"] { --nearby-photo-y: 64.8%; }
 .amap-nearby-photo[data-nearby-crop="pizza"] { --nearby-photo-y: 94.6%; }
 .amap-nearby-info { display: grid; gap: 1cqi; min-width: 0; font-size: 2.8cqi; line-height: 1.35; }

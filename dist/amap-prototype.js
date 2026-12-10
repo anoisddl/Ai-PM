@@ -12,8 +12,8 @@ if (prototype) {
   const nearbyPlaces = prototype.querySelector('[data-nearby-places]')
   const nearbyFilters = prototype.querySelector('[data-nearby-filters]')
   const nearbyStores = [
-    { name: '肉本家 · 炭烤肉（滨江东和时代店）', type: '韩国料理', price: 113, score: '4.6', distance: '3.0km', location: '永旺梦乐城（杭州良渚新城店）1F · 驾车7分钟', tags: ['回头客美食', '还会再来'], quote: '炸鸡蜂蜜芥末味独特，外酥内嫩，令人回味。', photo: 'amap-store-bbq.webp', pin: ['63%', '34%'] },
-    { name: '袁记云饺（未来之光店）', type: '小吃', price: 30, score: '4.3', distance: '1.2km', location: '龙湖杭州紫荆天街L1 · 驾车22分钟', tags: ['量也很足', '还会回购'], quote: '紫菜鲜肉云吞皮薄馅嫩，口感非常出色。', photo: 'amap-store-dumplings.webp', pin: ['41%', '37%'] },
+    { name: '肉本家 · 炭烤肉（滨江东和时代店）', type: '韩国料理', price: 113, score: '4.6', distance: '3.0km', location: '永旺梦乐城（杭州良渚新城店）1F · 驾车7分钟', tags: ['回头客美食', '还会再来'], quote: '炸鸡蜂蜜芥末味独特，外酥内嫩，令人回味。', crop: 'bbq', pin: ['63%', '34%'] },
+    { name: '袁记云饺（未来之光店）', type: '小吃', price: 30, score: '4.3', distance: '1.2km', location: '龙湖杭州紫荆天街L1 · 驾车22分钟', tags: ['量也很足', '还会回购'], quote: '紫菜鲜肉云吞皮薄馅嫩，口感非常出色。', crop: 'dumplings', pin: ['41%', '37%'] },
     { name: '喜茶（杭州良渚永旺梦乐城店）', type: '饮品', price: 21, score: '4.6', distance: '3.3km', location: '杭州城北万象城L1 · 驾车23分钟', tags: ['清新可口', '品质不错'], quote: '芋泥糯糯茶口感丰富，甜而不腻。', crop: 'tea', pin: ['56%', '49%'] },
     { name: '达美乐比萨（良渚天荟店）', type: '小吃', price: 39, score: '4.6', distance: '3.5km', location: '西田城购物中心F1 · 驾车21分钟', tags: ['粒粒饱满诱人', '土豆培根必试'], quote: '给的料巨足！', crop: 'pizza', pin: ['25%', '49%'] },
     { name: '外婆家 · 外婆送到家（杭州良渚未来城）', type: '江浙菜', location: '西田城购物中心F2 · 驾车21分钟', tags: ['杭帮菜'], photo: 'amap-shops/grandma-storefront.webp', pin: ['70%', '56%'] },
