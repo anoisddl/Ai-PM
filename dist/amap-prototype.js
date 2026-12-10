@@ -80,9 +80,13 @@ if (prototype) {
       coupon: '到店券 · 周末西餐体验',
       offerPrices: [89, 168, 48, 39],
       itemPrices: [79, 48, 62, 32, 45, 39],
-      recommendationExtras: [['时蔬沙拉', '佐餐推荐'], ['奶油意面', '主食推荐'], ['双人前菜', '分享推荐']],
+      recommendationExtras: [
+        ['西式三明治', '轻食推荐', 'amap-shops/dining-sandwich.webp'],
+        ['番茄炖菜', '热菜推荐', 'amap-shops/dining-tomato-stew.webp'],
+        ['双人分享拼盘', '聚餐推荐', 'amap-shops/dining-shared-table.webp'],
+      ],
       reviewTags: ['适合约会', '菜品适合分享', '环境有氛围'],
-      review: '周末想找一家可以慢慢聊天的西餐厅。牛排和披萨适合分着吃，想拍照可以早点到。',
+      review: '周末想找一家可以慢慢聊天的西餐厅。主菜和意面可以分着吃，想拍照可以早点到。',
     },
     shopping: {
       guide: '逛街寻宝榜 · 小众好物',
@@ -189,13 +193,23 @@ if (prototype) {
   let settleTimer
   const savedPlaces = new Set()
   const scenes = {
-    dining: { title: '周末约会 · 西式简餐', name: 'Top Lounge 天空海岸', type: '西餐厅', distance: '19.5 km', cover: 'amap-story-equal-date.webp', photo: 'amap-map-detail-food-01.png', pin: ['59%', '25%'] },
+    dining: { title: '周末约会 · 西式简餐', name: 'Top Lounge 天空海岸', type: '西餐厅', distance: '19.5 km', cover: 'amap-story-equal-date.webp', photo: 'amap-shops/dining-room.webp', pin: ['59%', '25%'] },
     shopping: { title: '逛街寻宝 · 小众好物', name: 'Studio Doherty', type: '买手店', distance: '13.5 km', cover: 'amap-story-equal-boutique.webp', photo: 'amap-scene-shopping.webp', pin: ['53%', '24%'], note: '挑一个街区慢慢逛，留点时间给买手店和有趣的小店。' },
     escape: { title: '好友组队 · 密室探险', name: '情境密室', type: '密室逃脱', distance: '示例地点', cover: 'amap-scene-escape.webp', photo: 'amap-scene-escape-before.png', pin: ['57%', '38%'], note: '先确认人数和惊吓程度，再选适合全队的场次。' },
     arcade: { title: '周末放松 · 桌游开黑', name: '酸黄瓜俱乐部', type: '桌游店', distance: '7.4 km', cover: 'amap-story-equal-boardgame.webp', photo: 'amap-scene-arcade-before.png', pin: ['62%', '55%'] },
   }
   const shopMenus = {
-    dining: { label: '推荐菜', reason: '吃饭打卡必去，约会圣地！', offers: ['单人西餐套餐', '双人西餐套餐', '披萨加购', '主厨拼盘加购'], items: ['香煎牛排', '披萨', '主厨拼盘'], crops: [null, 'dining-right', 'dining-left'], photos: ['amap-map-detail-food-02.png'], galleryCrop: 'dining-storefront', offerItems: [0, 2, 1, 2] },
+    dining: {
+      label: '推荐菜',
+      reason: '吃饭打卡必去，约会圣地！',
+      offers: ['单人西餐套餐', '双人西餐套餐', '招牌意面加购', '西式三明治加购'],
+      offerPhotos: ['amap-shops/dining-western-set.webp', 'amap-shops/dining-shared-table.webp', 'amap-shops/dining-pasta.webp', 'amap-shops/dining-sandwich.webp'],
+      items: ['香煎牛排', '招牌意面', '香煎羊排'],
+      photos: ['amap-shops/dining-steak.webp', 'amap-shops/dining-pasta.webp', 'amap-shops/dining-lamb-chop.webp'],
+      galleryCrop: 'dining-storefront',
+      galleryPhotos: [{ photo: 'amap-shops/dining-room.webp', alt: '西餐用餐环境参考' }, { photo: 'amap-shops/dining-western-set.webp', alt: '牛排与意面摆盘参考' }],
+      photoCaption: '部分图片为西餐场景参考',
+    },
     shopping: { label: '推荐好物', reason: '主理人穿搭审美超绝，都是不容易撞衫的精致孤品！', offers: ['到店试穿体验', '到店搭配体验', '精选配饰试戴', '当季陈列导览'], items: ['精选服饰', '当季配饰', '陈列好物'], crops: ['shopping-right', 'shopping-left', 'shopping-right'], galleryCrop: 'shopping-left' },
     escape: { label: '推荐主题', reason: '机关和剧情都很有代入感，适合好友组队。', offers: ['好友组队场次', '双人解谜场次', '机关主题体验', '剧情主题体验'], items: ['机关解谜', '剧情探索'], photos: ['amap-scene-escape.webp', 'amap-scene-escape-before.png'] },
     arcade: { label: '推荐桌游', reason: '店内实景搭建非常带感，周末和朋友开黑的首选去处。', offers: ['周末好友桌游场', '双人桌游场', '入门派对局体验', '阵营推理局体验'], items: ['入门派对局', '阵营推理局', '双人合作局'], crops: ['boardgame-left', 'boardgame-right', 'boardgame-left'], galleryCrop: 'boardgame-left' },
@@ -204,8 +218,10 @@ if (prototype) {
     dining: [
       { title: '感觉是目前吃过最好吃的西餐！', author: 'Carrieforu', views: 932, crop: 'dining-left', body: '点了牛排、意面和沙拉，几道菜一起上桌很适合分享。喜欢拍照的话，可以早点到，桌面布置和烛光都很好看。' },
       { title: '落地杭州第一顿，很适合约朋友来', author: '米其林未认证评委', views: 384, crop: 'dining-right', body: '适合两三个人各点一道分着吃。我们先点了披萨和意面，再加一份前菜，吃完可以沿街散步。' },
-      { title: '周末聚餐，几道菜一起点', author: 'Carrieforu', views: 216, photo: 'amap-map-detail-food-01.png', body: '肉类和蔬菜各点一份，几个人换着尝，点菜会更轻松。' },
-      { title: '香煎牛排配青柠，肉香刚好', author: '探店笔记', views: 127, photo: 'amap-map-detail-food-02.png', body: '喜欢清爽口感的话，可以把青柠挤在肉上，再搭配一份蔬菜。' },
+      { title: '周末聚餐，几道菜一起点', author: 'Demo 笔记', photo: 'amap-shops/dining-shared-table.webp', alt: '几道西餐摆在同一张餐桌上', photoCaption: '西餐场景参考图', body: '主菜、意面和前菜各点一份，三四个人分着吃更容易尝到不同口味。' },
+      { title: '点一份香煎牛排，配烤蔬菜', author: 'Demo 笔记', photo: 'amap-shops/dining-steak.webp', alt: '切片牛排与烤蔬菜', photoCaption: '西餐菜品参考图', body: '想吃得简单一点，可以选牛排作主菜，再搭配清爽的蔬菜。' },
+      { title: '约一顿慢慢吃的烛光晚餐', author: 'Demo 笔记', photo: 'amap-shops/dining-candlelight.webp', alt: '烛光下的晚餐餐桌', photoCaption: '西餐场景参考图', body: '想拍下餐桌和烛光，可以在菜刚上齐时拍一张，再把时间留给聊天。' },
+      { title: '周末午餐，点一份西式三明治', author: 'Demo 笔记', photo: 'amap-shops/dining-sandwich.webp', alt: '西式三明治和煎蛋', photoCaption: '西餐菜品参考图', body: '不想点整套正餐时，可以选三明治配饮品，吃完接着逛。' },
     ],
     shopping: [
       { title: '逛完还想再来的小众买手店', author: '良渚散步手记', views: 286, crop: 'shopping-left', body: '店内用木色和浅色陈列，把衣服和配饰搭成完整的穿搭。想慢慢比较的话，可以先绕一圈再回到喜欢的区域。' },
@@ -367,7 +383,9 @@ if (prototype) {
       if (previousShop?.dataset.shopKey === String(shopKey)) goBackReader()
       else openDetailPage(shop)
     })
-    content.append(noteMeta(note), shopPhoto(note), makeElement('p', '', note.body), shop)
+    content.append(noteMeta(note), shopPhoto(note))
+    if (note.photoCaption) content.append(makeElement('p', 'amap-shop-section-meta', note.photoCaption))
+    content.append(makeElement('p', '', note.body), shop)
     openReader('笔记详情', note.title, content, origin)
   }
 
@@ -393,8 +411,8 @@ if (prototype) {
 
   function completeShopExample(key, items, notes) {
     const { recommendationExtras, ...example } = shopContent[key]
-    const details = items.concat(recommendationExtras.map(([title, description], index) => ({
-      ...items[index % items.length], title, description,
+    const details = items.concat(recommendationExtras.map(([title, description, photo], index) => ({
+      ...(photo ? { photo } : items[index % items.length]), title, description,
     })))
     const extraNotes = details.slice(items.length, items.length + Math.max(0, 3 - notes.length)).map(item => ({
       ...item,
@@ -569,10 +587,11 @@ if (prototype) {
     const menu = shopMenus[key]
     const identity = makeElement('div', 'amap-shop-identity')
     appendShopIdentity(identity, { ...item, quote: menu.reason }, { ...shopContent[key], sample: true })
+    if (menu.photoCaption) identity.append(makeElement('p', 'amap-shop-identity-foot', menu.photoCaption))
     const items = menu.items.map((title, index) => ({ title, photo: menu.photos?.[index], crop: menu.crops?.[index] }))
     const gallery = [
       { photo: item.photo, crop: menu.galleryCrop, title: item.name, alt: item.name + '参考图' },
-      ...items.slice(0, 2),
+      ...(menu.galleryPhotos || items.slice(0, 2)),
     ]
     const marker = sceneMarkers[key]
     const footer = makeShopFooter(marker, () => {
@@ -586,7 +605,7 @@ if (prototype) {
       shopKey: key,
       label: menu.label,
       offers: menu.offers,
-      offerPhotos: menu.offerItems?.map(index => items[index]),
+      offerPhotos: menu.offerPhotos?.map(photo => ({ photo })),
       onNote: (note, button) => openNote(key, note, button),
     })
   }
