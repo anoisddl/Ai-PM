@@ -9,8 +9,6 @@
 
 本地预览可运行 `python -m http.server --directory dist 4173`。GitHub Pages 从 `dist` 发布，Sites 托管配置位于 `.openai/hosting.json`。
 
-## 高德地图项目 · 附近找店 Demo
+## 高德地图项目 · 交互 Demo
 
-从高德案例的「体验线上Demo」进入（`amap-demo.html`）。GitHub Pages 版使用同一份演示商家库做规则匹配，页面会标明匹配方式。价格、标签、图片和距离均为演示资料，不接收定位权限，也不查询实时商家数据。
-
-要启用大模型，用有 Workers AI 权限的 Cloudflare 账户部署仓库根目录的 `wrangler.jsonc`（`npx wrangler deploy`），然后打开部署域名下的 `/amap-demo.html`。Worker 在同一域名提供页面与 `/api/amap/recommend`，由服务器调用 Workers AI 提取需求。预算、距离和商家数据由规则筛选，模型不可用时自动降级。Workers AI 走账户配额。前端没有模型密钥，仓库也不包含账户凭据。
+从高德案例的「体验线上Demo」进入 `amap-demo.html`。独立页沿用案例的原型样式、交互脚本和图片素材，提供推荐与附近切换、列表拖动、底图和商家详情。地图与商家数据为设计样例，收藏只在当前页面生效，路线按钮用于交互示意。

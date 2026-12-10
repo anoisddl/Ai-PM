@@ -3,51 +3,125 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f7fb">
-  <title>附近找店 · 高德地图项目 Demo</title>
-  <link rel="stylesheet" href="amap-demo.css">
-  <script type="module" src="amap-demo.mjs"></script>
+  <meta name="theme-color" content="#101018">
+  <title>附近与推荐 · 高德地图交互 Demo</title>
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="amap-prototype.css?v=standalone-ui">
+  <link rel="stylesheet" href="amap-demo.css?v=original-ui">
+  <script src="amap-prototype.js?v=standalone-ui" defer></script>
 </head>
-<body>
-  <main class="demo">
-    <header class="top">
-      <a href="amap.html#amap">← 返回案例</a>
-      <span>杭州 · 良渚</span>
+<body class="amap-demo-page">
+  <main class="amap-demo-shell">
+    <header class="amap-demo-top">
+      <h1>高德地图 · 附近与推荐</h1>
+      <a href="amap.html#prototype">← 返回案例</a>
     </header>
-    <section class="hero" aria-labelledby="demo-title">
-      <div>
-        <p class="location">中国美术学院良渚校区附近</p>
-        <h1 id="demo-title">附近找店</h1>
-        <p>说一句想吃什么，带你从推荐找到地图上的那家店。</p>
-      </div>
-      <button class="primary" id="start" type="button" aria-controls="request" aria-expanded="false">去体验 →</button>
-    </section>
-    <form id="request" hidden>
-      <label for="query">今天想吃什么？</label>
-      <textarea id="query" name="query" maxlength="120" rows="2" placeholder="试试：3 公里以内，人均 120 元的西餐" required></textarea>
-      <div class="examples" id="examples" aria-label="找店需求示例"></div>
-      <button class="primary" id="submit" type="submit">帮我找店</button>
-    </form>
-    <section class="results" aria-labelledby="results-title">
-      <div class="row">
-        <h2 id="results-title">附近推荐</h2>
-        <div class="switch" role="group" aria-label="查看方式">
-          <button type="button" id="list-view" aria-pressed="true">列表</button>
-          <button type="button" id="map-view" aria-pressed="false">地图</button>
-        </div>
-      </div>
-      <p id="status" role="status">示例商家 · 距离以良渚校区为起点</p>
-      <ul id="results-list"></ul>
-      <div id="map" hidden>
-        <div class="map-frame">
-          <div class="map-layer" id="pins">
-            <img src="assets/amap-map-reference.jpg" width="430" height="932" alt="良渚附近的项目参考地图">
+    <div class="amap-demo-layout" data-map-prototype>
+      <div class="amap-phone" data-map-tab="recommend" data-map-height="full">
+        <div class="amap-browse-map" role="group" aria-label="地图与商家位置">
+          <div class="amap-map-canvas">
+            <img class="amap-map-reference" src="assets/amap-map-reference.jpg" width="430" height="932" alt="" draggable="false">
+            <div class="amap-map-dimmer" aria-hidden="true"></div>
+            <div class="amap-map-scene-strip" aria-hidden="true">
+              <span class="is-active">✦ 颜值天花板西式简餐</span><span>商城寻宝乐</span><span>密室逃脱等你破局</span><span>百玩不厌的电玩</span>
+            </div>
+            <div class="amap-map-markers" data-map-markers hidden role="group" aria-label="附近商家位置">
+              <button type="button" class="amap-map-marker" data-map-marker data-place-name="LANJOLL 潮粤" data-place-type="潮汕菜" data-place-distance="3.4 km" style="--marker-x:35.6%;--marker-y:18.7%" aria-label="LANJOLL 潮粤，打开商家详情" aria-pressed="false"><span class="sr-only">LANJOLL 潮粤</span></button>
+              <button type="button" class="amap-map-marker" data-map-marker data-place-name="404error" data-place-type="创意料理" data-place-distance="2.1 km" style="--marker-x:14%;--marker-y:28.3%" aria-label="404error，打开商家详情" aria-pressed="false"><span class="sr-only">404error</span></button>
+              <button type="button" class="amap-map-marker" data-map-marker data-place-name="赛郡司" data-place-type="西餐厅" data-place-distance="2.9 km" style="--marker-x:36.8%;--marker-y:44.4%" aria-label="赛郡司，打开商家详情" aria-pressed="false"><span class="sr-only">赛郡司</span></button>
+              <button type="button" class="amap-map-marker" data-map-marker data-place-name="乔春勤" data-place-type="烧烤" data-place-distance="4.2 km" style="--marker-x:28.6%;--marker-y:61.8%" aria-label="乔春勤，打开商家详情" aria-pressed="false"><span class="sr-only">乔春勤</span></button>
+              <button type="button" class="amap-map-marker" data-map-marker data-place-name="Gege bule" data-place-type="米其林餐厅" data-place-distance="3.8 km" style="--marker-x:75.1%;--marker-y:41.8%" aria-label="Gege bule，打开商家详情" aria-pressed="false"><span class="sr-only">Gege bule</span></button>
+            </div>
           </div>
         </div>
-        <div id="map-details" aria-live="polite"></div>
+        <div class="amap-sheet">
+          <button class="amap-sheet-handle" type="button" data-map-handle aria-label="拖动切换推荐列表、地图与列表、底部地图；方向键也可切换">
+            <span></span>
+          </button>
+          <p class="sr-only amap-sheet-peek-label" data-map-peek-label aria-hidden="true">✦ 探索列表</p>
+          <div class="amap-phone-tabs" role="tablist" aria-label="探索页面">
+            <button id="amap-tab-recommend" type="button" role="tab" data-map-screen="recommend" aria-selected="true" aria-controls="amap-screen-recommend">推荐</button>
+            <button id="amap-tab-nearby" type="button" role="tab" data-map-screen="nearby" aria-selected="false" aria-controls="amap-screen-nearby" tabindex="-1">附近</button>
+          </div>
+          <div class="amap-browse-panel" id="amap-screen-recommend" data-map-view="recommend" role="tabpanel" aria-labelledby="amap-tab-recommend" tabindex="0">
+            <img class="amap-browse-feature" src="assets/amap-browse-recommend-feature.webp" width="611" height="411" alt="情境卡和推荐地点 Top Lounge 天空海岸" loading="lazy" draggable="false">
+            <img class="amap-browse-feed" src="assets/amap-browse-recommend-feed.webp" width="611" height="489" alt="两篇探店笔记，包含实拍、标题与浏览量" loading="lazy" draggable="false">
+            <section class="amap-browse-notes-more" aria-label="更多探店笔记">
+              <article class="amap-browse-note">
+                <div class="amap-browse-note-photo"><img src="assets/amap-map-detail-food-01.png" width="1080" height="1440" alt="牛排、沙拉与咖喱饭的餐桌" loading="lazy" draggable="false"><span class="amap-browse-note-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-7.3 8-13a8 8 0 1 0-16 0c0 5.7 8 13 8 13Zm0-10.1A2.9 2.9 0 1 1 12 6a2.9 2.9 0 0 1 0 5.9Z"/></svg>杭州万象城 | 20km</span></div>
+                <p>多款美食拼桌分享，周末聚餐正合适</p>
+                <div class="amap-browse-note-meta"><span class="amap-browse-note-author"><img src="assets/profile.webp" width="323" height="514" alt="" loading="lazy"><span>Carrieforu</span></span><span class="amap-browse-note-views"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></svg><span>932</span></span></div>
+              </article>
+              <article class="amap-browse-note">
+                <div class="amap-browse-note-photo"><img src="assets/amap-map-detail-food-02.png" width="1080" height="1440" alt="香煎牛排与烤青柠" loading="lazy" draggable="false"><span class="amap-browse-note-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-7.3 8-13a8 8 0 1 0-16 0c0 5.7 8 13 8 13Zm0-10.1A2.9 2.9 0 1 1 12 6a2.9 2.9 0 0 1 0 5.9Z"/></svg>赛郡司 | 2.9km</span></div>
+                <p>香煎牛排配青柠，肉香和口感都刚好</p>
+                <div class="amap-browse-note-meta"><span class="amap-browse-note-author"><span class="amap-browse-note-avatar amap-browse-note-avatar--orange" aria-hidden="true">米</span><span>米其林未认证评委</span></span><span class="amap-browse-note-views"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></svg><span>384</span></span></div>
+              </article>
+              <article class="amap-browse-note">
+                <div class="amap-browse-note-photo"><img src="assets/amap-map-detail-food-04.png" width="1080" height="1440" alt="火锅与新鲜食材" loading="lazy" draggable="false"><span class="amap-browse-note-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-7.3 8-13a8 8 0 1 0-16 0c0 5.7 8 13 8 13Zm0-10.1A2.9 2.9 0 1 1 12 6a2.9 2.9 0 0 1 0 5.9Z"/></svg>杭州 · 周末餐厅</span></div>
+                <p>朋友聚餐来吃火锅，新鲜食材分量很足</p>
+                <div class="amap-browse-note-meta"><span class="amap-browse-note-author"><span class="amap-browse-note-avatar amap-browse-note-avatar--green" aria-hidden="true">杭</span><span>杭杭爱吃</span></span><span class="amap-browse-note-views"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></svg><span>401</span></span></div>
+              </article>
+              <article class="amap-browse-note">
+                <div class="amap-browse-note-photo"><img src="assets/amap-map-detail-food-05.png" width="1080" height="1440" alt="红汤火锅与雪花牛肉" loading="lazy" draggable="false"><span class="amap-browse-note-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-7.3 8-13a8 8 0 1 0-16 0c0 5.7 8 13 8 13Zm0-10.1A2.9 2.9 0 1 1 12 6a2.9 2.9 0 0 1 0 5.9Z"/></svg>杭州 · 滨江</span></div>
+                <p>锅底沸腾以后下牛肉，鲜香一下就出来了</p>
+                <div class="amap-browse-note-meta"><span class="amap-browse-note-author"><span class="amap-browse-note-avatar amap-browse-note-avatar--rose" aria-hidden="true">林</span><span>小林的觅食日记</span></span><span class="amap-browse-note-views"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></svg><span>526</span></span></div>
+              </article>
+            </section>
+          </div>
+          <div class="amap-browse-panel" id="amap-screen-nearby" data-map-view="nearby" role="tabpanel" aria-labelledby="amap-tab-nearby" tabindex="0" hidden>
+            <div class="amap-browse-nearby-full">
+              <div class="amap-browse-location"><span>📍 杭州·中国美术学院（良渚校区）</span><span>周末游</span><span>夜生活</span></div>
+              <div class="amap-browse-categories">
+                <div><span class="amap-category-icon" style="--category-offset:0%"></span>美食</div>
+                <div><span class="amap-category-icon" style="--category-offset:20%"></span>旅行</div>
+                <div><span class="amap-category-icon" style="--category-offset:40%"></span>酒店</div>
+                <div><span class="amap-category-icon" style="--category-offset:60%"></span>生活服务</div>
+                <div><span class="amap-category-icon" style="--category-offset:80%"></span>休闲娱乐</div>
+                <div><span class="amap-category-icon" style="--category-offset:100%"></span>出行</div>
+              </div>
+            </div>
+            <div class="amap-browse-filters" aria-label="分类与筛选示意"><span>分类 ⌄</span><span>附近 ⌄</span><span>筛选 ⌄</span><span>江浙菜</span><span>饮品</span><span>火锅</span></div>
+            <img class="amap-browse-results" src="assets/amap-nearby-results-list.webp" width="850" height="1107" alt="附近商家包括肉本家、袁记云饺、喜茶和达美乐比萨，列出评分、人均价格和距离" loading="lazy" draggable="false">
+          </div>
+        </div>
+        <section class="amap-map-detail" data-map-detail data-open="false" aria-labelledby="amap-map-detail-title" aria-hidden="true" inert>
+          <header class="amap-map-detail-header">
+            <div><h6 id="amap-map-detail-title" data-map-place-name>赛郡司</h6><p><span data-map-place-type>西餐厅</span><span>·</span><span>22 篇笔记</span></p></div>
+            <button type="button" data-map-detail-close aria-label="关闭商家详情">×</button>
+          </header>
+          <div class="amap-map-detail-gallery" aria-label="美食实拍">
+            <img src="assets/amap-map-detail-food-01.png" width="1080" height="1440" alt="餐桌上的牛排、沙拉与咖喱饭" loading="lazy">
+            <img src="assets/amap-map-detail-food-02.png" width="1080" height="1440" alt="香煎牛排与烤青柠" loading="lazy">
+            <img src="assets/amap-map-detail-food-03.png" width="1080" height="1920" alt="冷面与冰咖啡" loading="lazy">
+            <img src="assets/amap-map-detail-food-04.png" width="1080" height="1440" alt="火锅与新鲜食材" loading="lazy">
+            <img src="assets/amap-map-detail-food-05.png" width="1080" height="1440" alt="红汤火锅与雪花牛肉" loading="lazy">
+          </div>
+          <div class="amap-map-detail-meta"><strong>4.6</strong><span>营业中</span><span>距你 <b data-map-place-distance>2.9 km</b></span><span>驾车约 10 分钟</span></div>
+          <div class="amap-map-detail-distance"><strong>09:00–22:00</strong><span>详情 ›</span><span>公交约 40 分钟</span><address>余杭区古墩路 1888 号</address></div>
+          <p class="amap-map-detail-quote">食材新鲜，环境舒适，适合周末约饭。</p>
+          <div class="amap-map-detail-actions">
+            <button type="button" data-map-favorite aria-pressed="false">☆ 收藏</button>
+            <button type="button" data-map-route>↗ 路线</button>
+          </div>
+        </section>
       </div>
-    </section>
-    <footer>作品集 Demo · 商家标签、价格、距离和图片为演示资料</footer>
+      <div class="amap-demo-note">
+        <p>下拉列表顶部的短横条，露出地图。点击橙色点位打开商家详情，或点「探索列表」返回。</p>
+        <div class="demo-controls amap-browse-controls" role="group" aria-label="直接切换浏览位态">
+          <button type="button" data-map-target="recommend-full" aria-pressed="true">推荐列表</button>
+          <button type="button" data-map-target="recommend-half" aria-pressed="false">地图与列表</button>
+          <button type="button" data-map-target="recommend-peek" aria-pressed="false">推荐底图</button>
+          <button type="button" data-map-target="nearby-full" aria-pressed="false">附近列表</button>
+          <button type="button" data-map-target="detail" aria-pressed="false">商家详情</button>
+        </div>
+        <p class="amap-demo-status" role="status" data-map-status>推荐列表</p>
+        <div class="amap-demo-more">
+          <a href="amap-details.html#amap-scene-carousel-title">体验场景卡片 ↗</a>
+          <a href="amap-details.html#amap-merchant-demo">查看商家完整交互 ↗</a>
+        </div>
+      </div>
+    </div>
   </main>
 </body>
 </html>

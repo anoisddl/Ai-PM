@@ -27,12 +27,22 @@ if (prototype) {
   let detailOpen = false
   let selectedMarker = null
   let settleTimer
+  const savedPlaces = new Set()
+
+  function updateFavorite() {
+    const saved = selectedMarker !== null && savedPlaces.has(selectedMarker)
+    favorite.setAttribute('aria-pressed', String(saved))
+    favorite.textContent = saved ? '★ 已收藏' : '☆ 收藏'
+  }
 
   function commitSettledHeight(nextHeight) {
     window.clearTimeout(settleTimer)
     settleTimer = undefined
     phone.dataset.mapSettledHeight = nextHeight
     peekLabel.setAttribute('aria-hidden', String(nextHeight !== 'peek' || detailOpen))
+    handle.setAttribute('aria-label', nextHeight === 'peek'
+      ? '打开探索列表'
+      : '拖动切换推荐列表、地图与列表、底部地图；方向键也可切换')
   }
 
   function settleHeight(nextHeight, changed) {
@@ -77,7 +87,6 @@ if (prototype) {
     detail.inert = true
     detail.setAttribute('aria-hidden', 'true')
     for (const marker of markers) marker.setAttribute('aria-pressed', 'false')
-    if (favorite) favorite.setAttribute('aria-pressed', 'false')
   }
 
   function show(nextTab, nextHeight, positionChanged = false) {
@@ -150,6 +159,7 @@ if (prototype) {
     detailName.textContent = marker.dataset.placeName
     detailType.textContent = marker.dataset.placeType
     detailDistance.textContent = marker.dataset.placeDistance
+    updateFavorite()
     for (const item of markers) item.setAttribute('aria-pressed', String(item === marker))
     updateControls()
     updateStatus()
@@ -194,13 +204,15 @@ if (prototype) {
   }
   detailClose.addEventListener('click', () => closeDetail(true))
   favorite.addEventListener('click', () => {
-    const saved = favorite.getAttribute('aria-pressed') !== 'true'
-    favorite.setAttribute('aria-pressed', String(saved))
-    favorite.textContent = saved ? '★ 已收藏' : '☆ 收藏'
-    status.textContent = saved ? '已收藏 ' + (selectedMarker?.dataset.placeName || '商家') : '已取消收藏'
+    if (!selectedMarker) return
+    const saved = savedPlaces.has(selectedMarker)
+    if (saved) savedPlaces.delete(selectedMarker)
+    else savedPlaces.add(selectedMarker)
+    updateFavorite()
+    status.textContent = saved ? '已取消收藏' : '已收藏 ' + selectedMarker.dataset.placeName
   })
   route.addEventListener('click', () => {
-    status.textContent = '已为你规划前往 ' + (selectedMarker?.dataset.placeName || '商家') + ' 的路线'
+    status.textContent = '路线为原型示意，未连接实际导航。'
   })
 
   handle.addEventListener('keydown', event => {

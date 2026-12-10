@@ -97,7 +97,8 @@
 .amap-sheet-handle span { width: 5.4cqi; height: max(2px, .55cqi); border-radius: 1rem; background: #d8dadd; }
 .amap-phone[data-map-height="peek"] { --amap-peek-progress: 1; }
 .amap-phone[data-map-height="peek"][data-map-settled-height="peek"]:not([data-dragging]) .amap-sheet { background: transparent; box-shadow: none; }
-.amap-phone[data-map-height="peek"][data-map-settled-height="peek"]:not([data-dragging]) .amap-sheet-handle { opacity: 0; }
+.amap-phone[data-map-height="peek"][data-map-settled-height="peek"]:not([data-dragging]) .amap-sheet-handle { flex: 1 0 auto; background: transparent; cursor: pointer; }
+.amap-phone[data-map-height="peek"][data-map-settled-height="peek"]:not([data-dragging]) .amap-sheet-handle span { visibility: hidden; }
 .amap-phone[data-map-height="peek"][data-map-settled-height="peek"]:not([data-dragging]) .amap-phone-tabs,
 .amap-phone[data-map-height="peek"][data-map-settled-height="peek"]:not([data-dragging]) .amap-browse-panel { display: none; }
 .amap-phone[data-map-height="peek"]:not([data-map-settled-height="peek"]) .amap-phone-tabs,
