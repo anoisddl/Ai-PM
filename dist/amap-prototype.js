@@ -16,13 +16,45 @@ if (prototype) {
     { name: '袁记云饺（未来之光店）', type: '小吃', price: 30, score: '4.3', distance: '1.2km', location: '龙湖杭州紫荆天街L1 · 驾车22分钟', tags: ['量也很足', '还会回购'], quote: '紫菜鲜肉云吞皮薄馅嫩，口感非常出色。', photo: 'amap-store-dumplings.webp', pin: ['41%', '37%'] },
     { name: '喜茶（杭州良渚永旺梦乐城店）', type: '饮品', price: 21, score: '4.6', distance: '3.3km', location: '杭州城北万象城L1 · 驾车23分钟', tags: ['清新可口', '品质不错'], quote: '芋泥糯糯茶口感丰富，甜而不腻。', crop: 'tea', pin: ['56%', '49%'] },
     { name: '达美乐比萨（良渚天荟店）', type: '小吃', price: 39, score: '4.6', distance: '3.5km', location: '西田城购物中心F1 · 驾车21分钟', tags: ['粒粒饱满诱人', '土豆培根必试'], quote: '给的料巨足！', crop: 'pizza', pin: ['25%', '49%'] },
-    { name: '外婆家 · 外婆送到家（杭州良渚未来城）', type: '江浙菜', location: '西田城购物中心F2 · 驾车21分钟', tags: ['杭帮菜'], pin: ['70%', '56%'] },
+    { name: '外婆家 · 外婆送到家（杭州良渚未来城）', type: '江浙菜', location: '西田城购物中心F2 · 驾车21分钟', tags: ['杭帮菜'], photo: 'amap-shops/grandma-storefront.webp', pin: ['70%', '56%'] },
   ]
   const nearbyShopDetails = {
-    1: { label: '推荐菜', offers: ['单人鲜饺套餐', '云吞与鲜饺组合'], items: ['紫菜鲜肉云吞', '招牌鲜肉云饺', '韭菜鲜饺'], noteTitle: '想简单吃一餐，可以试试鲜饺和云吞', noteBody: '云吞皮薄，有汤也方便搭配一份鲜饺。' },
-    2: { label: '推荐饮品', offers: ['到店饮品券', '双杯饮品组合'], items: ['芋泥糯糯茶', '清爽果茶', '经典奶茶'], noteTitle: '逛完商场，顺路喝一杯', noteBody: '喜欢浓郁口感可以试芋泥茶，想清爽一点可以选果茶。' },
-    3: { label: '推荐菜', offers: ['单人比萨组合', '双人分享套餐'], items: ['土豆培根比萨', '芝士比萨', '烤鸡翅'], noteTitle: '多人聚餐可以点不同口味一起分', noteBody: '口味拿不准时，先选一款芝士口味，再搭一份土豆培根比萨。' },
-    4: { label: '推荐菜', offers: ['单人杭帮菜组合', '双人家常菜套餐'], items: ['家常杭帮菜', '时令蔬菜', '糯米点心'], noteTitle: '逛完商场，想吃一顿家常菜', noteBody: '可以先选主菜和时蔬，再根据人数搭配主食。菜品示例供原型浏览。' },
+    1: {
+      label: '推荐菜',
+      gallery: [['门店招牌', 'yuanji-storefront'], ['店内柜台', 'yuanji-counter'], ['鲜饺', 'yuanji-chili-dumplings']],
+      offers: [['单人鲜饺套餐', 'yuanji-topped-dumplings'], ['云吞与鲜饺组合', 'yuanji-wontons']],
+      items: [['鲜肉云吞', 'yuanji-wontons'], ['红油云饺', 'yuanji-chili-dumplings'], ['鲜饺', 'yuanji-topped-dumplings']],
+      noteTitle: '想简单吃一餐，可以试试鲜饺和云吞',
+      noteBody: '云吞皮薄，有汤也方便搭配一份鲜饺。',
+      notePhoto: 'yuanji-counter',
+    },
+    2: {
+      label: '推荐饮品',
+      gallery: [['外带包装与饮品', 'heytea-takeaway'], ['葡萄茶饮', 'heytea-grape-tea'], ['抹茶饮品', 'heytea-matcha']],
+      offers: [['到店饮品券', 'heytea-grape-tea'], ['双杯饮品组合', 'heytea-takeaway']],
+      items: [['葡萄茶饮', 'heytea-grape-tea'], ['抹茶饮品', 'heytea-matcha']],
+      noteTitle: '逛完商场，顺路喝一杯',
+      noteBody: '想清爽一点可以选果茶，喜欢茶味浓一点可以试抹茶。',
+      notePhoto: 'heytea-takeaway',
+    },
+    3: {
+      label: '推荐菜',
+      gallery: [['门店招牌', 'dominos-storefront'], ['比萨拼桌', 'dominos-pizza'], ['芝士比萨', 'dominos-cheese-pizza']],
+      offers: [['单人比萨组合', 'dominos-pizza'], ['双人分享套餐', 'dominos-sharing-set']],
+      items: [['招牌比萨', 'dominos-pizza'], ['芝士比萨', 'dominos-cheese-pizza'], ['烤香肠', 'dominos-sides']],
+      noteTitle: '多人聚餐可以点不同口味一起分',
+      noteBody: '可以选一款芝士口味，再搭一款配料丰富的比萨。',
+      notePhoto: 'dominos-sharing-set',
+    },
+    4: {
+      label: '推荐菜',
+      gallery: [['门店招牌', 'grandma-storefront'], ['店内座位', 'grandma-interior'], ['家常菜一桌', 'grandma-sharing-set']],
+      offers: [['单人杭帮菜组合', 'grandma-seasonal-dishes'], ['双人家常菜套餐', 'grandma-banquet']],
+      items: [['虾仁', 'grandma-shrimp'], ['家常鸡肉', 'grandma-chicken'], ['时令蔬菜', 'grandma-seasonal-dishes']],
+      noteTitle: '逛完商场，想吃一顿家常菜',
+      noteBody: '可以先选主菜和时蔬，再根据人数搭配主食。',
+      notePhoto: 'grandma-sharing-set',
+    },
   }
   const detail = prototype.querySelector('[data-map-detail]')
   const detailClose = prototype.querySelector('[data-map-detail-close]')
@@ -235,7 +267,6 @@ if (prototype) {
   }
 
   function shopPhoto(item, placeholder = '菜品或商品照片') {
-    if (item.nearbyPhoto) return nearbyPhoto(item.nearbyPhoto)
     if (item.photo || item.crop) return notePhoto(item)
     return makeElement('div', 'amap-shop-photo-placeholder', placeholder)
   }
@@ -255,7 +286,7 @@ if (prototype) {
     const offerGrid = makeElement('div', 'amap-shop-item-grid')
     for (const [index, offer] of data.offers.entries()) {
       const card = makeElement('article', 'amap-shop-item')
-      card.append(shopPhoto(data.items[index] || {}, '套餐照片'), makeElement('strong', '', offer))
+      card.append(shopPhoto(data.offerPhotos?.[index] || data.items[index] || {}, '套餐照片'), makeElement('strong', '', offer))
       const rules = document.createElement('details')
       rules.className = 'amap-shop-offer-rules'
       rules.append(makeElement('summary', '', '查看说明'), makeElement('p', '', '此套餐用于作品集演示，实际内容以店铺为准。'))
@@ -391,7 +422,7 @@ if (prototype) {
     else if (store.photo) {
       const image = makeElement('img')
       image.src = 'assets/' + store.photo
-      image.alt = ''
+      image.alt = store.photoAlt || ''
       image.loading = 'lazy'
       photo.append(image)
     } else photo.textContent = '外婆家'
@@ -432,22 +463,22 @@ if (prototype) {
     footer.append(save, map)
     content.append(identity)
     if (index !== 0) {
+      const detailData = nearbyShopDetails[index]
+      const asset = name => `amap-shops/${name}.webp`
       const hero = makeElement('div', 'amap-shop-photo-strip')
-      const mainPhoto = nearbyPhoto(store)
-      if (index === 1 || (!store.photo && !store.crop)) mainPhoto.classList.add('amap-shop-photo--logo')
-      hero.append(mainPhoto, shopPhoto({}, '门店照片'), shopPhoto({}, '店内环境'))
+      for (const [photoAlt, name] of detailData.gallery) {
+        hero.append(nearbyPhoto({ photo: asset(name), photoAlt }))
+      }
       content.prepend(hero)
       if (store.score) identity.append(nearbyRating(store))
-      identity.append(makeElement('p', 'amap-shop-meta', [store.type, store.price && '¥' + store.price + '/人', store.distance, '演示资料'].filter(Boolean).join(' · ')))
+      identity.append(makeElement('p', 'amap-shop-meta', [store.type, store.price && '¥' + store.price + '/人', store.distance, '演示资料 · 品牌参考图'].filter(Boolean).join(' · ')))
       identity.append(makeElement('p', '', store.location))
-      const detailData = nearbyShopDetails[index]
       const connectSections = appendShopSections(content, {
-        ...detailData,
-        items: detailData.items.map((title, itemIndex) => ({
-          title,
-          nearbyPhoto: itemIndex === 0 && store.crop ? store : null,
-        })),
-        notes: [{ title: detailData.noteTitle, body: detailData.noteBody, crop: store.crop, nearbyPhoto: store.crop ? store : null }],
+        label: detailData.label,
+        offers: detailData.offers.map(([title]) => title),
+        offerPhotos: detailData.offers.map(([, name]) => ({ photo: asset(name) })),
+        items: detailData.items.map(([title, name]) => ({ title, photo: asset(name) })),
+        notes: [{ title: detailData.noteTitle, body: detailData.noteBody, photo: asset(detailData.notePhoto) }],
         quote: store.quote,
         tags: store.tags,
       })

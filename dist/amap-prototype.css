@@ -254,11 +254,9 @@
 .amap-shop-panel { min-height: 35cqi; padding: 3cqi; }
 .amap-shop-panel h3 { margin: 0 0 2cqi; color: #171717; font-size: 3.9cqi; }
 .amap-shop-panel + .amap-shop-panel { border-top: 1px solid #eee; }
-.amap-shop-photo-strip { display: grid; grid-template-columns: 1.35fr 1fr 1fr; align-items: stretch; gap: 1cqi; padding: 2cqi 2.5cqi 0; background: white; }
-.amap-shop-photo-strip > :is(.amap-nearby-photo, .amap-shop-photo-placeholder) { width: 100%; aspect-ratio: 1.15; margin: 0; border-radius: 1.4cqi; }
-.amap-shop-photo-strip .amap-shop-photo--logo { aspect-ratio: 1; align-self: center; }
+.amap-shop-photo-strip { display: grid; grid-template-columns: minmax(0, 1.35fr) repeat(2, minmax(0, 1fr)); gap: 1cqi; padding: 2cqi 2.5cqi 0; background: white; }
+.amap-shop-photo-strip > .amap-nearby-photo { height: 26cqi; aspect-ratio: auto; margin: 0; border-radius: 1.4cqi; }
 .amap-shop-photo-placeholder { display: grid; width: 100%; aspect-ratio: 4 / 3; place-items: center; background: #eef0f3; color: #666c77; font-size: 2.9cqi; text-align: center; }
-.amap-shop-item .amap-nearby-photo, .amap-shop-review .amap-nearby-photo { width: 100%; margin: 0; border-radius: 0; }
 .amap-shop-offer-rules { padding: 0 1.5cqi 1.25cqi; font-size: 2.8cqi; }
 .amap-shop-offer-rules summary { color: #a84814; cursor: pointer; }
 .amap-shop-review p { margin: 0; padding: 0 1.5cqi 1.5cqi; font-size: 3cqi; line-height: 1.45; }
