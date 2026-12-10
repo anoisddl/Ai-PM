@@ -719,10 +719,45 @@
   outline-offset: .3rem;
 }
 
-/* Resume and contact layout. */
-@container (max-width: 38rem) {
-  .contact-section { grid-template-columns: 1fr; align-items: start; }
-  .contact-resume { justify-self: start; }
-}
 .profile-pass dd a { color: inherit; text-decoration-color: #b89ae677; text-underline-offset: .18em; }
 .profile-pass dd a:hover { color: #f2eaff; text-decoration-color: #dfc6ff; }
+
+/* Contact strip at the base of the profile scene. */
+.profile-keychain .profile-pass { margin-top: -2.5rem; }
+.profile-contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .8rem clamp(1rem, 2.6vw, 2.25rem);
+  margin-top: .7rem;
+  padding: .72rem clamp(.85rem, 2vw, 1.35rem);
+  border: 1px solid #a88bc658;
+  border-radius: .55rem;
+  background: radial-gradient(ellipse at 96% 0, #8953bd2e, transparent 40%), linear-gradient(115deg, #11111b, #0b0a12);
+  box-shadow: 0 .55rem 1.5rem #05050b45;
+}
+.profile-contact-row h2 {
+  margin: 0;
+  color: #d3b6f1;
+  font-size: .82rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.profile-contact-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .55rem;
+  color: #e6e3ee;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.profile-contact-item span { color: #bca5e9; font-size: .7rem; }
+.profile-contact-item strong { font-size: .84rem; font-weight: 550; }
+.profile-contact-item[href]:hover strong { color: #fff; }
+.profile-contact-row .contact-resume { margin-left: auto; min-width: 12.5rem; gap: .7rem; }
+.profile-contact-row .contact-resume span:last-child { font-size: 1.1rem; }
+@container (max-width: 38rem) {
+  .profile-keychain .profile-pass { margin-top: 0; }
+  .profile-contact-row { align-items: flex-start; flex-direction: column; gap: .65rem; }
+  .profile-contact-row .contact-resume { margin-left: 0; }
+}
