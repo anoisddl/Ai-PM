@@ -232,7 +232,8 @@
 .amap-scene-reader { position: absolute; z-index: 5; inset: 0 0 var(--amap-bottom-bar-height); display: flex; flex-direction: column; background: #fff; color: #161616; }
 .amap-scene-reader-header { display: grid; flex: 0 0 auto; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 11cqi; padding: 1.3cqi 3.6cqi; border-bottom: 1px solid #eee; font-size: 3.65cqi; font-weight: 700; }
 .amap-scene-reader-header button { justify-self: start; min-height: 8cqi; padding: 0; border: 0; background: transparent; color: #1c5791; font: inherit; cursor: pointer; }
-.amap-scene-reader-body { min-height: 0; padding: 3.8cqi; overflow: auto; overscroll-behavior: contain; font-size: 3.65cqi; }
+.amap-scene-reader-body { min-height: 0; padding: 3.8cqi; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; font-size: 3.65cqi; }
+.amap-scene-reader-body::-webkit-scrollbar { display: none; }
 .amap-scene-reader-body h2 { margin: 0 0 2cqi; color: #161616; font-size: 5.25cqi; line-height: 1.3; }
 .amap-scene-reader-body .amap-browse-note-meta { padding-inline: 0; padding-block-end: 2.4cqi; font-size: 3cqi; }
 .amap-scene-reader-body .amap-browse-note-photo { width: min(100%, 70cqi); margin-inline: auto; border-radius: 2cqi; }
@@ -251,6 +252,16 @@
 .amap-shop-tabs button { flex: 1; padding: 2.5cqi 0; border: 0; border-bottom: 2px solid transparent; background: none; color: #444; font: inherit; font-weight: 700; cursor: pointer; }
 .amap-shop-tabs button[aria-pressed="true"] { color: #141414; border-bottom-color: #f08237; }
 .amap-shop-panel { min-height: 35cqi; padding: 3cqi; }
+.amap-shop-panel h3 { margin: 0 0 2cqi; color: #171717; font-size: 3.9cqi; }
+.amap-shop-panel + .amap-shop-panel { border-top: 1px solid #eee; }
+.amap-shop-photo-strip { display: grid; grid-template-columns: 1.35fr 1fr 1fr; align-items: stretch; gap: 1cqi; padding: 2cqi 2.5cqi 0; background: white; }
+.amap-shop-photo-strip > :is(.amap-nearby-photo, .amap-shop-photo-placeholder) { width: 100%; aspect-ratio: 1.15; margin: 0; border-radius: 1.4cqi; }
+.amap-shop-photo-strip .amap-shop-photo--logo { aspect-ratio: 1; align-self: center; }
+.amap-shop-photo-placeholder { display: grid; width: 100%; aspect-ratio: 4 / 3; place-items: center; background: #eef0f3; color: #666c77; font-size: 2.9cqi; text-align: center; }
+.amap-shop-item .amap-nearby-photo, .amap-shop-review .amap-nearby-photo { width: 100%; margin: 0; border-radius: 0; }
+.amap-shop-offer-rules { padding: 0 1.5cqi 1.25cqi; font-size: 2.8cqi; }
+.amap-shop-offer-rules summary { color: #a84814; cursor: pointer; }
+.amap-shop-review p { margin: 0; padding: 0 1.5cqi 1.5cqi; font-size: 3cqi; line-height: 1.45; }
 .amap-shop-offer { padding: 3cqi; border-radius: 2.5cqi; background: #fff; border: 1px solid #f2e6df; }
 .amap-shop-offer summary { margin-top: 1cqi; color: #a84814; font-size: 3.1cqi; cursor: pointer; }
 .amap-shop-item-grid, .amap-shop-review-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2cqi; }
@@ -264,7 +275,6 @@
 .amap-shop-map-link { margin-inline-start: auto; background: #086df0; color: #fff; }
 .amap-shop-save { background: #f3f4f6; color: #232329; }
 .amap-shop-save[aria-pressed="true"] { background: #fff1dc; color: #934410; }
-.amap-nearby-detail .amap-nearby-photo { width: min(40cqi, 100%); margin-block: 2.25cqi; }
 .amap-scene-reader-body--shop { position: relative; }
 .amap-reference-shop-header { position: relative; z-index: 1; grid-template-columns: auto minmax(0, 1fr); gap: 3cqi; background: #fff; }
 .amap-reference-shop-header > span { padding: .85cqi 2.4cqi; border-radius: 99px; background: #f2f3f5; color: #6e737d; font-size: 3.05cqi; font-weight: 500; }
