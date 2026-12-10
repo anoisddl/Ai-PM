@@ -86,8 +86,42 @@
               <p class="evidence-source"><strong>判断依据：</strong>现有一条线上同题回答和记忆来源规则测试；关系记忆的使用频率与解读效果尚无实测数据。</p>
             </div>
             <section class="case-validation">
-              <h4>一条主路径</h4>
-              <ol class="case-flow case-main-path"><li><strong>选择关系</strong><span>输入问题和抽牌时关联一段已有关系。</span></li><li><strong>读取已确认经历</strong><span>服务端只取这段关系中用户确认的事实，不取猜测或其他关系记录。</span></li><li><strong>生成关系判断</strong><span>DeepSeek 在基础牌面解读之后获得这段背景，单独生成「给你的判断」，用户可继续追问或回看来源。</span></li></ol>
+              <h4>用户使用路径</h4><p class="case-wireframe-note">线框图标出主路径中的关键界面与状态；具体交互以项目原型和验证说明为准。</p>
+              <ol class="case-flow case-main-path case-wireframe-path" aria-label="用户使用路径">
+                <li>
+                  <div class="path-wireframe" aria-hidden="true">
+                    <div class="wf-topbar"><i class="wf-brand-dot"></i><span>ORAE · 选择关系</span><i class="wf-menu"></i></div>
+                    <div class="wf-screen wf-screen-oracle"><div class="wf-row spread"><span class="wf-small-label">想问的事</span><span class="wf-chip">可跳过</span></div><i class="wf-line wide"></i><span class="wf-small-label">关联一段关系</span><div class="wf-relations"><span class="wf-item selected"><i class="wf-avatar"></i><b>关系 A</b></span><span class="wf-item"><i class="wf-avatar"></i><b>关系 B</b></span></div></div>
+                  </div>
+                  <div class="wf-copy">
+                    <div class="wf-step-meta"><span>STEP 01</span><span>用户输入</span></div>
+                    <strong>选择关系</strong>
+                    <span>输入问题和抽牌时关联一段已有关系。</span>
+                  </div>
+                </li>
+                <li>
+                  <div class="path-wireframe" aria-hidden="true">
+                    <div class="wf-topbar"><i class="wf-brand-dot"></i><span>ORAE · 来源确认</span><i class="wf-menu"></i></div>
+                    <div class="wf-screen wf-screen-oracle"><div class="wf-row spread"><span class="wf-small-label">已确认经历</span><span class="wf-chip active">关系 A</span></div><div class="wf-memory-list"><div class="wf-memory-row"><i class="wf-check">✓</i><i class="wf-line wide"></i><em>用户确认</em></div><div class="wf-memory-row"><i class="wf-check">✓</i><i class="wf-line"></i><em>原话来源</em></div></div><span class="wf-source">只读取当前关系</span></div>
+                  </div>
+                  <div class="wf-copy">
+                    <div class="wf-step-meta"><span>STEP 02</span><span>关系记忆</span></div>
+                    <strong>读取已确认经历</strong>
+                    <span>服务端只取这段关系中用户确认的事实，不取猜测或其他关系记录。</span>
+                  </div>
+                </li>
+                <li>
+                  <div class="path-wireframe" aria-hidden="true">
+                    <div class="wf-topbar"><i class="wf-brand-dot"></i><span>ORAE · 解读结果</span><i class="wf-menu"></i></div>
+                    <div class="wf-screen wf-screen-oracle"><div class="wf-result-head"><span class="wf-badge">给你的判断</span><span class="wf-small-label">单独一层</span></div><i class="wf-line wide accent"></i><i class="wf-line wide"></i><i class="wf-line"></i><span class="wf-source">查看引用来源　↗</span></div>
+                  </div>
+                  <div class="wf-copy">
+                    <div class="wf-step-meta"><span>STEP 03</span><span>AI 输出</span></div>
+                    <strong>生成关系判断</strong>
+                    <span>DeepSeek 在基础牌面解读之后获得这段背景，单独生成「给你的判断」，用户可继续追问或回看来源。</span>
+                  </div>
+                </li>
+              </ol>
               <p class="evidence-source"><strong>产品结构与功能：</strong>产品由基础牌面解读与关系判断两条相连的服务组成；关系记忆须经过原话证据校验和用户确认，再按关系隔离召回。</p>
             </section>
           </section>

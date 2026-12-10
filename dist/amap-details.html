@@ -107,8 +107,42 @@
               <p class="evidence-source"><strong>判断依据：</strong>262 份问卷的行为分群，以及同一找店任务的跨 App 路径与原型方案走查；独立访客测试待执行。</p>
             </div>
             <section class="case-validation">
-              <h4>一条主路径</h4>
-              <ol class="case-flow case-main-path"><li><strong>发现候选</strong><span>在推荐内容中按场景浏览，选中感兴趣的餐厅。</span></li><li><strong>列表切地图</strong><span>切到「附近」，先在列表比较，再拖动面板到地图定位点位。</span></li><li><strong>确认商家</strong><span>点地图标记打开详情，核对距离、价格和营业时间后决定收藏或导航。</span></li></ol>
+              <h4>用户使用路径</h4><p class="case-wireframe-note">线框图标出主路径中的关键界面与状态；具体交互以项目原型和验证说明为准。</p>
+              <ol class="case-flow case-main-path case-wireframe-path" aria-label="用户使用路径">
+                <li>
+                  <div class="path-wireframe" aria-hidden="true">
+                    <div class="wf-topbar"><i class="wf-brand-dot"></i><span>高德 · 推荐发现</span><i class="wf-menu"></i></div>
+                    <div class="wf-screen wf-screen-map"><div class="wf-row"><span class="wf-chip active">西餐</span><span class="wf-chip">周末</span><span class="wf-chip">附近</span></div><div class="wf-item"><i class="wf-thumb"></i><span class="wf-line wide"></span><span class="wf-chip">推荐</span></div><div class="wf-item"><i class="wf-thumb"></i><span class="wf-line"></span><span class="wf-chip">详情</span></div></div>
+                  </div>
+                  <div class="wf-copy">
+                    <div class="wf-step-meta"><span>STEP 01</span><span>推荐</span></div>
+                    <strong>发现候选</strong>
+                    <span>在推荐内容中按场景浏览，选中感兴趣的餐厅。</span>
+                  </div>
+                </li>
+                <li>
+                  <div class="path-wireframe" aria-hidden="true">
+                    <div class="wf-topbar"><i class="wf-brand-dot"></i><span>高德 · 地图比较</span><i class="wf-menu"></i></div>
+                    <div class="wf-screen wf-screen-map"><div class="wf-map"><div class="wf-map-pins"><i class="wf-map-pin"></i><i class="wf-map-pin"></i><i class="wf-map-pin"></i></div><div class="wf-map-sheet"><i class="wf-line wide"></i><i class="wf-line short"></i></div></div></div>
+                  </div>
+                  <div class="wf-copy">
+                    <div class="wf-step-meta"><span>STEP 02</span><span>附近</span></div>
+                    <strong>列表切地图</strong>
+                    <span>切到「附近」，先在列表比较，再拖动面板到地图定位点位。</span>
+                  </div>
+                </li>
+                <li>
+                  <div class="path-wireframe" aria-hidden="true">
+                    <div class="wf-topbar"><i class="wf-brand-dot"></i><span>高德 · 商家卡片</span><i class="wf-menu"></i></div>
+                    <div class="wf-screen wf-screen-map"><div class="wf-shop-hero"></div><div class="wf-row spread"><i class="wf-line wide"></i><span class="wf-chip">4.6</span></div><div class="wf-stars">★★★★★　营业中</div><div class="wf-row"><span class="wf-button">收藏</span><span class="wf-button primary">路线</span></div></div>
+                  </div>
+                  <div class="wf-copy">
+                    <div class="wf-step-meta"><span>STEP 03</span><span>商家详情</span></div>
+                    <strong>确认商家</strong>
+                    <span>点地图标记打开详情，核对距离、价格和营业时间后决定收藏或导航。</span>
+                  </div>
+                </li>
+              </ol>
               <p class="evidence-source"><strong>产品结构与功能：</strong>「推荐 / 附近」两个 Tab 共用全屏、半屏和底部三档面板；附近列表、地图点位和单店详情按同一 POI 对齐。</p>
             </section>
           </section>

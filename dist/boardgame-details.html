@@ -88,8 +88,42 @@
               <p class="evidence-source"><strong>判断依据：</strong>规则源码与测试记录可核对动作裁定；外部模型的机器人调度路径尚未完成端到端确认。</p>
             </div>
             <section class="case-validation">
-              <h4>一条主路径</h4>
-              <ol class="case-flow case-main-path"><li><strong>读取当前视图</strong><span>机器人只获得该座位可见身份、线索和公开局势。</span></li><li><strong>生成动作候选</strong><span>模型或本地机器人提出本轮投票等动作；AI 助手分析结果不直接改写牌局。</span></li><li><strong>规则校验并结算</strong><span>reduce 检查阶段、操作者和重复提交；合法动作才产生新状态。</span></li></ol>
+              <h4>用户使用路径</h4><p class="case-wireframe-note">线框图标出主路径中的关键界面与状态；具体交互以项目原型和验证说明为准。</p>
+              <ol class="case-flow case-main-path case-wireframe-path" aria-label="用户使用路径">
+                <li>
+                  <div class="path-wireframe" aria-hidden="true">
+                    <div class="wf-topbar"><i class="wf-brand-dot"></i><span>桌游 · 当前局势</span><i class="wf-menu"></i></div>
+                    <div class="wf-screen wf-screen-game"><span class="wf-small-label">当前回合 · 公开线索</span><div class="wf-seats"><span class="wf-seat active"><i class="wf-avatar"></i><i class="wf-line short"></i></span><span class="wf-seat"><i class="wf-avatar"></i><i class="wf-line short"></i></span><span class="wf-seat"><i class="wf-avatar"></i><i class="wf-line short"></i></span></div><div class="wf-item"><i class="wf-check">i</i><i class="wf-line wide"></i></div></div>
+                  </div>
+                  <div class="wf-copy">
+                    <div class="wf-step-meta"><span>STEP 01</span><span>座位视图</span></div>
+                    <strong>读取当前视图</strong>
+                    <span>机器人只获得该座位可见身份、线索和公开局势。</span>
+                  </div>
+                </li>
+                <li>
+                  <div class="path-wireframe" aria-hidden="true">
+                    <div class="wf-topbar"><i class="wf-brand-dot"></i><span>桌游 · 本轮动作</span><i class="wf-menu"></i></div>
+                    <div class="wf-screen wf-screen-game"><div class="wf-row spread"><span class="wf-small-label">机器人提出的候选</span><span class="wf-chip">待校验</span></div><div class="wf-row"><span class="wf-vote active">投票 A</span><span class="wf-vote">暂不投票</span></div><div class="wf-row spread"><i class="wf-line"></i><span class="wf-button primary">提交动作</span></div></div>
+                  </div>
+                  <div class="wf-copy">
+                    <div class="wf-step-meta"><span>STEP 02</span><span>模型候选</span></div>
+                    <strong>生成动作候选</strong>
+                    <span>模型或本地机器人提出本轮投票等动作；AI 助手分析结果不直接改写牌局。</span>
+                  </div>
+                </li>
+                <li>
+                  <div class="path-wireframe" aria-hidden="true">
+                    <div class="wf-topbar"><i class="wf-brand-dot"></i><span>桌游 · 状态结算</span><i class="wf-menu"></i></div>
+                    <div class="wf-screen wf-screen-game"><span class="wf-rule-ok"><i class="wf-check">✓</i>规则校验通过</span><div class="wf-status-list"><div class="wf-row spread"><span class="wf-small-label">阶段与操作者</span><i class="wf-line short"></i></div><div class="wf-row spread"><span class="wf-small-label">动作去重</span><i class="wf-line short accent"></i></div></div><span class="wf-chip active">生成下一状态</span></div>
+                  </div>
+                  <div class="wf-copy">
+                    <div class="wf-step-meta"><span>STEP 03</span><span>规则引擎</span></div>
+                    <strong>规则校验并结算</strong>
+                    <span>reduce 检查阶段、操作者和重复提交；合法动作才产生新状态。</span>
+                  </div>
+                </li>
+              </ol>
               <p class="evidence-source"><strong>产品结构与功能：</strong>房间服务接收动作，游戏规则包是状态裁定入口，各座位只收到权限范围内的玩家视图；模型属于可替换的动作来源。</p>
             </section>
           </section>

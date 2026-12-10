@@ -80,8 +80,42 @@
               <p class="evidence-source"><strong>判断依据：</strong>演示中可复现素材读取超时任务，审片示例含版本与时间点；实际团队效率和意见采纳数据未采集。</p>
             </div>
             <section class="case-validation">
-              <h4>一条主路径</h4>
-              <ol class="case-flow case-main-path"><li><strong>任务提交</strong><span>创作者提交提示词、参考素材和生成参数，在任务中心查看状态。</span></li><li><strong>版本审片</strong><span>审阅人打开生成版本，在对应时间点留言并给出审核结论。</span></li><li><strong>反馈交接</strong><span>编辑按版本和时间点核对修改意见，人工确认后整理为待办并提交新版本。</span></li></ol>
+              <h4>用户使用路径</h4><p class="case-wireframe-note">线框图标出主路径中的关键界面与状态；具体交互以项目原型和验证说明为准。</p>
+              <ol class="case-flow case-main-path case-wireframe-path" aria-label="用户使用路径">
+                <li>
+                  <div class="path-wireframe" aria-hidden="true">
+                    <div class="wf-topbar"><i class="wf-brand-dot"></i><span>Arivo · 新建任务</span><i class="wf-menu"></i></div>
+                    <div class="wf-screen wf-screen-arivo"><span class="wf-small-label">生成提示词</span><i class="wf-line wide"></i><i class="wf-line"></i><div class="wf-row spread"><div class="wf-thumb-row"><i class="wf-thumb"></i><i class="wf-thumb"></i><i class="wf-thumb"></i></div><span class="wf-chip">参考素材</span></div><div class="wf-row spread"><i class="wf-line short"></i><span class="wf-button primary">提交任务</span></div></div>
+                  </div>
+                  <div class="wf-copy">
+                    <div class="wf-step-meta"><span>STEP 01</span><span>创作者</span></div>
+                    <strong>任务提交</strong>
+                    <span>创作者提交提示词、参考素材和生成参数，在任务中心查看状态。</span>
+                  </div>
+                </li>
+                <li>
+                  <div class="path-wireframe" aria-hidden="true">
+                    <div class="wf-topbar"><i class="wf-brand-dot"></i><span>Arivo · 版本审片</span><i class="wf-menu"></i></div>
+                    <div class="wf-screen wf-screen-arivo"><div class="wf-video"></div><div class="wf-timeline"></div><div class="wf-comment"><span class="wf-chip active">00:14</span><i class="wf-line wide"></i></div><div class="wf-row"><span class="wf-button">需修改</span><span class="wf-button primary">审核通过</span></div></div>
+                  </div>
+                  <div class="wf-copy">
+                    <div class="wf-step-meta"><span>STEP 02</span><span>审阅人</span></div>
+                    <strong>版本审片</strong>
+                    <span>审阅人打开生成版本，在对应时间点留言并给出审核结论。</span>
+                  </div>
+                </li>
+                <li>
+                  <div class="path-wireframe" aria-hidden="true">
+                    <div class="wf-topbar"><i class="wf-brand-dot"></i><span>Arivo · 修改交接</span><i class="wf-menu"></i></div>
+                    <div class="wf-screen wf-screen-arivo"><div class="wf-handoff-list"><div class="wf-checkrow"><i class="wf-check">✓</i><i class="wf-line wide"></i></div><div class="wf-checkrow"><i class="wf-check">✓</i><i class="wf-line"></i></div></div><div class="wf-row spread"><span class="wf-chip">版本 03 · 2 条待办</span><span class="wf-button primary">提交新版本</span></div></div>
+                  </div>
+                  <div class="wf-copy">
+                    <div class="wf-step-meta"><span>STEP 03</span><span>编辑</span></div>
+                    <strong>反馈交接</strong>
+                    <span>编辑按版本和时间点核对修改意见，人工确认后整理为待办并提交新版本。</span>
+                  </div>
+                </li>
+              </ol>
               <p class="evidence-source"><strong>产品结构与功能：</strong>生成工作台产生任务和版本；任务中心追踪状态；审片中心保存版本时间点意见；编辑确认后接收待改清单。</p>
             </section>
           </section>
