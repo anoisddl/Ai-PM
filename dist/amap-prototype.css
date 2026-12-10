@@ -193,9 +193,22 @@
 .amap-rank-summary small { color: #665746; font-size: 2.7cqi; }
 .amap-rank-reason { display: block; padding: .15cqi 2.4cqi 1.6cqi; font-size: 2.85cqi; line-height: 1.45; }
 .amap-rank-reason strong { display: inline-block; margin-inline-end: 1cqi; padding-inline: .85cqi; border-radius: 99px; background: var(--amap-rank-accent, #fae3a4); color: #171717; }
-.amap-nearby-places { display: grid; gap: 1px; margin: 1cqi 0 0; padding: 0 2.8cqi 3cqi; list-style: none; }
-.amap-nearby-places button { display: flex; justify-content: space-between; align-items: center; gap: 1.5cqi; width: 100%; padding: 3cqi 2.5cqi; border: 0; border-radius: 1.5cqi; background: #fff; color: #191919; font: inherit; font-size: 3.25cqi; text-align: start; cursor: pointer; }
-.amap-nearby-places button span { color: #62626b; font-size: 2.8cqi; }
+.amap-nearby-places { display: grid; gap: 2.2cqi; margin: 1cqi 0 0; padding: 0 2.8cqi 3cqi; list-style: none; }
+.amap-nearby-places button { display: grid; grid-template-columns: 23cqi minmax(0, 1fr); align-items: start; gap: 3.5cqi; width: 100%; padding: 2cqi; border: 0; border-radius: 2.5cqi; background: #fff; color: #171717; font: inherit; text-align: start; cursor: pointer; }
+.amap-nearby-photo { display: grid; place-items: center; overflow: hidden; width: 100%; aspect-ratio: 1; border-radius: 1.6cqi; background: #f0ebd4; color: #6b4c2e; font-size: 4cqi; font-weight: 700; }
+.amap-nearby-photo img { width: 100%; height: 100%; object-fit: cover; }
+.amap-nearby-photo[data-nearby-crop] { background: url("assets/amap-nearby-results-list.webp") 2.6% var(--nearby-photo-y) / 433.7% 564.8% no-repeat; }
+.amap-nearby-photo[data-nearby-crop="tea"] { --nearby-photo-y: 64.8%; }
+.amap-nearby-photo[data-nearby-crop="pizza"] { --nearby-photo-y: 94.6%; }
+.amap-nearby-info { display: grid; gap: 1cqi; min-width: 0; font-size: 2.8cqi; line-height: 1.35; }
+.amap-nearby-info > strong { font-size: 3.65cqi; line-height: 1.25; }
+.amap-nearby-address, .amap-nearby-quote { color: #696969; }
+.amap-nearby-meta, .amap-nearby-tags { display: flex; flex-wrap: wrap; align-items: center; gap: .5cqi 1.2cqi; }
+.amap-nearby-rating { display: inline-flex; align-items: stretch; border-radius: .6cqi; overflow: hidden; background: #e9f1ff; color: #1860cb; font-size: 2.8cqi; }
+.amap-nearby-rating > * { padding: .15cqi .55cqi; }
+.amap-nearby-rating strong { background: #2888f5; color: #fff; }
+.amap-nearby-distance { margin-inline-start: auto; color: #696969; }
+.amap-nearby-tags span { padding: .15cqi .65cqi; border-radius: .5cqi; background: #fff4e3; color: #af501c; }
 .amap-browse-notes-more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 2.5cqi; margin: 2.4cqi -2.8cqi -2cqi; padding: 2.4cqi 2.8cqi 4cqi; background: #f7f7f7; }
 .amap-browse-note { display: block; min-width: 0; padding: 0; overflow: hidden; border: 0; border-radius: 2.3cqi; background: #fff; color: #111; text-align: start; cursor: pointer; }
 .amap-browse-note-photo { position: relative; overflow: hidden; border-radius: 2.3cqi 2.3cqi 0 0; }
@@ -251,12 +264,24 @@
 .amap-shop-map-link { margin-inline-start: auto; background: #086df0; color: #fff; }
 .amap-shop-save { background: #f3f4f6; color: #232329; }
 .amap-shop-save[aria-pressed="true"] { background: #fff1dc; color: #934410; }
+.amap-nearby-detail .amap-nearby-photo { width: min(40cqi, 100%); margin-block: 2.25cqi; }
+.amap-scene-reader-body--shop { position: relative; }
+.amap-reference-shop-header { position: relative; z-index: 1; grid-template-columns: auto minmax(0, 1fr); gap: 3cqi; background: #fff; }
+.amap-reference-shop-header > span { padding: .85cqi 2.4cqi; border-radius: 99px; background: #f2f3f5; color: #6e737d; font-size: 3.05cqi; font-weight: 500; }
+.amap-reference-shop-tabs { position: absolute; inset: 100% 0 auto; margin: 0; visibility: hidden; opacity: 0; transition: opacity .2s ease; }
+.amap-reference-shop-tabs[data-visible] { visibility: visible; opacity: 1; }
+.amap-reference-shop-art { position: relative; background: #fff; }
+.amap-reference-shop-art > img { display: block; width: 100%; height: auto; }
+.amap-reference-inline-tabs { position: absolute; z-index: 1; inset: 15.4% 0 auto; display: flex; height: 8cqi; padding-inline: 3cqi; background: #f3f3f3; }
+.amap-reference-inline-tabs button { flex: 1; border: 0; background: none; color: #151515; font: inherit; font-size: 3.65cqi; font-weight: 750; cursor: pointer; }
+.amap-reference-inline-tabs button[aria-pressed="true"] { text-decoration: underline #f08237 2px; text-underline-offset: .6cqi; }
 .amap-phone[data-map-height="half"] .amap-browse-nearby-full { display: none; }
-.amap-browse-location { display: flex; align-items: center; gap: 2.2cqi; padding: 1.9cqi 3cqi; background: #fff; color: #62666d; font-size: 2.5cqi; white-space: nowrap; }
-.amap-browse-location span:first-child { overflow: hidden; text-overflow: ellipsis; }
-.amap-browse-categories { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .45cqi; padding: 1.5cqi 2cqi 2.1cqi; border-radius: 0 0 3.8cqi 3.8cqi; background: #fff; }
-.amap-browse-categories div { display: grid; justify-items: center; gap: .9cqi; white-space: nowrap; font-size: 2.65cqi; font-weight: 600; }
-.amap-browse-categories .amap-category-icon { width: 11.6cqi; }
+.amap-browse-location { display: flex; align-items: center; gap: 1.8cqi; padding: 1.2cqi 3cqi 2cqi; overflow-x: auto; scrollbar-width: none; background: #fff; color: #62666d; font-size: 2.8cqi; white-space: nowrap; }
+.amap-browse-location span { flex-shrink: 0; padding: .75cqi 1.55cqi; border-radius: 99px; background: #f5f5f5; }
+.amap-browse-location span:first-child { max-width: 52cqi; overflow: hidden; text-overflow: ellipsis; }
+.amap-browse-categories { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .45cqi; padding: 1.25cqi 2cqi 3.8cqi; border-radius: 0 0 3.8cqi 3.8cqi; background: #fff; }
+.amap-browse-categories div { display: grid; justify-items: center; gap: 1.25cqi; white-space: nowrap; font-size: 2.85cqi; font-weight: 700; }
+.amap-browse-categories .amap-category-icon { width: 10cqi; }
 .amap-browse-filters { display: flex; align-items: center; gap: 1.6cqi; padding: 1.8cqi 3.3cqi 2.2cqi; overflow-x: auto; scrollbar-width: none; background: #fff; font-size: 2.85cqi; white-space: nowrap; }
 .amap-browse-filters button { flex: 0 0 auto; padding: .85cqi 1.55cqi; border: 0; border-radius: 1.2cqi; background: #f4f5f7; color: #494956; font: inherit; cursor: pointer; }
 .amap-browse-filters button[aria-pressed="true"] { color: #07559f; background: #e9f4ff; font-weight: 700; }

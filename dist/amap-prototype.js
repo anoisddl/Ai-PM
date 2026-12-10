@@ -11,6 +11,13 @@ if (prototype) {
   const themePanel = prototype.querySelector('[data-map-theme]')
   const nearbyPlaces = prototype.querySelector('[data-nearby-places]')
   const nearbyFilters = prototype.querySelector('[data-nearby-filters]')
+  const nearbyStores = [
+    { name: '肉本家 · 炭烤肉（滨江东和时代店）', type: '韩国料理', price: 113, score: '4.6', distance: '3.0km', location: '永旺梦乐城（杭州良渚新城店）1F · 驾车7分钟', tags: ['回头客美食', '还会再来'], quote: '炸鸡蜂蜜芥末味独特，外酥内嫩，令人回味。', photo: 'amap-store-bbq.webp', pin: ['63%', '34%'] },
+    { name: '袁记云饺（未来之光店）', type: '小吃', price: 30, score: '4.3', distance: '1.2km', location: '龙湖杭州紫荆天街L1 · 驾车22分钟', tags: ['量也很足', '还会回购'], quote: '紫菜鲜肉云吞皮薄馅嫩，口感非常出色。', photo: 'amap-store-dumplings.webp', pin: ['41%', '37%'] },
+    { name: '喜茶（杭州良渚永旺梦乐城店）', type: '饮品', price: 21, score: '4.6', distance: '3.3km', location: '杭州城北万象城L1 · 驾车23分钟', tags: ['清新可口', '品质不错'], quote: '芋泥糯糯茶口感丰富，甜而不腻。', crop: 'tea', pin: ['56%', '49%'] },
+    { name: '达美乐比萨（良渚天荟店）', type: '小吃', price: 39, score: '4.6', distance: '3.5km', location: '西田城购物中心F1 · 驾车21分钟', tags: ['粒粒饱满诱人', '土豆培根必试'], quote: '给的料巨足！', crop: 'pizza', pin: ['25%', '49%'] },
+    { name: '外婆家 · 外婆送到家（杭州良渚未来城）', type: '江浙菜', location: '西田城购物中心F2 · 驾车21分钟', tags: ['杭帮菜'], pin: ['70%', '56%'] },
+  ]
   const detail = prototype.querySelector('[data-map-detail]')
   const detailClose = prototype.querySelector('[data-map-detail-close]')
   const detailName = prototype.querySelector('[data-map-place-name]')
@@ -88,7 +95,20 @@ if (prototype) {
     mapMarkers.append(marker)
     return [key, marker]
   }))
-  const markers = [...foodMarkers, ...Object.values(sceneMarkers)]
+  const nearbyMarkers = nearbyStores.map((store, index) => {
+    const marker = makeElement('button', 'amap-map-marker amap-theme-marker')
+    marker.type = 'button'
+    marker.dataset.nearbyStore = index
+    marker.dataset.placeName = store.name
+    marker.dataset.placeType = store.type
+    marker.style.setProperty('--marker-x', store.pin[0])
+    marker.style.setProperty('--marker-y', store.pin[1])
+    marker.setAttribute('aria-label', store.name + '，附近示例点位')
+    marker.hidden = true
+    mapMarkers.append(marker)
+    return marker
+  })
+  const markers = [...foodMarkers, ...Object.values(sceneMarkers), ...nearbyMarkers]
   const reader = makeElement('section', 'amap-scene-reader')
   reader.hidden = true
   reader.setAttribute('role', 'dialog')
@@ -311,10 +331,123 @@ if (prototype) {
     return photo
   }
 
+  function nearbyPhoto(store) {
+    const photo = makeElement('span', 'amap-nearby-photo')
+    if (store.crop) photo.dataset.nearbyCrop = store.crop
+    else if (store.photo) {
+      const image = makeElement('img')
+      image.src = 'assets/' + store.photo
+      image.alt = ''
+      image.loading = 'lazy'
+      photo.append(image)
+    } else photo.textContent = '外婆家'
+    return photo
+  }
+
+  function nearbyRating(store) {
+    const rating = makeElement('span', 'amap-nearby-rating')
+    rating.append(makeElement('strong', '', store.score), makeElement('span', '', store.score === '4.3' ? '很好' : '超棒'))
+    return rating
+  }
+
+  function openNearbyShop(index, origin) {
+    const store = nearbyStores[index]
+    if (!store) return
+    const marker = nearbyMarkers[index]
+    const content = makeElement('div', 'amap-shop-detail amap-nearby-detail')
+    const identity = makeElement('div', 'amap-shop-identity')
+    const footer = makeElement('div', 'amap-shop-footer')
+    const save = makeElement('button', 'amap-shop-save')
+    const map = makeElement('button', 'amap-shop-map-link', '在地图上看')
+    save.type = map.type = 'button'
+    const updateSave = () => {
+      const saved = savedPlaces.has(marker)
+      save.textContent = saved ? '★ 已收藏' : '☆ 收藏'
+      save.setAttribute('aria-pressed', String(saved))
+    }
+    updateSave()
+    save.addEventListener('click', () => {
+      if (!savedPlaces.delete(marker)) savedPlaces.add(marker)
+      updateSave()
+    })
+    map.addEventListener('click', () => {
+      closeReader(false)
+      show('nearby', 'peek')
+      marker.focus({ preventScroll: true })
+    })
+    footer.append(save, map)
+    content.append(identity)
+    if (index !== 0) {
+      identity.prepend(nearbyPhoto(store))
+      if (store.score) identity.append(nearbyRating(store))
+      identity.append(makeElement('p', 'amap-shop-meta', [store.type, store.price && '¥' + store.price + '/人', store.distance].filter(Boolean).join(' · ')))
+      identity.append(makeElement('p', '', store.location))
+      if (store.quote) identity.append(makeElement('h3', '', '到店评价'), makeElement('p', '', '“' + store.quote + '”'))
+      openReader('店铺详情', store.name, content, origin, footer)
+      return
+    }
+
+    identity.classList.add('sr-only')
+    const art = makeElement('div', 'amap-reference-shop-art')
+    const image = makeElement('img')
+    image.src = 'assets/amap-guide-detail-art.webp'
+    image.width = 860
+    image.height = 3677
+    image.alt = '肉本家详情：店铺照片、评分与营业信息、优惠套餐、推荐菜、笔记和评价。'
+    art.append(image)
+    content.append(art)
+    openReader('搜索品类/菜品/地点', store.name, content, origin, footer)
+    const { header, body } = readerPages.at(-1)
+    header.classList.add('amap-reference-shop-header')
+    const categories = [
+      { label: '优惠', position: .1952678 },
+      { label: '推荐菜', position: .4633385 },
+      { label: '评价（4427）', position: .7912116 },
+    ]
+    const progressTabs = makeElement('div', 'amap-shop-tabs amap-reference-shop-tabs')
+    progressTabs.setAttribute('role', 'group')
+    progressTabs.setAttribute('aria-label', '详情快捷入口')
+    const categoryPosition = fraction => (fraction * (3677 + 169) - 169) / 3677
+    const goTo = index => {
+      const top = art.offsetTop + image.clientHeight * categoryPosition(categories[index].position) - progressTabs.offsetHeight
+      body.scrollTo({ top, behavior: reducedMotion.matches ? 'instant' : 'smooth' })
+    }
+    const inlineTabs = makeElement('div', 'amap-reference-inline-tabs')
+    categories.forEach(({ label }, index) => {
+      for (const container of [progressTabs, inlineTabs]) {
+        const button = makeElement('button', '', label)
+        button.type = 'button'
+        button.addEventListener('click', () => goTo(index))
+        container.append(button)
+      }
+    })
+    art.append(inlineTabs)
+    header.append(progressTabs)
+    const syncTab = () => {
+      const current = categories.reduce((active, category, index) =>
+        body.scrollTop + body.clientHeight * .24 >= image.clientHeight * categoryPosition(category.position) ? index : active, 0)
+      progressTabs.toggleAttribute('data-visible', body.scrollTop > image.clientWidth * .44)
+      progressTabs.inert = !progressTabs.hasAttribute('data-visible')
+      for (const group of [progressTabs, inlineTabs]) {
+        [...group.children].forEach((button, index) => button.setAttribute('aria-pressed', String(index === current)))
+      }
+    }
+    syncTab()
+    body.addEventListener('scroll', syncTab, { passive: true })
+    let startY = null
+    body.addEventListener('touchstart', event => {
+      startY = body.scrollTop <= 1 && event.touches.length === 1 ? event.touches[0].clientY : null
+    }, { passive: true })
+    body.addEventListener('touchend', event => {
+      if (startY !== null && body.scrollTop <= 1 && event.changedTouches[0]?.clientY - startY > 70) goBackReader()
+      startY = null
+    }, { passive: true })
+    if (!reducedMotion.matches) reader.animate([{ transform: 'translateY(15%)', opacity: .5 }, { transform: 'translateY(0)', opacity: 1 }], { duration: 400, easing: 'cubic-bezier(.22,.72,.26,1)' })
+  }
+
   function updateMarkers() {
-    for (const marker of foodMarkers) marker.hidden = tab === 'recommend'
-      ? scene !== 'dining'
-      : nearbyType !== '全部' && marker.dataset.placeType !== nearbyType
+    for (const marker of foodMarkers) marker.hidden = tab !== 'recommend' || scene !== 'dining'
+    for (const marker of nearbyMarkers) marker.hidden = tab !== 'nearby' || (nearbyType !== '全部' && marker.dataset.placeType !== nearbyType)
     for (const [key, marker] of Object.entries(sceneMarkers)) marker.hidden = tab !== 'recommend' || key !== scene
   }
 
@@ -475,7 +608,7 @@ if (prototype) {
     if (!detailOpen) returnView = { tab, height, origin }
     const item = scenes[marker.dataset.themeMarker]
     if (item && marker.dataset.themeMarker !== scene) setScene(marker.dataset.themeMarker)
-    show(item ? 'recommend' : 'nearby', 'peek')
+    show('recommend', 'peek')
     selectedMarker = marker
     detailOpen = true
     phone.dataset.mapDetail = 'open'
@@ -525,7 +658,8 @@ if (prototype) {
   for (const button of targets) {
     button.addEventListener('click', () => {
       if (button.dataset.mapTarget === 'detail') {
-        openDetail(tab === 'recommend' ? sceneMarkers[scene] : foodMarkers.find(marker => marker.dataset.placeName === '赛郡司'), true, button)
+        if (tab === 'recommend') openDetail(sceneMarkers[scene], true, button)
+        else openNearbyShop(nearbyMarkers.findIndex(marker => !marker.hidden), button)
         return
       }
       const [nextTab, nextHeight] = button.dataset.mapTarget.split('-')
@@ -534,7 +668,10 @@ if (prototype) {
   }
 
   for (const marker of markers) {
-    marker.addEventListener('click', event => openDetail(marker, event.detail === 0))
+    marker.addEventListener('click', event => {
+      if (marker.dataset.nearbyStore !== undefined) openNearbyShop(Number(marker.dataset.nearbyStore), marker)
+      else openDetail(marker, event.detail === 0)
+    })
   }
   for (const button of sceneButtons) {
     button.addEventListener('click', () => {
@@ -542,21 +679,28 @@ if (prototype) {
       if (button.closest('.amap-map-scene-strip') && tab !== 'recommend') show('recommend', height)
     })
   }
-  for (const marker of foodMarkers) {
+  nearbyStores.forEach((store, index) => {
     const row = document.createElement('li')
     const button = document.createElement('button')
     button.type = 'button'
-    const name = document.createElement('strong')
-    const description = document.createElement('span')
-    name.textContent = marker.dataset.placeName
-    description.textContent = marker.dataset.placeType + ' · ' + marker.dataset.placeDistance + ' ›'
-    button.append(name, description)
-    button.addEventListener('click', () => openDetail(marker, true, button))
+    const summary = makeElement('span', 'amap-nearby-info')
+    summary.append(makeElement('strong', '', store.name), makeElement('span', 'amap-nearby-address', store.location))
+    const info = makeElement('span', 'amap-nearby-meta')
+    if (store.score) info.append(nearbyRating(store))
+    info.append(makeElement('b', '', store.type + (store.price ? '　¥' + store.price + '/人' : '')))
+    if (store.distance) info.append(makeElement('span', 'amap-nearby-distance', store.distance))
+    summary.append(info)
+    const tags = makeElement('span', 'amap-nearby-tags')
+    for (const tag of store.tags) tags.append(makeElement('span', '', tag))
+    summary.append(tags)
+    if (store.quote) summary.append(makeElement('span', 'amap-nearby-quote', '“' + store.quote + '”'))
+    button.append(nearbyPhoto(store), summary)
+    button.addEventListener('click', () => openNearbyShop(index, button))
     row.append(button)
-    row.dataset.placeType = marker.dataset.placeType
+    row.dataset.placeType = store.type
     nearbyPlaces.append(row)
-  }
-  for (const type of ['全部', ...new Set(foodMarkers.map(marker => marker.dataset.placeType))]) {
+  })
+  for (const type of ['全部', ...new Set(nearbyStores.map(store => store.type))]) {
     const button = document.createElement('button')
     button.type = 'button'
     button.textContent = type
