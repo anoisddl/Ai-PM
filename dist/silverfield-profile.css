@@ -719,9 +719,6 @@
   outline-offset: .3rem;
 }
 
-.profile-pass dd a { color: inherit; text-decoration-color: #b89ae677; text-underline-offset: .18em; }
-.profile-pass dd a:hover { color: #f2eaff; text-decoration-color: #dfc6ff; }
-
 /* Contact strip at the base of the profile scene. */
 .profile-keychain .profile-pass { margin-top: -2.5rem; }
 .profile-contact-row {
