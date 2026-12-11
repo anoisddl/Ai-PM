@@ -38,7 +38,7 @@
       </header>
       <main id="main" class="shell project-page">
         <header class="project-page-header project-unified-header" id="orae"><h1>ORAE 塔罗解读</h1><div class="case-links"><a class="button ghost" href="#result">查看项目结果</a><a class="button light" href="https://tarot.anois.site/" target="_blank" rel="noopener">体验产品</a><a class="button ghost" href="orae-details.html#ai-pm-overview">设计细节与验收</a></div></header>
-        <nav class="project-evidence-nav" data-section-rail aria-label="ORAE 塔罗解读 项目目录"><a class="project-rail-name" href="orae.html">ORAE 塔罗解读</a><ul class="project-rail-groups"><li><details class="project-rail-group" open><summary>结果</summary><ul><li><a data-rail-section href="#outcomes">成果与体验</a></li><li><a data-rail-section href="#result">项目结果</a></li><li><a data-rail-section href="#prototype">交互原型</a></li><li><a data-rail-section href="#context">问题与方案</a></li><li><a data-rail-section href="#verification">实现与验证</a></li></ul></details></li><li><details class="project-rail-group"><summary>设计</summary><ul><li><a data-rail-section href="orae-details.html#ai-pm-overview">项目概览</a></li><li><a data-rail-section href="orae-details.html#ai-pm-problem">目标用户与痛点</a></li><li><a data-rail-section href="orae-details.html#ai-pm-research">调研与竞品分析</a></li><li><a data-rail-section href="orae-details.html#ai-pm-goals">需求目标、卖点与约束</a></li><li><a data-rail-section href="orae-details.html#ai-pm-solution">方案设计</a></li><li><a data-rail-section href="orae-details.html#ai-pm-journey">用户使用路径</a></li><li><a data-rail-section href="orae-details.html#archive-ai-pm-backend">后端实现路径</a></li><li><a data-rail-section href="orae-details.html#ai-pm-edge">边界情况与兜底</a></li><li><a data-rail-section href="orae-details.html#pde">设计并实现一次网页抽牌</a></li><li><a data-rail-section href="orae-details.html#ai-pm-plan">任务拆解与排期</a></li><li><a data-rail-section href="orae-details.html#ai-pm-acceptance">验收标准</a></li><li><a data-rail-section href="orae-details.html#ai-pm-result">落地、验证与结果</a></li><li><a data-rail-section href="orae-details.html#ai-pm-reflection">复盘与迭代思考</a></li></ul></details></li></ul></nav>
+        <nav class="project-evidence-nav" data-section-rail aria-label="ORAE 塔罗解读 项目目录"><a class="project-rail-name" href="orae.html">ORAE 塔罗解读</a><ul class="project-rail-groups"><li><details class="project-rail-group" open><summary>结果</summary><ul><li><a data-rail-section href="#outcomes">成果与体验</a></li><li><a data-rail-section href="#result">项目结果</a></li><li><a data-rail-section href="#prototype">交互原型</a></li><li><a data-rail-section href="#context">问题与方案</a></li><li><a data-rail-section href="#verification">实现与验证</a></li><li><a data-rail-section href="#model-analysis">模型选择与评测</a></li><li><a data-rail-section href="#bad-case-iterations">Bad case 与迭代</a></li></ul></details></li><li><details class="project-rail-group"><summary>设计</summary><ul><li><a data-rail-section href="orae-details.html#ai-pm-overview">项目概览</a></li><li><a data-rail-section href="orae-details.html#ai-pm-problem">目标用户与痛点</a></li><li><a data-rail-section href="orae-details.html#ai-pm-research">调研与竞品分析</a></li><li><a data-rail-section href="orae-details.html#ai-pm-goals">需求目标、卖点与约束</a></li><li><a data-rail-section href="orae-details.html#ai-pm-solution">方案设计</a></li><li><a data-rail-section href="orae-details.html#ai-pm-journey">用户使用路径</a></li><li><a data-rail-section href="orae-details.html#archive-ai-pm-backend">后端实现路径</a></li><li><a data-rail-section href="orae-details.html#ai-pm-edge">边界情况与兜底</a></li><li><a data-rail-section href="orae-details.html#pde">设计并实现一次网页抽牌</a></li><li><a data-rail-section href="orae-details.html#ai-pm-plan">任务拆解与排期</a></li><li><a data-rail-section href="orae-details.html#ai-pm-acceptance">验收标准</a></li><li><a data-rail-section href="orae-details.html#ai-pm-result">落地、验证与结果</a></li><li><a data-rail-section href="orae-details.html#ai-pm-reflection">复盘与迭代思考</a></li></ul></details></li></ul></nav>
         <article class="project-reading">
           <section id="outcomes" aria-labelledby="outcomes-title">
             <h2 id="outcomes-title" class="project-section-title">成果与体验</h2>
@@ -170,6 +170,40 @@
             <h3>验收标准</h3>
             <ul class="project-checks"><li><strong>待验证</strong> · 固定问题、牌面与模型设置，只切换关系背景。两组输出都应引用同一牌面，有背景的输出应明确用到已确认记录，且不引用未确认内容。</li></ul>
             <div class="evidence-pair"><div><strong>无背景 · 预期示例</strong><p>「先核对你们对下次见面的安排，再决定是否主动联系。」</p></div><div><strong>有背景 · 预期示例</strong><p>带入已确认的「对方上次说周五出差」，建议等对方回来后再确认见面时间。</p></div></div><p class="evidence-source">固定问题为「这周要约对方见面吗？」。以上是验收用例的预期输出，实际模型输出待补。</p>
+          </section>
+
+          <section class="project-chapter" id="model-analysis" aria-labelledby="model-analysis-title">
+            <h2 id="model-analysis-title">模型选择与能力边界</h2>
+            <p>当前「给你的判断」接入 DeepSeek。牌面基础解释使用固定牌义，模型只负责把用户问题、牌面和当前关系里已确认的记录组织成个性化建议。这样用户能先读稳定的牌义；模型超时或失败时，抽牌主流程仍可继续。</p>
+            <p><strong>选型理由与收益</strong> · 这个任务需要中文自然语言整合上下文，因此使用生成模型处理开放式建议；把模型请求独立出来，也便于控制关系记忆范围、流式展示和失败重试。现有项目记录没有保存 DeepSeek 的具体版本、候选模型对照、延迟或成本结果，所以这些是产品与架构上的适配理由，不能据此宣称它在质量、速度或成本上胜过其他模型。</p>
+            <dl class="success-metrics">
+              <div><dt>模型职责</dt><dd>生成建议，不作为关系事实的权威来源。</dd></div>
+              <div><dt>事实保护</dt><dd>记忆候选需能对应原话，且由用户确认后才保存；这项校验不等于逐句核实模型回复。</dd></div>
+              <div><dt>已有样本</dt><dd>1 条线上同题摘录被走查；它只能揭示问题，不能估算错误率。</dd></div>
+              <div><dt>已有回归</dt><dd>2/2 项本地异常用例通过：流式中断不保存片段、不扣额度；空输出提示重试。它们验证故障恢复，不代表解读质量。</dd></div>
+            </dl>
+            <div class="table-scroll" role="region" aria-label="ORAE 模型质量评测口径" tabindex="0">
+              <table><thead><tr><th scope="col">评测维度</th><th scope="col">判定口径</th><th scope="col">当前基线</th></tr></thead><tbody>
+                <tr><th scope="row">牌义正确</th><td>固定同一问题、牌面、牌位与正逆位，由评审核对是否误读牌义。</td><td>待盲评，当前无准确率。</td></tr>
+                <tr><th scope="row">事实有据</th><td>每条关于用户或关系的事实，都能对应当前关系下已确认的原话；没有依据时应说明未知或提问。</td><td>记忆写入有来源校验；回复逐句事实正确率未测。</td></tr>
+                <tr><th scope="row">关系边界</th><td>切换关系后不得召回另一关系记录，也不得把未确认候选写成事实。</td><td>已定义任务，盲评与线上比率待采集。</td></tr>
+                <tr><th scope="row">建议表达</th><td>区分牌面解释、已知事实和推测；保留不确定性，不把象征性倾向写成确定结论。</td><td>1 条摘录出现表达风险，尚无改版后对照值。</td></tr>
+              </tbody></table>
+            </div>
+          </section>
+
+          <section class="project-chapter" id="bad-case-iterations" aria-labelledby="bad-case-iterations-title">
+            <h2 id="bad-case-iterations-title">Bad case 复盘与迭代记录</h2>
+            <div class="table-scroll" role="region" aria-label="ORAE 坏例与原因分析" tabindex="0">
+              <table><thead><tr><th scope="col">样本与影响</th><th scope="col">原因定位</th><th scope="col">迭代动作</th><th scope="col">验证状态</th></tr></thead><tbody>
+                <tr><th scope="row">线上摘录 n=1：跳槽问题收到「偏否」倾向，容易被当成求职结论。</th><td>从可见输出能定位到结论表达过于二元、没有先列待核实条件；尚无请求日志证明具体由哪条提示词或上下文触发。</td><td>建议先列需要核实的岗位职责、试用期和交接条件，再把牌面解释标成参考意见；将确认事实与推测分开呈现。</td><td>动作尚未上线；改写后的盲评、采纳率和事实错误率待采集。</td></tr>
+                <tr><th scope="row">用户提到的事实性幻觉样例：本作品集现有证据中未找到原始输入、错误原句或 requestId。</th><td>目前不能把它归因到某条错误记忆、关系串线、提示词缺陷或模型本身。已知的保护只覆盖记忆候选写入，不覆盖回复里的每个事实陈述。</td><td>按 requestId 回查输入、关系 ID、召回记录及来源、模型/提示词版本和完整输出；逐句标注无依据事实后再归因，并加入固定回归集。</td><td>待补一条实际会话或后台追踪记录；在拿到样本前不写成已定位的线上根因。</td></tr>
+              </tbody></table>
+            </div>
+            <h3>下一版评测与数字</h3>
+            <p>建议每个模型/提示词版本使用同一组 5 类任务、每类 10 个输入、每个输入生成 3 次，共 150 条输出；由 2 名评审盲标，分歧交第三人复核。分别记录牌义正确率、无依据事实率、跨关系误召回率、建议采纳/修改率、端到端成功率、P50/P95 延迟和单次成本。</p>
+            <ul class="project-checks"><li><strong>硬性通过线</strong> · 跨关系误召回与未确认事实写入为 0；无依据事实率目标为 0；牌义正确率目标 ≥95%。这些是下一轮验收目标，不是当前结果。</li><li><strong>版本对比</strong> · 同题同牌面同参数比较 V1 与修订版，发布前保留逐条判分；只有实际跑完并汇总后，才报告百分点变化。</li></ul>
+            <p class="evidence-source">现有线上使用快照为 2026-11-20：日活 13、周活 102、月活 218；这是使用量，不是模型质量或满意度指标。</p>
           </section>
 
         </article>

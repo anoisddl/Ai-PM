@@ -38,7 +38,7 @@
       </header>
       <main id="main" class="shell project-page">
         <header class="project-page-header project-unified-header" id="arivo"><h1>Arivo 视频团队协作</h1><div class="case-links"><a class="button ghost" href="#result">查看项目结果</a><a class="button light" href="#prototype">体验产品</a><a class="button ghost" href="arivo-details.html#arivo-ai-pm-overview">设计细节与验收</a></div></header>
-        <nav class="project-evidence-nav" data-section-rail aria-label="Arivo 视频团队协作 项目目录"><a class="project-rail-name" href="arivo.html">Arivo 视频团队协作</a><ul class="project-rail-groups"><li><details class="project-rail-group" open><summary>结果</summary><ul><li><a data-rail-section href="#outcomes">成果与体验</a></li><li><a data-rail-section href="#result">项目结果</a></li><li><a data-rail-section href="#prototype">交互原型</a></li><li><a data-rail-section href="#context">问题与方案</a></li><li><a data-rail-section href="#verification">实现与验证</a></li></ul></details></li><li><details class="project-rail-group"><summary>设计</summary><ul><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-overview">项目概览</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-problem">目标用户与痛点</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-research">调研与竞品分析</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-goals">需求目标、卖点与约束</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-solution">方案设计</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-journey">用户使用路径</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-backend">后端实现路径</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-edge">边界情况与兜底</a></li><li><a data-rail-section href="arivo-details.html#arivo-pde">把任务状态和审片时间轴做进浏览器</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-plan">任务拆解与排期</a></li><li><a data-rail-section href="arivo-details.html#archive-arivo-ai-pm-acceptance">验收标准</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-result">落地、验证与结果</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-reflection">复盘与迭代思考</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-iteration">一期数据复盘与 T0 问题</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-phase2">二期方案、排期与验收</a></li></ul></details></li></ul></nav>
+        <nav class="project-evidence-nav" data-section-rail aria-label="Arivo 视频团队协作 项目目录"><a class="project-rail-name" href="arivo.html">Arivo 视频团队协作</a><ul class="project-rail-groups"><li><details class="project-rail-group" open><summary>结果</summary><ul><li><a data-rail-section href="#outcomes">成果与体验</a></li><li><a data-rail-section href="#result">项目结果</a></li><li><a data-rail-section href="#prototype">交互原型</a></li><li><a data-rail-section href="#context">问题与方案</a></li><li><a data-rail-section href="#verification">实现与验证</a></li><li><a data-rail-section href="#model-analysis">模型选择与评测</a></li><li><a data-rail-section href="#bad-case-iterations">Bad case 与迭代</a></li></ul></details></li><li><details class="project-rail-group"><summary>设计</summary><ul><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-overview">项目概览</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-problem">目标用户与痛点</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-research">调研与竞品分析</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-goals">需求目标、卖点与约束</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-solution">方案设计</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-journey">用户使用路径</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-backend">后端实现路径</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-edge">边界情况与兜底</a></li><li><a data-rail-section href="arivo-details.html#arivo-pde">把任务状态和审片时间轴做进浏览器</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-plan">任务拆解与排期</a></li><li><a data-rail-section href="arivo-details.html#archive-arivo-ai-pm-acceptance">验收标准</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-result">落地、验证与结果</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-reflection">复盘与迭代思考</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-iteration">一期数据复盘与 T0 问题</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-phase2">二期方案、排期与验收</a></li></ul></details></li></ul></nav>
         <article class="project-reading">
           <section id="outcomes" aria-labelledby="outcomes-title">
             <h2 id="outcomes-title" class="project-section-title">成果与体验</h2>
@@ -106,6 +106,40 @@ v4 | 00:12 | 待确认 | 检查人物动作与字幕是否同步。</template>
             <p><strong>关键异常</strong> · 参考素材读取超时会显示失败阶段；重试沿用提示词和生成参数，并创建独立任务。缺少版本或时间点的意见先进入待核对。</p>
             <h3>验收标准</h3>
             <ul class="project-checks"><li><strong>已验证</strong> · 固定输入复验覆盖旧版已处理、缺版本或非法时间、同版重复和跨版同时间点。只有人工确认的意见可导出。</li><li><strong>待验证</strong> · 让创作者和编辑按同一试玩任务完成交接，检查失败重试和版本交接是否无需旁人提示。</li></ul>
+          </section>
+
+          <section class="project-chapter" id="model-analysis" aria-labelledby="model-analysis-title">
+            <h2 id="model-analysis-title">模型选择与评测口径</h2>
+            <p>线上服务与模型接入由后端团队负责；现有作品集记录没有线上模型名称、版本或当时的候选对比结果，因此不能把某个品牌写成我做过验证的选型结论。产品侧的选型标准应按任务定：视频/图片参考一致性、输出可用性、生成成功率、单个被采纳结果的成本、P50/P95 延迟，以及失败后能否恢复原请求。</p>
+            <p><strong>从线上数据得到的取舍</strong> · 一期复盘里，同一个主力视频模型在画布入口经常出现实扣高于请求预估，在非画布制作入口基本没有；这说明费用偏差与入口链路有关，不能只归咎于模型质量。模型质量、计费预估和交付采纳必须分开评测。</p>
+            <dl class="success-metrics">
+              <div><dt>线上复盘</dt><dd>识别 3 条 T0：计费可预期性、成片交付信号、结果采纳信号。</dd></div>
+              <div><dt>明确的模型质量基线</dt><dd>现有记录没有模型版本、盲评样本或采纳率，质量提升数字待建立。</dd></div>
+              <div><dt>非模型的可复现缺陷</dt><dd>重试验收中，参考素材由 1 项变成 0 项；提示词、模型方案、画幅保留。</dd></div>
+              <div><dt>程序样例验收</dt><dd>审片清单的 4 类固定规则场景已复验；这验证规则整理，不代表生成模型质量。</dd></div>
+            </dl>
+            <div class="table-scroll" role="region" aria-label="Arivo 模型评测指标" tabindex="0">
+              <table><thead><tr><th scope="col">指标</th><th scope="col">采集方式</th><th scope="col">现状</th></tr></thead><tbody>
+                <tr><th scope="row">参考一致性</th><td>相同提示词、素材、参数和模型版本；2 名盲评者按一致/部分一致/不一致评分。</td><td>线上生成质量未盲评。</td></tr>
+                <tr><th scope="row">可交付率与采纳率</th><td>分开记录生成成功、人工采用、修改后采用、拒绝与再次生成。</td><td>一期没有人工采纳/拒绝事件，不能算比例。</td></tr>
+                <tr><th scope="row">单位成本与延迟</th><td>按模型版本、生成入口和结果状态，记录预估/实扣、P50/P95 延迟、失败重试。</td><td>已确认入口间计费偏差；公开材料没有精确分母和数值。</td></tr>
+                <tr><th scope="row">重试保真</th><td>逐字段对照原任务与新任务：提示词、模型、画幅、参考素材、标题、重试来源。</td><td>演示验收未通过，修复后需 100% 字段一致。</td></tr>
+              </tbody></table>
+            </div>
+          </section>
+
+          <section class="project-chapter" id="bad-case-iterations" aria-labelledby="bad-case-iterations-title">
+            <h2 id="bad-case-iterations-title">Bad case 复盘与迭代记录</h2>
+            <div class="table-scroll" role="region" aria-label="Arivo 坏例分析与修复计划" tabindex="0">
+              <table><thead><tr><th scope="col">Bad case</th><th scope="col">原因与证据</th><th scope="col">产品迭代</th><th scope="col">数字与状态</th></tr></thead><tbody>
+                <tr><th scope="row">演示任务 72f0c241：参考素材读取超时，任务未生成结果。</th><td>失败发生在生成前的素材读取阶段，故不是模型内容生成错误。重试创建任务时，提示词、模型方案、画幅保留，但 1 项参考素材丢失；重试来源和标题也未沿用。</td><td>定位为重试链路重建任务时字段未完整传递。修复时应从原任务快照创建新任务，并显式携带素材 ID、来源任务 ID 和标题；原失败记录保持可回看。</td><td>复现样本 1 条；字段一致性当前未通过。修复后目标为必需字段 100% 一致，当前无修复后数据。</td></tr>
+                <tr><th scope="row">线上费用偏差：相当比例的视频请求实扣高于预估，主要集中在画布入口。</th><td>同一个主力视频模型在不同入口表现不同；提示预估公式或入口计费映射需要核对。记录没有预估公式，具体技术根因仍待研发对账。</td><td>按入口拆账本与预估，公开估算规则、增加提交前上限提示并每日对账；修订模型价格表后复测同一批请求。</td><td>一期末仍发生，且多数相关账号遇到过至少一次；精确分子/分母和修复后偏差率未在作品集留存。</td></tr>
+                <tr><th scope="row">生成完成后是否“可用”无法判断。</th><td>没有采纳、拒绝或替换事件；自动选中标记与生成完成同时发生，不能当用户采纳。</td><td>区分系统动作与人工动作，记录采用/修改/拒绝/重试意图；以“首条成功即可用比例”和“每个被采纳结果成本”作为迭代指标。</td><td>一期基线不可计算；这属于观测缺口，不代表结果质量差或追加生成被浪费。</td></tr>
+              </tbody></table>
+            </div>
+            <h3>下一轮模型评测</h3>
+            <p>固定 30 个代表性任务，每个候选模型生成 3 次，共 90 条结果；两名评审不知道模型与版本，逐项评分参考一致性、结构完整性和内容可交付性，第三人复核分歧。把生成失败、采用/修改/拒绝、入口、实扣和延迟放在同一任务 ID 下，按模型与入口分别报告。</p>
+            <ul class="project-checks"><li><strong>准入目标</strong> · Schema/必填字段合规率 100%；参考素材引用不丢失；评审不一致率与拒绝率按版本比较；成本按“每个被采纳结果”统计，不以单次生成均价代替。</li><li><strong>当前结论</strong> · 3 条线上 T0 已帮助确定二期优先级，但作品集没有保存精确数量、候选模型盲评或修复后的前后对照，因此暂时不能报告质量或成本改善百分比。</li></ul>
           </section>
 
         </article>
