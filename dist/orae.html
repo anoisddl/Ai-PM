@@ -46,7 +46,7 @@
               <div class="orae-result-main">
                 <p class="orae-result-eyebrow">ORAE / CASE OUTCOME</p>
                 <h3 id="result-title" data-directory-entry>让一次抽牌，成为一段关系的连续理解</h3>
-                <p class="orae-result-lede">基础牌义稳定输出；个性化判断单独读取已确认的关系事实。用户可以核对建议，也能决定哪些新记忆值得保留。</p>
+                <p class="orae-result-lede">牌义库提供稳定参照，模型组织解读；关系建议单独读取当前关系里已确认的事实。用户可以核对建议，也能决定哪些新记忆值得保留。</p>
                 <div class="orae-outcome-status" aria-label="项目进度">
                   <span class="is-live">网页抽牌与流式解读已上线</span>
                   <span>中断后保留牌面与重试已复验</span>
@@ -165,7 +165,7 @@
           </section>
           <section class="project-chapter" id="verification" aria-labelledby="verification-title">
             <h2 id="verification-title">实现与验证</h2>
-            <p>基础牌面解读读取问题、牌阵和牌义。「给你的判断」走独立请求，按当前关系召回已确认的事实，再交给 DeepSeek 生成针对这段关系的建议。程序核对记忆候选的原话证据，用户确认后才保存并允许后续召回。</p>
+            <p>基础牌面解读把问题、牌阵、牌位和牌义库内容交给当前模型组织生成；牌义是参照资料，不代表整段回答都是固定文案。「给你的判断」走独立请求，按当前关系召回已确认事实，再生成关系建议。程序核对记忆候选的原话证据，用户确认后才保存并允许后续召回。</p>
             <p><strong>关键异常</strong> · 流式中断时保留问题和牌面，用户可以先读固定牌义，再用原牌面重试。证据对不上原话的记忆候选会被丢弃。</p>
             <h3>验收标准</h3>
             <ul class="project-checks"><li><strong>待验证</strong> · 固定问题、牌面与模型设置，只切换关系背景。两组输出都应引用同一牌面，有背景的输出应明确用到已确认记录，且不引用未确认内容。</li></ul>
@@ -174,14 +174,22 @@
 
           <section class="project-chapter" id="model-analysis" aria-labelledby="model-analysis-title">
             <h2 id="model-analysis-title">模型选择与能力边界</h2>
-            <p>当前「给你的判断」接入 DeepSeek。牌面基础解释使用固定牌义，模型只负责把用户问题、牌面和当前关系里已确认的记录组织成个性化建议。这样用户能先读稳定的牌义；模型超时或失败时，抽牌主流程仍可继续。</p>
-            <p><strong>选型理由与收益</strong> · 这个任务需要中文自然语言整合上下文，因此使用生成模型处理开放式建议；把模型请求独立出来，也便于控制关系记忆范围、流式展示和失败重试。现有项目记录没有保存 DeepSeek 的具体版本、候选模型对照、延迟或成本结果，所以这些是产品与架构上的适配理由，不能据此宣称它在质量、速度或成本上胜过其他模型。</p>
+            <p>牌义库和牌阵规则提供可核对的内容基线；基础解读与「给你的判断」都是模型生成文本。后者使用独立请求，只把当前关系里已确认的记录作为背景。照片牌阵识别走支持视觉输入的分析模型，产出可编辑的候选牌，用户核对后才继续。</p>
+            <p><strong>模型标识与选型依据</strong> · 仓库配置的默认模型标识是 <code>deepseek-v4-flash</code>，调用地址为 DeepSeek API；价格表注释说明该旧标识现由服务端按 Flash 提供和计费。基础解读与关系建议使用当前生效的 <code>LLM_MODEL</code>；分析/图片流程使用 <code>LLM_ANALYZE_MODEL</code>，缺省跟随主模型，后台也可改。项目代码没有保存当时的候选模型盲测、质量对照或决策纪要，因此可以说明当前默认配置与成本侧依据，不能把它写成已经证明质量更优的结论。</p>
             <dl class="success-metrics">
-              <div><dt>模型职责</dt><dd>生成建议，不作为关系事实的权威来源。</dd></div>
-              <div><dt>事实保护</dt><dd>记忆候选需能对应原话，且由用户确认后才保存；这项校验不等于逐句核实模型回复。</dd></div>
-              <div><dt>已有样本</dt><dd>1 条线上同题摘录被走查；它只能揭示问题，不能估算错误率。</dd></div>
-              <div><dt>已有回归</dt><dd>2/2 项本地异常用例通过：流式中断不保存片段、不扣额度；空输出提示重试。它们验证故障恢复，不代表解读质量。</dd></div>
+              <div><dt>默认型号</dt><dd><code>deepseek-v4-flash</code> 配置别名；实际线上模型由运行时设置决定，按单次调用日志核对。</dd></div>
+              <div><dt>成本依据</dt><dd>仓库内 2026-09-24 的价格表：Flash 未缓存输入 ¥2/百万 tokens、输出 ¥8；Pro 为 ¥9 与 ¥27。它只提供成本比较，不是模型质量评测。</dd></div>
+              <div><dt>已有质量样本</dt><dd>1 条线上同题摘录被走查；它能揭示表达风险，不能估算错误率。V1 与修订版尚无同集对照数字。</dd></div>
+              <div><dt>已有回归</dt><dd>本轮在仓库提交 <code>82d685c</code> 定向运行：<code>memoryExtract.test.ts</code> 18/18、<code>memories.test.ts</code> 36/36 通过；另有 2/2 项流中断/空输出恢复用例。它们验证规则与故障恢复，不代表幻觉率下降。</dd></div>
             </dl>
+            <div class="table-scroll" role="region" aria-label="ORAE 模型职责、版本与选择证据" tabindex="0">
+              <table><thead><tr><th scope="col">环节</th><th scope="col">处理方式与具体配置</th><th scope="col">选择标准与现有证据</th><th scope="col">限制</th></tr></thead><tbody>
+                <tr><th scope="row">牌义与基础解读</th><td>牌义词条、牌阵和牌位由产品数据提供；当前 <code>LLM_MODEL</code> 根据问题与牌面生成文字。默认配置标识为 <code>deepseek-v4-flash</code>。</td><td>需要把结构化牌面组织成可读中文；牌义资料作为参照。模板要求只据输入内容解读，避免将象征推断写成外部事实。</td><td>模板约束不是事实核验器；回复逐句的牌义正确率、事实错误率尚未测。</td></tr>
+                <tr><th scope="row">关系个性化建议</th><td>独立调用当前配置的 DeepSeek 模型，输入问题、牌面与当前关系里已确认的上下文；线上实际型号可被后台覆盖。</td><td>功能适配需要中文生成与上下文整合；现存价格表显示默认 Flash 的未缓存输入/输出单价低于 Pro，可作为成本侧的适配证据，但仓库未记录这是当时的决定性理由。</td><td>代码没有留下当时的候选模型盲测或质量对照，不能声称 Flash 在建议质量上胜出；具体调用应以 <code>llm_log.model</code> 为准。</td></tr>
+                <tr><th scope="row">照片牌阵识别</th><td><code>LLM_ANALYZE_MODEL</code>；默认跟随主模型，但必须是支持图片输入的视觉模型。接口以 JSON 模式、默认 temperature 0.1 识别，并返回可编辑候选。</td><td>选择标准是图片输入能力、牌名/牌位/正逆位结构化输出及低温度稳定识别；用户可逐张改正后再进入解读。图片按接口实现不写入存储或日志。</td><td>源码只证明接口契约与默认配置，未记录线上实际视觉型号、识别准确率或与 OCR/其他模型的对照；请以每次调用的日志型号为准。</td></tr>
+              </tbody></table>
+            </div>
+            <p class="evidence-source">源码与定向测试：<a href="https://github.com/anois/tarot-v2/blob/82d685c7a6a52de3613d96e22f3339511e35e17e/services/api/src/config.ts#L174-L183" target="_blank" rel="noopener">模型默认值</a> · <a href="https://github.com/anois/tarot-v2/blob/82d685c7a6a52de3613d96e22f3339511e35e17e/services/api/src/settings/store.ts#L41-L52" target="_blank" rel="noopener">价格表与别名说明</a> · <a href="https://github.com/anois/tarot-v2/blob/82d685c7a6a52de3613d96e22f3339511e35e17e/packages/core/src/prompt/templates.ts#L1-L20" target="_blank" rel="noopener">解读模板</a> · <a href="https://github.com/anois/tarot-v2/blob/82d685c7a6a52de3613d96e22f3339511e35e17e/services/api/src/routes/interpret.ts#L125-L131" target="_blank" rel="noopener">基础解读调用配置</a> · <a href="https://github.com/anois/tarot-v2/blob/82d685c7a6a52de3613d96e22f3339511e35e17e/services/api/src/routes/counsel.ts#L157-L174" target="_blank" rel="noopener">关系建议调用配置</a> · <a href="https://github.com/anois/tarot-v2/blob/82d685c7a6a52de3613d96e22f3339511e35e17e/services/api/src/routes/analyze.ts#L95-L135" target="_blank" rel="noopener">图片识别接口</a> · <a href="https://github.com/anois/tarot-v2/blob/82d685c7a6a52de3613d96e22f3339511e35e17e/packages/core/src/prompt/memoryExtract.test.ts#L69-L97" target="_blank" rel="noopener">记忆提取测试</a> · <a href="https://github.com/anois/tarot-v2/blob/82d685c7a6a52de3613d96e22f3339511e35e17e/services/api/src/memories.test.ts#L435-L455" target="_blank" rel="noopener">API 来源门禁测试</a>。模型调用记录具体 model，但没有独立 prompt version 字段；链接给出的是该代码提交的提示词快照，不等于历史线上调用的完整 prompt 留档。</p>
             <div class="table-scroll" role="region" aria-label="ORAE 模型质量评测口径" tabindex="0">
               <table><thead><tr><th scope="col">评测维度</th><th scope="col">判定口径</th><th scope="col">当前基线</th></tr></thead><tbody>
                 <tr><th scope="row">牌义正确</th><td>固定同一问题、牌面、牌位与正逆位，由评审核对是否误读牌义。</td><td>待盲评，当前无准确率。</td></tr>
@@ -198,11 +206,15 @@
               <table><thead><tr><th scope="col">样本与影响</th><th scope="col">原因定位</th><th scope="col">迭代动作</th><th scope="col">验证状态</th></tr></thead><tbody>
                 <tr><th scope="row">线上摘录 n=1：跳槽问题收到「偏否」倾向，容易被当成求职结论。</th><td>从可见输出能定位到结论表达过于二元、没有先列待核实条件；尚无请求日志证明具体由哪条提示词或上下文触发。</td><td>建议先列需要核实的岗位职责、试用期和交接条件，再把牌面解释标成参考意见；将确认事实与推测分开呈现。</td><td>动作尚未上线；改写后的盲评、采纳率和事实错误率待采集。</td></tr>
                 <tr><th scope="row">用户提到的事实性幻觉样例：本作品集现有证据中未找到原始输入、错误原句或 requestId。</th><td>目前不能把它归因到某条错误记忆、关系串线、提示词缺陷或模型本身。已知的保护只覆盖记忆候选写入，不覆盖回复里的每个事实陈述。</td><td>按 requestId 回查输入、关系 ID、召回记录及来源、模型/提示词版本和完整输出；逐句标注无依据事实后再归因，并加入固定回归集。</td><td>待补一条实际会话或后台追踪记录；在拿到样本前不写成已定位的线上根因。</td></tr>
+                <tr><th scope="row">可复现的合成 bad case：用户原话是「她昨天说加班，把周六的饭改期了」「这已经是第二次了，我有点烦」；测试模型返回的证据却是「她说她其实一直很喜欢我」。</th><td>测试夹具额外提供对象名「小A」与已有记录「对方回消息工作日隔三到六小时」。伪造证据不在本轮用户原话中，解析器将候选丢弃。它定位的是“记忆提取时凭空造证据/把推断写成事实”的防线，不是线上关系串线，也不是 DeepSeek 的真实输出。</td><td>代码要求证据必须逐字来自用户本轮原话；来自解读的推断降为低置信假设。修复后在本轮运行：记忆解析 18/18、API 来源门禁 36/36 通过。</td><td>Vitest 使用伪造的固定响应，没有真实模型版本、prompt snapshot、relationId 或线上 requestId。用户描述的实际事实性幻觉仍待原始记录定位，不能由这条测试代替。</td></tr>
               </tbody></table>
             </div>
             <h3>下一版评测与数字</h3>
-            <p>建议每个模型/提示词版本使用同一组 5 类任务、每类 10 个输入、每个输入生成 3 次，共 150 条输出；由 2 名评审盲标，分歧交第三人复核。分别记录牌义正确率、无依据事实率、跨关系误召回率、建议采纳/修改率、端到端成功率、P50/P95 延迟和单次成本。</p>
+            <p>下一步用同一组 5 类任务、每类 10 个输入、每个输入生成 3 次，共 150 条输出；固定模型参数、关系上下文和判分表，由 2 名评审盲标，分歧交第三人复核。分别记录牌义正确率、无依据事实率、跨关系误召回率、建议采纳/修改率、端到端成功率、P50/P95 延迟和单次成本。当前还没有可报告的 V1 与修订版同集对比，因此不填虚构的提升百分比。</p>
             <ul class="project-checks"><li><strong>硬性通过线</strong> · 跨关系误召回与未确认事实写入为 0；无依据事实率目标为 0；牌义正确率目标 ≥95%。这些是下一轮验收目标，不是当前结果。</li><li><strong>版本对比</strong> · 同题同牌面同参数比较 V1 与修订版，发布前保留逐条判分；只有实际跑完并汇总后，才报告百分点变化。</li></ul>
+            <h3>设备性能证据：与模型质量分开看</h3>
+            <p>Android 牌墙优化提交记录了约 <strong>8 fps → 约 60 fps</strong>（约 600 帧/10 秒）、纹理占用 <strong>256 MB → 95 MB</strong>、每帧重新上传纹理降为无。这是渲染性能改善，不是 AI 质量分数，也不能支持“幻觉率下降”。</p>
+            <p class="evidence-source">测量依据：提交说明使用 Android emulator 的 <code>gfxinfo</code> 与 <code>atrace</code>；同仓库 QA 文档列出的 AVD 为 <code>orae</code>、1080×2424、GPU host，但性能提交未注明 Android API 级别、物理设备或重复测量次数，故按仓库记录的单次性能结果呈现。<a href="https://github.com/anois/tarot-v2/commit/e7e5b077072e5247d0bd49f89b6f62e83f97e14b" target="_blank" rel="noopener">性能优化提交</a> · <a href="https://github.com/anois/tarot-v2/blob/82d685c7a6a52de3613d96e22f3339511e35e17e/docs/android-qa.md#L19-L20" target="_blank" rel="noopener">Android QA 环境记录</a></p>
             <p class="evidence-source">现有线上使用快照为 2026-11-20：日活 13、周活 102、月活 218；这是使用量，不是模型质量或满意度指标。</p>
           </section>
 
