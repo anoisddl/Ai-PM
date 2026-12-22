@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN" class="portfolio-subpage">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08080c">
+  <title>Arivo 视频团队协作 · 设计版 · 李彤彤作品集</title>
+  <meta name="description" content="把 AI 视频生成里最容易丢的三样东西留在界面上：任务状态、失败原因和审片意见的位置。">
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="amap-prototype.css?v=project-pages">
+  <link rel="stylesheet" href="project-pages.css?v=project-directory-groups">
+  <link rel="stylesheet" href="project-views.css?v=site-tabs">
+  <script src="interactions.js?v=two-level-directory" defer></script>
+  <script src="project-pages.js?v=site-tabs" defer></script>
+  <script src="amap-prototype.js?v=project-pages" defer></script>
+  <script src="delivery.mjs" type="module"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <div class="site-layout">
+    <aside id="site-directory" class="site-directory" aria-labelledby="site-directory-title" hidden inert>
+      <div class="directory-panel">
+        <div class="directory-heading">
+          <h2 id="site-directory-title" tabindex="-1">网站目录</h2>
+          <button type="button" class="button ghost" data-directory-close>收起</button>
+        </div>
+        <label class="sr-only" for="directory-query">搜索项目或章节</label>
+        <input id="directory-query" type="search" placeholder="搜索项目或章节" autocomplete="off">
+        <p class="sr-only" role="status" data-directory-status></p>
+        <nav class="directory-results" aria-label="目录结果"><template data-directory-projects><a href="orae.html">ORAE 塔罗解读</a><a href="amap.html">高德地图附近与推荐</a><a href="arivo.html">Arivo 视频团队协作</a><a href="boardgame.html">桌游厅 · 多人联机</a></template><div data-directory-list></div></nav>
+      </div>
+    </aside>
+
+    <div class="site-content">
+      <header class="masthead">
+        <div class="shell header-inner">
+          <a class="brand" href="index.html?view=design"><span class="brand-mark" aria-hidden="true">✦</span><strong>李彤彤<small>PRODUCT PORTFOLIO</small></strong></a>
+          <div class="site-tabs" role="navigation" aria-label="作品集版本"><a href="arivo.html" data-view-choice="product">看产品</a><a href="arivo-design.html" data-view-choice="design" aria-current="page">看设计</a></div>
+          <nav aria-label="作品集导航"><a href="index.html?view=design#projects">返回项目列表</a><a href="resources.html">资料</a><a href="index.html?view=design#contact">联系</a></nav>
+        </div>
+      </header>
+      <main id="main" class="shell project-page">
+        <header class="project-page-header project-unified-header" id="arivo"><h1>Arivo 视频团队协作</h1><div class="view-bar"><div class="view-actions"><a class="button light" href="arivo.html#prototype">体验产品</a><a class="text-link" href="arivo-details.html">完整文档附录</a></div></div></header>
+        <nav class="project-evidence-nav" data-section-rail aria-label="Arivo 视频团队协作 项目目录"><a class="project-rail-name" href="arivo.html">Arivo 视频团队协作</a><ul class="project-rail-groups"><li><details class="project-rail-group"><summary>产品版</summary><ul><li><a data-rail-section href="arivo.html#summary">项目摘要</a></li><li><a data-rail-section href="arivo.html#context">问题与方案</a></li><li><a data-rail-section href="arivo.html#decisions">关键判断</a></li><li><a data-rail-section href="arivo.html#verification">实现与边界</a></li><li><a data-rail-section href="arivo.html#model-analysis">模型与评测口径</a></li><li><a data-rail-section href="arivo.html#bad-case-iterations">评测与失败案例</a></li><li><a data-rail-section href="arivo.html#outcomes">结果与体验</a></li><li><a data-rail-section href="arivo.html#limits">局限与下一步</a></li></ul></details></li><li><details class="project-rail-group" open><summary>设计版</summary><ul><li><a data-rail-section href="#summary">项目摘要</a></li><li><a data-rail-section href="#experience-problem">体验问题</a></li><li><a data-rail-section href="#flow">流程与信息架构</a></li><li><a data-rail-section href="#iteration">方案迭代</a></li><li><a data-rail-section href="#screens">关键界面与动效</a></li><li><a data-rail-section href="#visual">视觉规范</a></li><li><a data-rail-section href="#validation">验证与下一步</a></li></ul></details></li><li><details class="project-rail-group"><summary>附录</summary><ul><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-overview">项目概览</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-problem">目标用户与痛点</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-research">调研与竞品分析</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-goals">需求目标、卖点与约束</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-solution">方案设计</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-journey">用户使用路径</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-backend">后端实现路径</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-edge">边界情况与兜底</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-plan">任务拆解与排期</a></li><li><a data-rail-section href="arivo-details.html#archive-arivo-ai-pm-acceptance">验收标准</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-result">落地、验证与结果</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-reflection">复盘与迭代思考</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-iteration">一期数据复盘与 T0 问题</a></li><li><a data-rail-section href="arivo-details.html#arivo-ai-pm-phase2">二期方案、排期与验收</a></li></ul></details></li></ul></nav>
+        <article class="project-reading">
+<section class="project-chapter view-design view-summary" id="summary" aria-labelledby="summary-title">
+<h2 id="summary-title">项目摘要</h2>
+<p class="view-lede">把 AI 视频生成里最容易丢的三样东西留在界面上：任务状态、失败原因和审片意见的位置。</p><dl class="view-facts"><div><dt>角色</dt><dd>信息架构、UI/UX 与前端交互</dd></div><div><dt>起点</dt><dd>接手 vibe coding 生成的界面草稿，继续做成产品</dd></div><div><dt>周期</dt><dd>2026.09 至今</dd></div><div><dt>状态</dt><dd>一期已上线，截图来自公开演示</dd></div></dl>
+</section>
+<section class="project-chapter view-design" id="experience-problem" aria-labelledby="experience-problem-title">
+<h2 id="experience-problem-title">体验问题</h2>
+<ul class="view-cards"><li><h3>任务失败了，不知道卡在哪</h3><p>只看到「失败」，分不清是素材没读到，还是模型没生成好。</p><small>来源：演示任务 72f0c241</small></li><li><h3>重试等于重新填一遍</h3><p>提示词、画幅和素材散在上一次请求里，要自己找回来。</p><small>来源：流程走查</small></li><li><h3>意见说了，但找不到是哪一秒</h3><p>新旧版本的意见混在一起，编辑容易改错镜头。</p><small>来源：审片流程走查，团队访谈待做</small></li></ul>
+</section>
+<section class="project-chapter view-design" id="flow" aria-labelledby="flow-title">
+<h2 id="flow-title">流程与信息架构</h2>
+<ol class="case-flow">
+              <li><strong>创建</strong><span>提示词与参考素材入队</span></li>
+              <li><strong>追踪</strong><span>查看状态和运行记录</span></li>
+              <li><strong>恢复</strong><span>失败后用原参数重试</span></li>
+              <li><strong>审片</strong><span>交接版本与时间点意见</span></li>
+            </ol><h3>两个中心，各管一件事</h3><div class="table-scroll" role="region" aria-label="Arivo 页面分工" tabindex="0"><table><thead><tr><th scope="col">页面</th><th scope="col">用户来做什么</th><th scope="col">信息怎么排</th></tr></thead><tbody><tr><th scope="row">任务中心</th><td>扫一眼哪些完成、哪些失败</td><td>列表只放状态和关键字段</td></tr><tr><th scope="row">任务详情</th><td>弄清原因并恢复</td><td>进度在上，失败原因和操作居中，参数靠后</td></tr><tr><th scope="row">审片中心</th><td>找到该我处理的版本</td><td>先给待审数量，再给可筛选的列表</td></tr><tr><th scope="row">审片详情</th><td>对着时间点看意见</td><td>意见标在时间轴上，点击定位到对应时刻</td></tr></tbody></table></div>
+</section>
+<section class="project-chapter view-design" id="iteration" aria-labelledby="iteration-title">
+<h2 id="iteration-title">方案迭代</h2>
+<p>我接手的是一版 vibe coding 生成的界面草稿，并把它继续做成产品。下面是有记录可查的几处改动。</p><div class="table-scroll" role="region" aria-label="Arivo 界面改动" tabindex="0"><table><thead><tr><th scope="col">改了什么</th><th scope="col">改成什么</th><th scope="col">解决什么</th></tr></thead><tbody><tr><th scope="row">生成进度</th><td>按任务状态区分颜色，并保留文字</td><td>不靠颜色也能读懂状态。</td></tr><tr><th scope="row">输入框与选择菜单</th><td>统一焦点和禁用样式</td><td>能看出现在可以操作哪里。</td></tr><tr><th scope="row">失败任务</th><td>写明失败阶段，保留提示词和参数</td><td>可以直接重试，不用重填。</td></tr><tr><th scope="row">审片意见</th><td>绑定版本和时间点，增加成员只读视图</td><td>意见能定位，也不会被误改。</td></tr></tbody></table></div><p class="evidence-source">改动依据是仓库迭代记录。早期草稿的界面截图还没有收录。</p>
+</section>
+<section class="project-chapter view-design" id="screens" aria-labelledby="screens-title">
+<h2 id="screens-title">关键界面与动效</h2>
+<div class="view-screen"><figure><a href="assets/arivo-task.webp" data-image-preview><img loading="lazy" src="assets/arivo-task.webp" width="1280" height="800" alt="Arivo 任务详情，显示任务进度、素材读取超时和重新生成按钮"></a></figure><div><h3>任务详情</h3><ol><li>四步进度条直接标出停在「任务执行」。</li><li>失败原因用一句话写清，并说明影响了哪份素材。</li><li>「重新生成」是主按钮，错误详情放在旁边。</li></ol></div></div><div class="view-screen"><figure><a href="assets/arivo-review.webp" data-image-preview><img loading="lazy" src="assets/arivo-review.webp" width="1280" height="800" alt="Arivo 审片中心，显示待审数量、筛选条件和审核列表"></a></figure><div><h3>审片中心</h3><ol><li>先看到待审核、进行中、不通过和已完成的数量。</li><li>每一行都带版本号，避免打开旧版。</li><li>状态同时用文字和颜色表达。</li></ol></div></div><div class="case-links"><a class="button ghost" href="https://arivo-studio-demo.anois-zhao208786.chatgpt.site/#/tasks" target="_blank" rel="noopener">体验任务中心</a><a class="button ghost" href="https://arivo-studio-demo.anois-zhao208786.chatgpt.site/#/reviews" target="_blank" rel="noopener">体验审片中心</a></div>
+</section>
+<section class="project-chapter view-design" id="visual" aria-labelledby="visual-title">
+<h2 id="visual-title">视觉规范</h2>
+<p>界面以石墨黑为底。银蓝只留给主操作和焦点，状态始终带文字。</p><ul class="view-swatches"><li><span style="background:#141414"></span><strong>石墨黑</strong><small>#141414 · 页面背景</small></li><li><span style="background:#202425"></span><strong>面板灰</strong><small>#202425 · 卡片与列表</small></li><li><span style="background:#d4e3ec"></span><strong>银蓝</strong><small>#D4E3EC · 主操作与焦点</small></li></ul><p class="evidence-source">色值取自界面截图，主按钮实际为银蓝渐变。</p><p><a class="text-link" href="https://arivo-studio-demo.anois-zhao208786.chatgpt.site/#/design-system" target="_blank" rel="noopener">查看在线视觉与动效规范</a></p>
+</section>
+<section class="project-chapter view-design" id="validation" aria-labelledby="validation-title">
+<h2 id="validation-title">验证与下一步</h2>
+<div class="view-limits"><div><h3>已经验证</h3><ul><li>演示中可以复现素材读取超时，并从详情页重新提交。</li><li>样式包含手机断点、键盘焦点和减少动态效果设置。</li></ul></div><div><h3>还没验证，下一步做</h3><ul><li>演示重试时会丢失 1 项参考素材，修复后逐字段核对。</li><li>请创作者和编辑各完成一次交接，看失败恢复和意见定位是否需要提示。</li><li>检查窄屏下的错误提示，以及键盘能否到达恢复按钮。</li></ul></div></div>
+</section>
+</article>
+      </main>
+      <footer class="shell footer"><a href="index.html?view=design#projects">返回项目列表</a><a href="#top">回到顶部</a></footer>
+    </div>
+  </div>
+  <button type="button" class="directory-trigger" data-directory-trigger aria-expanded="false" aria-controls="site-directory" hidden><span class="directory-icon" aria-hidden="true"></span>目录</button>
+  <dialog class="image-viewer" aria-labelledby="viewer-title">
+    <header>
+      <h2 id="viewer-title">图片预览</h2>
+      <button type="button" class="button ghost" data-viewer-zoom aria-pressed="false">放大</button>
+      <form method="dialog"><button type="submit" class="button light" autofocus>关闭</button></form>
+    </header>
+    <div class="image-viewer-body" tabindex="0" aria-label="可滚动图片区域"><img alt=""></div>
+  </dialog>
+</body>
+</html>

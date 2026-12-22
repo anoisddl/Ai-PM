@@ -17,7 +17,8 @@
     if (!id) return
 
     if (legacyRoutes && Object.hasOwn(legacyRoutes, id)) {
-      location.replace(legacyRoutes[id] + location.hash)
+      const route = legacyRoutes[id]
+      location.replace(route.includes('#') ? route : route + location.hash)
       return
     }
 
@@ -59,7 +60,7 @@
 
     function update() {
       frame = 0
-      const readingLine = mastheadHeight + (rail.hasAttribute('data-detailed') ? 72 : 24)
+      const readingLine = mastheadHeight + 72
       const atPageEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
       let next = entries[0].link
       for (const { link, section } of entries) {
@@ -91,6 +92,26 @@
     measure()
   }
 
+  // Pages that belong to neither view keep the one the reader came from.
+  function keepView() {
+    const tabs = document.querySelector('.site-tabs')
+    if (!tabs) return
+    try {
+      const current = tabs.querySelector('[aria-current]')
+      if (current) {
+        const home = document.querySelector('[data-project-grid]')
+        const requested = new URLSearchParams(location.search).get('view') === 'design' ? 'design' : 'product'
+        sessionStorage.setItem('portfolio-view', home ? requested : current.dataset.viewChoice)
+      } else if (sessionStorage.getItem('portfolio-view') === 'design') {
+        for (const link of document.querySelectorAll('.brand, .masthead nav a, .footer a')) {
+          const href = link.getAttribute('href')
+          if (/^index\.html(#|$)/.test(href)) link.setAttribute('href', href.replace('index.html', 'index.html?view=design'))
+        }
+      }
+    } catch { /* Storage may be unavailable. */ }
+  }
+
+  keepView()
   setupSectionRail()
   window.addEventListener('hashchange', revealAnchor)
   revealAnchor()

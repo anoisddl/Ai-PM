@@ -1,0 +1,84 @@
+/* Product and design readings of each project. */
+/* Site-wide tabs in the top bar. */
+.header-inner .site-tabs { display: flex; align-self: stretch; gap: 1.6rem; margin-inline: clamp(.5rem, 3vw, 2.5rem) auto; }
+.site-tabs a { position: relative; display: grid; min-height: 2.75rem; place-items: center; color: var(--muted); font-size: 1rem; font-weight: 700; white-space: nowrap; text-decoration: none; }
+.site-tabs a:hover { color: var(--text); }
+.site-tabs a[aria-current="page"] { color: var(--text); }
+.site-tabs a[aria-current="page"]::after { position: absolute; inset: auto 0 -1px; height: 3px; border-radius: 3px 3px 0 0; background: var(--accent); content: ""; }
+.site-tabs a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.view-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; }
+.view-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; }
+.view-actions .text-link { padding: 0; }
+.view-actions .text-link[aria-current="page"] { color: var(--text); text-decoration: none; }
+.view-note { margin-block: 0 1rem; padding: .75rem 1rem; border: 1px solid var(--line); border-radius: .6rem; }
+.view-moved { margin-block: .6rem; }
+
+.project-page .view-lede { max-width: 46rem; color: var(--text); font-size: clamp(1.1rem, 2vw, 1.35rem); line-height: 1.65; }
+.project-chapter .view-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1rem 1.5rem; margin: 1.2rem 0 0; padding-block-start: 1rem; border-block-start: 1px solid var(--line); }
+.view-facts dt { color: var(--muted); font-size: .8rem; }
+.view-facts dd { margin: .2rem 0 0; font-size: .95rem; }
+
+.project-chapter .view-cards, .project-chapter .view-decisions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .8rem; margin: .9rem 0 0; padding: 0; list-style: none; }
+.view-cards > li, .view-decisions > li { display: flex; flex-direction: column; gap: .5rem; padding: 1.05rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--surface); }
+.view-cards h3, .view-decisions h3 { margin: 0; font-size: 1.02rem; line-height: 1.45; }
+.project-chapter :is(.view-cards, .view-decisions) p { margin: 0; font-size: .92rem; }
+.view-cards small { margin-block-start: auto; padding-block-start: .35rem; color: var(--link); font-size: .8rem; }
+.project-chapter .view-decisions .view-why { margin-block-start: auto; padding-block-start: .6rem; border-block-start: 1px solid var(--line); }
+.view-why strong { display: block; color: var(--link); font-size: .8rem; }
+
+.view-limits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem 2rem; }
+.view-limits ul { margin: .4rem 0 0; padding-inline-start: 1.15rem; color: var(--muted); }
+.view-limits li + li { margin-block-start: .35rem; }
+.project-chapter .view-fold { margin-block: .9rem 0; background: var(--base); }
+
+.view-design > h3 { margin-block: 1.8rem .4rem; font-size: 1.15rem; }
+.view-design > h2 + h3 { margin-block-start: .4rem; }
+.view-design > p { max-width: 48rem; }
+.view-design figure > a { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: .6rem; }
+.view-design figure > a:hover { border-color: var(--accent); }
+.view-design > .view-wide { margin-block: 1rem; }
+.view-wide img { width: 100%; }
+.view-design figcaption { margin-block-start: .5rem; }
+.view-design figcaption p { margin: .15rem 0 0; font-size: .88rem; }
+.view-design .table-scroll { margin-block-start: 1rem; }
+.view-compare { display: grid; gap: 1rem; margin-block: 1rem; }
+.view-compare.is-phone { grid-template-columns: repeat(2, minmax(0, 17rem)); gap: clamp(1rem, 4vw, 2.5rem); }
+.view-compare.is-phone img { width: 100%; aspect-ratio: 390 / 844; object-fit: cover; }
+.view-compare.is-three { grid-template-columns: repeat(3, minmax(0, 15rem)); }
+.view-compare.is-three img { width: 100%; }
+.view-compare.is-details { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+.view-compare.is-details a { background: var(--base); }
+.view-compare.is-details img { width: 100%; height: 17rem; object-fit: contain; }
+.view-screen { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(13rem, 1fr); gap: clamp(1rem, 3vw, 2rem); align-items: center; margin-block: 1rem 1.8rem; }
+.view-screen h3 { margin-block-end: .5rem; font-size: 1.15rem; }
+.view-screen ol { display: grid; gap: .5rem; margin: 0; padding-inline-start: 1.2rem; color: var(--muted); }
+.view-design .orae-solutions { grid-template-columns: minmax(0, 1fr); }
+.view-badges { max-width: 34rem; margin-block: .9rem; }
+.project-chapter .view-swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .8rem; margin: 1rem 0; padding: 0; list-style: none; }
+.view-swatches li { display: grid; gap: .15rem; }
+.view-swatches span { height: 5rem; margin-block-end: .35rem; border: 1px solid var(--line); border-radius: .55rem; }
+.view-swatches small { color: var(--muted); font-size: .8rem; }
+.project-reading .orae-snapshot-card { margin-block: 1rem 1.5rem; }
+
+.project-reading > #prototype > h2 { margin-block: 1.4rem .6rem; padding: 0; background: none; border: 0; font-size: 1.35rem; }
+
+.view-label { margin: 0; color: var(--link); font-size: .88rem; font-weight: 650; }
+.project-page-header .view-label { margin-block: -.4rem .3rem; }
+
+/* Home page cards. */
+.project-entries { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-block-start: auto; padding-block-start: .8rem; }
+.project-entries a { display: grid; min-height: 2.75rem; place-items: center; border: 1px solid var(--line); border-radius: .5rem; color: var(--text); font-size: .92rem; font-weight: 650; text-decoration: none; }
+.project-entries a:hover { border-color: var(--accent); }
+.project-entries a.is-primary { border-color: var(--primary); background: var(--primary); color: var(--primary-ink); }
+
+@media (width < 42rem) {
+  .portfolio-subpage .header-inner { flex-wrap: wrap; gap: 0 1rem; padding-block: .3rem .5rem; }
+  .portfolio-subpage .header-inner nav { order: 3; width: 100%; justify-content: space-between; }
+  .header-inner .site-tabs { gap: 1.2rem; margin-inline: auto 0; }
+  .site-tabs a[aria-current="page"]::after { bottom: 2px; }
+  .view-screen { grid-template-columns: minmax(0, 1fr); }
+  .view-compare.is-three, .view-compare.is-details { grid-template-columns: minmax(0, 1fr); }
+  .view-compare.is-three { max-width: 17rem; }
+}
+@media print { .view-bar { display: none; } }

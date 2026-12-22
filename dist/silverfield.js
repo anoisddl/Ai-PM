@@ -15,12 +15,13 @@
   const summaryCategory = stage.querySelector('[data-field-summary-category]')
   const summaryCopy = stage.querySelector('[data-field-summary-copy]')
   const projectLink = stage.querySelector('[data-left-arc-project-link]')
-  const summaries = faces.map(face => ({
+  const readSummaries = () => faces.map(face => ({
     title: face.querySelector('.field-project-name').textContent,
     category: face.querySelector('.eyebrow').textContent,
     copy: face.querySelector('.field-description').content.textContent,
     href: face.querySelector('.field-case-link').getAttribute('href'),
   }))
+  let summaries = readSummaries()
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
   let flipped = -1
   let active = -1
@@ -48,6 +49,13 @@
     summaryCopy.textContent = summary.copy
     if (leftArc) projectLink.setAttribute('href', summary.href)
   }
+
+  stage.addEventListener('silverfield:refresh', () => {
+    summaries = readSummaries()
+    const current = active
+    active = -1
+    if (current >= 0) select(current)
+  })
 
   const triggers = cards.map(card => card.querySelector('.field-card-trigger'))
   const closeButtons = cards.map(card => card.querySelector('.field-card-close'))
