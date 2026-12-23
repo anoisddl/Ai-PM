@@ -74,13 +74,13 @@
 </section>
 <section class="project-chapter" id="verification" aria-labelledby="verification-title">
             <h2 id="verification-title">实现与边界</h2>
-            <p>线上任务与模型由后端团队接入。站内演示用任务 ID 模拟状态变更，审片清单用版本、时间点和原文做校验与导出。</p>
+            <p>线上任务与模型由后端团队接入。作品集保留状态追踪、失败恢复和版本审片的设计记录与验收证据；线上体验请打开 Arivo Studio。</p>
             <p><strong>关键异常</strong> · 参考素材读取超时会显示失败阶段；重试沿用提示词和生成参数，并创建独立任务。缺少版本或时间点的意见先进入待核对。</p>
             <h3>验收标准</h3>
             <ul class="project-checks"><li><strong>已验证</strong> · 固定输入复验覆盖旧版已处理、缺版本或非法时间、同版重复和跨版同时间点。只有人工确认的意见可导出。</li></ul>
           </section><section class="project-chapter" id="limits" aria-labelledby="limits-title">
 <h2 id="limits-title">局限与下一步</h2>
-<div class="view-limits"><div><h3>已经验证</h3><ul><li>审片清单用四类固定输入复验过，只有人工确认的意见可以导出。</li><li>一期复盘确定了三个二期最高优先级问题。</li></ul></div><div><h3>还没验证，下一步做</h3><ul><li>修复演示中重试会丢失 1 项参考素材的问题，要求字段完全一致。</li><li>请创作者和编辑按同一任务完成一次交接。</li><li>用 30 个代表任务盲评候选模型。</li></ul></div></div>
+<div class="view-limits"><div><h3>已经验证</h3><ul><li>审片清单用四类固定输入复验过，只有人工确认的意见可以导出。</li><li>一期复盘确定了三个二期最高优先级问题。</li></ul></div><div><h3>还没验证，下一步做</h3><ul><li>补齐重试链路中丢失的 1 项参考素材，确保原参数完整传递。</li><li>请创作者和编辑按同一任务完成一次交接。</li><li>用 30 个代表任务盲评候选模型。</li></ul></div></div>
 <a class="case-design-link" href="arivo-design.html#flow">查看设计流程与验收证据 <span aria-hidden="true">↗</span></a></section>
 </article>
       </main>
