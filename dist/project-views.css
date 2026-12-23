@@ -134,10 +134,10 @@
   isolation: isolate;
   display: flex;
   grid-column: 1 / -1;
-  min-height: clamp(22rem, 34vw, 31rem);
+  min-height: clamp(17rem, 23vw, 23rem);
   align-items: center;
   margin-block-end: clamp(2rem, 5vw, 4rem);
-  padding: clamp(1.6rem, 7vw, 7.5rem);
+  padding: clamp(1.35rem, 5vw, 4rem);
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--line));
   border-radius: 1.15rem;
@@ -176,7 +176,7 @@
 .project-unified-header .case-intro h1 {
   max-width: none;
   margin: 0;
-  font-size: clamp(2.7rem, 6.25vw, 7rem);
+  font-size: clamp(2.45rem, 4.5vw, 5.25rem);
   line-height: 1.05;
   letter-spacing: -.055em;
   text-wrap: balance;
@@ -185,7 +185,7 @@
   max-width: 54rem;
   margin: 0;
   color: color-mix(in srgb, var(--text) 88%, var(--accent));
-  font-size: clamp(1.05rem, 1.8vw, 1.55rem);
+  font-size: clamp(1.05rem, 1.45vw, 1.25rem);
   line-height: 1.7;
 }
 .project-unified-header .case-intro .view-bar { margin-block-start: .15rem; }
@@ -197,16 +197,16 @@
 @media screen {
   :root:has(.project-page-header#orae) { --case-glow: #8251d9; }
   :root:has(.project-page-header#amap) { --accent: #83baff; --link: #afcfff; --panel-tint: #101927; --case-glow: #246ec6; }
-  :root:has(.project-page-header#arivo) { --accent: #76d8c3; --link: #a5e6da; --panel-tint: #101e1c; --case-glow: #167a69; }
+  :root:has(.project-page-header#arivo) { --accent: #d4e3ec; --link: #d4e3ec; --panel-tint: #202425; --case-glow: #21659f; }
   :root:has(.project-page-header#boardgame) { --accent: #ffc27a; --link: #ffd3a3; --panel-tint: #20170f; --case-glow: #a65b22; }
 }
 @media (width < 42rem) {
   .project-unified-header:has(.case-intro) {
-    min-height: 22rem;
-    padding: clamp(1.5rem, 7vw, 2.2rem);
+    min-height: 17rem;
+    padding: clamp(1.2rem, 6vw, 1.7rem);
     border-radius: .85rem;
   }
   .project-unified-header:has(.case-intro)::before { top: -12%; right: -75%; width: 42rem; }
-  .project-unified-header .case-intro h1 { font-size: clamp(2.5rem, 12vw, 4.2rem); }
+  .project-unified-header .case-intro h1 { font-size: clamp(2rem, 10vw, 3rem); }
   .project-unified-header .case-intro .view-lede { font-size: 1rem; }
 }
