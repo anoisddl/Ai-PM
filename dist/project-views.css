@@ -198,6 +198,7 @@
   :root:has(.project-page-header#orae) { --case-glow: #8251d9; }
   :root:has(.project-page-header#amap) { --accent: #83baff; --link: #afcfff; --panel-tint: #101927; --case-glow: #246ec6; }
   :root:has(.project-page-header#arivo) { --accent: #d4e3ec; --link: #d4e3ec; --panel-tint: #202425; --case-glow: #21659f; }
+  :root:has(.project-page-header#arivo) .wf-checkrow .wf-check { background: color-mix(in srgb, #d4e3ec 25%, transparent); color: #d4e3ec; }
   :root:has(.project-page-header#boardgame) { --accent: #ffc27a; --link: #ffd3a3; --panel-tint: #20170f; --case-glow: #a65b22; }
 }
 @media (width < 42rem) {
