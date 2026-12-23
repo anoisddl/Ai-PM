@@ -40,17 +40,17 @@
         </div>
       </header>
       <main id="main" class="shell project-page">
-        <header class="project-page-header project-unified-header" id="arivo"><h1 id="arivo-pm-title">Arivo 视频团队协作</h1><div class="view-bar"><div class="view-actions"><a class="button light" href="arivo-studio-prototype.html">打开交互原型</a><a class="text-link" href="arivo-details.html" aria-current="page">完整文档附录</a></div></div></header>
+        <header class="project-page-header project-unified-header" id="arivo"><h1 id="arivo-pm-title">Arivo 视频团队协作</h1><div class="view-bar"><div class="view-actions"><a class="button light" href="https://studio.arivo.tv/" target="_blank" rel="noopener">打开 Arivo Studio</a><a class="text-link" href="arivo-details.html" aria-current="page">完整文档附录</a></div></div></header>
         <nav class="project-evidence-nav" data-section-rail data-detailed aria-label="Arivo 视频团队协作 项目目录"><a class="project-rail-name" href="arivo.html">Arivo 视频团队协作</a><button type="button" class="rail-toggle" aria-expanded="false" aria-controls="chapter-list" hidden>项目目录</button><ul class="project-rail-groups" id="chapter-list"><li><details class="project-rail-group"><summary>结果</summary><ul><li><a data-rail-section href="arivo.html#summary">项目概况</a></li><li><a data-rail-section href="arivo.html#outcomes">项目结果</a></li><li><a data-rail-section href="arivo.html#context">问题与方案</a></li><li><a data-rail-section href="arivo.html#decisions">关键方案</a></li><li><a data-rail-section href="arivo.html#verification">实现与边界</a></li><li><a data-rail-section href="arivo.html#limits">局限与下一步</a></li></ul></details></li><li><details class="project-rail-group"><summary>设计</summary><ul><li><a data-rail-section href="arivo-design.html#summary">项目概况</a></li><li><a data-rail-section href="arivo-design.html#experience-problem">体验问题</a></li><li><a data-rail-section href="arivo-design.html#flow">流程与信息架构</a></li><li><a data-rail-section href="arivo-design.html#iteration">方案迭代</a></li><li><a data-rail-section href="arivo-design.html#screens">关键界面与动效</a></li><li><a data-rail-section href="arivo-design.html#visual">视觉规范</a></li><li><a data-rail-section href="arivo-design.html#model-analysis">模型选择</a></li><li><a data-rail-section href="arivo-design.html#bad-case-iterations">评测与失败案例</a></li><li><a data-rail-section href="arivo-design.html#validation">验证与下一步</a></li></ul></details></li><li><details class="project-rail-group" open><summary>附录</summary><ul><li><a data-rail-section href="#arivo-ai-pm-overview">项目概览</a></li><li><a data-rail-section href="#arivo-ai-pm-problem">目标用户与痛点</a></li><li><a data-rail-section href="#arivo-ai-pm-research">调研与竞品分析</a></li><li><a data-rail-section href="#arivo-ai-pm-goals">需求目标、卖点与约束</a></li><li><a data-rail-section href="#arivo-ai-pm-solution">方案设计</a></li><li><a data-rail-section href="#arivo-ai-pm-journey">用户使用路径</a></li><li><a data-rail-section href="#arivo-ai-pm-backend">后端实现路径</a></li><li><a data-rail-section href="#arivo-ai-pm-edge">边界情况与兜底</a></li><li><a data-rail-section href="#arivo-ai-pm-plan">任务拆解与排期</a></li><li><a data-rail-section href="#archive-arivo-ai-pm-acceptance">验收标准</a></li><li><a data-rail-section href="#arivo-ai-pm-result">落地、验证与结果</a></li><li><a data-rail-section href="#arivo-ai-pm-reflection">复盘与迭代思考</a></li><li><a data-rail-section href="#arivo-ai-pm-iteration">一期数据复盘与 T0 问题</a></li><li><a data-rail-section href="#arivo-ai-pm-phase2">二期方案、排期与验收</a></li></ul></details></li></ul></nav>
         <article id="arivo-case-materials" aria-labelledby="arivo-title">
 <p class="view-note">这里收录完整的过程文档和证据，供追问细节时查阅。第一次看，建议先读产品版或设计版。</p>
         <header class="case-header case-lead">
           <div class="case-lead-copy">
-            <p class="eyebrow">Arivo · 视频团队工具 · 本地数据演示</p>
+            <p class="eyebrow">Arivo · 视频团队工具 · 线上产品案例</p>
             <h2 id="arivo-title">让生成任务能追踪，让审片意见能定位</h2>
             <p>创作者提交生成任务，编辑接手结果，审阅人用时间点标注意见。失败任务保留参数，可从详情重新提交。</p>
-            <dl class="contribution"><div><dt>我的角色</dt><dd>接手 vibe coding 生成的界面草稿，把它做成现在的产品。负责信息架构、UI/UX、前端链路与交互，以及数据调研分析和一期、二期排期。后端服务与模型接入由后端团队完成。</dd></div><div><dt>作品集附加交付</dt><dd>版本与时间点校验、异常隔离、人工确认与 CSV 导出。</dd></div><div><dt>证据</dt><dd><a href="arivo.html#review-workflow">用原始演示样例运行</a> · <a href="#prd-acceptance">验收记录</a></dd></div></dl>
-            <div class="case-links"><a class="button light" href="arivo-studio-prototype.html">打开交互原型</a><a class="button ghost" href="#arivo-ai-pm">问题与方案</a><a class="button ghost" href="arivo-design.html#screens">交互展示</a></div>
+            <dl class="contribution"><div><dt>我的角色</dt><dd>接手 vibe coding 生成的界面草稿，把它做成现在的产品。负责信息架构、UI/UX、前端链路与交互，以及数据调研分析和一期、二期排期。后端服务与模型接入由后端团队完成。</dd></div><div><dt>作品集附加交付</dt><dd>版本与时间点校验、异常隔离、人工确认与 CSV 导出。</dd></div><div><dt>证据</dt><dd><a href="https://studio.arivo.tv/" target="_blank" rel="noopener">打开 Arivo Studio</a> · <a href="#prd-acceptance">验收记录</a></dd></div></dl>
+            <div class="case-links"><a class="button light" href="https://studio.arivo.tv/" target="_blank" rel="noopener">打开 Arivo Studio</a><a class="button ghost" href="#arivo-ai-pm">问题与方案</a><a class="button ghost" href="arivo-design.html#screens">交互展示</a></div>
           </div>
           <figure class="case-preview">
             <a href="assets/arivo-task.webp" data-image-preview><img loading="lazy" src="assets/arivo-task.webp" width="1280" height="800" alt="Arivo 任务详情显示参考素材读取超时、请求参数和恢复入口"></a>
@@ -70,7 +70,7 @@
           <section class="case-evidence" aria-labelledby="arivo-evidence">
             <h3 id="arivo-evidence">一次可复现的任务失败</h3>
             <div class="evidence-pair"><div><strong>失败样例</strong><p>参考素材读取超时，任务未生成结果。</p></div><div><strong>恢复路径</strong><p>保留提示词和参数，以原参数创建新任务。</p></div></div>
-            <p class="evidence-source">来源为演示任务 72f0c241。真实模型质量与团队使用效果待验证。<a href="https://arivo-studio-demo.anois-zhao208786.chatgpt.site/#/tasks/72f0c241" target="_blank" rel="noopener">打开失败任务</a>。</p>
+            <p class="evidence-source">来源为演示任务 72f0c241。真实模型质量与团队使用效果待验证。<a href="https://studio.arivo.tv/" target="_blank" rel="noopener">打开 Arivo Studio</a>。</p>
           </section>
         </div>
 
@@ -146,7 +146,7 @@
               <div class="chapters">
                 <section class="chapter case-page" id="arivo-ai-pm-overview" aria-labelledby="arivo-ai-pm-overview-title">
               <h4 id="arivo-ai-pm-overview-title">01 · 项目概览</h4>
-              <p>给视频制作团队一个可追踪的生成与审片空间，让创作者、编辑和审阅人沿同一任务和版本交接。</p><dl class="success-metrics"><div><dt>周期与职责</dt><dd>起点是一份 vibe coding 生成的界面草稿，信息架构、UX 流程和功能板块都还没定。我负责把草稿做成可用的产品：梳理信息架构和功能模块边界，设计 UI/UX，搭建生成任务、失败恢复和审片的前端链路与交互。一期上线后，我负责数据调研分析，并排定一期、二期的计划。后端服务和模型接入由后端团队完成，前端按后端提供的接口和状态做交互。具体起止时间待补。本作品集另做的审片清单整理器有独立的交付和验收记录。</dd></div><div><dt>项目类型与底座</dt><dd>0→1 产品，线上版为 studio.arivo.tv。作品集里的交互展示是公开演示版（React / Vite），数据与生成状态在浏览器里模拟。</dd></div><div><dt>核心产出</dt><dd>生成与参考素材面板、任务时间线、失败恢复、审片和版本意见。</dd></div><div><dt>前置证据</dt><dd>1 条可复现的素材读取超时演示任务。脚本通过率、模型时延和成本待实测。以上说的是公开演示。线上版本一期的运营数据另见 <a href="#arivo-ai-pm-iteration">第 13 章</a> 的复盘，那里只写结论，不公开数据。</dd></div></dl>
+              <p>给视频制作团队一个可追踪的生成与审片空间，让创作者、编辑和审阅人沿同一任务和版本交接。</p><dl class="success-metrics"><div><dt>周期与职责</dt><dd>起点是一份 vibe coding 生成的界面草稿，信息架构、UX 流程和功能板块都还没定。我负责把草稿做成可用的产品：梳理信息架构和功能模块边界，设计 UI/UX，搭建生成任务、失败恢复和审片的前端链路与交互。一期上线后，我负责数据调研分析，并排定一期、二期的计划。后端服务和模型接入由后端团队完成，前端按后端提供的接口和状态做交互。具体起止时间待补。本作品集另收录审片清单整理规则与验收记录。</dd></div><div><dt>项目类型与底座</dt><dd>0→1 产品，线上版本为 studio.arivo.tv；本案例页收录项目设计、交付与复盘资料。</dd></div><div><dt>核心产出</dt><dd>生成与参考素材面板、任务时间线、失败恢复、审片和版本意见。</dd></div><div><dt>前置证据</dt><dd>1 条可复现的素材读取超时演示任务。脚本通过率、模型时延和成本待实测。以上说的是公开演示。线上版本一期的运营数据另见 <a href="#arivo-ai-pm-iteration">第 13 章</a> 的复盘，那里只写结论，不公开数据。</dd></div></dl>
             </section>
 <section class="chapter case-page" id="arivo-ai-pm-problem" aria-labelledby="arivo-ai-pm-problem-title">
               <h4 id="arivo-ai-pm-problem-title" data-directory-keywords="目标用户 用户画像 角色 痛点 非目标用户">02 · 目标用户与痛点</h4>
@@ -221,7 +221,7 @@
                     <tr><th scope="row">任务失败了，不知道卡在哪</th><td><strong>卖点 1 · 失败原因看得见</strong></td><td>任务详情的四步进度条和「失败信息与恢复」卡片。写明失败的步骤、原因、影响对象和下一步。</td><td><span class="matrix-state verified">模拟任务 72f0c241</span></td></tr>
                     <tr><th scope="row">重新提交要把参数再填一遍</th><td><strong>卖点 2 · 原参数恢复</strong></td><td>失败详情的「重新生成」。不用重填，直接新建一条任务并跳到它的详情，原任务保留。</td><td><span class="matrix-state verified">演示可复现</span> 参考素材和重试来源没有带到新任务，见 <a href="#arivo-ai-pm-acceptance">验收 F4</a></td></tr>
                     <tr><th scope="row">审片意见对不上版本和画面</th><td><strong>卖点 3 · 意见绑定版本与时间点</strong></td><td>审片详情的时间轴评论。版本对比页并排两个版本，每条意见带版本号，旧版意见标「已处理 · 旧版意见」。</td><td><span class="matrix-state verified">审片演示</span> 用户反馈待补</td></tr>
-                    <tr><th scope="row">意见交接时混进旧版和缺项</th><td><strong>卖点 4 · 先校验，再人工确认，后导出</strong></td><td>作品集内的 <a href="arivo.html#review-workflow">审片清单整理器</a>。目前在作品集页面内，尚未集成进产品。</td><td><span class="matrix-state verified">程序样例验收</span> 团队耗时对照待采集</td></tr>
+                    <tr><th scope="row">意见交接时混进旧版和缺项</th><td><strong>卖点 4 · 先校验，再人工确认，后导出</strong></td><td>方案与程序样例验收记录见 <a href="#prd-acceptance">验收记录</a>。</td><td><span class="matrix-state verified">程序样例验收</span> 团队耗时对照待采集</td></tr>
                     <tr><th scope="row">生成完成但结果不可用</th><td><strong>卖点 5 · 拟 · 执行状态与内容质检分开</strong></td><td>拟。任务执行和内容质检各设状态，质检拒绝时保留原因。</td><td><span class="matrix-state pending">拟 · 演示任务仍按原字段运行</span></td></tr>
                   </tbody></table>
                 </div>
@@ -305,7 +305,7 @@
                     <tr><th scope="row">5 回到追踪</th><td>点「返回任务中心」，跟进新任务。</td><td>回到路径 A 的第 4 步。新任务和原失败任务各占一行。</td><td>演示可见</td></tr>
                   </tbody></table>
                 </div>
-                <p><strong>走这条路径时发现的三个缺口</strong> · 一，新任务的参考素材显示 0 项，原任务是 1 项。卡片让用户「确认素材仍可访问，或更换素材」，但演示里没有更换素材的入口，重试也没有把素材带过去。二，新任务的「重试来源」显示「无」，从新任务找不回原任务。三，新任务的标题变成了提示词的截断，和原标题对不上。三处都记进 <a href="#arivo-ai-pm-plan">二期计划</a> 的第一项，对应验收 F4。这条路径也可以在 <a href="arivo.html#arivo-pde-demo">交互展示的三步演示</a> 里走一遍。</p>
+                <p><strong>走这条路径时发现的三个缺口</strong> · 一，新任务的参考素材显示 0 项，原任务是 1 项。卡片让用户「确认素材仍可访问，或更换素材」，但演示里没有更换素材的入口，重试也没有把素材带过去。二，新任务的「重试来源」显示「无」，从新任务找不回原任务。三，新任务的标题变成了提示词的截断，和原标题对不上。三处都记进 <a href="#arivo-ai-pm-plan">二期计划</a> 的第一项，对应验收 F4。这条路径也可以在 <a href="https://studio.arivo.tv/" target="_blank" rel="noopener">Arivo Studio</a> 里走一遍。</p>
               </section>
               <section class="case-validation" id="arivo-ai-pm-journey-review" aria-labelledby="arivo-ai-pm-journey-review-title">
                 <h5 id="arivo-ai-pm-journey-review-title">路径 C 与 D · 审片和意见交接</h5>
@@ -316,7 +316,7 @@
                     <tr><th scope="row">C3 留意见</th><td>播放到问题位置，用「标记开始」「标记结束」选时间段，写评论后点「提交」。</td><td>评论记录时间。右侧列表里的已有评论都带时间点和「时间点评论」标记。</td><td>演示可见</td></tr>
                     <tr><th scope="row">C4 定位与对比</th><td>点一条评论，或进「版本对比」。</td><td>播放位置跳到评论的时刻。版本对比页并排当前版本和修改前版本，时间轴同步。每条意见带版本号，旧版意见标「已处理 · 旧版意见」，当前版本的标「待确认 · 当前版本意见」。</td><td>演示可见</td></tr>
                     <tr><th scope="row">C5 给结论</th><td>在「审核决策」点「通过」或「不通过」。</td><td>弹出确认，例如「标记为不通过？提交后将记录到版本审核历史。」点「确认提交」后生效。确认后各状态怎么流转，见 <a href="#arivo-ai-pm-backend">后端实现路径</a> 的拟定规则。</td><td>确认弹窗演示可见 · 流转规则为拟</td></tr>
-                    <tr><th scope="row">D 整理并导出</th><td>编辑把意见粘贴进整理器，点自动整理，逐条勾选后导出。</td><td>异常行标出原文行号和原因。已处理的记录不可勾选。至少勾一条后才能导出。步骤见 <a href="#review-prd">简版 PRD</a> 和 <a href="arivo.html#review-workflow">试用审片清单工作流</a>。</td><td>已做 · 作品集内工具，未集成进产品</td></tr>
+                    <tr><th scope="row">D 整理并导出</th><td>编辑把意见粘贴进整理器，点自动整理，逐条勾选后导出。</td><td>异常行标出原文行号和原因。已处理的记录不可勾选。至少勾一条后才能导出。步骤见 <a href="#review-prd">简版 PRD</a> 和 <a href="https://studio.arivo.tv/" target="_blank" rel="noopener">打开 Arivo Studio</a>。</td><td>已做 · 设计方案与样例验收记录</td></tr>
                   </tbody></table>
                 </div>
               </section>
@@ -501,7 +501,7 @@
                 <h5 id="arivo-ai-pm-acceptance-experience-title">体验验收</h5>
                 <div class="table-scroll" role="region" aria-label="Arivo 体验验收条目" tabindex="0">
                   <table><thead><tr><th scope="col">条目</th><th scope="col">验收方法</th><th scope="col">通过线</th><th scope="col">当前状态</th></tr></thead><tbody>
-                    <tr><th scope="row">E1 窄屏下的错误提示</th><td>手机宽度打开失败任务详情。</td><td>不横向滚动就能看到失败原因和「重新生成」。</td><td>样式已做 · 走查记录待补</td></tr>
+                    <tr><th scope="row">E1 窄屏下的错误提示</th><td>手机宽度打开 Arivo Studio详情。</td><td>不横向滚动就能看到失败原因和「重新生成」。</td><td>样式已做 · 走查记录待补</td></tr>
                     <tr><th scope="row">E2 键盘可达</th><td>只用键盘从任务中心走到「重新生成」。</td><td>焦点可见，顺序与视觉顺序一致，能触发恢复操作。</td><td>焦点样式已做 · 走查记录待补</td></tr>
                     <tr><th scope="row">E3 重试不丢输入</th><td>对比原任务和重试任务的「请求参数」。</td><td>逐项一致。</td><td><span class="matrix-state pending">未通过</span> 提示词、模型方案和画幅一致，参考素材没有带上。同 F4</td></tr>
                     <tr><th scope="row">E4 状态不只靠颜色</th><td>检查列表、进度条和徽标。</td><td>每个状态都有文字。</td><td>演示可见</td></tr>
@@ -536,9 +536,9 @@
                   </tbody></table>
                 </div>
               </section>
-              <p><strong>待采集的度量</strong> · 下面三项是测量，不是验收条目，所以不放进表里。一，等待时延：排队、生成可预览、失败到重试各自的 P50 和 P95。先用内部任务采出分布，再定提示阈值和上限，定值方法见 <a href="#arivo-ai-pm-edge">边界情况</a>。二，Q1 到 Q3 的整体比例阈值，等评测集建好后定。三，手工与自动加复核的耗时对照：同一操作者、同一批示例交替至少三轮，记录总秒数、错版或错时间点数、漏项数和采用数。判定规则先写下：自动加复核的错版数和漏项数不高于手工侧才算可用，耗时只作参考。入口在 <a href="arivo.html#review-workflow">试用工作流</a>。</p>
+              <p><strong>待采集的度量</strong> · 下面三项是测量，不是验收条目，所以不放进表里。一，等待时延：排队、生成可预览、失败到重试各自的 P50 和 P95。先用内部任务采出分布，再定提示阈值和上限，定值方法见 <a href="#arivo-ai-pm-edge">边界情况</a>。二，Q1 到 Q3 的整体比例阈值，等评测集建好后定。三，手工与自动加复核的耗时对照：同一操作者、同一批示例交替至少三轮，记录总秒数、错版或错时间点数、漏项数和采用数。判定规则先写下：自动加复核的错版数和漏项数不高于手工侧才算可用，耗时只作参考。入口在 <a href="https://studio.arivo.tv/" target="_blank" rel="noopener">打开 Arivo Studio</a>。</p>
               <p><strong>怎么算验收通过</strong> · 演示阶段看功能组、体验组和数据与异常组里不标「拟」的条目。任一条不满足通过线，就回到对应任务修改后重验。按这个口径，F4 和 E3 现在没有通过。体验组的走查记录补齐前，E1、E2、E5 只能说样式已做。</p>
-              <p><strong>怎么复验</strong> · F1 到 F7、E3、E4、E6 可以在 <a href="https://arivo-studio-demo.anois-zhao208786.chatgpt.site/#/tasks/72f0c241" target="_blank" rel="noopener">公开演示站</a> 按 <a href="#arivo-ai-pm-journey">用户使用路径</a> 的步骤逐条点到。F8、D1 到 D3 把三组样例粘贴进 <a href="arivo.html#review-workflow">审片清单整理器</a> 就能逐条重跑。</p>
+              <p><strong>怎么复验</strong> · F1 到 F7、E3、E4、E6 可以在 <a href="https://studio.arivo.tv/" target="_blank" rel="noopener">打开 Arivo Studio</a> 按 <a href="#arivo-ai-pm-journey">用户使用路径</a> 的步骤逐条点到。F8、D1 到 D3 的程序样例结果见本章验收记录。</p>
               <p class="evidence-source">演示站条目的状态来自 2026.12.08 的走查。整理器条目来自站内程序样例回放。本仓库没有自动化测试文件，回放脚本不在仓库内。公开演示范围内没有真实生成结果和团队使用指标，见 <a href="#arivo-ai-pm-result">落地、验证与结果</a>。</p>
             </section>
 <section class="chapter case-page" id="arivo-ai-pm-result" aria-labelledby="arivo-ai-pm-result-title">
@@ -549,7 +549,7 @@
                   <tr><th scope="row">版本意见难定位</th><td>意见关联版本及时间点</td><td><span class="matrix-state verified">审片演示</span></td><td>版本匹配和用户反馈</td></tr>
                   <tr><th scope="row">生成完成但内容不可用</th><td>拟拆分执行状态和独立质检</td><td><span class="matrix-state pending">使用本地模拟</span></td><td>模型盲评与字段自动校验</td></tr>
                 </tbody></table>
-              </div><p><a href="https://arivo-studio-demo.anois-zhao208786.chatgpt.site/#/tasks/72f0c241" target="_blank" rel="noopener">体验失败任务</a>。公开演示范围内目前没有真实生成结果或团队使用指标。线上版本一期的运营数据复盘见 <a href="#arivo-ai-pm-iteration">第 13 章</a>。</p>
+              </div><p><a href="https://studio.arivo.tv/" target="_blank" rel="noopener">打开 Arivo Studio</a>。公开演示范围内目前没有真实生成结果或团队使用指标。线上版本一期的运营数据复盘见 <a href="#arivo-ai-pm-iteration">第 13 章</a>。</p>
               <section class="arivo-review-decision" id="arivo-review-decision" aria-labelledby="arivo-review-decision-title">
                 <h5 id="arivo-review-decision-title">产品取舍 · 自动整理审片意见，人工确认交接</h5>
                 <p>我与 Codex 一起做了作品集里的审片清单整理器。直接把所有意见汇成清单很快，但编辑可能重复修改旧版已经处理的问题，或按不完整的时间点找错镜头。因此我把原文与定位信息保留到交接环节，由规则筛出需要核对的记录，再由人逐条决定是否导出。</p>
@@ -575,7 +575,7 @@
                 </div>
                 <p class="evidence-source">以上结果是对站内整理器的程序回放。团队实际节省的时间仍待用同一批意见做手工整理与自动整理加复核的对照。</p>
                 <div class="case-links">
-                  <a class="button ghost" href="arivo.html#review-workflow">试用审片清单整理器</a>
+                  <a href="https://studio.arivo.tv/" target="_blank" rel="noopener">打开 Arivo Studio</a>
                   <a class="text-link" href="#prd-acceptance">查看验收记录</a>
                 </div>
               </section>
@@ -720,7 +720,7 @@
             </details>
           </article>
 
-          <p><a href="arivo.html#review-workflow">前往案例首页试玩</a></p>
+          <p><a href="https://studio.arivo.tv/" target="_blank" rel="noopener">打开 Arivo Studio</a></p>
 
           <article id="arivo-paired-validation" class="case-page" aria-labelledby="arivo-paired-title">
             <h4 id="arivo-paired-title">从手工交接到可验收的清单</h4>
@@ -748,29 +748,19 @@
               <p>程序复验覆盖规则整理和导出。自由文本提取需单独核对是否漏字段、编造版本或改写意见。真实团队的耗时和采纳尚未采集。</p>
             </details>
             <p><strong>验收后的设计取舍</strong>　同版重复项保留为人工核对，两条都暂缓导出。跨版本的同一时间点仍可各自保留，避免静默合并掉有效意见。</p>
-            <a class="text-link" href="arivo.html#review-workflow">用公开样例完成一次配对试用</a>
+            <a href="https://studio.arivo.tv/" target="_blank" rel="noopener">打开 Arivo Studio</a>
           </article>
 
           <article id="knowledge-demo" class="case-page">
-            <h4>知识检索与引用原型</h4>
-            <p>用两篇示例资料验证「先按角色过滤，再检索并给出来源」的交互。试搜 <strong>v4</strong>，切换访客和项目成员。角色切换与资料为前端模拟，真实权限需在服务端执行。</p>
-            <form data-knowledge-form class="delivery-form">
-              <label for="knowledge-role">模拟身份</label>
-              <select id="knowledge-role" name="role"><option>访客</option><option>项目成员</option></select>
-              <label for="knowledge-query">检索关键词</label>
-              <input id="knowledge-query" name="query" value="v4" required>
-              <button type="submit" class="button light">检索资料</button>
-              <div data-knowledge-output role="status"></div>
-            </form>
+            <h4>知识检索与引用边界</h4>
+            <p>检索资料前先按角色权限过滤，再生成带来源的结果。角色身份与资料权限需要由服务端校验，本案例只记录设计边界。</p>
           </article>
 
           <article id="prd-acceptance" class="case-page">
             <h4>验收记录</h4>
-            <section id="review-proof" class="data-evidence" data-demo aria-labelledby="review-proof-title">
-            <h5 id="review-proof-title">审片样例逐步验收</h5>
-            <div class="demo-controls" role="group" aria-label="审片样例逐步验收步骤"><button type="button" data-demo-step aria-pressed="true" aria-controls="review-proof-0">载入原始意见</button><button type="button" data-demo-step aria-pressed="false" aria-controls="review-proof-1">过滤已处理</button><button type="button" data-demo-step aria-pressed="false" aria-controls="review-proof-2">确认后导出</button></div>
-            <p class="sr-only" role="status" data-demo-status></p>
-            <div class="data-panel" id="review-proof-0"><div class="data-number"><strong>3</strong><span>条示例</span></div><div><h4>载入原始意见</h4><p>来自 Arivo 演示站的三条审片意见，保留原版本与时间点。</p><a class="text-link" href="arivo.html#review-workflow">打开示例</a></div></div><div class="data-panel" id="review-proof-1" hidden><div class="data-number"><strong>2</strong><span>条旧版意见</span></div><div><h4>过滤已处理</h4><p>两条 v3 意见已经处理，留作回看。</p><a class="text-link" href="arivo.html#review-workflow">查看过滤规则</a></div></div><div class="data-panel" id="review-proof-2" hidden><div class="data-number"><strong>1</strong><span>条待确认</span></div><div><h4>确认后导出</h4><p>v4 的字幕同步意见通过人工确认后进入 CSV。</p><a class="text-link" href="arivo.html#review-workflow">校验并导出</a></div></div>
+            <section id="review-proof" class="data-evidence" aria-labelledby="review-proof-title">
+            <h5 id="review-proof-title">审片样例验收</h5>
+            <div class="data-panel" id="review-proof-0"><div class="data-number"><strong>3</strong><span>条示例</span></div><div><h4>载入原始意见</h4><p>来自 Arivo 演示站的三条审片意见，保留原版本与时间点。</p></div></div><div class="data-panel" id="review-proof-1"><div class="data-number"><strong>2</strong><span>条旧版意见</span></div><div><h4>过滤已处理</h4><p>两条 v3 意见已经处理，留作回看。</p></div></div><div class="data-panel" id="review-proof-2"><div class="data-number"><strong>1</strong><span>条待确认</span></div><div><h4>确认后导出</h4><p>v4 的字幕同步意见通过人工确认后进入 CSV。</p></div></div>
           </section>
             <div class="table-scroll comparison-matrix" role="region" aria-label="工作流验收记录" tabindex="0">
               <table><thead><tr><th scope="col">场景</th><th scope="col">实际检查</th><th scope="col">范围</th></tr></thead>

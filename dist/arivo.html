@@ -41,7 +41,7 @@
         </div>
       </header>
       <main id="main" class="shell project-page">
-        <header class="project-page-header project-unified-header" id="arivo"><div class="case-intro"><h1>Arivo 视频团队协作</h1><p class="view-lede">让视频团队的生成任务能追踪、失败能恢复，也让审片意见跟着版本和时间点走。</p><div class="view-bar"><div class="view-actions"><a class="button light" href="arivo-studio-prototype.html">打开交互原型</a><a class="text-link" href="arivo-details.html">完整文档附录</a></div></div></div></header>
+        <header class="project-page-header project-unified-header" id="arivo"><div class="case-intro"><h1>Arivo 视频团队协作</h1><p class="view-lede">让视频团队的生成任务能追踪、失败能恢复，也让审片意见跟着版本和时间点走。</p><div class="view-bar"><div class="view-actions"><a class="button light" href="https://studio.arivo.tv/" target="_blank" rel="noopener">打开 Arivo Studio</a><a class="text-link" href="arivo-details.html">完整文档附录</a></div></div></div></header>
         <nav class="project-evidence-nav" data-section-rail aria-label="Arivo 视频团队协作 项目目录"><a class="project-rail-name" href="arivo.html">Arivo 视频团队协作</a><button type="button" class="rail-toggle" aria-expanded="false" aria-controls="chapter-list" hidden>项目目录</button><ul class="project-rail-groups" id="chapter-list"><li><details class="project-rail-group" open><summary>结果</summary><ul><li><a data-rail-section href="#summary">项目概况</a></li><li><a data-rail-section href="#outcomes">项目结果</a></li><li><a data-rail-section href="#context">问题与方案</a></li><li><a data-rail-section href="#decisions">关键方案</a></li><li><a data-rail-section href="#verification">实现与边界</a></li><li><a data-rail-section href="#limits">局限与下一步</a></li></ul></details></li><li><details class="project-rail-group"><summary>设计</summary><ul><li><a data-rail-section href="arivo-design.html#summary">项目概况</a></li><li><a data-rail-section href="arivo-design.html#experience-problem">体验问题</a></li><li><a data-rail-section href="arivo-design.html#flow">流程与信息架构</a></li><li><a data-rail-section href="arivo-design.html#iteration">方案迭代</a></li><li><a data-rail-section href="arivo-design.html#screens">关键界面与动效</a></li><li><a data-rail-section href="arivo-design.html#visual">视觉规范</a></li><li><a data-rail-section href="arivo-design.html#model-analysis">模型选择</a></li><li><a data-rail-section href="arivo-design.html#bad-case-iterations">评测与失败案例</a></li><li><a data-rail-section href="arivo-design.html#validation">验证与下一步</a></li></ul></details></li></ul></nav>
         <article class="project-reading">
 <section class="project-chapter view-summary" id="summary" aria-labelledby="summary-title">
@@ -54,49 +54,10 @@
           <section class="project-result-column" id="result" aria-labelledby="result-title">
             <h3 id="result-title" class="sr-only">交付与验证</h3>
             <div class="project-result">
-            <p>Arivo 一期已上线。线上复盘识别出三个二期优先问题：视频费用实扣可能高于预估、成片交付缺少信号、生成结果缺少人工采纳信号。作品集另提供可操作的审片清单，已用四种固定输入复验。</p><p>一期复盘基于线上任务、计费及项目记录，原始数据未公开。 <a href="arivo-details.html#arivo-ai-pm-iteration">查看一期复盘与二期优先项</a></p>
+            <p>Arivo 一期已上线。线上复盘识别出三个二期优先问题：视频费用实扣可能高于预估、成片交付缺少信号、生成结果缺少人工采纳信号。作品集收录审片清单的交接规则与验收记录，已用四种固定输入复验。</p><p>一期复盘基于线上任务、计费及项目记录，原始数据未公开。 <a href="arivo-details.html#arivo-ai-pm-iteration">查看一期复盘与二期优先项</a></p>
             </div>
           </section>
-          <details class="case-fold prototype-fold"><summary>展开交互原型</summary><section id="prototype" aria-labelledby="prototype-title">
-            <h2 id="prototype-title" data-directory-entry>交互原型</h2>
-<article id="review-workflow" class="case-page">
-            <h4>试用审片清单工作流</h4>
-            <p>预置三条来自 Arivo 演示站版本对比页的原始意见，含两条已处理旧版意见和一条待确认当前版意见。输入与计时在当前浏览器页面处理。<a href="https://arivo-studio-demo.anois-zhao208786.chatgpt.site/#/reviews/review-1/compare" target="_blank" rel="noopener">查看演示来源</a></p>
-            <template id="review-fixture">v3 | 00:08 | 已处理 | 转场略快，建议多留半秒。
-v3 | 00:19 | 已处理 | 片尾字幕安全区需调整。
-v4 | 00:12 | 待确认 | 检查人物动作与字幕是否同步。</template>
-            <form data-review-form class="delivery-form">
-              <label for="review-input">输入审片意见，每行一条</label>
-              <textarea id="review-input" rows="5" maxlength="12000" required aria-describedby="review-format" placeholder="v4 | 00:12 | 待确认 | 核对字幕同步"></textarea>
-              <p id="review-format" class="evidence-source">格式为「版本 | 时间点 | 原状态 | 原文」。状态可填「待确认」「待修改」或「已处理」。</p>
-              <div class="case-links">
-                <button type="button" class="button ghost" data-load-example>载入原始示例</button>
-                <button type="button" class="button ghost" data-manual-start>开始手工计时</button>
-                <button type="submit" class="button light">自动整理</button>
-                <button type="button" class="button ghost" data-review-download disabled>导出已确认项</button>
-              </div>
-              <p data-review-status role="status"></p>
-              <div data-review-output></div>
-              <p data-review-timing role="status">先固定同一份输入，再记录两种整理方式。</p>
-              <ol data-review-runs aria-label="本页耗时对照"></ol>
-            </form>
-            <p class="evidence-source">手工侧从开始整理到复核结束，自动侧从点击整理到确认并导出。用同一输入各做至少三轮，交替先后顺序。这里的历史只记录当前页面实际采集的配对耗时。</p>
-            <details class="delivery-details">
-              <summary>查看三轮程序计时与实测范围</summary>
-              <p>固定为上方 3 条源数据。开发机 Node v24.22.1 预热后每轮重复 1,000 次，表中是已确认输入的解析与生成 CSV 文本的单次平均耗时。浏览器渲染、下载和人工确认不计入，耗时差须以端到端配对试用为准。</p>
-              <div class="table-scroll comparison-matrix" role="region" aria-label="审片流程耗时表" tabindex="0"><table><thead><tr><th scope="col">轮次</th><th scope="col">程序处理</th><th scope="col">手工整理与复核</th><th scope="col">自动整理与复核</th></tr></thead><tbody><tr><th scope="row">第 1 轮</th><td>0.0051 ms / 次</td><td>待采集</td><td>待采集</td></tr><tr><th scope="row">第 2 轮</th><td>0.0060 ms / 次</td><td>待采集</td><td>待采集</td></tr><tr><th scope="row">第 3 轮</th><td>0.0060 ms / 次</td><td>待采集</td><td>待采集</td></tr></tbody></table></div>
-            </details>
-          </article><details class="case-fold"><summary>查看生成任务与版本审片演示</summary>
-<section class="interaction-demo" id="arivo-pde-demo" data-demo aria-labelledby="arivo-pde-demo-title">
-            <h4 id="arivo-pde-demo-title">从失败任务到版本审片</h4>
-            <p>选择步骤，查看本地模拟演示中的状态与后续操作。</p>
-            <div class="demo-controls" role="group" aria-label="从失败任务到版本审片步骤"><button type="button" data-demo-step aria-pressed="true" aria-controls="arivo-pde-step-1">定位失败</button><button type="button" data-demo-step aria-pressed="false" aria-controls="arivo-pde-step-2">原参数重试</button><button type="button" data-demo-step aria-pressed="false" aria-controls="arivo-pde-step-3">版本审片</button></div>
-            <p class="sr-only" role="status" data-demo-status></p>
-            <div class="demo-panel" id="arivo-pde-step-1"><img class="demo-image" src="assets/arivo-task.webp" width="1280" height="800" alt="Arivo 失败任务详情与错误信息" loading="lazy"><div class="demo-copy"><h4>定位失败</h4><p>任务详情显示素材读取超时，执行阶段尚未开始。</p></div></div><div class="demo-panel" id="arivo-pde-step-2" hidden><div class="demo-queue"><span>已提交</span><strong>待处理</strong><p>沿用提示词与生成参数</p></div><div class="demo-copy"><h4>原参数重试</h4><p>保留原提示词和参数，提交后创建一条新任务。</p></div></div><div class="demo-panel" id="arivo-pde-step-3" hidden><img class="demo-image" src="assets/arivo-review.webp" width="1280" height="800" alt="Arivo 审片中心和审核任务" loading="lazy"><div class="demo-copy"><h4>版本审片</h4><p>切换到已有可审版本，在时间轴上定位意见。</p></div></div>
-          </section>
-</details>
-            <div class="case-links"><a class="button light" href="arivo-studio-prototype.html">打开交互原型</a></div>
-          </section></details>
+          <div class="case-links"><a class="button light" href="https://studio.arivo.tv/" target="_blank" rel="noopener">打开 Arivo Studio</a></div>
         </div>
           </section>
 <section class="project-chapter" id="context" aria-labelledby="context-title">
