@@ -82,3 +82,83 @@
   .view-compare.is-three { max-width: 17rem; }
 }
 @media print { .view-bar { display: none; } }
+
+/* Project introductions pair the positioning statement with an existing project image. */
+.project-unified-header:has(.case-cover) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  margin-block-end: clamp(2rem, 5vw, 4rem);
+}
+.case-intro { display: grid; gap: 1rem; }
+.case-intro h1 { font-size: clamp(2.2rem, 4.4vw, 4.25rem); text-wrap: balance; }
+.case-intro .view-lede { margin: 0; color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.18rem); line-height: 1.8; }
+.case-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  padding: 5%;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--panel-tint);
+}
+.case-cover img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.case-cover.cover-orae img { width: 32%; height: 84%; object-fit: contain; rotate: -9deg; }
+.case-cover.cover-orae img + img { rotate: 8deg; margin-inline-start: -7%; }
+.project-reading { min-width: 0; }
+.project-reading > section { margin-block: 0 clamp(2rem, 4vw, 3.5rem); }
+.project-reading > .project-chapter { padding: 0; border: 0; background: transparent; }
+.project-reading > section > h2 {
+  position: static;
+  padding: 0 0 .65rem;
+  margin: 0 0 1rem;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: clamp(1.35rem, 2.3vw, 1.9rem);
+  line-height: 1.35;
+}
+.project-reading .view-facts { margin: 0; padding: 0; border: 0; }
+.project-reading .view-facts dd { color: var(--text); line-height: 1.65; }
+.project-reading > section > p { max-width: 44em; line-height: 1.85; }
+.project-reading :is(figcaption, .evidence-source) { color: var(--muted); line-height: 1.65; }
+.view-design :is(.view-compare, .view-wide, .view-screen) figure > a,
+.view-design figure.view-wide > a { background: var(--panel-tint); border-radius: .8rem; padding: clamp(.4rem, 1vw, .85rem); }
+.view-compare.is-phone img { object-fit: contain; }
+.project-reading .project-opening { display: block; }
+.project-reading .prototype-fold { margin-block-start: 1rem; }
+.case-design-link { display: inline-block; margin-block-start: 1.2rem; color: var(--link); }
+.rail-toggle { display: none; }
+.project-evidence-nav[data-section-rail] .project-rail-group a[aria-current="location"] {
+  color: var(--text);
+  background: var(--panel-tint);
+  box-shadow: inset 2px 0 var(--accent);
+  border-radius: .25rem;
+}
+.project-evidence-nav[data-section-rail] a[aria-current="location"]::before { display: none; }
+@media (width < 64rem) {
+  .project-evidence-nav:has(.rail-toggle) .project-rail-name { display: none; }
+  .rail-toggle:not([hidden]) {
+    display: flex; justify-content: space-between; align-items: center;
+    width: 100%; padding: .75rem 1rem; min-height: 2.75rem;
+    border: 1px solid var(--line); border-radius: .6rem; background: var(--surface);
+    color: var(--text); font: inherit; cursor: pointer;
+  }
+  .rail-toggle::after { content: "▾"; color: var(--accent); }
+  .rail-toggle[aria-expanded="true"]::after { rotate: 180deg; }
+  .project-evidence-nav .rail-toggle:not([hidden])[aria-expanded="false"] + ul { display: none; }
+}
+@media (width < 42rem) {
+  .project-unified-header:has(.case-cover) { grid-template-columns: minmax(0, 1fr); }
+  .case-cover { aspect-ratio: 2 / 1; }
+}
+
+@media screen {
+  :root:has(.project-page-header#amap) { --accent: #83baff; --link: #afcfff; --panel-tint: #101927; }
+  :root:has(.project-page-header#arivo) { --accent: #76d8c3; --link: #a5e6da; --panel-tint: #101e1c; }
+  /* ORAE uses the portfolio's violet palette. */
+}

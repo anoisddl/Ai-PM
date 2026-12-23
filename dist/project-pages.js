@@ -43,16 +43,27 @@
     if (!rail) return
     const article = document.querySelector('.project-page > article')
     const masthead = document.querySelector('.masthead')
-    const entries = [...rail.querySelectorAll('[data-rail-section]')].map(link => ({
-      link,
-      section: document.getElementById(link.hash.slice(1)),
-    }))
+    const toggle = rail.querySelector('.rail-toggle')
+    if (toggle) {
+      toggle.hidden = false
+      toggle.addEventListener('click', () => {
+        toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'))
+      })
+    }
+    const entries = [...rail.querySelectorAll('[data-rail-section]')]
+      .filter(link => link.pathname === location.pathname)
+      .map(link => ({
+        link,
+        section: document.getElementById(link.hash.slice(1)),
+      }))
+    if (!entries.length) return
     let mastheadHeight = 0
     let frame = 0
     let activeLink
 
     rail.addEventListener('click', event => {
       const link = event.target.closest('[data-rail-section]')
+      if (link && toggle) toggle.setAttribute('aria-expanded', 'false')
       if (link?.hash === location.hash && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
         revealAnchor()
       }
